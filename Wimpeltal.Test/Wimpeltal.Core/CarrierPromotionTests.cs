@@ -3,6 +3,7 @@ using System.Linq;
 using Wimpeltal.AIStates;
 using Wimpeltal.Network;
 using Wimpeltal.Render;
+using Wimpeltal.UI;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Wimpeltal.Test.Core
@@ -225,10 +226,16 @@ namespace Wimpeltal.Test.Core
 
             scenario.LoadBacklog(8);
             scenario.RunUntil(() => reserve.SerfState == Serf.State.Transporting);
+            Assert.AreEqual(PopupBox.CarrierStatus.FastHelper, PopupBox.GetCarrierStatus(reserve, true));
+            Assert.AreEqual(PopupBox.CarrierStatus.Available, PopupBox.GetCarrierStatus(roadCarrier, true));
+            Assert.AreEqual(PopupBox.CarrierStatus.Unavailable, PopupBox.GetCarrierStatus(roadCarrier, false));
             Assert.IsTrue(roadCarrier.TryQueueCarrierPromotion(scenario.Player, house));
             Assert.AreSame(roadCarrier, house.ResidenceOccupant);
             Assert.IsFalse(reserve.IsAdvancedCarrier);
+            Assert.AreEqual(PopupBox.CarrierStatus.Helper, PopupBox.GetCarrierStatus(reserve, true));
+            Assert.AreEqual(PopupBox.CarrierStatus.Training, PopupBox.GetCarrierStatus(roadCarrier, true));
             scenario.RunUntil(() => roadCarrier.IsAdvancedCarrier);
+            Assert.AreEqual(PopupBox.CarrierStatus.Advanced, PopupBox.GetCarrierStatus(roadCarrier, true));
             Assert.AreEqual(1, scenario.Game.GetPlayerSerfs(scenario.Player).Count(carrier => carrier.IsAdvancedCarrier));
 
             roadCarrier.CancelCarrierPromotion();
@@ -511,6 +518,7 @@ namespace Wimpeltal.Test.Core
 
             Assert.AreEqual(ResponseType.Ok, action.ApplyToGame(scenario.Game, scenario.Player.Index));
             Assert.IsNull(second.FindTrainingResidence());
+            Assert.AreEqual(PopupBox.CarrierStatus.NoHouse, PopupBox.GetCarrierStatus(second, true));
             Assert.IsFalse(second.TryQueueCarrierPromotion(scenario.Player, house));
 
             using var stream = new MemoryStream();

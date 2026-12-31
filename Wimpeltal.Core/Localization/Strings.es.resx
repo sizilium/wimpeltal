@@ -258,7 +258,9 @@
   <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>Experto con botas.</value></data>
   <data name="Popup_CarrierTraining" xml:space="preserve"><value>Hay una plaza reservada.</value></data>
   <data name="Popup_PromoteCarrier" xml:space="preserve"><value>Ascender</value></data>
-  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>No hay casas libres con camino.</value></data>
+  <data name="Popup_CarrierHelper" xml:space="preserve"><value>Ayudante</value></data>
+  <data name="Popup_CarrierHelperInfo" xml:space="preserve"><value>Solo se puede ascender a los porteadores fijos.</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Falta una casa libre en la red de caminos para el ascenso.</value></data>
   <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>Plaza ocupada</value></data>
   <data name="Popup_ResidenceFree" xml:space="preserve"><value>Plaza libre</value></data>
   <data name="Popup_RealmDefeated" xml:space="preserve"><value>TU CASTILLO HA CAÍDO. TU REINO HA QUEDADO ELIMINADO.</value></data>

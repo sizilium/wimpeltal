@@ -173,7 +173,7 @@ internal sealed partial class BrowserView
         {
             "prioritize" => b.IsDone || b.ConstructionPriority,
             "cancelHouse" or "cancelExtra" => b.IsDone || b.FrameFinished || b.ConstructionPriority,
-            "pauseMine" => b.MinePaused,
+            "pauseMine" or "megaJam" => b.MinePaused,
             "resumeMine" => !b.MinePaused,
             "feedMine" => b.MinePaused || ui.Player.GetFoodForBuilding(b.BuildingType) > 0,
             "hungryMine" => b.MinePaused || b.GetResourceCountInStock(0) > 0 || b.GetRequestedInStock(0) > 0,

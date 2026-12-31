@@ -264,7 +264,9 @@
   <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>Beförderter Träger mit Stiefeln.</value></data>
   <data name="Popup_CarrierTraining" xml:space="preserve"><value>Ein Lehrplatz ist reserviert.</value></data>
   <data name="Popup_PromoteCarrier" xml:space="preserve"><value>Befördern</value></data>
-  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Kein freies Wohnhaus am Wegenetz.</value></data>
+  <data name="Popup_CarrierHelper" xml:space="preserve"><value>Aushilfe</value></data>
+  <data name="Popup_CarrierHelperInfo" xml:space="preserve"><value>Nur feste Träger können befördert werden.</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Für die Beförderung fehlt ein freies Wohnhaus im Wegenetz.</value></data>
   <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>Wohnplatz belegt</value></data>
   <data name="Popup_ResidenceFree" xml:space="preserve"><value>Wohnplatz frei</value></data>
   <data name="Popup_RealmDefeated" xml:space="preserve"><value>IHRE BURG IST GEFALLEN. IHR REICH IST AUSGESCHIEDEN.</value></data>

@@ -258,7 +258,9 @@
   <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>穿靴子的熟练搬运工。</value></data>
   <data name="Popup_CarrierTraining" xml:space="preserve"><value>已预留训练名额。</value></data>
   <data name="Popup_PromoteCarrier" xml:space="preserve"><value>晋升</value></data>
-  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>没有道路可达的空闲住宅。</value></data>
+  <data name="Popup_CarrierHelper" xml:space="preserve"><value>临时搬运工</value></data>
+  <data name="Popup_CarrierHelperInfo" xml:space="preserve"><value>只有固定搬运工才能晋升。</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>路网中没有可供晋升的空闲住宅。</value></data>
   <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>已占用</value></data>
   <data name="Popup_ResidenceFree" xml:space="preserve"><value>有空位</value></data>
   <data name="Popup_RealmDefeated" xml:space="preserve"><value>主堡失守，你已出局。</value></data>

@@ -119,7 +119,9 @@ namespace Wimpeltal.Test.Core
             ["Popup_CarrierAdvanced", "Advanced carrier with boots."],
             ["Popup_CarrierTraining", "A training place is reserved."],
             ["Popup_PromoteCarrier", "Promote"],
-            ["Popup_CarrierNoResidence", "No free residence reachable by road."],
+            ["Popup_CarrierHelper", "Helper"],
+            ["Popup_CarrierHelperInfo", "Only regular carriers can be promoted."],
+            ["Popup_CarrierNoResidence", "Promotion requires a free residence on the road network."],
             ["Popup_ResidenceOccupied", "Place occupied"],
             ["Popup_ResidenceFree", "Place available"],
             ["Popup_RealmDefeated", "YOUR CASTLE HAS FALLEN. YOUR REALM IS OUT OF THE GAME."]

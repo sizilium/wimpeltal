@@ -514,7 +514,9 @@
   <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>Çizmeli deneyimli taşıyıcı.</value></data>
   <data name="Popup_CarrierTraining" xml:space="preserve"><value>Eğitim yeri ayrılmıştır.</value></data>
   <data name="Popup_PromoteCarrier" xml:space="preserve"><value>Terfi ettir</value></data>
-  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Yolla ulaşılabilen boş konut yok.</value></data>
+  <data name="Popup_CarrierHelper" xml:space="preserve"><value>Yardımcı</value></data>
+  <data name="Popup_CarrierHelperInfo" xml:space="preserve"><value>Yalnızca daimi taşıyıcılar terfi edebilir.</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Terfi için yol ağına bağlı boş bir ev gerekiyor.</value></data>
   <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>Yer dolu</value></data>
   <data name="Popup_ResidenceFree" xml:space="preserve"><value>Boş yer</value></data>
   <data name="Popup_RealmDefeated" xml:space="preserve"><value>Kalen düştü. Krallığın elendi.</value></data>

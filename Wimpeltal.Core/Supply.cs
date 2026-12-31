@@ -193,7 +193,7 @@ internal partial class Serf
         if (checks >= most || stateData.Walking.Destination == 0 || stateData.Walking.FerryPeer != 0 ||
             state.TrainingStage is CarrierStage.Queued or CarrierStage.ResidentWorking ||
             Game.GetFlagAtPosition(next) is not { } flag || stateData.Walking.Destination == flag.Index ||
-            flag.HasEmptySlot() || flag.IsScheduled(back) || flag.HasPassenger(back) ||
+            flag.HasEmptySlot() && !flag.HouseNext || flag.IsScheduled(back) || flag.HasPassenger(back) ||
             flag.GetOtherEndFlag(back) is not { } origin || origin.NeedsCarrier(flag.GetOtherEndDirection(back), flag)) return false;
         stateData.Walking.WaitCounter = checks + 1;
         stateData.Walking.Direction = (int)direction - 6;

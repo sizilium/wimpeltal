@@ -50,7 +50,7 @@
     .arena-ranks button span { min-width:1.7em; }
 }
 .workplace .arena-ranks button[aria-pressed=true] { background:#f5c875; color:#312009; border-color:#ffdb94; }
-.arena-ranks button[aria-pressed=true] span::before { content:"✓ "; }
+.arena-ranks button[aria-pressed=true] span::before { content:"\2713\00a0"; }
 .game-menu.workplace[data-page="2"] button[data-action=RequestDemolition] { position:static; }
 @media(max-height:400px) and (min-width:421px) {
     .workplace[data-page="2"] .workplace-hero { min-height:0; grid-template-columns:6rem 1fr; margin-top:.3rem; }

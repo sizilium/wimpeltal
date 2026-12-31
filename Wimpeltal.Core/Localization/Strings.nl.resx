@@ -258,7 +258,9 @@
   <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>Ervaren drager met laarzen.</value></data>
   <data name="Popup_CarrierTraining" xml:space="preserve"><value>Een plek is gereserveerd.</value></data>
   <data name="Popup_PromoteCarrier" xml:space="preserve"><value>Bevorder</value></data>
-  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Geen vrij huis via de weg bereikbaar.</value></data>
+  <data name="Popup_CarrierHelper" xml:space="preserve"><value>Hulpkracht</value></data>
+  <data name="Popup_CarrierHelperInfo" xml:space="preserve"><value>Alleen vaste dragers kunnen promoveren.</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Voor promotie ontbreekt een vrij huis aan het wegennet.</value></data>
   <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>Plek bezet</value></data>
   <data name="Popup_ResidenceFree" xml:space="preserve"><value>Plek vrij</value></data>
   <data name="Popup_RealmDefeated" xml:space="preserve"><value>JE KASTEEL IS GEVALLEN. JE RIJK IS UITGESCHAKELD.</value></data>

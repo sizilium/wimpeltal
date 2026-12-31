@@ -93,7 +93,8 @@ namespace Wimpeltal.Test.Core
                 {
                     "Popup_CarrierSpeed" or "Popup_CarrierAdvanced" or "Popup_CarrierTraining" or
                     "Popup_ArenaWaiting" or "Popup_ArenaTravelling" or "Popup_ArenaDuel" => 3,
-                    "Popup_CarrierNoResidence" => 4,
+                    "Popup_CarrierHelperInfo" => 5,
+                    "Popup_CarrierNoResidence" => 6,
                     _ => 0
                 };
                 if (rows > 0)

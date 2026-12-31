@@ -76,7 +76,8 @@ internal sealed partial class SettlementAdvisor
             }
             if (ShouldPause(b))
             {
-                Suggest("pauseMine", b.Position, 79);
+                if (FeedsMegaJam(b)) Suggest("megaJam", b.Position, 94);
+                else Suggest("pauseMine", b.Position, 79);
                 continue;
             }
             if (!HasDeposit(b.Position, b.BuildingType)) continue;

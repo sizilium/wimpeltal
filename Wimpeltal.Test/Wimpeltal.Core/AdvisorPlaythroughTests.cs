@@ -312,8 +312,8 @@ public sealed class AdvisorPlaythroughTests
             var carrier = game.GetSerf(h.Subject);
             return carrier?.FindTrainingResidence() is { } home && carrier.TryQueueCarrierPromotion(player, home);
         }
-        if (h.Key is "pauseMine" or "resumeMine")
-            return game.GetBuildingAtPosition(h.Position).SetMinePaused(h.Key == "pauseMine");
+        if (h.Key is "pauseMine" or "megaJam" or "resumeMine")
+            return game.GetBuildingAtPosition(h.Position).SetMinePaused(h.Key != "resumeMine");
         if (h.Key == "rotate") return player.SwapKnights((uint)h.Zone);
         if (h.Key == "geologist")
             return game.OrderSurvey(player, h.Position, true, out _, spread: true) == Game.SurveyResult.Sent;

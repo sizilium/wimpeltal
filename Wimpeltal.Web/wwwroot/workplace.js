@@ -240,7 +240,10 @@ export function prepareWorkplace(menu, host, sheets, t, invoke) {
         } else fuel.remove();
         const building = buildingInfo(type);
         const face = !portrait ? null : bowyer ? bowyerPortrait() : sprite(sheets,portrait < 0 ? 14 : 15,Math.abs(portrait)-1);
-        if (face && ((page === 1 && state === 2) || (page === 0 && state === 3)))
+        // PopupBox.CarrierStatus keeps the temporary role separate from its speed bonus.
+        const helper = page === 0 && (state === 4 || state === 5);
+        const fastCarrier = page === 0 && (state === 3 || state === 5);
+        if (face && ((page === 1 && state === 2) || fastCarrier))
             carrierBand(face, portrait < 0);
         const illustration = node("div", "", "workplace-art");
         if (building) {
@@ -271,15 +274,20 @@ export function prepareWorkplace(menu, host, sheets, t, invoke) {
         let heading, help = "", action, label;
         switch (page) {
             case 0:
+                if (helper) {
+                    heading = say("Aushilfe","Helper","Aiutante","Renfort","Ayudante","Hulpkracht");
+                    help = say("Nur feste Träger können befördert werden.","Only regular carriers can be promoted.","Solo i portatori fissi possono essere promossi.","Seuls les porteurs permanents peuvent être promus.","Solo se puede ascender a los porteadores fijos.","Alleen vaste dragers kunnen promoveren.");
+                    break;
+                }
                 heading = state === 3
                     ? say("Fortgeschrittener Träger","Advanced carrier","Portatore esperto","Porteur expérimenté","Porteador experto","Ervaren drager")
                     : say("Träger ausbilden","Train carrier","Forma il portatore","Former le porteur","Formar al porteador","Drager opleiden");
                 help = [
-                    say("Verbinde ein freies Wohnhaus mit diesem Weg.","Connect a vacant residence to this road.","Collega una casa libera a questa strada.","Reliez une maison libre à cette route.","Conecta una casa libre a este camino.","Verbind een vrij huis met deze weg."),
+                    say("Für die Beförderung fehlt ein freies Wohnhaus im Wegenetz.","Promotion requires a free residence on the road network.","Per la promozione manca una casa libera nella rete stradale.","Il manque une maison libre sur le réseau pour la promotion.","Falta una casa libre en la red de caminos para el ascenso.","Voor promotie ontbreekt een vrij huis aan het wegennet."),
                     say("Ein Wohnhaus ist frei. Die Ausbildung belegt dort einen Platz.","Training uses one place in a vacant residence.","La formazione occupa un posto in una casa libera.","La formation occupe une place dans une maison libre.","La formación ocupa una plaza en una casa libre.","De opleiding gebruikt één plek in een vrij huis."),
                     say("Der Ausbildungsplatz ist reserviert.","A training place is reserved.","Posto riservato per la formazione.","Une place est réservée.","Plaza reservada para la formación.","Opleidingsplek gereserveerd."),
                     say("Die Ausbildung ist abgeschlossen.","Training complete.","Formazione completata.","Formation terminée.","Formación completada.","Opleiding voltooid.")
-                ][state];
+                ][state] ?? ""; // No housing advice while orders or road assignment are unavailable.
                 if (state === 1) {
                     action = "PromoteCarrier";
                     label = say("Jetzt befördern","Promote now","Promuovi","Promouvoir","Ascender","Bevorderen");
@@ -379,8 +387,8 @@ export function prepareWorkplace(menu, host, sheets, t, invoke) {
             roster.append(...details.map(rank => knightPortrait(sheets,t,rank)));
             caption.append(roster);
         }
-        if (page === 0) {
-            const speed = state === 3
+        if (page === 0 && (!helper || fastCarrier)) {
+            const speed = fastCarrier
                 ? say("Gehtempo","Walking speed","Velocità","Vitesse","Velocidad","Loopsnelheid")
                 : say("Tempo nach Ausbildung","Speed after training","Velocità dopo il corso","Vitesse après formation","Velocidad tras la formación","Tempo na opleiding");
             caption.append(node("strong",speed + " +60 %","workplace-bonus"));

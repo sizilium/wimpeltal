@@ -1335,20 +1335,25 @@ namespace Wimpeltal.UI
                 return;
             }
 
-            SetText(8, 15, Strings.Popup_CarrierTitle);
-            SetParagraph(Strings.Popup_CarrierSpeed, 8, 36, 3, "carrier walking speed");
+            var status = CurrentCarrierStatus(carrier);
+            bool helper = status is CarrierStatus.Helper or CarrierStatus.FastHelper;
+            SetText(8, 15, helper ? Strings.Popup_CarrierHelper : Strings.Popup_CarrierTitle);
+            if (helper)
+                SetParagraph(Strings.Popup_CarrierHelperInfo, 8, 36, 5, "carrier helper");
+            else
+                SetParagraph(Strings.Popup_CarrierSpeed, 8, 36, 3, "carrier walking speed");
 
-            if (carrier.IsAdvancedCarrier)
+            if (status == CarrierStatus.Advanced)
                 SetParagraph(Strings.Popup_CarrierAdvanced, 8, 76, 3, "advanced carrier");
-            else if (carrier.IsWaitingForTraining)
+            else if (status == CarrierStatus.Training)
                 SetParagraph(Strings.Popup_CarrierTraining, 8, 76, 3, "carrier training");
-            else if (carrier.FindTrainingResidence() != null)
+            else if (status == CarrierStatus.Available)
             {
                 SetText(33, 106, Strings.Popup_PromoteCarrier);
                 SetButton(10, 103, 288u, Action.PromoteCarrier);
             }
-            else
-                SetParagraph(Strings.Popup_CarrierNoResidence, 8, 76, 4, "no free residence");
+            else if (status == CarrierStatus.NoHouse)
+                SetParagraph(Strings.Popup_CarrierNoResidence, 8, 76, 6, "no free residence");
 
             SetButton(120, 137, 60u, Action.CloseBox);
         }

@@ -258,7 +258,9 @@
   <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>Expert avec bottes.</value></data>
   <data name="Popup_CarrierTraining" xml:space="preserve"><value>Une place est réservée.</value></data>
   <data name="Popup_PromoteCarrier" xml:space="preserve"><value>Promouvoir</value></data>
-  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Aucune maison libre accessible par route.</value></data>
+  <data name="Popup_CarrierHelper" xml:space="preserve"><value>Renfort</value></data>
+  <data name="Popup_CarrierHelperInfo" xml:space="preserve"><value>Seuls les porteurs permanents peuvent être promus.</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Il manque une maison libre sur le réseau pour la promotion.</value></data>
   <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>Place occupée</value></data>
   <data name="Popup_ResidenceFree" xml:space="preserve"><value>Place libre</value></data>
   <data name="Popup_RealmDefeated" xml:space="preserve"><value>VOTRE CHÂTEAU EST TOMBÉ. VOTRE ROYAUME EST ÉLIMINÉ.</value></data>

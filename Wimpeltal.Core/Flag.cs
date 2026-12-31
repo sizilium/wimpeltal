@@ -564,6 +564,7 @@ namespace Wimpeltal
                     state.Slots[i].Direction = Direction.None;
                     state.Slots[i].PickupWait = 0;
                     state.EndPointFlags |= EndPointFlags.HasUnscheduledResources;
+                    turn &= HouseWaits;
 
                     return true;
                 }
@@ -871,6 +872,7 @@ namespace Wimpeltal
                 state.Slots[i].PickupWait = reader.HasValue("slot.pickup_wait")
                     ? (byte)reader.Value("slot.pickup_wait")[i].ReadUInt() : (byte)0;
             }
+            RestoreTurn(reader.HasValue("turn") ? reader.Value("turn").ReadUInt() : 0);
 
             uint buildingFlags = reader.Value("bld_flags").ReadUInt();
             uint buildingFlags2 = reader.Value("bld2_flags").ReadUInt();
@@ -940,6 +942,7 @@ namespace Wimpeltal
             if (state.FlagBuildingFlags.HasFlag(FlagBuildingFlags.InventoryAcceptsResources))
                 buildingFlags2 |= 0x80;
 
+            if (turn != 0) writer.Value("turn").Write(Turn);
             writer.Value("bld_flags").Write(buildingFlags);
             writer.Value("bld2_flags").Write(buildingFlags2);
         }
@@ -1097,6 +1100,7 @@ namespace Wimpeltal
             OtherEndPoints[(int)Direction.UpLeft].Building = null;
             OtherEndPoints[(int)Direction.UpLeft].Road = null;
             state.EndPointFlags &= ~EndPointFlags.HasConnectedBuilding;
+            turn = 0;
             ClearFlags();
         }
 

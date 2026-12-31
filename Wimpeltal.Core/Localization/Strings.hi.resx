@@ -258,7 +258,9 @@
   <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>जूते पहने प्रशिक्षित वाहक।</value></data>
   <data name="Popup_CarrierTraining" xml:space="preserve"><value>प्रशिक्षण के लिए जगह आरक्षित है।</value></data>
   <data name="Popup_PromoteCarrier" xml:space="preserve"><value>पदोन्नति दें</value></data>
-  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>सड़क से जुड़ा कोई खाली आवास नहीं है।</value></data>
+  <data name="Popup_CarrierHelper" xml:space="preserve"><value>सहायक</value></data>
+  <data name="Popup_CarrierHelperInfo" xml:space="preserve"><value>केवल नियमित वाहकों को पदोन्नति मिल सकती है।</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>पदोन्नति के लिए सड़क नेटवर्क से जुड़ा कोई खाली घर नहीं है।</value></data>
   <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>जगह भरी है</value></data>
   <data name="Popup_ResidenceFree" xml:space="preserve"><value>जगह खाली है</value></data>
   <data name="Popup_RealmDefeated" xml:space="preserve"><value>आपका किला गिर गया। आपका राज्य खेल से बाहर है।</value></data>

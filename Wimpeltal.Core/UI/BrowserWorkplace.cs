@@ -83,6 +83,24 @@ internal partial class PopupBox
         return data.ToArray();
     }
 
+    // Values are also consumed by workplace.js. A helper can lose the speed
+    // bonus while still on the road when its house trains the regular carrier.
+    internal enum CarrierStatus { NoHouse, Available, Training, Advanced, Helper, FastHelper, Unavailable }
+
+    internal static CarrierStatus GetCarrierStatus(Serf carrier, bool canOrder)
+    {
+        if (carrier.IsResidenceCarrier)
+            return carrier.IsAdvancedCarrier ? CarrierStatus.FastHelper : CarrierStatus.Helper;
+        if (carrier.IsAdvancedCarrier) return CarrierStatus.Advanced;
+        if (carrier.IsWaitingForTraining) return CarrierStatus.Training;
+        if (!canOrder) return CarrierStatus.Unavailable;
+        if (carrier.FindTrainingResidence(out bool onRoad) != null) return CarrierStatus.Available;
+        return onRoad ? CarrierStatus.NoHouse : CarrierStatus.Unavailable;
+    }
+
+    CarrierStatus CurrentCarrierStatus(Serf carrier) => GetCarrierStatus(carrier,
+        interf.AccessRights == Viewer.Access.Player && interf.Game.TakesOrders(interf.Player));
+
     int[] WorkplaceData()
     {
         if (Box == Type.Carrier)
@@ -93,10 +111,7 @@ internal partial class PopupBox
                 interf.ClosePopup();
                 return [];
             }
-            int status = carrier.IsAdvancedCarrier ? 3 : carrier.IsWaitingForTraining ? 2 :
-                interf.AccessRights == Viewer.Access.Player && interf.Game.TakesOrders(interf.Player) &&
-                carrier.FindTrainingResidence() != null ? 1 : 0;
-            return [0, 0, PortraitNumber(WorkerPortrait(9, carrier)), status];
+            return [0, 0, PortraitNumber(WorkerPortrait(9, carrier)), (int)CurrentCarrierStatus(carrier)];
         }
 
         if (wagonSite != null) return WagonSiteData();
@@ -178,9 +193,7 @@ internal partial class PopupBox
         if (action == Action.PromoteCarrier && Box == Type.Carrier)
         {
             var carrier = SelectedCarrier();
-            if (interf.AccessRights != Viewer.Access.Player || !interf.Game.TakesOrders(interf.Player) ||
-                carrier == null || carrier.IsAdvancedCarrier ||
-                carrier.IsWaitingForTraining || carrier.FindTrainingResidence() == null) return false;
+            if (carrier == null || CurrentCarrierStatus(carrier) != CarrierStatus.Available) return false;
         }
         else if (action != Action.CloseBox) return false;
         HandleAction(action, 0, 0);

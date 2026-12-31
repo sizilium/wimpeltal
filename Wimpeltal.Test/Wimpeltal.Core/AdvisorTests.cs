@@ -1299,7 +1299,7 @@ public partial class MilitaryPatrolTests
             foreach (var hint in hints)
             {
                 if (hint.Key is "attack" or "rotate" or "road" or "geologist" or "promote" or "promoteCastle" or
-                    "earlyResidence" or "earlyArena" or "hungryMine" or "pauseMine" or "prioritize" or "garrison" or
+                    "earlyResidence" or "earlyArena" or "hungryMine" or "pauseMine" or "megaJam" or "prioritize" or "garrison" or
                     "shortcut" or "boatShortcut" or "feedMine" or "resumeMine" or "dryFishery" or
                     "clearRoadSawmill" or "clearHouseSawmill" or
                     "clearRoadFarm" or "clearHouseFarm") continue;

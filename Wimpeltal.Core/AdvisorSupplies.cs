@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Works = Wimpeltal.Building.Type;
 using Good = Wimpeltal.Resource.Type;
@@ -46,6 +47,27 @@ internal sealed partial class SettlementAdvisor
         }
         if (output == Good.Coal) reserve += 8 * planned[(int)Works.WeaponSmith];
         return Stock(output) >= reserve;
+    }
+
+    // Several full flags in a row, each waiting for the next one.
+    const int MegaJamFlags = 3;
+
+    bool FeedsMegaJam(Building mine)
+    {
+        var flag = game.GetFlag(mine.FlagIndex);
+        var seen = new HashSet<uint>();
+        int full = 0;
+        while (flag != null && seen.Add(flag.Index) && flag.FreeSlots <= 1)
+        {
+            if (++full == MegaJamFlags) return true;
+            var ways = new int[6];
+            for (int i = 0; i < Global.FLAG_MAX_RES_COUNT; i++)
+                if (flag.GetResourceAtSlot(i) != Good.None && flag.WayOut(i) is >= Direction.Right and <= Direction.Up and var way)
+                    ways[(int)way]++;
+            var most = (Direction)Array.IndexOf(ways, ways.Max());
+            flag = ways.Max() > 0 && flag.HasPath(most) ? flag.GetOtherEndFlag(most) : null;
+        }
+        return false;
     }
 
     void CheckPriority(bool lowFood)

@@ -7067,6 +7067,7 @@ namespace Wimpeltal
                 // Occupied by serf, wait 
                 Animation = 82;
                 Counter = 0;
+                Game.GetFlagForBuildingAtPosition(Position)?.HouseGoodWaits();
 
                 return;
             }
@@ -7078,6 +7079,7 @@ namespace Wimpeltal
 
             if (!flag.HasEmptySlot())
             {
+                flag.HouseGoodWaits();
                 // All resource slots at flag are occupied, wait 
                 Animation = 82;
                 Counter = 0;
@@ -7156,6 +7158,7 @@ namespace Wimpeltal
             {
                 throw new WimpeltalException(Game, ErrorSystemType.Serf, "Failed to drop resource.");
             }
+            flag.HouseGoodPlaced();
 
             if (carryingTavernExtra)
                 Game.ReportBonusDelivery(Position, (Resource.Type)(stateData.MoveResourceOut.Resource - 1));

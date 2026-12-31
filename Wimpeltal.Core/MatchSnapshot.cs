@@ -137,6 +137,8 @@ internal static class MatchSnapshot
                     data.Write(store.GateTrip);
                     data.Write(store.GatePorter);
                 }
+            if (match.Game.RulesV65)
+                foreach (var flag in match.Game.Flags) data.Write(flag.Turn);
             if(match.Game.RulesV58)
             {
                 var siege=match.Game.SiegeData();
@@ -265,6 +267,9 @@ internal static class MatchSnapshot
             if (match.Game.RulesV64)
                 foreach (var store in match.Game.Inventories)
                     if (!store.RestoreGate(data.ReadUInt32(), data.ReadUInt32())) return false;
+            if (match.Game.RulesV65)
+                foreach (var flag in match.Game.Flags)
+                    if (!flag.RestoreTurn(data.ReadUInt32())) return false;
             uint end=data.ReadUInt32();
             if(match.Game.RulesV58 && end==SiegeSection)
             {
@@ -300,13 +305,13 @@ internal static class MatchSnapshot
     static readonly HashSet<string> Local =
     [
         // Follow from the ruleset or the mark. Worlds from before 2.3.177 stay readable.
-        "Game.BurnSiteRules", "Game.MerchantFlagRules", "Game.SupplyRules", "Game.StoreRules", "Game.RulesV39", "Game.RulesV40", "Game.RulesV41", "Game.MiddleAttackRules", "Game.RulesV43", "Game.RulesV44", "Game.RulesV45", "Game.RulesV46", "Game.RulesV47", "Game.RulesV48", "Game.RulesV49", "Game.RulesV50", "Game.RulesV51", "Game.RulesV52", "Game.RulesV53", "Game.RulesV54", "Game.RulesV55", "Game.RulesV56", "Game.RulesV57", "Game.RulesV58", "Game.CoopDepotRules", "Game.RulesV60", "Game.RulesV61", "Game.RulesV62", "Game.DirectGrading", "Game.RulesV63", "Game.RulesV64", "Game.FastRoads", // Counted again when needed.
+        "Game.BurnSiteRules", "Game.MerchantFlagRules", "Game.SupplyRules", "Game.StoreRules", "Game.RulesV39", "Game.RulesV40", "Game.RulesV41", "Game.MiddleAttackRules", "Game.RulesV43", "Game.RulesV44", "Game.RulesV45", "Game.RulesV46", "Game.RulesV47", "Game.RulesV48", "Game.RulesV49", "Game.RulesV50", "Game.RulesV51", "Game.RulesV52", "Game.RulesV53", "Game.RulesV54", "Game.RulesV55", "Game.RulesV56", "Game.RulesV57", "Game.RulesV58", "Game.CoopDepotRules", "Game.RulesV60", "Game.RulesV61", "Game.RulesV62", "Game.DirectGrading", "Game.RulesV63", "Game.RulesV64", "Game.RulesV65", "Game.FastRoads", // Counted again when needed.
        
         "Building.legacyResidence", "Building.savedBowPlanks", // Only applies to text saves. A room always uses its own rule.
         "Bridge.PlankCost", // Derived from the room rules and span length.
         // Only free single-player games select a victory condition and cache a remaining post.
         "Game.LocalTribockAdvice","Game.MissionReminderHandled",
-        "Inventory.GateTrip", "Inventory.GatePorter",
+        "Inventory.GateTrip", "Inventory.GatePorter", "Flag.turn",
         "Game.FadingLogs","Game.stoneRuns","Serf.StoneRun","Serf.SiegeTask","Game.Tribocks","Game.Depots","Game.SiegeShots","Game.FirstTribockShots","Game.Repairs",
         "Game.siegeSerial","Building.SiegeDamage","Building.SiegeLimit","Building.FirstSiegeEngine","Building.SecondSiegeEngine",
         "Building.RepairWorker","Building.RepairProgress",

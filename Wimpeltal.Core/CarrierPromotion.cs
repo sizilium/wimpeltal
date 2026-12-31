@@ -79,7 +79,7 @@ namespace Wimpeltal
             CancelCarrierPromotion();
         }
 
-        bool IsResidenceCarrier => state.TrainingStage >= CarrierStage.ResidentHome;
+        internal bool IsResidenceCarrier => state.TrainingStage >= CarrierStage.ResidentHome;
 
         internal bool IsTrainingInside => state.TrainingStage is
             CarrierStage.Inside or CarrierStage.ResidentHome or CarrierStage.ResidentReady;
@@ -155,9 +155,12 @@ namespace Wimpeltal
         internal int GetCarrierRoadBacklog(out Flag endpoint) => TryGetCarrierRoad(out endpoint, out var direction)
             ? endpoint.GetRoadBacklog(direction) : 0;
 
-        internal Building FindTrainingResidence()
+        internal Building FindTrainingResidence() => FindTrainingResidence(out _);
+
+        internal Building FindTrainingResidence(out bool onRoad)
         {
-            if (!TryGetCarrierRoad(out var endpoint, out _))
+            onRoad = TryGetCarrierRoad(out var endpoint, out _);
+            if (!onRoad)
                 return null;
 
             foreach (var flag in GetConnectedCarrierFlags(endpoint))

@@ -397,7 +397,8 @@ foreach ($language in $advisorLanguages) {
     $captions = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $www "advisor-$language.json") | ConvertFrom-Json -AsHashtable
     foreach ($key in $advisorTakes) {
         if ($key -cnotmatch '^[a-zA-Z]+[0-9]*$' -or !$captions[$key]) { throw "Fehlender Beratertext $language/$key" }
-        if ($key -notin 'show','close') { $requiredAssets += "audio/advisor/$language/$key.mp3" }
+        # megaJam has no recording yet: text only.
+        if ($key -notin 'show','close','megaJam') { $requiredAssets += "audio/advisor/$language/$key.mp3" }
     }
 }
 foreach ($asset in $requiredAssets) {

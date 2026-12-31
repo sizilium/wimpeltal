@@ -79,6 +79,7 @@ export function createAdvisor({stage,offerAdvice,adviceAvailable,invoke,placeMar
         }
     }
     async function speak(key) {
+        if (key === "megaJam") return; // Text only, not recorded yet.
         // Fast menu navigation can overtake a spoken instruction. Finish the
         // sentence, then read the current step, skipping any obsolete ones.
         if (source || request) { nextLine = key; return; }
@@ -236,7 +237,7 @@ export function createAdvisor({stage,offerAdvice,adviceAvailable,invoke,placeMar
         const covered = menu || overlay;
         if (tracked && !step) {
             const progress = invoke("AdvisorProgress");
-            const selector = {prioritize:".site-priority", pauseMine:".mine-toggle", resumeMine:".mine-toggle",
+            const selector = {prioritize:".site-priority", pauseMine:".mine-toggle", megaJam:".mine-toggle", resumeMine:".mine-toggle",
                 tribockTrapped:"[data-action=RequestDemolition]", cancelHouse:"[data-action=RequestDemolition]", cancelExtra:"[data-action=RequestDemolition]"}[hint.key];
             highlight(progress === 2 && selector ? menu?.querySelector('[data-hub="workplace"]:not([hidden]) ' + selector) : null);
             if (progress === 1) {

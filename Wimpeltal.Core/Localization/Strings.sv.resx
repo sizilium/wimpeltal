@@ -514,7 +514,9 @@
   <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>Erfaren bärare med stövlar.</value></data>
   <data name="Popup_CarrierTraining" xml:space="preserve"><value>En träningsplats är reserverad.</value></data>
   <data name="Popup_PromoteCarrier" xml:space="preserve"><value>Befordra</value></data>
-  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Ingen ledig bostad kan nås via väg.</value></data>
+  <data name="Popup_CarrierHelper" xml:space="preserve"><value>Extra bärare</value></data>
+  <data name="Popup_CarrierHelperInfo" xml:space="preserve"><value>Bara ordinarie bärare kan befordras.</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Det saknas ett ledigt hus i vägnätet för befordran.</value></data>
   <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>Platsen är upptagen</value></data>
   <data name="Popup_ResidenceFree" xml:space="preserve"><value>Ledig plats</value></data>
   <data name="Popup_RealmDefeated" xml:space="preserve"><value>Ditt slott har fallit. Ditt rike är utslaget.</value></data>

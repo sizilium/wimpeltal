@@ -48,7 +48,8 @@ def run(browser, name, url, out):
         window.mount = (lang, sample) => {
             localize(lang);
             const data = {
-                carrier:[0,0,1,1], home:[1,25,0,0], arena:[2,26,0,2,1,4,37,15],
+                carrier:[0,0,1,1], carrierFull:[0,0,1,0], carrierHelper:[0,0,1,4], carrierFastHelper:[0,0,1,5],
+                home:[1,25,0,0], arena:[2,26,0,2,1,4,37,15],
                 tavern:[7,28,0,4,4,0,240,3,1,76,5,125,6,12,7,180],
                 attack:[1,3,6,1,202,51,30,-1,0,6,41,1,2,4,59,0,1,5,86,1],
                 directions:[0,1,1], flag:[1,1,1,5,6,7,9,10,11,12,29],
@@ -84,7 +85,7 @@ def run(browser, name, url, out):
             const panel = host.querySelector("[data-hub="+menu+"]");
             panel.hidden=false;
             installBack(panel,menu,invoke);
-            if (menu!=="flag" && (menu!=="workplace" || sample==="carrier")) return;
+            if (menu!=="flag" && (menu!=="workplace" || sample.startsWith("carrier"))) return;
             const remove = document.createElement("button");
             remove.dataset.action = "RequestDemolition";
             remove.append(sprite(sheets,7,6),browserText("Abreissen","Demolish"));
@@ -105,12 +106,22 @@ def run(browser, name, url, out):
                 samples = ["siege"]
             else:
                 samples.extend("arena home carrier tavern attack directions flag rations game quit statistics".split())
+            samples.extend(["carrierFull", "carrierHelper", "carrierFastHelper"])
             for sample in samples:
                 page.evaluate("args=>mount(...args)", [lang, sample])
                 if lang == "de" or (lang == "ar" and sample == "siege"):
                     page.screenshot(path=out / f"{name}-{sample}-{lang}-{width}.png")
                 size = panel.evaluate("p=>[p.clientWidth,p.scrollWidth,p.clientHeight,p.scrollHeight]")
                 assert size[1] <= size[0]+1 and size[3] <= size[2]+1, (width, lang, sample, size)
+                if sample.startswith("carrier"):
+                    assert panel.locator("[data-action=PromoteCarrier]:visible").count() == int(sample == "carrier")
+                    assert panel.locator(".workplace-bonus:visible").count() == int(sample != "carrierHelper")
+                    if lang == "de":
+                        content = panel.inner_text()
+                        if sample.endswith("Helper"):
+                            assert "Aushilfe" in content and "Wohnhaus" not in content and "ausbilden" not in content
+                        if sample == "carrierFull":
+                            assert "freies Wohnhaus im Wegenetz" in content
                 if sample == "flag":
                     assert panel.locator(".site-goods > span").count() == 8
                     assert panel.locator(".flag-depot").evaluate("""b => {
@@ -141,7 +152,7 @@ if __name__ == "__main__":
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p, harness.serve(Path(__file__).resolve().parents[2] / "Wimpeltal.Web/wwwroot") as url:
-        for name in harness.browsers(sys.argv[2:]):
+        for name in harness.browsers(sys.argv[2:], supported=harness.BROWSERS):
             with harness.browser(p, name) as browser:
                 run(browser, name, url, out)
                 print(name, "workplace touch layout passed")

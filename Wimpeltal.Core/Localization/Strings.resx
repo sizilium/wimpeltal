@@ -514,7 +514,9 @@
   <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>Advanced carrier with boots.</value></data>
   <data name="Popup_CarrierTraining" xml:space="preserve"><value>A training place is reserved.</value></data>
   <data name="Popup_PromoteCarrier" xml:space="preserve"><value>Promote</value></data>
-  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>No free residence reachable by road.</value></data>
+  <data name="Popup_CarrierHelper" xml:space="preserve"><value>Helper</value></data>
+  <data name="Popup_CarrierHelperInfo" xml:space="preserve"><value>Only regular carriers can be promoted.</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Promotion requires a free residence on the road network.</value></data>
   <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>Place occupied</value></data>
   <data name="Popup_ResidenceFree" xml:space="preserve"><value>Place available</value></data>
   <data name="Popup_RealmDefeated" xml:space="preserve"><value>YOUR CASTLE HAS FALLEN. YOUR REALM IS OUT OF THE GAME.</value></data>

@@ -514,7 +514,9 @@
   <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>Transportador experiente com botas.</value></data>
   <data name="Popup_CarrierTraining" xml:space="preserve"><value>Um local de treino é reservado.</value></data>
   <data name="Popup_PromoteCarrier" xml:space="preserve"><value>Promover</value></data>
-  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Nenhuma estrada leva a uma residência livre.</value></data>
+  <data name="Popup_CarrierHelper" xml:space="preserve"><value>Ajudante</value></data>
+  <data name="Popup_CarrierHelperInfo" xml:space="preserve"><value>Só os carregadores fixos podem ser promovidos.</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Falta uma casa livre na rede de estradas para a promoção.</value></data>
   <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>Vaga ocupada</value></data>
   <data name="Popup_ResidenceFree" xml:space="preserve"><value>Vaga disponível</value></data>
   <data name="Popup_RealmDefeated" xml:space="preserve"><value>Seu castelo caiu. Seu reino foi eliminado.</value></data>
