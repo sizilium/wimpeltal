@@ -10,6 +10,9 @@ public partial class Game
 
     // Slightly ahead of the other goods, and only until the first unit has arrived.
     internal int SupplyBonus(uint owner, Resource.Type type, uint destination) =>
+        RulesV68 && SupplyRules && type == Resource.Type.Steel && destination != 0 && Tribocks.Count > 0 &&
+        GetFlag(destination) is { HasBuilding: false } bank && OpenYard(owner, bank.Position) is { Steel: > 0 }
+            ? 8 :
         SupplyRules && destination != 0 &&
         (type is Resource.Type.Fish or Resource.Type.Meat or Resource.Type.Bread or Resource.Type.Beer ||
             RulesV46 && type is Resource.Type.Lumber or Resource.Type.Steel ||
@@ -46,10 +49,23 @@ internal partial class Building
             (int)Math.Min(FullSupplyBonus, (weight * FullSupplyBonus + 32750) / 65500);
     }
 
-    // A tie between empty workshops goes to the bowyer. A smith who
-    // missed a turn still outranks it, even with a longer delivery route.
+    // Use the same draw throughout a search, regardless of which workshop
+    // was visited first. Do not consume a random number from the simulation.
     internal bool WinsResourceBid(Resource.Type resource, int bid, int best, Flag previous)
     {
+        if (resource == Resource.Type.Steel && Game.RulesV68 && bid > 0 && best > 0 &&
+            BuildingType is Type.Bowyer or Type.WeaponSmith &&
+            previous?.Building is { BuildingType: Type.Bowyer or Type.WeaponSmith } rival &&
+            rival.BuildingType != BuildingType)
+        {
+            // A first bar always beats a refill. After two missed offers
+            // the longest wait wins. Otherwise give the bowyer two chances in three.
+            if (bid != best && (Math.Min(bid, best) < FirstSteelPriority ||
+                Math.Max(bid, best) >= FirstSteelPriority + 2))
+                return bid > best;
+            bool bowyer = Game.SampleRandom(0x53544545u ^ Player) % 3 != 0;
+            return (BuildingType == Type.Bowyer) == bowyer;
+        }
         if (bid != best) return bid > best;
         if (bid <= 0) return false;
         if (resource == Resource.Type.Beer && Game.RulesV56 && BuildingType == Type.Tavern &&

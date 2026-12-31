@@ -188,7 +188,7 @@ export function orderSelectedSiege(point) {
 export function siegeTap(p,invoke) {
     if(!dock)return false;
     if(!p){const used=!!selected; close();return used;}
-    // Only route and aim accept a map target. Outside other confirmations, cancel.
+    // Routes, shots and tree orders accept map targets.
     if(mode && mode!==1 && mode!==3 && mode!==16 && mode!==17){close();return true;}
     const data=invoke("SiegeTap",...p,mode,selected?.id??0);
     if(mode) {
@@ -299,10 +299,15 @@ function draw(data) {
         }
         dock.append(crew);
     }
+    function treeTool() {
+        const active=mode===17;
+        const toggle=add(20,el("i","siege-cut"),()=>choose(active?0:17),!!fighting,active?"yes":"");
+        toggle.setAttribute("aria-pressed",String(active));
+    }
     if(mode===17) {
-        if(cutting!==1)dock.append(el("i","siege-cut"));
+        // Each tree tap already placed its order. Toggle only the selection tool.
+        treeTool();
         if(cutting===1)add(21,el("i","siege-cut"),()=>command(18),false,"stop-cut");
-        add(15,"✓",()=>choose(0),false,"yes");
         return;
     }
     if(mode) {
@@ -326,7 +331,7 @@ function draw(data) {
             if(a===phase.idle && (c || fighting || cutting))add(2,moveIcon(),()=>choose(1),!!fighting || !!cutting);
             if(deploy || a===phase.idle && fighting)add(3,art(0),()=>command(2),!deploy);
             if(a===phase.ready)add(8,packedCart(),()=>command(7),!!fighting || !!cutting);
-            if(trees)add(20,el("i","siege-cut"),()=>choose(17),!!fighting);
+            if(trees)treeTool();
             if(fire || a===phase.ready && fighting)add(10,art(2),()=>choose(3),!fire,"fire");
             if(volley || blockedVolley)add(18,salvo(),()=>choose(16),!volley,"fire");
             if(load===1)add(7,art(1),()=>command(6));

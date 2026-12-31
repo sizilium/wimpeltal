@@ -6084,8 +6084,10 @@ namespace Wimpeltal
                     // porters shuttling between two empty flags. Release only
                     // excess ordinary porters and use the normal walk home.
                     // Decrement both ends before another porter can retire.
+                    bool extra = flag.FreeTransporterCount(reverseDirection) > 1 &&
+                        (state.TrainingStage != CarrierStage.None || CanLeaveCarrierRoad(flag, reverseDirection));
                     if (Game.RoadReliefRulesV13 && SerfType == Type.Transporter &&
-                        state.TrainingStage == CarrierStage.None && flag.FreeTransporterCount(reverseDirection) > 1 &&
+                        state.TrainingStage == CarrierStage.None && extra &&
                         otherFlag != null && otherFlag.FreeTransporterCount(otherDirection) > 1 &&
                         !flag.IsWaterPath(reverseDirection) && !otherFlag.IsScheduled(otherDirection) &&
                         !otherFlag.HasPassenger(otherDirection) && flag.GetRoadBacklog(reverseDirection) == 0)
@@ -6103,7 +6105,7 @@ namespace Wimpeltal
                     Counter = CounterFromAnimation[Animation];
                     stateData.Walking.Direction -= 6;
 
-                    if (flag.FreeTransporterCount(reverseDirection) > 1)
+                    if (extra)
                     {
                         if (state.TrainingStage == CarrierStage.Trained)
                             return;

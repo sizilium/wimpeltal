@@ -13,7 +13,7 @@ import json
 import re
 import secrets
 
-RULESET = 65
+RULESET = 68
 LIVE_RULESET = 40  # Rules 41 and later are fixed when the room is created.
 DEFAULT = (2, 0, 3, False)
 SEATS = ("host", "guest", "third", "fourth")

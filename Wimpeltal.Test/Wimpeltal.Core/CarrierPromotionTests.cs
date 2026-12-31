@@ -212,6 +212,61 @@ namespace Wimpeltal.Test.Core
 
         [TestMethod]
         [TestCategory("HeadlessSmoke")]
+        [DataRow(true)]
+        [DataRow(false)]
+        public void RegularCarrierDoesNotRetireBecauseOfAHelper(bool current)
+        {
+            var s = new Scenario();
+            s.Game.RulesV67 = current;
+            s.FinishResidence();
+            var regular = s.AddCarrier(1, idle: true);
+            var helper = s.RecruitResident();
+            s.RunUntil(() => helper.IsResidentCarrierReady);
+            s.LoadBacklog(8);
+            s.RunUntil(() => helper.SerfState == Serf.State.Transporting);
+            s.Game.ReconcileRoadAssignments();
+            Assert.IsTrue(helper.IsResidenceCarrier);
+            Assert.AreEqual(!current, regular.CanLeaveCarrierRoad(s.RoadStart, Direction.Right));
+            Assert.AreEqual(!current, regular.CanLeaveCarrierRoad(s.RoadStart.GetOtherEndFlag(Direction.Right), Direction.Left));
+            if (!current) return;
+            s.RunUntil(() => helper.IsResidentCarrierReady, maxUpdates: 10000);
+            Assert.IsTrue(regular.TakesCarrierClicks);
+            Assert.AreSame(s.Residence, regular.FindTrainingResidence());
+            Assert.AreEqual(1u, s.RoadStart.FreeTransporterCount(Direction.Right));
+        }
+
+        [TestMethod, TestCategory("HeadlessSmoke")]
+        [DataRow(true)]
+        [DataRow(false)]
+        public void TwoSavedHelpersKeepOnePermanentCarrierAndKeepTheLoad(bool current)
+        {
+            var s = new Scenario();
+            s.Game.RulesV67 = current;
+            s.FinishResidence();
+            var secondHouse = s.Game.PlaceBuilding(s.Game.Map.MoveUpLeft(s.RoadStart.Position), Building.Type.Residence, s.Player);
+            Assert.IsNotNull(secondHouse);
+            for (int i = 0; i < 1500 && !secondHouse.IsDone; i++) secondHouse.BuildProgress();
+            Assert.IsTrue(secondHouse.IsDone);
+            var first = s.AddCarrier(1, helperHouse: s.Residence);
+            var second = s.AddCarrier(2, helperHouse: secondHouse);
+            s.Game.ReconcileRoadAssignments();
+            s.Game.ReconcileRoadAssignments();
+            Assert.AreEqual(2u, s.RoadStart.FreeTransporterCount(Direction.Right));
+            Assert.AreEqual(!current, first.IsResidenceCarrier);
+            Assert.IsTrue(second.IsResidenceCarrier);
+            Assert.AreEqual(second.Index, secondHouse.ResidentCarrier);
+            Assert.IsTrue(first.GetTransportedResource(out var good, out uint destination));
+            Assert.AreEqual(Resource.Type.Plank, good);
+            Assert.AreEqual(s.RoadStart.GetOtherEndFlag(Direction.Right).Index, destination);
+            if (!current) return;
+            Assert.AreEqual(0u, s.Residence.ResidentCarrier);
+            Assert.IsFalse(first.IsAdvancedCarrier);
+            Assert.IsTrue(first.TryQueueCarrierPromotion(s.Player, first.FindTrainingResidence()));
+            Assert.IsFalse(second.TryQueueCarrierPromotion(s.Player, s.Residence));
+        }
+
+        [TestMethod]
+        [TestCategory("HeadlessSmoke")]
         public void WorkingReserveYieldsTheOnlyPlaceToTheAssignedRoadCarrier()
         {
             var scenario = new Scenario();
@@ -234,6 +289,9 @@ namespace Wimpeltal.Test.Core
             Assert.IsFalse(reserve.IsAdvancedCarrier);
             Assert.AreEqual(PopupBox.CarrierStatus.Helper, PopupBox.GetCarrierStatus(reserve, true));
             Assert.AreEqual(PopupBox.CarrierStatus.Training, PopupBox.GetCarrierStatus(roadCarrier, true));
+            scenario.RunUntil(() => roadCarrier.IsTrainingInside);
+            scenario.Game.ReconcileRoadAssignments();
+            Assert.IsTrue(reserve.IsResidenceCarrier, "Training does not make the road vacant.");
             scenario.RunUntil(() => roadCarrier.IsAdvancedCarrier);
             Assert.AreEqual(PopupBox.CarrierStatus.Advanced, PopupBox.GetCarrierStatus(roadCarrier, true));
             Assert.AreEqual(1, scenario.Game.GetPlayerSerfs(scenario.Player).Count(carrier => carrier.IsAdvancedCarrier));
@@ -696,7 +754,7 @@ namespace Wimpeltal.Test.Core
                 source.LinkWithFlag(destination, false, road.Last.Reverse(), detour == 0 ? Direction.Right : Direction.Down, road);
             }
 
-            internal Serf AddCarrier(int index, bool idle = false)
+            internal Serf AddCarrier(int index, bool idle = false, Building helperHouse = null)
             {
                 var carrier = Game.CreateSerf(index);
                 var start = idle ? Map.MoveLeft(junction.Position)
@@ -727,6 +785,18 @@ namespace Wimpeltal.Test.Core
                     data.SetValue(key, "state.dir1", "0");
                     data.SetValue(key, "state.wait_counter", "0");
                     Map.SetSerfIndex(start, index);
+                }
+                if (helperHouse != null)
+                {
+                    data.SetValue(key, "carrier.training_stage", (int)CarrierStage.ResidentWorking);
+                    data.SetValue(key, "carrier.house", helperHouse.Index);
+                    data.SetValue(key, "carrier.road_flag", RoadStart.Index);
+                    data.SetValue(key, "carrier.road_end", junction.Index);
+                    data.SetValue(key, "carrier.road_direction", (int)Direction.Right);
+                    data.SetValue(key, "carrier.walk_remainder", 0);
+                    data.SetValue(key, "state.res", (int)Resource.Type.Plank);
+                    data.SetValue(key, "state.dest", junction.Index);
+                    helperHouse.SetResidentCarrier(carrier.Index);
                 }
                 carrier.ReadFrom(new SaveReaderTextSection(data, key));
                 return carrier;

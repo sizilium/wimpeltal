@@ -76,6 +76,8 @@ namespace Wimpeltal
         internal bool AutoBowRulesV20 { get; set; } = true;
         internal bool AnnexOrdersV19 { get; set; } = true;
         internal bool RoadReliefRulesV13 { get; set; } = true;
+        internal bool RulesV67 { get; set; } = true;
+        internal bool RulesV68 { get; set; } = true;
         public const int MAX_PLAYER_COUNT = 5;
         // Only online co-op can use four human seats and four computer realms.
         internal const int PlayerCapacity = 8;
@@ -664,7 +666,7 @@ namespace Wimpeltal
 
         internal void ReconcileRoadAssignments()
         {
-            var staffed = new Dictionary<(Flag, Direction), int>();
+            var staffed = new Dictionary<(Flag, Direction), (int Count, Serf Helper)>();
             var requested = new HashSet<(Flag, Direction)>();
             foreach (var serf in Serfs)
             {
@@ -681,8 +683,12 @@ namespace Wimpeltal
                 }
                 else
                 {
-                    staffed[from] = staffed.GetValueOrDefault(from) + 1;
-                    staffed[to] = staffed.GetValueOrDefault(to) + 1;
+                    var (count, helper) = staffed.GetValueOrDefault(from);
+                    // Keep one candidate only while EVERY assignment is temporary.
+                    // A regular carrier away for training still owns its place.
+                    if (!RulesV67 || !serf.IsResidenceCarrier) helper = null;
+                    else if (count == 0 || helper != null && serf.Index < helper.Index) helper = serf;
+                    staffed[from] = staffed[to] = (count + 1, helper);
                 }
             }
 
@@ -690,14 +696,17 @@ namespace Wimpeltal
             {
                 foreach (var direction in DirectionCycleCW.CreateDefault())
                 {
-                    if (flag.GetOtherEndFlag(direction) == null)
+                    if (flag.GetOtherEndFlag(direction) is not { } other)
                         continue;
 
-                    int count = Math.Min(15, staffed.GetValueOrDefault((flag, direction)));
+                    var assignment = staffed.GetValueOrDefault((flag, direction));
+                    int count = Math.Min(15, assignment.Count);
                     if (flag.FreeTransporterCount(direction) != count || flag.HasTransporter(direction) != (count != 0))
                         flag.SetRoadTransporters(direction, (byte)count);
 
                     bool hasRequest = requested.Contains((flag, direction));
+                    if (!hasRequest && assignment.Helper != null && flag.Index < other.Index)
+                        assignment.Helper.TakeOverCarrierRoad();
                     if (flag.SerfRequested(direction) != hasRequest)
                         flag.SetRoadRequest(direction, hasRequest);
                 }
@@ -2642,13 +2651,15 @@ namespace Wimpeltal
 
         // Sample the existing state without consuming a gameplay or AI roll.
         // Mixing the id also separates workers created together on the same tick.
-        internal bool FemaleAppearance(uint index)
+        internal bool FemaleAppearance(uint index) => (SampleRandom(index) & 0x80000000u) != 0;
+
+        internal uint SampleRandom(uint index)
         {
             var random = state.Random.State;
             uint value = index ^ random[0] ^ ((uint)random[1] << 16) ^ SimulationTicks;
             value = unchecked((value ^ (value >> 16)) * 0x7feb352du);
             value = unchecked((value ^ (value >> 15)) * 0x846ca68bu);
-            return (value & 0x80000000u) != 0;
+            return value;
         }
 
         internal ushort RandomInt()
@@ -3168,6 +3179,7 @@ namespace Wimpeltal
             public Resource.Type Resource;
             public int[] MaxPriority;
             public Flag[] Flags;
+            public Flag[] SteelYards;
             public FlagSearch Search;
             public bool PriorityOnly;
             public List<(int Source, Flag Target, int Depth)> Replacements;
@@ -3177,6 +3189,13 @@ namespace Wimpeltal
         {
             var updateData = data as UpdateInventoriesData;
             int index = (int)flag.Tag;
+
+            if (updateData.Resource == Resource.Type.Steel &&
+                flag.Game.PreferSteelYard(flag, updateData.SteelYards?[index]))
+            {
+                updateData.SteelYards ??= new Flag[updateData.Flags.Length];
+                updateData.SteelYards[index] = flag;
+            }
 
             if (flag.HasBuilding && (updateData.MaxPriority[index] < 255 ||
                 updateData.Flags[index].Building.CompareOtherInns(updateData.Resource)))
@@ -3395,6 +3414,7 @@ namespace Wimpeltal
                     var search = new FlagSearch(this);
                     data.Resource = resource;
                     data.Search = search;
+                    data.SteelYards = null;
                     data.Replacements?.Clear();
                     Array.Clear(data.MaxPriority, 0, sourceInventoryIndex);
                     Array.Clear(data.Flags, 0, sourceInventoryIndex);
@@ -3409,6 +3429,17 @@ namespace Wimpeltal
                     }
 
                     search.Execute(UpdateInventoriesCb, false, true, data);
+
+                    // ServeSiege can already have reserved a bar. Only fill the
+                    // uncovered demand, before committing any workshop orders.
+                    if (data.SteelYards != null)
+                        for (int i = 0; i < sourceInventoryIndex; ++i)
+                            if (data.SteelYards[i] is { } yard &&
+                                (RulesV68 || data.Flags[i]?.Building?.BuildingType == Building.Type.WeaponSmith))
+                            {
+                                sourceInventories[i].AddToQueue(resource, yard.Index);
+                                data.MaxPriority[i] = -1;
+                            }
 
                     if (data.Replacements != null)
                         foreach (var (source, target, depth) in data.Replacements)

@@ -94,11 +94,11 @@ internal sealed class SiegeWork(uint owner,uint flag,int boards,int stones,int s
     }
     // A missing plank must not block the independent stone or steel
     // shipment. Each material counts the cargo already on its way.
-    internal void Request(Game game, Flag bank)
+    internal void Request(Game game, Flag bank, bool deferSteel = false)
     {
         if (Boards > 0 && game.SendSiegeGood(bank, Good.Plank, Boards, first: Priority)) Receive(Good.Plank);
         if (Stones > 0 && game.SendSiegeGood(bank, Good.Stone, Stones)) Receive(Good.Stone);
-        if (Steel > 0 && game.SendSiegeGood(bank, Good.Steel, Steel, first: Priority)) Receive(Good.Steel);
+        if (!deferSteel && Steel > 0 && game.SendSiegeGood(bank, Good.Steel, Steel, first: Priority)) Receive(Good.Steel);
     }
     internal void Close(Game game,bool refund)
     {
@@ -292,6 +292,21 @@ public partial class Game
         return null;
     }
 
+    // Use the same count as the yard's own requests. It includes the store
+    // exit, goods on flags and bars that a carrier already picked up.
+    // Search runs in route order. Only a manually promoted yard can
+    // displace a nearer one. Older games only considered promoted yards.
+    internal bool PreferSteelYard(Flag bank, Flag best)
+    {
+        if (!RulesV66 || Tribocks.Count == 0 || bank.HasBuilding || best != null && !RulesV68)
+            return false;
+        if (OpenYard(bank.Player, bank.Position) is not { Steel: > 0 } yard ||
+            !yard.Priority && (!RulesV68 || best != null) ||
+            best != null && PriorityYard(best.Player, best.Index) != null)
+            return false;
+        return Bridge.Incoming(this, bank, Good.Steel) < yard.Steel;
+    }
+
     // Boards and steel for the yard leave first. Its ammunition follows them on the
     // road, or goes ahead while the realm has nothing left that could be sent.
     bool YardNeedsRoad(StoneDepot d)
@@ -332,13 +347,22 @@ public partial class Game
         foreach (var store in Inventories)
             if (store.Index != 0 && (RulesV62 || !store.IsQueueFull())) open |= 1u << (int)store.Player;
         bool Open(uint owner) => (open & 1u << (int)owner) != 0;
+        // A regular yard listed first must not take the last bar before a
+        // promoted yard asks. The normal steel search still serves ordinary
+        // yards on disconnected networks or once priority orders are covered.
+        uint prioritySteel = 0;
+        if (RulesV68 && turn)
+            foreach (var t in Tribocks)
+                if (!t.Burning && t.Works is { Priority: true, Steel: > 0 })
+                    prioritySteel |= 1u << (int)t.Owner;
         foreach (var t in Tribocks)
         {
             if (t.Burning || !Open(t.Owner)) continue;
             if (!turn && t.Works?.Priority != true) continue;
             if (t.Works is { } works)
             {
-                if (GetFlagAtPosition(works.FlagPosition) is { } yard && yard.Player == t.Owner) works.Request(this, yard);
+                if (GetFlagAtPosition(works.FlagPosition) is { } yard && yard.Player == t.Owner)
+                    works.Request(this, yard, deferSteel: !works.Priority && (prioritySteel & 1u << (int)t.Owner) != 0);
             }
             else if (t.LoadFlag < Map.TileCount && MissingStones(t) > 0 && GetFlagAtPosition(t.LoadFlag) is { } bank &&
                 bank.Player == t.Owner && Map.Distance(t.Position, t.LoadFlag) == 1 &&

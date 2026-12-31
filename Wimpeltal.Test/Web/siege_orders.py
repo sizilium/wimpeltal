@@ -97,13 +97,24 @@ with harness.package_url(args.web) as url, sync_playwright() as pw:
                 snap("Wald")
                 cmd("Bäume fällen")
                 trees=page.locator(".pin-f")
+                tool=dock.locator('[data-tip="Bäume fällen"]')
+                confirm=dock.locator('[data-tip="Bestätigen"]')
+                queued=page.locator(".pin-q")
+                assert tool.get_attribute("aria-pressed")=="true" and not confirm.count()
                 assert trees.count()==4
                 for i in range(3):
                     box=trees.first.bounding_box()
                     tap(box["x"]+box["width"]/2,box["y"]+box["height"]/2)
                     assert trees.count()==3-i
+                    assert page.locator(".pin-k").count()==1 and queued.count()==i
+                    assert not confirm.count()
                 snap("Markierung")
-                cmd("Bestätigen")
+                box=queued.last.bounding_box()
+                tap(box["x"]+box["width"]/2,box["y"]+box["height"]/2)
+                assert queued.count()==1 and trees.count()==2
+                cmd("Bäume fällen")
+                assert not trees.count() and queued.count()==1
+                assert tool.get_attribute("aria-pressed")=="false"
                 assert dock.locator('[data-tip="Bewegen"]').is_disabled()
                 stop=dock.locator(".stop-cut")
                 assert stop.is_visible()

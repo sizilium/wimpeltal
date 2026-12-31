@@ -81,6 +81,45 @@ namespace Wimpeltal
 
         internal bool IsResidenceCarrier => state.TrainingStage >= CarrierStage.ResidentHome;
 
+        // Only checked when an extra porter is about to leave. A residence
+        // helper will go home as soon as the backlog clears.
+        internal bool CanLeaveCarrierRoad(Flag end, Direction direction)
+        {
+            if (!Game.RulesV67 || SerfType != Type.Transporter) return true;
+            var other = end.GetOtherEndFlag(direction);
+            if (other == null) return false;
+            var reverse = end.GetOtherEndDirection(direction);
+            uint regular = System.Math.Min(end.FreeTransporterCount(direction), other.FreeTransporterCount(reverse));
+            if (regular <= 1) return false;
+            foreach (var house in Game.Buildings.Snapshot())
+            {
+                if (house.Player != Player || house.ResidentCarrier == 0 ||
+                    Game.GetSerf(house.ResidentCarrier) is not { } helper ||
+                    helper.state.TrainingStage != CarrierStage.ResidentWorking ||
+                    !helper.TryGetTransportAssignment(out var flag, out var dir, out bool pending) || pending)
+                    continue;
+                if (flag == end && dir == direction || flag == other && dir == reverse)
+                {
+                    regular--;
+                    if (regular == 1) return false;
+                }
+            }
+            return true;
+        }
+
+        // Keep the current cargo and the road slot. Only the house assignment
+        // ends, so the house can recruit a new helper and training stays manual.
+        internal void TakeOverCarrierRoad()
+        {
+            if (state.TrainingStage != CarrierStage.ResidentWorking) return;
+            if (ResidentHouse is { } house && house.ResidentCarrier == Index)
+                house.SetResidentCarrier(0);
+            state.TrainingStage = CarrierStage.None;
+            state.TrainingHouse = 0;
+            state.CarrierWalkRemainder = 0;
+            ClearCarrierRoad();
+        }
+
         internal bool IsTrainingInside => state.TrainingStage is
             CarrierStage.Inside or CarrierStage.ResidentHome or CarrierStage.ResidentReady;
 

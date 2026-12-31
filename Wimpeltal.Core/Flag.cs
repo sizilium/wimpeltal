@@ -1692,6 +1692,7 @@ namespace Wimpeltal
         {
             public Resource.Type Resource;
             public Flag BridgeBank;
+            public Flag SteelYard;
             public int MaxPriority;
             public Flag Flag;
             public FlagSearch Search;
@@ -1707,6 +1708,12 @@ namespace Wimpeltal
 
             // A good for the store never turns round for somebody behind it.
             if (flag.Index == destinationData.Store) return true;
+
+            // Fresh bars often go straight from the smelter to a smith,
+            // bypassing the warehouse entirely. Remember the nearest staffed route.
+            if (destinationData.Resource == Resource.Type.Steel &&
+                flag.Game.PreferSteelYard(flag, destinationData.SteelYard))
+                destinationData.SteelYard = flag;
 
             // Remember the nearest open span, but keep searching for a
             // manually promoted site. A bridge does not occupy a building slot.
@@ -1737,7 +1744,8 @@ namespace Wimpeltal
 
                 if ((destinationData.MaxPriority == 255 ||
                     destinationData.MaxPriority > 204 && destinationData.Resource is not (Resource.Type.Plank or Resource.Type.Stone)) &&
-                    !destinationData.Flag.Building.CompareOtherInns(destinationData.Resource))
+                    !destinationData.Flag.Building.CompareOtherInns(destinationData.Resource) &&
+                    !(destinationData.Resource == Resource.Type.Steel && flag.Game.RulesV68 && flag.Game.Tribocks.Count != 0))
                     return true;
             }
 
@@ -1913,6 +1921,14 @@ namespace Wimpeltal
                 };
 
                 search.Execute(ScheduleUnknownDestinationCallback, false, true, data);
+
+                if (data.SteelYard != null && (Game.RulesV68 ||
+                    (data.Flag ?? data.Starving)?.Building?.BuildingType is null or Building.Type.WeaponSmith))
+                {
+                    state.Slots[slot].DestinationObjectIndex = (word)data.SteelYard.Index;
+                    state.EndPointFlags |= EndPointFlags.HasUnscheduledResources;
+                    return;
+                }
 
                 if (data.BridgeBank != null && data.Flag?.Building.ConstructionPriority != true &&
                     !Game.GetPlayer(Player).EmergencyProgramActive)

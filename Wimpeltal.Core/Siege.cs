@@ -82,6 +82,7 @@ public partial class Game
     internal bool RulesV63 { get; set; } = true;
     internal bool RulesV64 { get; set; } = true;
     internal bool RulesV65 { get; set; } = true;
+    internal bool RulesV66 { get; set; } = true;
     // A player may place the yard at any flag, like every other building site.
     // The AI keeps asking for a working supply line first.
     bool FreeYards(Player p) => RulesV61 && !p.IsAI;
