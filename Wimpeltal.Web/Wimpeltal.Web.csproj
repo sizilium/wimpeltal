@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Keep the game's reflective serializers, JS entry points and save
+         models intact. Trim unused framework code only. -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <!-- The Lite and tablet runtimes also open large saves. Grow in smaller steps
+         without imposing a new ceiling or changing the AOT runtime. -->
+    <EmccExtraLDFlags Condition="'$(WasmBuildNative)' == 'true' and ('$(RunAOTCompilation)' == 'false' or '$(WasmAotProfilePath)' != '')">$(EmccExtraLDFlags) -sMEMORY_GROWTH_GEOMETRIC_STEP=0.10</EmccExtraLDFlags>
+  </PropertyGroup>
+  <ItemGroup>
+    <TrimmerRootAssembly Include="Wimpeltal.Core" />
+    <TrimmerRootAssembly Include="Wimpeltal.Web" />
+    <!-- Only Node-based source checks need the local ES module marker.
+         The browser runtime supplies its own package.json at publish time. -->
+    <Content Remove="package.json" />
+    <!-- The original directionless worker sheets are superseded by the
+         directional and intermediate frames. Keep the source art out of releases. -->
+    <Content Remove="wwwroot/people.webp;wwwroot/women-settlers.webp" />
+    <Content Include="../LICENSE" Link="wwwroot/LICENSE.txt" CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="../Wimpeltal.Core/Wimpeltal.Core.csproj" AdditionalProperties="DesktopGraphics=false;BrowserBuild=true" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="9.0.23" />
+  </ItemGroup>
+</Project>

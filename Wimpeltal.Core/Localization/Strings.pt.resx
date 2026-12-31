@@ -1,0 +1,895 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Character_Balduin_Description" xml:space="preserve"><value>Se um posto inimigo lhe tira terras, contra-ataca nesse local assim que pode.</value></data>
+  <data name="Character_Balduin_Name" xml:space="preserve"><value>Balduin, um antigo monge</value></data>
+  <data name="Character_CountAldaba_Description" xml:space="preserve"><value>Ataca de preferência os postos perto de casas e armazéns.</value></data>
+  <data name="Character_CountAldaba_Name" xml:space="preserve"><value>Conde Aldaba</value></data>
+  <data name="Character_Enemy_Description" xml:space="preserve"><value>Último inimigo.</value></data>
+  <data name="Character_Enemy_Name" xml:space="preserve"><value>Inimigo</value></data>
+  <data name="Character_Friend_Description" xml:space="preserve"><value>O teu parceiro.</value></data>
+  <data name="Character_Friend_Name" xml:space="preserve"><value>Amigo</value></data>
+  <data name="Character_Frollin_Description" xml:space="preserve"><value>Gosta de marcar as fronteiras com cabanas de guarda.</value></data>
+  <data name="Character_Frollin_Name" xml:space="preserve"><value>Frollin</value></data>
+  <data name="Character_HomenDoublehorn_Description" xml:space="preserve"><value>Gosta de atacar, e ataca com frequência.</value></data>
+  <data name="Character_HomenDoublehorn_Name" xml:space="preserve"><value>Homen Dois Chifres</value></data>
+  <data name="Character_Kallina_Description" xml:space="preserve"><value>Aposta nos pescadores e gosta de atacar postos perto de quintas e padarias.</value></data>
+  <data name="Character_Kallina_Name" xml:space="preserve"><value>Kallina</value></data>
+  <data name="Character_KingRolph_Description" xml:space="preserve"><value>Tem sobretudo em vista os postos perto de serrações e de canteiros.</value></data>
+  <data name="Character_KingRolph_Name" xml:space="preserve"><value>O Rei Rolph VII</value></data>
+  <data name="Character_KumpyOnefinger_Description" xml:space="preserve"><value>Adora ouro. Basta um pouco de minério para correr ao forno.</value></data>
+  <data name="Character_KumpyOnefinger_Name" xml:space="preserve"><value>Kumpy Um Dedo</value></data>
+  <data name="Character_LadyAmalie_Description" xml:space="preserve"><value>Prefere a paz e muitas vezes deixa passar a oportunidade de atacar.</value></data>
+  <data name="Character_LadyAmalie_Name" xml:space="preserve"><value>Dama Amalie</value></data>
+  <data name="Character_None_Description" xml:space="preserve"><value>ERRO</value></data>
+  <data name="Character_None_Name" xml:space="preserve"><value>ERRO</value></data>
+  <data name="Character_Rasparuk_Description" xml:space="preserve"><value>Prefere vigiar do alto de uma torre.</value></data>
+  <data name="Character_Rasparuk_Name" xml:space="preserve"><value>Rasparuk, o druida</value></data>
+  <data name="Character_Sollok_Description" xml:space="preserve"><value>Se perde um posto, manda os cavaleiros de volta assim que pode.</value></data>
+  <data name="Character_Sollok_Name" xml:space="preserve"><value>Sollok, o Bobo</value></data>
+  <data name="Character_You_Description" xml:space="preserve"><value>Você.</value></data>
+  <data name="Character_You_Name" xml:space="preserve"><value>Você</value></data>
+  <data name="CommandLine_ArgumentDataPath" xml:space="preserve"><value>DATA-PATH</value></data>
+  <data name="CommandLine_ArgumentFile" xml:space="preserve"><value>FILE</value></data>
+  <data name="CommandLine_ArgumentLogType" xml:space="preserve"><value>LOG-TIPE</value></data>
+  <data name="CommandLine_ArgumentMode" xml:space="preserve"><value>MODELO</value></data>
+  <data name="CommandLine_ArgumentNumber" xml:space="preserve"><value>NUM</value></data>
+  <data name="CommandLine_ArgumentPosition" xml:space="preserve"><value>POS</value></data>
+  <data name="CommandLine_ArgumentResolution" xml:space="preserve"><value>RE</value></data>
+  <data name="CommandLine_Console" xml:space="preserve"><value>Registar na janela da consola.</value></data>
+  <data name="CommandLine_DataDirectory" xml:space="preserve"><value>Usar a pasta de dados especificada.</value></data>
+  <data name="CommandLine_Debug" xml:space="preserve"><value>Definir o nível de saída da depuração</value></data>
+  <data name="CommandLine_ExcludeLogType" xml:space="preserve">
+    <value>Registre apenas as mensagens não do tipo indicado.&#xA;Não é possível usar a opção -o.</value>
+  </data>
+  <data name="CommandLine_Fullscreen" xml:space="preserve"><value>Executar em modo de ecrã completo.</value></data>
+  <data name="CommandLine_Help" xml:space="preserve"><value>Mostra esta mensagem de ajuda.</value></data>
+  <data name="CommandLine_IncludeLogType" xml:space="preserve">
+    <value>Registre apenas as mensagens do tipo indicado.&#xA;Não é possível usar a opção - x.</value>
+  </data>
+  <data name="CommandLine_InvalidDebugLevel" xml:space="preserve">
+    <value>Nível de saída de depuração inválido {0}. Os valores de Possbile são {1} ~ {2}.</value>
+    <comment>{0}: supplied level; {1}: minimum level; {2}: maximum level.</comment>
+  </data>
+  <data name="CommandLine_InvalidLogType" xml:space="preserve">
+    <value>Invalid log type {0}. Possible values are: {1}.</value>
+    <comment>{0}: supplied type; {1}: valid type tokens.</comment>
+  </data>
+  <data name="CommandLine_InvalidMultiplayerMode" xml:space="preserve">
+    <value>Modo de teste multijogador inválido {0}.</value>
+    <comment>{0}: supplied mode.</comment>
+  </data>
+  <data name="CommandLine_Load" xml:space="preserve"><value>Carregar o jogo salvo.</value></data>
+  <data name="CommandLine_MultiplayerModes" xml:space="preserve">
+    <value>host:CLIENTES[:AI] | Juntar:ADDRESS</value>
+    <comment>Keep the accepted command tokens "host" and "join" unchanged.</comment>
+  </data>
+  <data name="CommandLine_MultiplayerTest" xml:space="preserve">
+    <value>Execute um teste automático de multijogador.&#xA;host:CLIENTS[:AI] cria um servidor, join:ADDRESS conecta a um servidor.</value>
+  </data>
+  <data name="CommandLine_Position" xml:space="preserve"><value>Definir a posição da janela (por exemplo, 0,0).</value></data>
+  <data name="CommandLine_Resolution" xml:space="preserve"><value>Definir a resolução do ecrã (por exemplo 800x600).</value></data>
+  <data name="CommandLine_UnknownParameter" xml:space="preserve">
+    <value>Parâmetro desconhecido da linha de comando: " {0} "</value>
+    <comment>{0}: supplied argument.</comment>
+  </data>
+  <data name="CommandLine_Usage" xml:space="preserve">
+    <value>Uso: {0}</value>
+    <comment>{0}: executable path.</comment>
+  </data>
+  <data name="Mission_Acorn" xml:space="preserve"><value>ACORN</value></data>
+  <data name="Mission_Beacon" xml:space="preserve"><value>BEACON</value></data>
+  <data name="Mission_Blade" xml:space="preserve"><value>BLADE</value></data>
+  <data name="Mission_Canyon" xml:space="preserve"><value>CANYON</value></data>
+  <data name="Mission_Chopper" xml:space="preserve"><value>CHOPPER</value></data>
+  <data name="Mission_Chude" xml:space="preserve"><value>CHUDE</value></data>
+  <data name="Mission_Export" xml:space="preserve"><value>EXPORT</value></data>
+  <data name="Mission_Fountain" xml:space="preserve"><value>FOUNTAIN</value></data>
+  <data name="Mission_Gate" xml:space="preserve"><value>GATE</value></data>
+  <data name="Mission_Intro" xml:space="preserve"><value>INTRO</value></data>
+  <data name="Mission_Island" xml:space="preserve"><value>ISLAND</value></data>
+  <data name="Mission_Legion" xml:space="preserve"><value>LEGION</value></data>
+  <data name="Mission_Omnus" xml:space="preserve"><value>OMNUS</value></data>
+  <data name="Mission_Option" xml:space="preserve"><value>OPTION</value></data>
+  <data name="Mission_Passive" xml:space="preserve"><value>PASSIVE</value></data>
+  <data name="Mission_Pasture" xml:space="preserve"><value>PASTURE</value></data>
+  <data name="Mission_Piece" xml:space="preserve"><value>PIECE</value></data>
+  <data name="Mission_Pyrdacor" xml:space="preserve"><value>PYRDACOR</value></data>
+  <data name="Mission_Record" xml:space="preserve"><value>RECORD</value></data>
+  <data name="Mission_Repress" xml:space="preserve"><value>REPRESS</value></data>
+  <data name="Mission_Rival" xml:space="preserve"><value>RIVAL</value></data>
+  <data name="Mission_Savage" xml:space="preserve"><value>SAVAGE</value></data>
+  <data name="Mission_Scale" xml:space="preserve"><value>SCALE</value></data>
+  <data name="Mission_Sign" xml:space="preserve"><value>SIGN</value></data>
+  <data name="Mission_Start" xml:space="preserve"><value>START</value></data>
+  <data name="Mission_Station" xml:space="preserve"><value>STATION</value></data>
+  <data name="Mission_Trailer" xml:space="preserve"><value>TRAILER</value></data>
+  <data name="Mission_Tribute" xml:space="preserve"><value>TRIBUTE</value></data>
+  <data name="Mission_Tutorial1" xml:space="preserve"><value>Tutorial 1</value></data>
+  <data name="Mission_Tutorial2" xml:space="preserve"><value>Tutorial 2</value></data>
+  <data name="Mission_Tutorial3" xml:space="preserve"><value>Tutorial 3</value></data>
+  <data name="Mission_Tutorial4" xml:space="preserve"><value>Tutorial 4</value></data>
+  <data name="Mission_Tutorial5" xml:space="preserve"><value>Tutorial 5</value></data>
+  <data name="Mission_Tutorial6" xml:space="preserve"><value>Tutorial 6</value></data>
+  <data name="Mission_Unity" xml:space="preserve"><value>UNITY</value></data>
+  <data name="Mission_Wave" xml:space="preserve"><value>WAVE</value></data>
+  <data name="Mission_Xaver" xml:space="preserve"><value>XAVER</value></data>
+  <data name="Mission_Yoki" xml:space="preserve"><value>YOKI</value></data>
+  <data name="Notification_CallToMenu" xml:space="preserve">
+    <value>Querias que te chamasse para este menu.</value>
+  </data>
+  <data name="Notification_CallToStock" xml:space="preserve">
+    <value>Querias que te chamasse para esta acção.</value>
+    <comment>Stock means a warehouse building.</comment>
+  </data>
+  <data name="Emergency_Priority" xml:space="preserve"><value>Construa e conecte um lenhador, serraria e cortador de pedra. Só eles têm materiais.</value></data>
+  <data name="Emergency_Recovery" xml:space="preserve"><value>Forneça lenha à serraria. Um site que precisa de mais tábuas do que são deixados espera por novos da serraria. Uma vez que o moinho está completo e suprimentos segurar por um minuto de jogo, outros sites retomar automaticamente.</value></data>
+  <data name="Notification_EmergencyActive" xml:space="preserve">
+    <value>Plano de emergência ativo. Faltam tábuas ou pedra.</value>
+  </data>
+  <data name="Notification_EmergencyNeutral" xml:space="preserve">
+    <value>Todas as obras podem voltar a receber materiais.</value>
+  </data>
+  <data name="Notification_FoundCoal" xml:space="preserve">
+    <value>Um geólogo encontrou carvão</value>
+  </data>
+  <data name="Notification_FoundGold" xml:space="preserve">
+    <value>Um geólogo encontrou ouro</value>
+  </data>
+  <data name="Notification_FoundIron" xml:space="preserve">
+    <value>Um geólogo encontrou ferro</value>
+  </data>
+  <data name="Notification_FoundStone" xml:space="preserve">
+    <value>Um geólogo encontrou pedra</value>
+  </data>
+  <data name="Notification_KnightOccupied" xml:space="preserve">
+    <value>Um cavaleiro ocupou este novo edifício.</value>
+  </data>
+  <data name="Notification_LoseFight" xml:space="preserve">
+    <value>Os teus cavaleiros acabaram de perder a luta.</value>
+  </data>
+  <data name="Notification_LostLand" xml:space="preserve">
+    <value>Por causa deste edifício inimigo perdeste alguma terra.</value>
+  </data>
+  <data name="Notification_LostLandWithFire" xml:space="preserve">
+    <value>Você perdeu território. Seu edifício está em chamas.</value>
+  </data>
+  <data name="Notification_MineEmpty" xml:space="preserve">
+    <value>As reservas desta mina se esgotaram.</value>
+  </data>
+  <data name="Notification_NewStock" xml:space="preserve">
+    <value>Um novo armazém foi construído.</value>
+    <comment>Stock means a warehouse building.</comment>
+  </data>
+  <data name="Notification_OneHourSinceSave" xml:space="preserve">
+    <value>Faz uma hora que você salvou o jogo pela última vez.</value>
+  </data>
+  <data name="Notification_PlayerLeft" xml:space="preserve">
+    <value>Este jogador deixou o jogo</value>
+  </data>
+  <data name="Notification_PlayerRejoined" xml:space="preserve">
+    <value>Este jogador voltou ao jogo</value>
+  </data>
+  <data name="Notification_ThirtyMinutesSinceSave" xml:space="preserve">
+    <value>Faz 30 minutos que você salvou o jogo pela última vez.</value>
+  </data>
+  <data name="Notification_UnderAttack" xml:space="preserve">
+    <value>Seu povoado está sob ataque!</value>
+  </data>
+  <data name="Notification_UnderSiege" xml:space="preserve">
+    <value>Você está sob cerco</value>
+  </data>
+  <data name="Notification_WinFight" xml:space="preserve">
+    <value>Os vossos cavaleiros capturaram o posto inimigo!</value>
+  </data>
+  <data name="Popup_BlueVictory" xml:space="preserve">
+    <value>Os azuis conquistaram a vantagem.</value>
+  </data>
+  <data name="Popup_BuildingStock" xml:space="preserve">
+    <value>Estoque do edifício</value>
+  </data>
+  <data name="Popup_SendPatrol" xml:space="preserve"><value>Enviar patrulha</value></data>
+  <data name="Popup_Defenders" xml:space="preserve">
+    <value>Defensores:</value>
+  </data>
+  <data name="Popup_Demolish" xml:space="preserve">
+    <value>Demolição&#xA;Clique aqui&#xA;para&#xA;confirmar.</value>
+  </data>
+  <data name="Popup_FastBuilding" xml:space="preserve">
+    <value>Construção Rápida</value>
+  </data>
+  <data name="Popup_FastMapclick" xml:space="preserve">
+    <value>Clique rápido no mapa</value>
+  </data>
+  <data name="Popup_Fullscreen" xml:space="preserve">
+    <value>Tela cheia</value>
+  </data>
+  <data name="Popup_GreenVictory" xml:space="preserve">
+    <value>Os verdes conquistaram a vantagem.</value>
+  </data>
+  <data name="Popup_GroundAnalysis" xml:space="preserve">
+    <value>Análise do solo</value>
+  </data>
+  <data name="Popup_HideMouseWhileScrolling" xml:space="preserve">
+    <value>Ocultar cursor ao rolar</value>
+  </data>
+  <data name="Popup_InvertScrolling" xml:space="preserve">
+    <value>Rolagem Invertida</value>
+  </data>
+  <data name="Popup_KnightLevelError" xml:space="preserve">
+    <value>ERRO</value>
+  </data>
+  <data name="Popup_KnightLevelFull" xml:space="preserve">
+    <value>Cheio</value>
+  </data>
+  <data name="Popup_KnightLevelGood" xml:space="preserve">
+    <value>Bom</value>
+  </data>
+  <data name="Popup_KnightLevelMedium" xml:space="preserve">
+    <value>Médio</value>
+  </data>
+  <data name="Popup_KnightLevelMinimum" xml:space="preserve">
+    <value>Mínimo</value>
+  </data>
+  <data name="Popup_KnightLevelWeak" xml:space="preserve">
+    <value>Fraco</value>
+  </data>
+  <data name="Popup_Language" xml:space="preserve"><value>Idioma</value></data>
+  <data name="Popup_LanguageEnglish" xml:space="preserve"><value>Inglês</value></data>
+  <data name="Popup_LanguageGerman" xml:space="preserve"><value>Alemão</value></data>
+  <data name="Popup_LanguageSystem" xml:space="preserve"><value>Sistema</value></data>
+  <data name="Popup_LoadFail" xml:space="preserve">
+    <value>Não foi possível&#xA;carregar o jogo.</value>
+  </data>
+  <data name="Popup_LoadSuccess" xml:space="preserve">
+    <value>Jogo carregado&#xA;com sucesso.</value>
+  </data>
+  <data name="Popup_Messages" xml:space="preserve">
+    <value>Mensagens</value>
+  </data>
+  <data name="Popup_MessagesAll" xml:space="preserve">
+    <value>Todas</value>
+  </data>
+  <data name="Popup_MessagesFew" xml:space="preserve">
+    <value>Poucos</value>
+  </data>
+  <data name="Popup_MessagesMost" xml:space="preserve">
+    <value>A maioria</value>
+  </data>
+  <data name="Popup_MessagesNone" xml:space="preserve">
+    <value>Nenhum</value>
+  </data>
+  <data name="Popup_MiningOutput" xml:space="preserve">
+    <value>Produção da mina</value>
+  </data>
+  <data name="Popup_MissionLost" xml:space="preserve">
+    <value>Você perdeu a missão. Um adversário conquistou a vantagem.</value>
+  </data>
+  <data name="Popup_MissionWon" xml:space="preserve">
+    <value>Parabéns! Você venceu a missão.</value>
+  </data>
+  <data name="Popup_Music" xml:space="preserve">
+    <value>Música</value>
+  </data>
+  <data name="Popup_Prioritize" xml:space="preserve"><value>Priorizar</value></data>
+  <data name="Popup_OrderedBuilding" xml:space="preserve">
+    <value>Edifício ordenado</value>
+  </data>
+  <data name="Popup_PathwayScrolling" xml:space="preserve">
+    <value>Rolagem ao longo do caminho</value>
+  </data>
+  <data name="Popup_Percentage" xml:space="preserve">
+    <value>{0}%</value>
+    <comment>{0}: integer mining output or knight morale percentage; no space before the percent sign.</comment>
+  </data>
+  <data name="Popup_QuitNo" xml:space="preserve"><value>Não</value></data>
+  <data name="Popup_QuitQuestion" xml:space="preserve">
+    <value>Deseja sair do jogo?</value>
+  </data>
+  <data name="Popup_QuitSave" xml:space="preserve"><value>Salvar</value><comment>Short label for saving and quitting in a three-choice row.</comment></data>
+  <data name="Popup_QuitYes" xml:space="preserve"><value>Sim</value></data>
+  <data name="Popup_RedVictory" xml:space="preserve">
+    <value>Os vermelhos conquistaram a vantagem.</value>
+  </data>
+  <data name="Popup_ResetMouseAfterScrolling" xml:space="preserve">
+    <value>Repor cursor após rolagem</value>
+  </data>
+  <data name="Popup_ResourceAmountAboveAverage" xml:space="preserve">
+    <value>Acima da Média</value>
+  </data>
+  <data name="Popup_ResourceAmountAverage" xml:space="preserve">
+    <value>Média</value>
+  </data>
+  <data name="Popup_ResourceAmountBelowAverage" xml:space="preserve">
+    <value>Abaixo da Média</value>
+  </data>
+  <data name="Popup_ResourceAmountFew" xml:space="preserve">
+    <value>Poucos</value>
+  </data>
+  <data name="Popup_ResourceAmountMinimum" xml:space="preserve">
+    <value>Mínimo</value>
+  </data>
+  <data name="Popup_ResourceAmountMuch" xml:space="preserve">
+    <value>Muito</value>
+  </data>
+  <data name="Popup_ResourceAmountNotPresent" xml:space="preserve">
+    <value>Não Presente</value>
+  </data>
+  <data name="Popup_ResourceAmountPerfect" xml:space="preserve">
+    <value>Perfeito.</value>
+  </data>
+  <data name="Popup_ResourceAmountVeryFew" xml:space="preserve">
+    <value>Muito Poucos</value>
+  </data>
+  <data name="Popup_ResourceAmountVeryMuch" xml:space="preserve">
+    <value>Muito</value>
+  </data>
+  <data name="Popup_SaveFail" xml:space="preserve">
+    <value>Não foi possível&#xA;salvar o jogo.</value>
+  </data>
+  <data name="Popup_SaveGame" xml:space="preserve">
+    <value>Salvar jogo</value>
+  </data>
+  <data name="Popup_SaveSuccess" xml:space="preserve">
+    <value>Jogo salvo&#xA;com sucesso.</value>
+  </data>
+  <data name="Popup_SoundEffects" xml:space="preserve">
+    <value>Efeitos sonoros</value>
+  </data>
+  <data name="Popup_State" xml:space="preserve">
+    <value>Estado:</value>
+    <comment>Military building threat level.</comment>
+  </data>
+  <data name="Popup_TransportInfo" xml:space="preserve">
+    <value>Informações sobre o transporte:</value>
+  </data>
+  <data name="Popup_TutorialCompleted" xml:space="preserve">
+    <value>Muito bem! Você concluiu o tutorial.</value>
+  </data>
+  <data name="Popup_TutorialOrder1" xml:space="preserve">
+    <value>Construa um posto de guarda, uma torre de vigia e uma fortaleza.</value>
+  </data>
+  <data name="Popup_TutorialOrder2" xml:space="preserve">
+    <value>Produza cinco tábuas e cinco pedras.</value>
+  </data>
+  <data name="Popup_TutorialOrder3" xml:space="preserve">
+    <value>Pesque cinco peixes, prepare cinco porções de carne e asse cinco pães.</value>
+  </data>
+  <data name="Popup_TutorialOrder4" xml:space="preserve">
+    <value>Funda cinco barras de aço e cinco barras de ouro.</value>
+  </data>
+  <data name="Popup_TutorialOrder5" xml:space="preserve">
+    <value>Forje cinco espadas e cinco escudos.</value>
+  </data>
+  <data name="Popup_TutorialOrder6" xml:space="preserve">
+    <value>Conquiste todo o território inimigo.</value>
+  </data>
+  <data name="Popup_TutorialOrders" xml:space="preserve">
+    <value>Objetivos</value>
+  </data>
+  <data name="Popup_TutorialTitle" xml:space="preserve">
+    <value>Tutorial {0}</value>
+    <comment>{0}: tutorial level, 1 through 6.</comment>
+  </data>
+  <data name="Popup_UnsavedQuitQuestion" xml:space="preserve">
+    <value>O jogo não foi salvo recentemente. Tem certeza?</value>
+  </data>
+  <data name="Popup_VioletVictory" xml:space="preserve">
+    <value>Os roxos conquistaram a vantagem.</value>
+  </data>
+  <data name="Popup_Volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="Popup_YellowVictory" xml:space="preserve">
+    <value>Os amarelos conquistaram a vantagem.</value>
+  </data>
+  <data name="Server_NotFound" xml:space="preserve">
+    <value>{0} | não encontrado</value>
+    <comment>{0}: saved server address.</comment>
+  </data>
+  <data name="Server_Online" xml:space="preserve">
+    <value>{0} | {1} | {2}/{3}</value>
+    <comment>{0}: server name; {1}: host address; {2}: current players; {3}: player limit.</comment>
+  </data>
+  <data name="Server_Running" xml:space="preserve">
+    <value>{0} | {1} | {2}/{3} | em execução</value>
+    <comment>{0}: server name; {1}: host address; {2}: current players; {3}: player limit.</comment>
+  </data>
+  <data name="Server_Saved" xml:space="preserve">
+    <value>{0} | {1} | {2}/{3} | salvo</value>
+    <comment>{0}: server name; {1}: host address; {2}: current players; {3}: player limit.</comment>
+  </data>
+  <data name="Setup_AddressLabel" xml:space="preserve"><value>IP:</value></data>
+  <data name="Setup_DefaultServerName" xml:space="preserve"><value>Servidor Wimpeltal</value></data>
+  <data name="Setup_Demo" xml:space="preserve"><value>Demonstração</value></data>
+  <data name="Setup_HostGame" xml:space="preserve"><value>Criar partida</value></data>
+  <data name="Setup_IdenticalValues" xml:space="preserve"><value>Valores idênticos</value></data>
+  <data name="Setup_LoadGame" xml:space="preserve"><value>Carregar jogo</value></data>
+  <data name="Setup_MapSmall" xml:space="preserve"><value>Pequeno</value></data>
+  <data name="Setup_MapMedium" xml:space="preserve"><value>Médio</value></data>
+  <data name="Setup_MapLarge" xml:space="preserve"><value>Grande</value></data>
+  <data name="Setup_MapVeryLarge" xml:space="preserve"><value>Muito grande</value></data>
+  <data name="Setup_MapHuge" xml:space="preserve"><value>Imensa</value></data>
+  <data name="Setup_MapEnormous" xml:space="preserve"><value>Enorme</value></data>
+  <data name="Setup_MapGigantic" xml:space="preserve"><value>Gigante</value></data>
+  <data name="Setup_MapMaximum" xml:space="preserve"><value>Máximo</value></data>
+  <data name="Setup_MapSizeLabel" xml:space="preserve"><value>Mapa:</value></data>
+  <data name="Setup_MissionLabel" xml:space="preserve"><value>Missão</value></data>
+  <data name="Setup_Multiplayer" xml:space="preserve"><value>Multijogador</value></data>
+  <data name="Setup_MultiplayerJoin" xml:space="preserve"><value>Entrar na partida</value></data>
+  <data name="Setup_NameLabel" xml:space="preserve"><value>Nome:</value></data>
+  <data name="Setup_NewGame" xml:space="preserve"><value>Novo jogo</value></data>
+  <data name="Setup_ServerAddress" xml:space="preserve">
+    <value>IP: {0}</value>
+    <comment>{0}: server IP address.</comment>
+  </data>
+  <data name="Setup_ServerValues" xml:space="preserve"><value>Valores do Servidor</value></data>
+  <data name="Setup_StartMission" xml:space="preserve"><value>Iniciar missão</value></data>
+  <data name="Setup_StartTutorial" xml:space="preserve"><value>Iniciar tutorial</value></data>
+  <data name="Setup_StartingGame" xml:space="preserve"><value>Iniciando partida</value></data>
+  <data name="Setup_TutorialLabel" xml:space="preserve"><value>Tutorial</value></data>
+  <data name="Vote_Answer_No" xml:space="preserve">
+    <value>Não</value>
+  </data>
+  <data name="Vote_Answer_Yes" xml:space="preserve">
+    <value>Sim</value>
+  </data>
+  <data name="Vote_OwnRequest_GameSpeed" xml:space="preserve">
+    <value>Você quer definir a velocidade do jogo para {0}.</value>
+    <comment>{0}: requested game speed.</comment>
+  </data>
+  <data name="Vote_OwnRequest_Pause" xml:space="preserve">
+    <value>Queres pausar o jogo.</value>
+  </data>
+  <data name="Vote_OwnRequest_Resume" xml:space="preserve">
+    <value>Queres retomar o jogo.</value>
+  </data>
+  <data name="Vote_OwnRequest_Save" xml:space="preserve">
+    <value>Você quer salvar o jogo.</value>
+  </data>
+  <data name="Vote_OwnRequest_Unknown" xml:space="preserve">
+    <value>Queres alguma coisa.</value>
+  </data>
+  <data name="Vote_PlayerName" xml:space="preserve">
+    <value>Jogador {0}</value>
+    <comment>{0}: one-based player number.</comment>
+  </data>
+  <data name="Vote_Question_GameSpeed" xml:space="preserve">
+    <value>{0} quer definir a velocidade do jogo para {1}.</value>
+    <comment>{0}: player label; {1}: requested game speed.</comment>
+  </data>
+  <data name="Vote_Question_Pause" xml:space="preserve">
+    <value>{0} quer pausar o jogo.</value>
+    <comment>{0}: player label.</comment>
+  </data>
+  <data name="Vote_Question_Resume" xml:space="preserve">
+    <value>{0} quer retomar o jogo.</value>
+    <comment>{0}: player label.</comment>
+  </data>
+  <data name="Vote_Question_Save" xml:space="preserve">
+    <value>{0} quer salvar o jogo.</value>
+    <comment>{0}: player label.</comment>
+  </data>
+  <data name="Vote_Question_Unknown" xml:space="preserve">
+    <value>O {0} quer alguma coisa.</value>
+    <comment>{0}: player label.</comment>
+  </data>
+  <data name="Vote_Result_Accepted" xml:space="preserve">
+    <value>Aceito.</value>
+  </data>
+  <data name="Vote_Result_Refused" xml:space="preserve">
+    <value>Agora não é possível.</value>
+  </data>
+  <data name="Vote_Result_Rejected" xml:space="preserve">
+    <value>Rejeitado.</value>
+  </data>
+  <data name="Vote_Status_SecondsLeft" xml:space="preserve">
+    <value>{0} segundos restantes</value>
+    <comment>{0}: whole seconds remaining.</comment>
+  </data>
+  <data name="Vote_Status_Waiting" xml:space="preserve">
+    <value>À espera...</value>
+  </data>
+  <data name="Popup_Brewery" xml:space="preserve"><value>Cervejaria</value></data>
+  <data name="Popup_Tavern" xml:space="preserve"><value>Taverna</value></data>
+  <data name="Popup_TrainingArena" xml:space="preserve"><value>Arena de treino</value></data>
+  <data name="Popup_ArenaWaiting" xml:space="preserve"><value>À espera de dois cavaleiros aptos</value></data>
+  <data name="Popup_ArenaTravelling" xml:space="preserve"><value>Cavaleiros a caminho</value></data>
+  <data name="Popup_ArenaDuel" xml:space="preserve"><value>Duelo em curso</value></data>
+  <data name="Popup_ResidenceTitle" xml:space="preserve"><value>Moradia</value></data>
+  <data name="Popup_ResidenceAdvancedCount" xml:space="preserve"><value>Transportadores experientes</value></data>
+  <data name="Popup_CarrierTitle" xml:space="preserve"><value>Carregador</value></data>
+  <data name="Popup_CarrierSpeed" xml:space="preserve"><value>60% mais rápido a pé após o treino.</value></data>
+  <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>Transportador experiente com botas.</value></data>
+  <data name="Popup_CarrierTraining" xml:space="preserve"><value>Um local de treino é reservado.</value></data>
+  <data name="Popup_PromoteCarrier" xml:space="preserve"><value>Promover</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Nenhuma estrada leva a uma residência livre.</value></data>
+  <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>Vaga ocupada</value></data>
+  <data name="Popup_ResidenceFree" xml:space="preserve"><value>Vaga disponível</value></data>
+  <data name="Popup_RealmDefeated" xml:space="preserve"><value>Seu castelo caiu. Seu reino foi eliminado.</value></data>
+  <data name="Notification_HintNoRoad" xml:space="preserve"><value>Um edifício não tem estrada para o seu castelo. Ligue a sua bandeira.</value></data>
+  <data name="Notification_HintMineFood" xml:space="preserve"><value>Falta comida aos mineiros. Envie peixe, carne ou pão para manter as minas em atividade.</value></data>
+  <data name="Notification_HintUnreachableMilitary" xml:space="preserve"><value>Os cavaleiros não conseguem chegar a um edifício militar. Ligue a bandeira dele à rede de estradas.</value></data>
+  <data name="Notification_HintNoForester" xml:space="preserve"><value>As árvores perto do lenhador estão acabando. Um silvicultor planta novas árvores.</value></data>
+  <data name="MissionGoal_Rule" xml:space="preserve"><value>Cumpra todos os objetivos ao mesmo tempo ou conquiste o castelo inimigo.</value></data>
+  <data name="MissionGoal_Plank" xml:space="preserve"><value>Tábuas</value></data>
+  <data name="MissionGoal_Stone" xml:space="preserve"><value>Pedra</value></data>
+  <data name="MissionGoal_Fish" xml:space="preserve"><value>Peixe</value></data>
+  <data name="MissionGoal_Wheat" xml:space="preserve"><value>Grãos</value></data>
+  <data name="MissionGoal_Bread" xml:space="preserve"><value>Pão</value></data>
+  <data name="MissionGoal_Coal" xml:space="preserve"><value>Carvão</value></data>
+  <data name="MissionGoal_IronOre" xml:space="preserve"><value>Minério de ferro</value></data>
+  <data name="MissionGoal_Beer" xml:space="preserve"><value>Cerveja</value></data>
+  <data name="MissionGoal_Steel" xml:space="preserve"><value>Aço</value></data>
+  <data name="MissionGoal_Sword" xml:space="preserve"><value>Espadas</value></data>
+  <data name="MissionGoal_Shield" xml:space="preserve"><value>Escudos</value></data>
+  <data name="MissionGoal_GoldBar" xml:space="preserve"><value>Barras de ouro</value></data>
+  <data name="MissionGoal_Food" xml:space="preserve"><value>Peixe, pão e carne combinados</value></data>
+  <data name="MissionGoal_Meat" xml:space="preserve"><value>Carne</value></data>
+  <data name="MissionGoal_Posts" xml:space="preserve"><value>Postos ocupados</value></data>
+  <data name="MissionGoal_Towers" xml:space="preserve"><value>Torres ou fortalezas ocupadas</value></data>
+  <data name="MissionGoal_Tavern" xml:space="preserve"><value>Tavernas concluídas</value></data>
+  <data name="MissionGoal_Forester" xml:space="preserve"><value>Cabanas de silvicultor prontas</value></data>
+  <data name="MissionGoal_Residence" xml:space="preserve"><value>Residências concluídas</value></data>
+  <data name="ClassicMissionText_Start_Subtitle" xml:space="preserve"><value>O vizinho quieto</value></data>
+  <data name="MissionText_Start_Subtitle" xml:space="preserve"><value>Madeira para a ponte</value></data>
+  <data name="ClassicMissionText_Start_Briefing" xml:space="preserve"><value>Balduin, um antigo monge cuidadoso, vive do outro lado do vale. Ele nunca ataca e mantém no máximo seis edifícios militares. Construir-se em paz, então tomar o seu castelo para ganhar.</value></data>
+  <data name="MissionText_Start_Briefing" xml:space="preserve"><value>Uma enchente levou a ponte do mosteiro. Balduin prefere erguer muros a lutar. Aproveite a paz para reunir madeira e pedra e colocar guardas ao longo da estrada.</value></data>
+  <data name="ClassicMissionText_Start_Epilogue" xml:space="preserve"><value>O castelo de Balduin é seu, mais abaixo no vale, Lady Amalie está construindo junto aos lagos.</value></data>
+  <data name="MissionText_Start_Epilogue" xml:space="preserve"><value>Balduin toca o sino. Do lago, um pescador responde com o som de uma trompa.</value></data>
+  <data name="ClassicMissionText_Station_Subtitle" xml:space="preserve"><value>Entre os lagos</value></data>
+  <data name="MissionText_Station_Subtitle" xml:space="preserve"><value>A rede de Amalie</value></data>
+  <data name="ClassicMissionText_Station_Briefing" xml:space="preserve"><value>Lady Amalie trabalha em silêncio, nunca ataca e mantém no máximo dez edifícios militares. Leva o castelo dela para ganhar. Grandes lagos forçam desvios: construir pesca cedo, peixes também alimenta seus mineiros.</value></data>
+  <data name="MissionText_Station_Briefing" xml:space="preserve"><value>Amalie assa pão para as aldeias à beira do lago. “Quem vai trazer o peixe?” Construa cabanas de pescador em margens diferentes. Amalie nunca atacará.</value></data>
+  <data name="ClassicMissionText_Station_Epilogue" xml:space="preserve"><value>Na montanha, o Kumpy já está à procura de ouro.</value></data>
+  <data name="MissionText_Station_Epilogue" xml:space="preserve"><value>Durante o jantar, Amalie fala sobre a estranha aposta de Kumpy.</value></data>
+  <data name="ClassicMissionText_Unity_Subtitle" xml:space="preserve"><value>Ouro de Kumpy</value></data>
+  <data name="MissionText_Unity_Subtitle" xml:space="preserve"><value>A aposta dos padeiros</value></data>
+  <data name="ClassicMissionText_Unity_Briefing" xml:space="preserve"><value>Kumpy Um Dedo adora ouro e nunca ataca. Conquiste o castelo dele para vencer. Envie geólogos para as montanhas cedo: ouro em cabanas de guarda, torres e fortalezas fortalece seus cavaleiros.</value></data>
+  <data name="MissionText_Unity_Briefing" xml:space="preserve"><value>“Ouro enche a barriga”, diz Kumpy. Deixe que ele extraia ouro em paz. Prove que ele está errado com grãos, farinha e pão. Nas padarias da guilda, o tempo de forno cai em um terço. Se houver espaço, cada lado começa com um moinho.</value></data>
+  <data name="ClassicMissionText_Unity_Epilogue" xml:space="preserve"><value>O ouro de Kumpy agora brilha nas vossas torres, mas além dos prados, Frollin está a olhar para a vossa terra.</value></data>
+  <data name="MissionText_Unity_Epilogue" xml:space="preserve"><value>Kumpy troca sua maior pepita por um pão quentinho.</value></data>
+  <data name="ClassicMissionText_Wave_Subtitle" xml:space="preserve"><value>A fome da terra de Frollin</value></data>
+  <data name="MissionText_Wave_Subtitle" xml:space="preserve"><value>Um teto para os transportadores</value></data>
+  <data name="ClassicMissionText_Wave_Briefing" xml:space="preserve"><value>A partir de agora, os seus adversários atacam. Frollin agarra qualquer terra que não tenha sido vigiada. Conquiste o castelo dele para vencer. Mantenha cavaleiros em seus edifícios fronteiriços para que ele não encontre lacunas.</value></data>
+  <data name="MissionText_Wave_Briefing" xml:space="preserve"><value>Frollin ocupa os prados um a um com postos de guarda. Prepare-se para ataques. Reserve espaço para os silvicultores e construa uma casa para os transportadores. Se houver espaço, cada lado começa com uma cabana de silvicultor.</value></data>
+  <data name="ClassicMissionText_Wave_Epilogue" xml:space="preserve"><value>O Frollin não tem mais nada para agarrar nas colinas, a Kallina está a fazer os seus planos.</value></data>
+  <data name="MissionText_Wave_Epilogue" xml:space="preserve"><value>Os transportadores dormem sob seu novo teto. Fogueiras brilham nas montanhas.</value></data>
+  <data name="ClassicMissionText_Export_Subtitle" xml:space="preserve"><value>A luta pela comida</value></data>
+  <data name="PreviousMissionText_Export_Subtitle" xml:space="preserve"><value>As minas famintas</value></data>
+  <data name="MissionText_Export_Subtitle" xml:space="preserve"><value>Cestos de pão vazios</value></data>
+  <data name="ClassicMissionText_Export_Briefing" xml:space="preserve"><value>Kallina é uma lutadora habilidosa que vai atrás do suprimento de comida dos inimigos. Leva o castelo dela para ganhar. Construir fazendas, moinhos e pescarias longe da fronteira e vigiá-los bem.</value></data>
+  <data name="PreviousMissionText_Export_Briefing" xml:space="preserve"><value>Kallina sabe que mineiros famintos param de trabalhar. Ela tem como alvo o teu fornecimento de comida. Proteja suas fazendas e envie geólogos para encontrar ferro e carvão.</value></data>
+  <data name="MissionText_Export_Briefing" xml:space="preserve"><value>Os cestos de pão voltam vazios da passagem nas montanhas. Kallina quer cortar o abastecimento dos mineiros. Construa o armazém Ninho da Águia, guarneça os postos, asse pão e extraia carvão.</value></data>
+  <data name="ClassicMissionText_Export_Epilogue" xml:space="preserve"><value>Pelos montes e lagos, Rasparuk, o druida, está a encher as suas lojas.</value></data>
+  <data name="PreviousMissionText_Export_Epilogue" xml:space="preserve"><value>Um mensageiro das montanhas vos adverte sobre as torres de Rasparuk.</value></data>
+  <data name="MissionText_Export_Epilogue" xml:space="preserve"><value>Os cestos voltam vazios. Desta vez há migalhas no fundo.</value></data>
+  <data name="ClassicMissionText_Option_Subtitle" xml:space="preserve"><value>As lojas do druida</value></data>
+  <data name="PreviousMissionText_Option_Subtitle" xml:space="preserve"><value>As provisões do druida</value></data>
+  <data name="MissionText_Option_Subtitle" xml:space="preserve"><value>O último pão</value></data>
+  <data name="ClassicMissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk acumula matérias-primas e gosta de atacar postos avançados fracamente tripulados. Conquiste o castelo dele para vencer. Lagos e colinas alternam aqui: o homem as cabanas de guarda em sua fronteira bem.</value></data>
+  <data name="PreviousMissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk favorece torres e ataca cabanas de guarda. Construa seus próprios postos fortes. A carne do açougueiro também conta com provisões totais.</value></data>
+  <data name="MissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk mantém os celeiros trancados. À beira do lago, a barqueira reparte o último pão. Construa o moinho de vento Coroa dos Ventos, com seu celeiro. Colha trigo, asse pão e guarneça os postos.</value></data>
+  <data name="ClassicMissionText_Option_Epilogue" xml:space="preserve"><value>As lojas cheias de Rasparuk alimentam o vosso acordo.</value></data>
+  <data name="PreviousMissionText_Option_Epilogue" xml:space="preserve"><value>Rasparuk pede paz. O Conde Aldaba envia um convite.</value></data>
+  <data name="MissionText_Option_Epilogue" xml:space="preserve"><value>A barqueira solta as amarras. Desta vez, o barco inteiro cheira a pão fresco.</value></data>
+  <data name="ClassicMissionText_Record_Subtitle" xml:space="preserve"><value>O ataque do conde.</value></data>
+  <data name="PreviousMissionText_Record_Subtitle" xml:space="preserve"><value>Um barril para a contagem</value></data>
+  <data name="MissionText_Record_Subtitle" xml:space="preserve"><value>O falso violinista</value></data>
+  <data name="ClassicMissionText_Record_Briefing" xml:space="preserve"><value>Conde Aldaba ataca duramente e aponta para armazéns. Conquiste o castelo dele para vencer. Construir novos armazéns no fundo da sua terra, nunca mesmo na fronteira.</value></data>
+  <data name="PreviousMissionText_Record_Briefing" xml:space="preserve"><value>O Conde Aldaba convida-vos para um banquete enquanto vigiam os vossos armazéns. Mantenha-os longe da fronteira. Os padeiros e os cervejeiros precisam de cereais.</value></data>
+  <data name="MissionText_Record_Briefing" xml:space="preserve"><value>O violinista do conde Aldaba marca a localização dos seus armazéns no verso do convite para a festa. Guarneça os postos de fronteira e construa a taverna Violino de Ouro. Divida os grãos entre pão e cerveja.</value></data>
+  <data name="ClassicMissionText_Record_Epilogue" xml:space="preserve"><value>Aldaba retirou-se. Agora o próprio rei Rolph envia a palavra: ele espera por você.</value></data>
+  <data name="PreviousMissionText_Record_Epilogue" xml:space="preserve"><value>Aldaba levanta uma caneca, o rei já convocou os ferreiros.</value></data>
+  <data name="MissionText_Record_Epilogue" xml:space="preserve"><value>O violinista rasga o mapa. O vale inteiro dança ao som da sua música até o amanhecer.</value></data>
+  <data name="ClassicMissionText_Scale_Subtitle" xml:space="preserve"><value>A medida do rei.</value></data>
+  <data name="PreviousMissionText_Scale_Subtitle" xml:space="preserve"><value>O fogo do rei</value></data>
+  <data name="MissionText_Scale_Subtitle" xml:space="preserve"><value>O portão quebrado</value></data>
+  <data name="ClassicMissionText_Scale_Briefing" xml:space="preserve"><value>O Rei Rolph VII é um governante prudente sem pontos fracos. Ele tenta cortar materiais de construção. Conquiste o castelo dele para vencer. Proteger lenhadores, serrarias e pedreiros com edifícios militares nas proximidades.</value></data>
+  <data name="PreviousMissionText_Scale_Briefing" xml:space="preserve"><value>O Rei Rolph quer cortar os seus materiais de construção. Proteger a serraria e fornecer o armeiro. A vossa siderurgia real cortou o tempo da fornalha por um terço.</value></data>
+  <data name="MissionText_Scale_Briefing" xml:space="preserve"><value>O portão norte está torto. Rolph quer bloquear a estrada da madeira. Guarneça os postos e serre tábuas para o portão. Construa a siderúrgica real Coroa de Brasas para fundir mais depressa o aço das dobradiças.</value></data>
+  <data name="ClassicMissionText_Scale_Epilogue" xml:space="preserve"><value>O rei curva-se perante vós, mas Homen Dois Chifres ouviu falar da vossa vitória e não gostou.</value></data>
+  <data name="PreviousMissionText_Scale_Epilogue" xml:space="preserve"><value>Rolph testa uma lâmina e acena. Dois chifres soam no norte.</value></data>
+  <data name="MissionText_Scale_Epilogue" xml:space="preserve"><value>O portão norte se abre em silêncio. Passa a primeira carroça de toras.</value></data>
+  <data name="ClassicMissionText_Sign_Subtitle" xml:space="preserve"><value>Desafio de Doublehorn</value></data>
+  <data name="PreviousMissionText_Sign_Subtitle" xml:space="preserve"><value>Ouro para a guarda de fronteira</value></data>
+  <data name="MissionText_Sign_Subtitle" xml:space="preserve"><value>Sinais falsos</value></data>
+  <data name="ClassicMissionText_Sign_Briefing" xml:space="preserve"><value>Homen Dois Chifres ataca e vai para armazéns. Conquiste o castelo dele para vencer. Mantenha uma forte guarda em sua fronteira desde o início: torres possuem mais cavaleiros do que cabanas.</value></data>
+  <data name="PreviousMissionText_Sign_Briefing" xml:space="preserve"><value>Homen Dois Chifres avança rapidamente e constrói torres. Protejam a fronteira antes que cheguem os seus cavaleiros. Lembra-te que as fundidoras de ouro também precisam de carvão.</value></data>
+  <data name="MissionText_Sign_Briefing" xml:space="preserve"><value>Na neblina, Homen toca a trompa para atrair os barcos de pesca aos rochedos. Construa a torre de vigia Farol das Estrelas. Guarneça as torres, forje escudos para a guarda e pesque.</value></data>
+  <data name="ClassicMissionText_Sign_Epilogue" xml:space="preserve"><value>Os chifres do Homen são silenciosos, mas o Coringa Sollok ainda ri junto aos lagos.</value></data>
+  <data name="PreviousMissionText_Sign_Epilogue" xml:space="preserve"><value>Os chifres caem em silêncio. Uma carta selada carrega a marca de Sollok.</value></data>
+  <data name="MissionText_Sign_Epilogue" xml:space="preserve"><value>O último barco atraca. A trompa de Homen ficou presa na rede da popa.</value></data>
+  <data name="ClassicMissionText_Acorn_Subtitle" xml:space="preserve"><value>O truque do bobo</value></data>
+  <data name="PreviousMissionText_Acorn_Subtitle" xml:space="preserve"><value>A finta do bobo</value></data>
+  <data name="MissionText_Acorn_Subtitle" xml:space="preserve"><value>O cesto vazio</value></data>
+  <data name="ClassicMissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok tenta cortar seu abastecimento de matérias-primas desde o início. Conquiste o castelo dele para vencer. Garanta madeira e pedra perto do seu castelo antes de expandir.</value></data>
+  <data name="PreviousMissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok ataca cedo em seus suprimentos de construção e armas. Mantenha estradas para o ferreiro curto e comida abundante enquanto seus guardas reivindicam terra.</value></data>
+  <data name="MissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok envia um cesto de peixe vazio. Ele quer cortar a estrada à beira do lago. Pesque, serre tábuas e forje escudos para a guarda. Construa a fortaleza Cidadela da Garça.</value></data>
+  <data name="ClassicMissionText_Acorn_Epilogue" xml:space="preserve"><value>A piada do Sollok acabou, de agora em diante enfrentas dois reinos ao mesmo tempo.</value></data>
+  <data name="PreviousMissionText_Acorn_Epilogue" xml:space="preserve"><value>Sollok mostra a sua mão. Além dos lagos, dois rivais esperam-no ao mesmo tempo pela primeira vez.</value></data>
+  <data name="MissionText_Acorn_Epilogue" xml:space="preserve"><value>O cesto volta cheio. As garças voltam a sobrevoar os lagos.</value></data>
+  <data name="ClassicMissionText_Chopper_Subtitle" xml:space="preserve"><value>Dois vizinhos</value></data>
+  <data name="MissionText_Chopper_Subtitle" xml:space="preserve"><value>O último cesto de corda</value></data>
+  <data name="ClassicMissionText_Chopper_Briefing" xml:space="preserve"><value>Lady Amalie e Balduin compartilham as montanhas com você; Balduin tem o exército maior. Conquiste todos os castelos inimigos para vencer. Amalie prefere lutar contra outros reinos, por isso deixa-os desgastar-se uns aos outros.</value></data>
+  <data name="MissionText_Chopper_Briefing" xml:space="preserve"><value>Amalie e Balduin esperam cartas. Um deslizamento deixou o cesto de cartas suspenso sobre o abismo. Construa a serraria Viaduto das Nuvens. Serre tábuas, extraia pedra para os pilares e erga cabanas de silvicultor para renovar a floresta.</value></data>
+  <data name="ClassicMissionText_Chopper_Epilogue" xml:space="preserve"><value>As montanhas são tranquilas novamente. Entre lagos e colinas, Kumpy e Frollin estão esperando.</value></data>
+  <data name="MissionText_Chopper_Epilogue" xml:space="preserve"><value>A primeira diligência cruza a ponte de madeira aos solavancos. Falcões fazem ninho no velho cesto.</value></data>
+  <data name="ClassicMissionText_Gate_Subtitle" xml:space="preserve"><value>As passagens estreitas</value></data>
+  <data name="MissionText_Gate_Subtitle" xml:space="preserve"><value>O pedágio do lago</value></data>
+  <data name="ClassicMissionText_Gate_Briefing" xml:space="preserve"><value>Kumpy e Frollin vivem entre lagos e colinas. Frollin tem o maior exército. Conquiste todos os castelos inimigos para vencer. Lagos e colinas obrigam a fazer desvios. Proteja as passagens com torres.</value></data>
+  <data name="MissionText_Gate_Briefing" xml:space="preserve"><value>Frollin vigia o vau. Kumpy exige ouro de cada peregrino à beira do lago. Construa a fortaleza Portão dos Peregrinos. Asse pão para os viajantes, abra tavernas e forje escudos para a guarda.</value></data>
+  <data name="ClassicMissionText_Gate_Epilogue" xml:space="preserve"><value>Além deles, Balduin e Rasparuk cavaram.</value></data>
+  <data name="MissionText_Gate_Epilogue" xml:space="preserve"><value>No Portão dos Peregrinos, uma canção paga o pedágio. Até Kumpy canta junto.</value></data>
+  <data name="ClassicMissionText_Island_Subtitle" xml:space="preserve"><value>Monge e druida</value></data>
+  <data name="MissionText_Island_Subtitle" xml:space="preserve"><value>A promessa</value></data>
+  <data name="ClassicMissionText_Island_Briefing" xml:space="preserve"><value>Balduin constrói cuidadosamente, Rasparuk começa com o exército maior. Conquiste todos os castelos inimigos para vencer. Rasparuk ataca postos avançados fracos: homem suas cabanas de fronteira antes de atacar.</value></data>
+  <data name="MissionText_Island_Briefing" xml:space="preserve"><value>Rasparuk conta os barris. Balduin prometeu pão e cerveja a cada peregrino. Agora os barris estão vazios. Construa a cervejaria Abadia do Feixe Dourado, abra tavernas e divida os grãos entre o forno e o caldeirão.</value></data>
+  <data name="ClassicMissionText_Island_Epilogue" xml:space="preserve"><value>O monge e o druida foram derrotados. Kallina e Amalie esperam por você.</value></data>
+  <data name="MissionText_Island_Epilogue" xml:space="preserve"><value>Na oração da tarde, Balduin parte o primeiro pão e entrega metade a você.</value></data>
+  <data name="ClassicMissionText_Legion_Subtitle" xml:space="preserve"><value>Duas senhoras.</value></data>
+  <data name="MissionText_Legion_Subtitle" xml:space="preserve"><value>Os jogos da legião</value></data>
+  <data name="ClassicMissionText_Legion_Briefing" xml:space="preserve"><value>Kallina planeja cuidadosamente, Lady Amalie traz o exército maior. Conquiste todos os castelos inimigos para vencer. Kallina vai para a comida: manter fazendas, moinhos e padarias no meio de sua terra.</value></data>
+  <data name="MissionText_Legion_Briefing" xml:space="preserve"><value>Amalie oferece uma coroa de louros. Kallina quer cortar o abastecimento dos jogos da legião. Asse pão sob a proteção dos postos e forje escudos para os duelos. Construa a arena de treinamento Coliseu dos Escudos.</value></data>
+  <data name="ClassicMissionText_Legion_Epilogue" xml:space="preserve"><value>As duas senhoras desistiram, Frollin e o Conde Aldaba estão a espalhar-se pelas colinas.</value></data>
+  <data name="MissionText_Legion_Epilogue" xml:space="preserve"><value>No último duelo, o vale inteiro marca o ritmo nos escudos. Os padeiros levam a coroa de louros.</value></data>
+  <data name="ClassicMissionText_Piece_Subtitle" xml:space="preserve"><value>Terrenos e armazéns</value></data>
+  <data name="MissionText_Piece_Subtitle" xml:space="preserve"><value>O tratado rasgado</value></data>
+  <data name="ClassicMissionText_Piece_Briefing" xml:space="preserve"><value>Frollin pega terra desprotegida, o Conde Aldaba tem o exército maior e vai para armazéns. Conquiste todos os castelos inimigos para vencer. Mantêm bem a tua fronteira e os armazéns lá atrás.</value></data>
+  <data name="MissionText_Piece_Briefing" xml:space="preserve"><value>A bandeira de Frollin tremula na Colina da Paz. O conde Aldaba devolveu o tratado em pedaços. Construa a oficina de armeiro Bigorna do Juramento, forje escudos e guarneça os postos de fronteira.</value></data>
+  <data name="ClassicMissionText_Piece_Epilogue" xml:space="preserve"><value>Kumpy está de volta, e desta vez o Rei Rolph também está lá.</value></data>
+  <data name="MissionText_Piece_Epilogue" xml:space="preserve"><value>Um novo tratado repousa na Colina da Paz. Desta vez, cada escudo ostenta seu selo.</value></data>
+  <data name="ClassicMissionText_Rival_Subtitle" xml:space="preserve"><value>Kumpy e o rei</value></data>
+  <data name="MissionText_Rival_Subtitle" xml:space="preserve"><value>Peixe por tábuas</value></data>
+  <data name="ClassicMissionText_Rival_Briefing" xml:space="preserve"><value>Kumpy acumula ouro, o Rei Rolph tem o exército maior e ataca materiais de construção. Conquiste todos os castelos inimigos para vencer. O ouro fortalece cavaleiros apenas em cabanas de guarda, torres e fortalezas.</value></data>
+  <data name="MissionText_Rival_Briefing" xml:space="preserve"><value>Rolph cobra pedágio. Kumpy acumula ouro. Os pescadores oferecem peixe em troca de tábuas para consertar os cais apodrecidos. Construa o armazém Mercado do Lago, pesque, serre tábuas e guarneça os postos.</value></data>
+  <data name="ClassicMissionText_Rival_Epilogue" xml:space="preserve"><value>Kumpy e o rei desistiram. Rasparuk e Kallina estão reunindo seus exércitos.</value></data>
+  <data name="MissionText_Rival_Epilogue" xml:space="preserve"><value>Os cestos chacoalham nos novos cais. Kumpy pode ficar com seu ouro.</value></data>
+  <data name="ClassicMissionText_Savage_Subtitle" xml:space="preserve"><value>Dois estrategistas</value></data>
+  <data name="MissionText_Savage_Subtitle" xml:space="preserve"><value>As últimas sementes</value></data>
+  <data name="ClassicMissionText_Savage_Briefing" xml:space="preserve"><value>Rasparuk acumula materiais, Kallina tem o exército maior e vai para a comida. Conquiste todos os castelos inimigos para vencer. Proteja sua cadeia alimentar em primeiro lugar: sem comida suas minas parar.</value></data>
+  <data name="MissionText_Savage_Briefing" xml:space="preserve"><value>A jardineira escondeu as últimas sementes na bainha da saia. Rasparuk acumula provisões e Kallina ameaça as rotas do pão. Construa a fazenda Jardins Reais da Aurora, guarneça as torres, colha grãos e asse pão.</value></data>
+  <data name="ClassicMissionText_Savage_Epilogue" xml:space="preserve"><value>Pelos lagos, Balduin e Homen Dois Chifres estão à espera.</value></data>
+  <data name="MissionText_Savage_Epilogue" xml:space="preserve"><value>A jardineira leva o primeiro pão ao portão do castelo. Desta vez há o suficiente para todos.</value></data>
+  <data name="ClassicMissionText_Xaver_Subtitle" xml:space="preserve"><value>Monge e chifre</value></data>
+  <data name="MissionText_Xaver_Subtitle" xml:space="preserve"><value>O vau submerso</value></data>
+  <data name="ClassicMissionText_Xaver_Briefing" xml:space="preserve"><value>Balduin defende, Homen Dois Chifres ataca muitas vezes e tem o exército maior. Conquiste todos os castelos inimigos para vencer. Espere Homen cedo e mantenha os cavaleiros na reserva em seu castelo.</value></data>
+  <data name="MissionText_Xaver_Briefing" xml:space="preserve"><value>A maré engoliu o vau. Balduin se entrincheira enquanto Homen arma uma emboscada na margem. Construa o moinho Observatório das Marés, guarneça os postos e leve pão e peixe aos viajantes que não podem atravessar.</value></data>
+  <data name="ClassicMissionText_Xaver_Epilogue" xml:space="preserve"><value>O Homen é espancado mais uma vez, no alto das montanhas, Lady Amalie e Sollok estão à espera.</value></data>
+  <data name="MissionText_Xaver_Epilogue" xml:space="preserve"><value>O moleiro toca o sino. Na maré baixa, todos voltam para casa com os cestos cheios.</value></data>
+  <data name="ClassicMissionText_Blade_Subtitle" xml:space="preserve"><value>A passagem da montanha</value></data>
+  <data name="MissionText_Blade_Subtitle" xml:space="preserve"><value>A canção das lâminas</value></data>
+  <data name="ClassicMissionText_Blade_Briefing" xml:space="preserve"><value>Lady Amalie fica calma, Sollok tem o exército maior e corta as matérias-primas. Conquiste todos os castelos inimigos para vencer. As terras altas são ricas em minério: enviem geólogos cedo e alimentem seus mineiros.</value></data>
+  <data name="MissionText_Blade_Briefing" xml:space="preserve"><value>“O aço não canta”, zomba Sollok ao bloquear a estrada das minas. Amalie se lembra da velha canção da passagem. Construa a lendária oficina de armeiro Salão do Trovão, extraia minério de ferro e forje espadas.</value></data>
+  <data name="ClassicMissionText_Blade_Epilogue" xml:space="preserve"><value>Na planície, Kallina e o Rei Rolph estão à espera.</value></data>
+  <data name="MissionText_Blade_Epilogue" xml:space="preserve"><value>Amalie canta a primeira estrofe. No alto da passagem, suas lâminas se juntam ao coro.</value></data>
+  <data name="ClassicMissionText_Beacon_Subtitle" xml:space="preserve"><value>Incêndios na planície</value></data>
+  <data name="MissionText_Beacon_Subtitle" xml:space="preserve"><value>Onde está Mira?</value></data>
+  <data name="ClassicMissionText_Beacon_Briefing" xml:space="preserve"><value>Kallina tem como alvo a comida, o Rei Rolph tem o exército maior e os materiais de construção. Conquiste todos os castelos inimigos para vencer. Espalhe sua produção e proteja-a com edifícios militares.</value></data>
+  <data name="MissionText_Beacon_Briefing" xml:space="preserve"><value>As fogueiras de sinalização se apagaram. A mensageira Mira sumiu. Kallina ameaça as fazendas e o rei Rolph, as serrarias. Construa a torre de vigia Vigia do Dragão. Colha grãos, serre tábuas e extraia carvão.</value></data>
+  <data name="ClassicMissionText_Beacon_Epilogue" xml:space="preserve"><value>Um último par espera nas montanhas: Conde Aldaba e Homen.</value></data>
+  <data name="MissionText_Beacon_Epilogue" xml:space="preserve"><value>As fogueiras voltam a arder. Alguém assobia lá fora. Dois assobios curtos e um longo. É o sinal de Mira!</value></data>
+  <data name="ClassicMissionText_Pasture_Subtitle" xml:space="preserve"><value>Os dois senhores da guerra</value></data>
+  <data name="MissionText_Pasture_Subtitle" xml:space="preserve"><value>A feira silenciosa de gado</value></data>
+  <data name="ClassicMissionText_Pasture_Briefing" xml:space="preserve"><value>Conde Aldaba e Homen Dois Chifres atacam com força e miram em armazéns; Homen tem o exército maior. Conquiste todos os castelos inimigos para vencer. Mantenha os armazéns bem dentro da sua terra.</value></data>
+  <data name="MissionText_Pasture_Briefing" xml:space="preserve"><value>Aldaba e Homen estão de tocaia na passagem. Os pastores enchem os chocalhos de palha. Construa a fazenda Palácio dos Sinos, guarneça os postos e colha grãos para fazer cerveja para a feira de gado.</value></data>
+  <data name="ClassicMissionText_Pasture_Epilogue" xml:space="preserve"><value>A partir de agora, três reinos partilham o vale convosco.</value></data>
+  <data name="MissionText_Pasture_Epilogue" xml:space="preserve"><value>Os pastores retiram a palha. Ao primeiro aperto de mão, os chocalhos ressoam pelo vale.</value></data>
+  <data name="ClassicMissionText_Omnus_Subtitle" xml:space="preserve"><value>Três de uma vez</value></data>
+  <data name="MissionText_Omnus_Subtitle" xml:space="preserve"><value>A aldeia apagada</value></data>
+  <data name="ClassicMissionText_Omnus_Briefing" xml:space="preserve"><value>Balduin, Lady Amalie e Frollin partilham a terra; Frollin é o mais forte. Conquiste todos os castelos inimigos para vencer. Amalie luta contra outros reinos primeiro: use o tempo para crescer.</value></data>
+  <data name="MissionText_Omnus_Briefing" xml:space="preserve"><value>Frollin apagou nossa aldeia do mapa. Balduin e Amalie guardam cópias antigas. Construa o armazém Arquivo da Coroa, serre tábuas para as prateleiras, funda aço para as fechaduras e guarneça as torres.</value></data>
+  <data name="ClassicMissionText_Omnus_Epilogue" xml:space="preserve"><value>Três castelos caíram. Junto aos lagos, Kallina, Rasparuk e Kumpy esperam por você.</value></data>
+  <data name="MissionText_Omnus_Epilogue" xml:space="preserve"><value>Nossa aldeia voltou ao mapa. O próprio Frollin desenha o poço.</value></data>
+  <data name="ClassicMissionText_Tribute_Subtitle" xml:space="preserve"><value>Tributo dos lagos</value></data>
+  <data name="MissionText_Tribute_Subtitle" xml:space="preserve"><value>Resgate na névoa</value></data>
+  <data name="ClassicMissionText_Tribute_Briefing" xml:space="preserve"><value>Kallina, Rasparuk e Kumpy vivem em torno de grandes lagos; Kumpy é o mais forte. Conquiste todos os castelos inimigos para vencer. Lagos significam desvios longos para cada exército, o seu também: planejar suas rotas de ataque.</value></data>
+  <data name="MissionText_Tribute_Briefing" xml:space="preserve"><value>Kumpy mantém os barqueiros presos. Kallina e Rasparuk estão de tocaia na margem. Construa a Casa da Moeda do Cisne (fundição de ouro). Pesque para os mineiros e funda barras de ouro para o resgate.</value></data>
+  <data name="ClassicMissionText_Tribute_Epilogue" xml:space="preserve"><value>A terra do lago presta homenagem a você. Lady Amalie, Rei Rolph e Balduin esperam nas colinas.</value></data>
+  <data name="MissionText_Tribute_Epilogue" xml:space="preserve"><value>Um assobio corta a névoa. Os remos voltam a bater na água.</value></data>
+  <data name="ClassicMissionText_Fountain_Subtitle" xml:space="preserve"><value>Montes e fontes</value></data>
+  <data name="MissionText_Fountain_Subtitle" xml:space="preserve"><value>Lago dos Peregrinos</value></data>
+  <data name="ClassicMissionText_Fountain_Briefing" xml:space="preserve"><value>Lady Amalie, Rei Rolph e Balduin possuem lagos e colinas; Balduin é o mais forte. Conquiste todos os castelos inimigos para vencer. Rolph vai para materiais de construção: proteja sua serraria.</value></data>
+  <data name="MissionText_Fountain_Briefing" xml:space="preserve"><value>Amalie, Rolph e Balduin disputam a fonte de águas curativas. Os peregrinos passaram a dormir nos barcos de pesca. Construa a Cervejaria da Fonte da Cura e abra tavernas. Asse pão e faça cerveja.</value></data>
+  <data name="ClassicMissionText_Fountain_Epilogue" xml:space="preserve"><value>Frollin, Kallina e Homen estão a preparar-se para a batalha.</value></data>
+  <data name="MissionText_Fountain_Epilogue" xml:space="preserve"><value>Os peregrinos cantam junto à lareira. Ao amanhecer, os barcos de pesca voltam a sair.</value></data>
+  <data name="ClassicMissionText_Chude_Subtitle" xml:space="preserve"><value>Três atacantes</value></data>
+  <data name="MissionText_Chude_Subtitle" xml:space="preserve"><value>O chamado do portão leste</value></data>
+  <data name="ClassicMissionText_Chude_Briefing" xml:space="preserve"><value>Frollin, Kallina e Homen Dois Chifres atacam todos; Homen é o mais forte. Conquiste todos os castelos inimigos para vencer. Construa sua fronteira em profundidade, com uma segunda fileira de edifícios militares.</value></data>
+  <data name="MissionText_Chude_Briefing" xml:space="preserve"><value>Quando a trompa soou no portão leste, o oeste se calou. Frollin, Kallina e Homen se aproximam. Construa a arena de treinamento Círculo dos Irmãos Jurados, forje espadas e guarneça as torres de vigia.</value></data>
+  <data name="ClassicMissionText_Chude_Epilogue" xml:space="preserve"><value>Rasparuk, Kumpy e o Conde Aldaba estão à espera nas colinas.</value></data>
+  <data name="MissionText_Chude_Epilogue" xml:space="preserve"><value>A trompa volta a soar no portão leste. Desta vez, todas as torres do oeste respondem.</value></data>
+  <data name="ClassicMissionText_Trailer_Subtitle" xml:space="preserve"><value>Os acumuladores</value></data>
+  <data name="MissionText_Trailer_Subtitle" xml:space="preserve"><value>A caravana silenciosa</value></data>
+  <data name="ClassicMissionText_Trailer_Briefing" xml:space="preserve"><value>Rasparuk, Kumpy e o conde Aldaba enchem os armazéns. Aldaba é o mais forte. Conquiste todos os castelos inimigos para vencer. Todos os cavaleiros no castelo participam da defesa. Desgaste-os com ataques sucessivos.</value></data>
+  <data name="MissionText_Trailer_Briefing" xml:space="preserve"><value>Por medo de Rasparuk, Kumpy e do conde Aldaba, os carroceiros enrolam os guizos em panos. Construa a taverna Estalagem da Porta da Lua. Guarneça os postos, prepare alimentos e faça cerveja.</value></data>
+  <data name="ClassicMissionText_Trailer_Epilogue" xml:space="preserve"><value>Agora a terra cresce, e quatro reinos vos esperam.</value></data>
+  <data name="MissionText_Trailer_Epilogue" xml:space="preserve"><value>Na Porta da Lua, uma criança desata o primeiro nó. Logo os guizos ressoam por todo o vale.</value></data>
+  <data name="ClassicMissionText_Canyon_Subtitle" xml:space="preserve"><value>Quatro no desfiladeiro</value></data>
+  <data name="MissionText_Canyon_Subtitle" xml:space="preserve"><value>Batidas na rocha</value></data>
+  <data name="ClassicMissionText_Canyon_Briefing" xml:space="preserve"><value>O rei Rolph, Frollin, Sollok e Balduin compartilham uma grande terra; Balduin tem o maior exército. Conquiste todos os castelos inimigos para vencer. O mapa é maior: expandir rapidamente para reivindicar bons locais de construção.</value></data>
+  <data name="MissionText_Canyon_Briefing" xml:space="preserve"><value>Rolph, Frollin, Sollok e Balduin disputam o desfiladeiro. Ouvem-se batidas na mina que desabou. Extraia pedra, forje escudos para a guarda e construa a fortaleza Vigia do Eco.</value></data>
+  <data name="ClassicMissionText_Canyon_Epilogue" xml:space="preserve"><value>O desfiladeiro está calmo. Homen, Conde Aldaba, Lady Amalie e Kumpy são os próximos.</value></data>
+  <data name="MissionText_Canyon_Epilogue" xml:space="preserve"><value>Os mineiros apertam os olhos ao sol. Nas muralhas, os cavaleiros repetem o ritmo nos escudos.</value></data>
+  <data name="ClassicMissionText_Repress_Subtitle" xml:space="preserve"><value>A pressão cresce.</value></data>
+  <data name="MissionText_Repress_Subtitle" xml:space="preserve"><value>Sinos da liberdade</value></data>
+  <data name="ClassicMissionText_Repress_Briefing" xml:space="preserve"><value>Homen Dois Chifres, Conde Aldaba, Lady Amalie e Kumpy estão esperando; Kumpy tem o maior exército. Conquiste todos os castelos inimigos para vencer. Homen e Aldaba vão para armazéns: construí-los lá no fundo.</value></data>
+  <data name="MissionText_Repress_Briefing" xml:space="preserve"><value>Homen, Aldaba, Amalie e Kumpy proibiram o comércio após o anoitecer. Construa a siderúrgica Catedral do Trovão. Funda aço para os sinos da liberdade e asse pão para o mercado noturno.</value></data>
+  <data name="ClassicMissionText_Repress_Epilogue" xml:space="preserve"><value>Kallina, Sollok, Rasparuk e o Rei Rolph estão à espera.</value></data>
+  <data name="MissionText_Repress_Epilogue" xml:space="preserve"><value>Os sinos dão meia-noite. Homen tira o elmo e entra na fila da barraca do padeiro.</value></data>
+  <data name="ClassicMissionText_Yoki_Subtitle" xml:space="preserve"><value>A luta por mantimentos</value></data>
+  <data name="MissionText_Yoki_Subtitle" xml:space="preserve"><value>As coroas de estanho</value></data>
+  <data name="ClassicMissionText_Yoki_Briefing" xml:space="preserve"><value>Kallina, Sollok, Rasparuk e o rei Rolph lutam por suprimentos; Rolph tem o maior exército. Conquiste todos os castelos inimigos para vencer. Eles atacam alimentos e materiais: proteger suas cadeias de produção.</value></data>
+  <data name="MissionText_Yoki_Briefing" xml:space="preserve"><value>Kallina, Sollok, Rasparuk e Rolph chegam à coroação com coroas de estanho. Construa a fundição de ouro Trono do Sol. Funda barras de ouro para a coroa e o cetro e forje espadas para a guarda real.</value></data>
+  <data name="ClassicMissionText_Yoki_Epilogue" xml:space="preserve"><value>Os seus planos não deram em nada, o Conde Aldaba, Rolph, Homen e Kallina esperam-no pelos lagos.</value></data>
+  <data name="MissionText_Yoki_Epilogue" xml:space="preserve"><value>A guarda levanta suas espadas. O espantalho no jardim do castelo agora usa a coroa de estanho de Rolph.</value></data>
+  <data name="ClassicMissionText_Passive_Subtitle" xml:space="preserve"><value>Acalma-te antes da tempestade</value></data>
+  <data name="MissionText_Passive_Subtitle" xml:space="preserve"><value>O lugar de honra</value></data>
+  <data name="ClassicMissionText_Passive_Briefing" xml:space="preserve"><value>O conde Aldaba, o rei Rolph, Homen e Kallina vivem em torno dos lagos; Kallina tem o maior exército. Conquiste todos os castelos inimigos para vencer. Use a água como proteção: os atacantes devem andar em torno dela.</value></data>
+  <data name="MissionText_Passive_Briefing" xml:space="preserve"><value>Aldaba, Rolph, Homen e Kallina disputam a cabeceira da mesa. Construa o armazém Palácio da Paz à Beira do Lago. Serre tábuas para uma mesa redonda, asse pão e funda ouro para os selos reais.</value></data>
+  <data name="ClassicMissionText_Passive_Epilogue" xml:space="preserve"><value>Resta apenas um desafio: quatro governantes nas montanhas.</value></data>
+  <data name="MissionText_Passive_Epilogue" xml:space="preserve"><value>Homen passa o pão a Kallina por cima da mesa redonda. Os reinos estão unidos mais uma vez.</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Subtitle" xml:space="preserve"><value>O último reino</value></data>
+  <data name="MissionText_Pyrdacor_Subtitle" xml:space="preserve"><value>Os cinco monumentos</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Briefing" xml:space="preserve"><value>Sollok, Homen, o rei Rolph e o conde Aldaba governam o último reino; Aldaba tem o maior exército. Conquiste todos os castelos inimigos para vencer. As montanhas têm ouro: torna os vossos cavaleiros mais fortes.</value></data>
+  <data name="MissionText_Pyrdacor_Briefing" xml:space="preserve"><value>Sollok, Homen, Rolph e Aldaba guardam cada um um pedaço da mesa redonda. Reconstrua o Palácio da Paz à Beira do Lago (armazém), a arena de treinamento, a torre de vigia, a fazenda e a siderúrgica. Funda aço para as braçadeiras e faça cerveja.</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Epilogue" xml:space="preserve"><value>Todos os castelos do vale voam com o teu estandarte, o Wimpeltal está unido.</value></data>
+  <data name="MissionText_Pyrdacor_Epilogue" xml:space="preserve"><value>A mesa está firme. Sollok ergue a caneca. “A Wimpeltal!” Até as montanhas se juntam ao brinde.</value></data>
+  <data name="Notification_MissionReminder" xml:space="preserve"><value>Confira os objetivos da missão.</value></data>
+  <data name="Advisor_missionGoals" xml:space="preserve"><value>Veja no relatório do reino quais objetivos ainda faltam para vencer.</value></data>
+  <data name="MissionGoal_Conquest" xml:space="preserve"><value>Conquiste os castelos inimigos para vencer.</value></data>
+  <data name="MissionGoal_Monument5" xml:space="preserve"><value>Ninho da Águia</value></data>
+  <data name="MissionGoal_Monument6" xml:space="preserve"><value>Coroa dos Ventos</value></data>
+  <data name="MissionGoal_Monument7" xml:space="preserve"><value>Violino de Ouro</value></data>
+  <data name="MissionGoal_Monument8" xml:space="preserve"><value>Coroa de Brasas</value></data>
+  <data name="MissionGoal_Monument9" xml:space="preserve"><value>Farol das Estrelas</value></data>
+  <data name="MissionGoal_Monument10" xml:space="preserve"><value>Cidadela da Garça</value></data>
+  <data name="MissionGoal_Monument11" xml:space="preserve"><value>Viaduto das Nuvens</value></data>
+  <data name="MissionGoal_Monument12" xml:space="preserve"><value>Portão dos Peregrinos</value></data>
+  <data name="MissionGoal_Monument13" xml:space="preserve"><value>Abadia do Feixe Dourado</value></data>
+  <data name="MissionGoal_Monument14" xml:space="preserve"><value>Coliseu dos Escudos</value></data>
+  <data name="MissionGoal_Monument15" xml:space="preserve"><value>Bigorna do Juramento</value></data>
+  <data name="MissionGoal_Monument16" xml:space="preserve"><value>Mercado do Lago</value></data>
+  <data name="MissionGoal_Monument17" xml:space="preserve"><value>Jardins Reais da Aurora</value></data>
+  <data name="MissionGoal_Monument18" xml:space="preserve"><value>Observatório das Marés</value></data>
+  <data name="MissionGoal_Monument19" xml:space="preserve"><value>Salão do Trovão</value></data>
+  <data name="MissionGoal_Monument20" xml:space="preserve"><value>Vigia do Dragão</value></data>
+  <data name="MissionGoal_Monument21" xml:space="preserve"><value>Palácio dos Sinos</value></data>
+  <data name="MissionGoal_Monument22" xml:space="preserve"><value>Arquivo da Coroa</value></data>
+  <data name="MissionGoal_Monument23" xml:space="preserve"><value>Casa da Moeda do Cisne</value></data>
+  <data name="MissionGoal_Monument24" xml:space="preserve"><value>Cervejaria da Fonte da Cura</value></data>
+  <data name="MissionGoal_Monument25" xml:space="preserve"><value>Círculo dos Irmãos Jurados</value></data>
+  <data name="MissionGoal_Monument26" xml:space="preserve"><value>Estalagem da Porta da Lua</value></data>
+  <data name="MissionGoal_Monument27" xml:space="preserve"><value>Vigia do Eco</value></data>
+  <data name="MissionGoal_Monument28" xml:space="preserve"><value>Catedral do Trovão</value></data>
+  <data name="MissionGoal_ProjectRule" xml:space="preserve"><value>Conclua todos os monumentos e guarneça os militares. Vença cumprindo os demais objetivos ou conquistando todos os castelos rivais.</value></data>
+  <data name="MissionGoal_Monument29" xml:space="preserve"><value>Trono do Sol</value></data>
+  <data name="MissionGoal_Monument30" xml:space="preserve"><value>Palácio da Paz à Beira do Lago</value></data>
+  <data name="MissionGoal_RiverBridge" xml:space="preserve"><value>Ponte ligada a um armazém</value></data>
+  <data name="MissionGoal_RiverGuard" xml:space="preserve"><value>Posto ocupado junto ao rio</value></data>
+  <data name="RiverMissionText_Record_Briefing" xml:space="preserve"><value>O violinista do conde Aldaba está preso na outra margem. Construa uma ponte para ele. Ainda falta pão e cerveja para o baile.</value></data>
+  <data name="RiverMissionText_Record_Epilogue" xml:space="preserve"><value>O violinista atravessou. Ao amanhecer, até os carpinteiros sabiam a melodia.</value></data>
+  <data name="RiverMissionText_Piece_Briefing" xml:space="preserve"><value>Frollin atravessou o rio. O conde Aldaba rasgou o tratado. Mantenha um cavaleiro em um dos seis postos a até três casas do rio e forje os escudos.</value></data>
+  <data name="RiverMissionText_Piece_Epilogue" xml:space="preserve"><value>Ao amanhecer a guarda viu uma bandeira branca. Os dois lados se reuniram na margem.</value></data>
+  <data name="Notification_TradeArrival" xml:space="preserve"><value>O mercador chegou.</value></data>
+  <data name="Notification_TradeLost" xml:space="preserve"><value>Arqueiros mataram seu mercador. Cuidado com esta rota.</value></data>
+  <data name="MissionGoal_Captured" xml:space="preserve"><value>Postos inimigos conquistados</value></data>
+  <data name="MissionGoal_CastleTaken" xml:space="preserve"><value>Castelo inimigo conquistado</value></data>
+  <data name="MissionGoal_Castles" xml:space="preserve"><value>Castelos inimigos caídos</value></data>
+  <data name="MissionGoal_Strongholds" xml:space="preserve"><value>Edifícios militares inimigos conquistados</value></data>
+  <data name="MissionGoal_WarRule" xml:space="preserve"><value>Cumpra todos os objetivos. Todos os castelos inimigos devem cair e nenhum edifício militar inimigo pode continuar ocupado.</value></data>
+  <data name="Notification_MissionLesson" xml:space="preserve"><value>Novidade nesta missão</value></data>
+  <data name="Notification_RivalLetter" xml:space="preserve"><value>Carta de um rival</value></data>
+  <data name="RivalLetter_LadyAmalie_A" xml:space="preserve"><value>Era a minha terra. Ainda somos amigos?</value></data>
+  <data name="RivalLetter_LadyAmalie_B" xml:space="preserve"><value>Deixem espaço para o meu trigo.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_A" xml:space="preserve"><value>O meu posto! Quanto querem por ele?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_B" xml:space="preserve"><value>Têm o posto. E o meu ouro?</value></data>
+  <data name="RivalLetter_Balduin_A" xml:space="preserve"><value>Mudaram a minha fronteira!</value></data>
+  <data name="RivalLetter_Balduin_B" xml:space="preserve"><value>O vosso posto está perto de mais.</value></data>
+  <data name="RivalLetter_Frollin_A" xml:space="preserve"><value>Ora! O vosso posto agora é meu.</value></data>
+  <data name="RivalLetter_Frollin_B" xml:space="preserve"><value>Agradeço o posto. Vou ficar!</value></data>
+  <data name="RivalLetter_Kallina_A" xml:space="preserve"><value>O posto é vosso. Quem traz o peixe?</value></data>
+  <data name="RivalLetter_Kallina_B" xml:space="preserve"><value>Perdi o posto. Trouxeram comida?</value></data>
+  <data name="RivalLetter_Rasparuk_A" xml:space="preserve"><value>O meu posto! Preciso de mais torres?</value></data>
+  <data name="RivalLetter_Rasparuk_B" xml:space="preserve"><value>O meu posto! Quem guarda as provisões?</value></data>
+  <data name="RivalLetter_CountAldaba_A" xml:space="preserve"><value>O posto é meu. E os vossos armazéns?</value></data>
+  <data name="RivalLetter_CountAldaba_B" xml:space="preserve"><value>Caiu o posto. Protejam as provisões!</value></data>
+  <data name="RivalLetter_KingRolph_A" xml:space="preserve"><value>O posto é meu. Cuidado com a madeira.</value></data>
+  <data name="RivalLetter_KingRolph_B" xml:space="preserve"><value>Caiu o posto. E a serração?</value></data>
+  <data name="RivalLetter_HomenDoublehorn_A" xml:space="preserve"><value>É meu! Ouvem a minha trompa?</value></data>
+  <data name="RivalLetter_HomenDoublehorn_B" xml:space="preserve"><value>Ah! Tomámos o vosso posto de assalto.</value></data>
+  <data name="RivalLetter_Sollok_A" xml:space="preserve"><value>Vou recuperar o meu posto!</value></data>
+  <data name="RivalLetter_Sollok_B" xml:space="preserve"><value>Já se instalaram? Os cavaleiros voltam.</value></data>
+  <data name="RivalLetter_LadyAmalie_C" xml:space="preserve"><value>Olá! Vamos ser amigos?</value></data>
+  <data name="RivalLetter_LadyAmalie_D" xml:space="preserve"><value>Boas-vindas! Gosto de paz.</value></data>
+  <data name="RivalLetter_LadyAmalie_E" xml:space="preserve"><value>Minha guarda manda lembranças.</value></data>
+  <data name="RivalLetter_LadyAmalie_F" xml:space="preserve"><value>Meu posto é para manter a paz.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_C" xml:space="preserve"><value>Olá! Viu ouro por aí?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_D" xml:space="preserve"><value>Boas-vindas! Trouxe ouro?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_E" xml:space="preserve"><value>Meus guardas sonham com ouro.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_F" xml:space="preserve"><value>Meu posto precisa de um pouco de ouro.</value></data>
+  <data name="RivalLetter_Balduin_C" xml:space="preserve"><value>Olá! Onde acaba sua terra?</value></data>
+  <data name="RivalLetter_Balduin_D" xml:space="preserve"><value>Boas-vindas! Cuidado com a fronteira.</value></data>
+  <data name="RivalLetter_Balduin_E" xml:space="preserve"><value>Meu posto vigia a fronteira.</value></data>
+  <data name="RivalLetter_Balduin_F" xml:space="preserve"><value>A minha guarda conhece cada marco.</value></data>
+  <data name="RivalLetter_Frollin_C" xml:space="preserve"><value>Olá! Ainda tem espaço?</value></data>
+  <data name="RivalLetter_Frollin_D" xml:space="preserve"><value>Saudações! Procuro terreno para construir.</value></data>
+  <data name="RivalLetter_Frollin_E" xml:space="preserve"><value>Posto pronto. Onde vou construir agora?</value></data>
+  <data name="RivalLetter_Frollin_F" xml:space="preserve"><value>Posto pronto. Vamos em frente!</value></data>
+  <data name="RivalLetter_Kallina_C" xml:space="preserve"><value>Olá! Os peixes estão mordendo a isca?</value></data>
+  <data name="RivalLetter_Kallina_D" xml:space="preserve"><value>Boas-vindas! Você também pesca?</value></data>
+  <data name="RivalLetter_Kallina_E" xml:space="preserve"><value>Meus guardas pedem peixe.</value></data>
+  <data name="RivalLetter_Kallina_F" xml:space="preserve"><value>No meu posto sonho com uma boa pescaria.</value></data>
+  <data name="RivalLetter_Rasparuk_C" xml:space="preserve"><value>Olá! Você também constrói torres?</value></data>
+  <data name="RivalLetter_Rasparuk_D" xml:space="preserve"><value>Boas-vindas! Gosto de construir bem alto.</value></data>
+  <data name="RivalLetter_Rasparuk_E" xml:space="preserve"><value>Posto pronto. Ficou alto o bastante?</value></data>
+  <data name="RivalLetter_Rasparuk_F" xml:space="preserve"><value>Meus guardas querem subir mais.</value></data>
+  <data name="RivalLetter_CountAldaba_C" xml:space="preserve"><value>Saudações! O que você guarda?</value></data>
+  <data name="RivalLetter_CountAldaba_D" xml:space="preserve"><value>Boas-vindas! Seus baús estão cheios?</value></data>
+  <data name="RivalLetter_CountAldaba_E" xml:space="preserve"><value>Meus guardas ficam de olho nas carroças.</value></data>
+  <data name="RivalLetter_CountAldaba_F" xml:space="preserve"><value>Posto pronto. E suas reservas?</value></data>
+  <data name="RivalLetter_KingRolph_C" xml:space="preserve"><value>Olá! Quanto custa uma tábua?</value></data>
+  <data name="RivalLetter_KingRolph_D" xml:space="preserve"><value>Boas-vindas! Tem madeira boa?</value></data>
+  <data name="RivalLetter_KingRolph_E" xml:space="preserve"><value>Meus guardas pedem tábuas.</value></data>
+  <data name="RivalLetter_KingRolph_F" xml:space="preserve"><value>Posto pronto. Madeira vale muito!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_C" xml:space="preserve"><value>Minha trompa dá as boas-vindas!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_D" xml:space="preserve"><value>Enfim um rival! Boas-vindas!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_E" xml:space="preserve"><value>Meus guardas estão loucos para lutar.</value></data>
+  <data name="RivalLetter_HomenDoublehorn_F" xml:space="preserve"><value>Posto pronto. Quem ousa chegar perto?</value></data>
+  <data name="RivalLetter_Sollok_C" xml:space="preserve"><value>Olá! Não esqueço nada.</value></data>
+  <data name="RivalLetter_Sollok_D" xml:space="preserve"><value>Boas-vindas! Lembro de cada afronta.</value></data>
+  <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>Tenho muito carinho pelo meu posto.</value></data>
+  <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>Meus guardas não esquecem um inimigo.</value></data>
+  <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>O primeiro disparo</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin ri do outro lado do rio. Escolha o trabuco no menu militar, construa-o no fim da estrada e acerte uma das construções dele.</value></data>
+  <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>A outra margem fica em silêncio. Frollin envia um mensageiro com uma bandeira branca.</value></data>
+  <data name="MissionGoal_TribockHit" xml:space="preserve"><value>Construções atingidas pelo trabuco</value></data>
+  <data name="Advisor_tribockTrapped" xml:space="preserve"><value>O teu trabuco não chega à frente de batalha a partir daqui. Cancela a construção e escolhe um local com o caminho livre.</value></data>
+  <data name="Advisor_tribockTip" xml:space="preserve"><value>Monta o trabuco com dois cavaleiros. Toca na bola de pedra e depois num alvo marcado. Cada disparo custa uma pedra.</value></data>
+  <data name="Advisor_depotTip" xml:space="preserve"><value>Abre a construção de estradas nesta bandeira e toca no monte de pedras. Os carregadores vão trazer pedras para o trabuco.</value></data>
+  <data name="Trait_LadyAmalie" xml:space="preserve"><value>Pacífico</value></data>
+  <data name="Trait_LadyAmalie_Hint" xml:space="preserve"><value>Ataca com menos frequência.</value></data>
+  <data name="Trait_KumpyOnefinger" xml:space="preserve"><value>Ávido de ouro</value></data>
+  <data name="Trait_KumpyOnefinger_Hint" xml:space="preserve"><value>Funde até pequenas quantidades de minério de ouro.</value></data>
+  <data name="Trait_Balduin" xml:space="preserve"><value>Defensivo</value></data>
+  <data name="Trait_Balduin_Hint" xml:space="preserve"><value>Contra-ataca quando um posto inimigo lhe tira terreno.</value></data>
+  <data name="Trait_Frollin" xml:space="preserve"><value>Expansionista</value></data>
+  <data name="Trait_Frollin_Hint" xml:space="preserve"><value>Expande o reino com cabanas de guarda.</value></data>
+  <data name="Trait_Kallina" xml:space="preserve"><value>Gosta de peixe</value></data>
+  <data name="Trait_Kallina_Hint" xml:space="preserve"><value>Aposta na pesca e ataca postos perto de quintas e padarias.</value></data>
+  <data name="Trait_Rasparuk" xml:space="preserve"><value>Vigilante</value></data>
+  <data name="Trait_Rasparuk_Hint" xml:space="preserve"><value>Prefere construir torres de vigia.</value></data>
+  <data name="Trait_CountAldaba" xml:space="preserve"><value>Saqueador</value></data>
+  <data name="Trait_CountAldaba_Hint" xml:space="preserve"><value>Ataca postos perto de casas e armazéns.</value></data>
+  <data name="Trait_KingRolph" xml:space="preserve"><value>Destrutivo</value></data>
+  <data name="Trait_KingRolph_Hint" xml:space="preserve"><value>Ataca postos perto de serrações e canteiros.</value></data>
+  <data name="Trait_HomenDoublehorn" xml:space="preserve"><value>Agressivo</value></data>
+  <data name="Trait_HomenDoublehorn_Hint" xml:space="preserve"><value>Ataca com muita frequência.</value></data>
+  <data name="Trait_Sollok" xml:space="preserve"><value>Vingativo</value></data>
+  <data name="Trait_Sollok_Hint" xml:space="preserve"><value>Tenta recuperar rapidamente os postos perdidos.</value></data>
+  <data name="Notification_TribockUnderAttack" xml:space="preserve"><value>O teu trabuco está sob ataque</value></data>
+  <data name="Mission_StoneRing" xml:space="preserve"><value>CERCO DE PEDRA</value></data>
+  <data name="MissionText_StoneRing_Subtitle" xml:space="preserve"><value>O cerco de pedra</value></data>
+  <data name="MissionText_StoneRing_Briefing" xml:space="preserve"><value>Frollin guardou o pano branco do seu primeiro disparo. Hoje ele tremula numa carroça de pedras. Corte os suprimentos antes que os trabucos fechem o cerco.</value></data>
+  <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>O pano branco tremula no último posto. Desta vez foi o próprio Frollin que o içou.</value></data>
+  <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>Destrua o castelo principal de Frollin e tome todos os postos ocupados por ele.</value></data>
+  <data name="Trait_TribockFan" xml:space="preserve"><value>Fã de trabucos</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Constrói armazéns e abastece vários trabucos com pedras.</value></data>
+  <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>O posto é meu. A próxima carroça de pedras para aqui.</value></data>
+  <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>Agora a estrada chega às suas muralhas.</value></data>
+  <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>Outros juntam ouro. Eu junto pedras.</value></data>
+  <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>Ouve as rodas? Meu canteiro faz bons negócios.</value></data>
+  <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>Do meu novo posto já vejo o próximo canteiro de obras.</value></data>
+  <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>Uma boa posição fica perto da pedreira.</value></data>
+</root>

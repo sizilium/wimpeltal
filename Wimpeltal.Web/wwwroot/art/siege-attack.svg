@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 68">
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#fff3b0"/><stop offset=".45" stop-color="#f3af44"/><stop offset="1" stop-color="#bd5a1e"/>
+    </linearGradient>
+    <linearGradient id="red" x2=".28" y2="1">
+      <stop stop-color="#ff5839"/><stop offset=".65" stop-color="#af1b12"/><stop offset="1" stop-color="#63100e"/>
+    </linearGradient>
+    <g id="blade" stroke="#351a0e" stroke-width="2.4" stroke-linejoin="round">
+      <path fill="#afbfc9" d="M4 5 16 10 48 44 42 50 9 17Z"/>
+      <path fill="#fffce4" stroke="none" d="M6 7 15 11 45 43 43 45Z"/>
+      <path fill="#a8672e" d="m45 42 13 13-5 5-13-13Z"/>
+      <path fill="url(#rim)" d="m35 49 14-14 4 4-15 15Z"/>
+      <circle fill="#ffca58" cx="56" cy="58" r="4.3"/>
+    </g>
+  </defs>
+  <path d="M32 3Q44 10 58 11L56 37Q54 53 32 65Q10 53 8 37L6 11Q20 10 32 3Z" fill="url(#rim)" stroke="#38190c" stroke-width="3"/>
+  <path d="M32 9Q43 15 52 16L50 36Q49 48 32 58Q15 48 14 36L12 16Q21 15 32 9Z" fill="url(#red)" stroke="#772811" stroke-width="2"/>
+  <path d="M32 11 32 55Q17 46 16 35L14 18Q22 16 32 11" fill="#ffad59" opacity=".2"/>
+  <use href="#blade"/><use href="#blade" transform="translate(64 0) scale(-1 1)"/>
+  <path fill="#fff4a5" d="m33 20 2 9 9 3-9 2-3 9-2-9-9-3 9-2Z"/>
+</svg>

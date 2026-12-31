@@ -1,0 +1,259 @@
+.stocks[data-hub=local-stocks] header [data-action=ShowResourceDirections] {
+    margin-inline-start:auto;
+    min-height:44px;
+    padding:0 .65rem;
+}
+@media (max-width:410px) {
+    .game-menu.distribution header h2 { font-size:clamp(1rem,5vw,1.3rem); }
+}
+.priority-controls, .priority-order { display: grid; gap: .4rem; }
+.priority-controls label {
+    display: grid;
+    align-items: center;
+    gap: .25rem .75rem;
+    grid-template-columns: 2.8rem 1fr auto;
+    padding: .5rem .9rem;
+    border-radius: .65rem;
+    background: #ffffff0d;
+    font-weight: 600;
+}
+.priority-controls label[hidden] { display:none; }
+.priority-controls label:hover, .priority-controls label:focus-within { background: #ffffff17; }
+.distribution canvas { background: transparent; aspect-ratio: 1; }
+.priority-controls canvas { grid-row: span 2; filter: drop-shadow(0 2px 2px #131e19); }
+.priority-controls strong { font-variant-numeric: tabular-nums; color: #ffdc93; }
+.priority-controls input {
+    grid-column: 2 / 4;
+    min-width: 0;
+    width: 100%;
+    height: 1.35rem;
+    accent-color: #ebbc67;
+    margin: 0;
+    cursor: pointer;
+}
+.priority-controls input:focus-visible { outline: 2px solid #e4c28a; outline-offset: 2px; }
+.game-menu.distribution[data-hub=transport] {
+    display: grid;
+    grid-template-rows: auto minmax(3rem, 1fr) auto;
+    width: min(100%, 34rem);
+}
+.priority-order {
+    align-content: start;
+    margin: 0;
+    padding: .15rem .3rem;
+    list-style: none;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+.priority-order li {
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    display: grid;
+    grid-template-columns: auto 1.5rem 1.7rem minmax(0, 1fr) auto auto;
+    gap: .35rem;
+    align-items: center;
+    padding: .2rem .3rem;
+    border-radius: .55rem;
+    background: #ffffff0d;
+}
+.priority-order li > span { overflow-wrap: anywhere; }
+.priority-order small { text-align: right; color: #ffdc93; font-variant-numeric: tabular-nums; }
+.priority-order canvas { width: 100%; height: auto; }
+.priority-order button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    font-size: 1.15rem;
+    background: #30493b;
+    color: #fff0ce;
+}
+.priority-order button:hover { background: #45684b; }
+.priority-order button:focus-visible { outline-offset: -3px; }
+.priority-order button[aria-disabled=true] { opacity: .5; cursor: default; }
+.priority-order .priority-grip { cursor: grab; touch-action: none; }
+.priority-grip span {
+    width: 13px;
+    height: 19px;
+    background: radial-gradient(circle, currentColor 1.35px, transparent 1.6px) 0 0 / 6px 6px;
+}
+.priority-order .priority-dragged { background: #64502e; }
+.priority-order .priority-dragged, .priority-order .priority-dragged button { cursor: grabbing; }
+.priority-order .priority-before { box-shadow: inset 0 3px #ffcf7a; }
+.priority-order .priority-after { box-shadow: inset 0 -3px #ffcf7a; }
+.priority-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 711px) {
+    [data-hub=tools] .priority-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 780px) {
+    .priority-controls label { padding: .35rem .55rem; grid-template-columns: 2rem 1fr auto; gap: .1rem .45rem; }
+    .distribution:not([data-hub=transport]) footer { position: sticky; bottom: 0; background: #192c25; padding: .5rem; }
+}
+
+.game-menu.stocks { width: min(100%, 55rem); }
+.game-menu.stocks button[data-action=RequestDemolition] { position:static; }
+.realm-archers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(3px,1vw,.7rem); margin-bottom:.8rem; }
+.realm-archers[hidden] { display:none; }
+.castle-army { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(3px,1vw,.7rem); margin-bottom:.8rem; }
+:is(.castle-army,.realm-archers) h3, .civilian-jobs h3 { grid-column:1/-1; display:flex; gap:.65em; margin:0; color:#e2bd7f; font-size:1rem; }
+.civilian-jobs h3 { margin-bottom:.5rem; }
+:is(.castle-army,.realm-archers) div { position:relative; display:grid; justify-items:center; border-radius:.65rem;
+    background:linear-gradient(#47604b80,#15281f); padding:4px 0; }
+:is(.castle-army,.realm-archers) canvas { width:min(100%,4.75rem); aspect-ratio:1; }
+:is(.castle-army,.realm-archers) span { font-size:clamp(.78rem,1.5vw,.92rem); color:#ffcf79; }
+@media (max-width:700px) {
+    .castle-army, .realm-archers { grid-template-columns:1fr; }
+    :is(.castle-army,.realm-archers) div { grid-template-columns:2.2rem 1fr auto; align-items:center; gap:.6rem; padding:0 .7rem; }
+    :is(.castle-army,.realm-archers) span { justify-self:start; font-size:.95rem; }
+}
+:is(.castle-army,.realm-archers) strong, .civilian-jobs h3 strong { color:#fff1cf; font-variant-numeric:tabular-nums; }
+/* Keep the local ranks compact enough to see the goods below. */
+.castle-overview section { gap:.25rem; margin-bottom:.45rem; }
+.castle-overview .castle-army { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.castle-overview .realm-archers { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.castle-overview section div {
+    grid-template-columns:auto auto; justify-content:center; align-items:center;
+    gap:0 .4rem; padding:.1rem 0;
+}
+.castle-overview canvas { width:3rem; height:auto; }
+.castle-overview section span { grid-area:2/1/3/3; justify-self:center; font-size:.8rem; }
+.stocks .guard-ranks { width:auto; }
+.stocks .bow-roster { flex:0 1 auto; }
+.stocks .bow-reserve .stock-units:not(:has(> *)) { min-height:1.35em; }
+/* Keep construction and fire notices full width until the tower can be staffed. */
+.castle-watches { container-type:inline-size; }
+.castle-watches:has(.bow-post:not([hidden]) .guard-occupancy) {
+    display:flex; gap:.4rem; margin-bottom:.45rem;
+}
+.castle-watches:has(.bow-post:not([hidden]) .guard-occupancy) > section {
+    flex:1 1 0; min-width:0; align-content:center; margin:0; gap:.35rem;
+}
+.castle-watches .bow-reserve:has(.bow-item) { flex:1 1 auto; }
+.castle-watches .bow-post:has(.guard-occupancy) > strong { flex:1; overflow-wrap:anywhere; }
+.castle-watches .bow-post .guard-occupancy {
+    display:block; color:#e6dcc2; font-size:smaller; font-weight:normal;
+}
+.castle-watches .bow-post:has(.guard-occupancy) .bow-roster {
+    gap:.3rem; justify-content:center; min-width:0;
+}
+.castle-watches .bow-roster > div {
+    grid-template-columns:1fr; justify-items:center; text-align:center; gap:.1rem;
+}
+@container (min-width:43.01rem) {
+    .castle-watches .bow-post:has(.guard-occupancy) > strong { flex-basis:5.5em; }
+    .castle-watches .bow-roster canvas { width:2.65em; }
+    .castle-watches .bow-reserve:has(.bow-item) { gap:.2em; justify-content:center; }
+}
+@container (max-width:43rem) {
+    .castle-watches:has(.bow-post:not([hidden]) .guard-occupancy) > section {
+        justify-content:center; padding:.3rem; gap:.25rem;
+    }
+    .castle-watches:has(.bow-post:not([hidden]) .guard-occupancy) .guard-stepper {
+        margin-inline:auto; justify-content:center; flex-wrap:wrap; gap:.2rem;
+    }
+    .castle-watches .bow-roster { width:100%; }
+    .castle-watches .bow-roster > div { flex:1; max-width:3.2em; }
+    .castle-watches .bow-roster canvas { width:100%; }
+    .castle-watches .bow-reserve:has(.bow-item) { justify-content:center; }
+}
+@container (max-width:24rem) {
+    .castle-watches:has(.bow-post:not([hidden]) .guard-occupancy) .guard-stepper span {
+        width:100%; text-align:center;
+    }
+    .castle-watches .bow-post:has(.guard-occupancy) > strong { font-size:.9em; }
+    .castle-watches .bow-roster b { font-size:.8em; }
+}
+@media (max-width:700px), (max-height:520px), (max-width:1000px) and (orientation:portrait) {
+    .castle-overview canvas { width:2rem; }
+    .castle-overview .castle-army div { grid-template-columns:1fr; }
+    .castle-overview .castle-army span { display:none; }
+    .castle-overview .realm-archers canvas { grid-row:span 2; }
+    .castle-overview .realm-archers span { grid-area:1/2; font-size:.7rem; }
+}
+@media (max-width:360px) {
+    .stocks .castle-guard { gap:.25em; padding:.3em; }
+    .stocks .guard-stepper { gap:.2em; }
+    .stocks .castle-guard > :first-child { font-size:.9em; }
+    .stocks .guard-ranks canvas { width:1.9em; height:1.9em; }
+    .castle-overview ~ .stock-groups h3 { margin:.25rem 0; }
+}
+@media (max-width:520px) {
+    .stocks[data-hub=local-stocks] header { flex-wrap:wrap; }
+    .stocks[data-hub=local-stocks] header [data-action=ShowResourceDirections] { order:1; width:100%; }
+    .stocks:has(.castle-overview) header { display:grid; grid-template-columns:auto minmax(0,1fr) auto; }
+    .stocks:has(.castle-overview) header [data-action=ShowResourceDirections] {
+        order:0; width:auto; padding-inline:.35rem; overflow-wrap:anywhere;
+    }
+}
+.stock-groups { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.stock-groups h3 { margin: .35rem 0 .55rem; color: #e2bd7f; font-size: 1rem; }
+.stock-groups [data-good], .stock-groups [data-bow-stock] {
+    display: grid;
+    grid-template-columns: clamp(2rem, 6vh, 3.2rem) minmax(0,1fr) auto;
+    align-items: center;
+    gap: .55rem;
+    padding: .28rem .65rem .28rem .35rem;
+    border-radius: .65rem;
+    background: #ffffff0d;
+    margin-bottom: .3rem;
+}
+.stock-groups button {
+    width: 100%; min-height: 44px; color: inherit; font: inherit; text-align: start;
+    border: 1px solid transparent; box-shadow: none; cursor: pointer; touch-action: manipulation;
+}
+.stock-groups button[hidden] { display: none; }
+.stock-groups button:disabled { opacity: 1; cursor: default; }
+.stock-groups button:hover:enabled { border-color: #e6be76; }
+.stock-picture { position: relative; display: block; }
+/* The store refuses this good: a ban sign over the dimmed picture. */
+.stock-groups .blocked { background: #7a2b2055; border-color: #d9674f; }
+.stock-groups .blocked canvas { opacity: .4; }
+.stock-groups .blocked .stock-picture::after {
+    content: ""; position: absolute; inset: 9%; border-radius: 50%; border: .2rem solid #f0593f;
+    background: linear-gradient(45deg, transparent calc(50% - .1rem), #f0593f calc(50% - .1rem) calc(50% + .1rem), transparent calc(50% + .1rem));
+}
+.stock-groups .shared { background:#3e776b66; border-color:#76c6ae; }
+/* Two equal branches underneath the picture of the selected good. */
+.stock-groups .shared canvas { transform:translateY(-15%) scale(.78); }
+.stock-groups .shared .stock-picture::after {
+    content:""; position:absolute; inset:58% 0 0;
+    background:#ffdf8d;
+    clip-path:polygon(44% 0,56% 0,56% 23%,62% 41%,75% 41%,75% 13%,100% 57%,75% 100%,75% 69%,
+        60% 69%,50% 50%,40% 69%,25% 69%,25% 100%,0 57%,25% 13%,25% 41%,38% 41%,44% 23%);
+}
+.stock-groups button[aria-expanded=true] { border-color:#e6be76; }
+.stock-options {
+    display:grid; gap:.25rem; margin-bottom:.3rem; padding:.35rem;
+    background:#0b211c99; border-radius:.65rem;
+}
+.stock-options button {
+    display:grid; grid-template-columns:2rem minmax(0,1fr); gap:.5rem; align-items:center;
+    background:#284438; border-radius:.5rem; padding:.2rem .45rem;
+}
+.stock-options button[aria-pressed=true] { color:#3e2912; background:linear-gradient(#ffe0a1,#ebb661); font-weight:650; }
+.stock-options .shared[aria-pressed=true] .stock-picture::after { background:#184737; }
+.stock-groups canvas { width: 100%; height: auto; aspect-ratio: 1; }
+.stock-groups span { overflow-wrap: anywhere; hyphens: auto; }
+.stock-groups strong, .workforce strong {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: normal;
+    white-space: nowrap;
+    color: #ffe0a4;
+}
+.stock-groups strong { font-size: 1.2rem; }
+@media (max-width: 780px) { .stock-groups { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 520px) { .stock-groups { grid-template-columns: 1fr; } }
+/* On a short stage put the goods alongside the garrison. */
+@media (min-width:540px) and (max-height:520px), (min-width:701px) and (max-width:1000px) and (orientation:portrait) {
+    .stocks:has(.castle-overview) {
+        display:grid; grid-template-columns:minmax(17rem,1fr) minmax(0,1fr);
+        grid-template-rows:auto auto 1fr; align-items:start; column-gap:.7rem;
+    }
+    .stocks:has(.castle-overview) header { grid-column:1/-1; }
+    .castle-overview ~ .stock-groups { grid-column:2; grid-row:2/4; grid-template-columns:1fr; }
+}

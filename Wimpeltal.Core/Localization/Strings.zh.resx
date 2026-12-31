@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Character_Balduin_Description" xml:space="preserve"><value>敌人的哨所一旦占了他的地，他就会找机会反击那座哨所。</value></data>
+  <data name="Character_Balduin_Name" xml:space="preserve"><value>前修士 Balduin</value></data>
+  <data name="Character_CountAldaba_Description" xml:space="preserve"><value>他专挑民居和仓库附近的哨所下手。</value></data>
+  <data name="Character_CountAldaba_Name" xml:space="preserve"><value>Aldaba 伯爵</value></data>
+  <data name="Character_Enemy_Description" xml:space="preserve"><value>最后的敌人。</value></data>
+  <data name="Character_Enemy_Name" xml:space="preserve"><value>对手</value></data>
+  <data name="Character_Friend_Description" xml:space="preserve"><value>你的盟友。</value></data>
+  <data name="Character_Friend_Name" xml:space="preserve"><value>盟友</value></data>
+  <data name="Character_Frollin_Description" xml:space="preserve"><value>他喜欢用岗哨小屋标出领地边界。</value></data>
+  <data name="Character_Frollin_Name" xml:space="preserve"><value>Frollin</value></data>
+  <data name="Character_HomenDoublehorn_Description" xml:space="preserve"><value>他喜欢进攻，而且经常出击。</value></data>
+  <data name="Character_HomenDoublehorn_Name" xml:space="preserve"><value>双角 Homen</value></data>
+  <data name="Character_Kallina_Description" xml:space="preserve"><value>她偏爱渔夫，也爱攻打农场和面包房附近的哨所。</value></data>
+  <data name="Character_Kallina_Name" xml:space="preserve"><value>Kallina</value></data>
+  <data name="Character_KingRolph_Description" xml:space="preserve"><value>他专挑锯木厂和石匠铺附近的哨所下手。</value></data>
+  <data name="Character_KingRolph_Name" xml:space="preserve"><value>国王 Rolph 七世</value></data>
+  <data name="Character_KumpyOnefinger_Description" xml:space="preserve"><value>他酷爱黄金。一点金矿石就能把他吸引到熔炉旁。</value></data>
+  <data name="Character_KumpyOnefinger_Name" xml:space="preserve"><value>独指 Kumpy</value></data>
+  <data name="Character_LadyAmalie_Description" xml:space="preserve"><value>她喜欢和平，常常放过进攻的机会。</value></data>
+  <data name="Character_LadyAmalie_Name" xml:space="preserve"><value>Amalie 夫人</value></data>
+  <data name="Character_None_Description" xml:space="preserve"><value>错误</value></data>
+  <data name="Character_None_Name" xml:space="preserve"><value>错误</value></data>
+  <data name="Character_Rasparuk_Description" xml:space="preserve"><value>他最爱登上哨塔放哨。</value></data>
+  <data name="Character_Rasparuk_Name" xml:space="preserve"><value>德鲁伊 Rasparuk</value></data>
+  <data name="Character_Sollok_Description" xml:space="preserve"><value>一旦丢了哨所，他一有机会就派骑士回去。</value></data>
+  <data name="Character_Sollok_Name" xml:space="preserve"><value>小丑 Sollok</value></data>
+  <data name="Character_You_Description" xml:space="preserve"><value>你自己。</value></data>
+  <data name="Character_You_Name" xml:space="preserve"><value>你</value></data>
+  <data name="CommandLine_ArgumentDataPath" xml:space="preserve"><value>数据路径</value></data>
+  <data name="CommandLine_ArgumentFile" xml:space="preserve"><value>文件</value></data>
+  <data name="CommandLine_ArgumentLogType" xml:space="preserve"><value>日志类型</value></data>
+  <data name="CommandLine_ArgumentMode" xml:space="preserve"><value>模式</value></data>
+  <data name="CommandLine_ArgumentNumber" xml:space="preserve"><value>数值</value></data>
+  <data name="CommandLine_ArgumentPosition" xml:space="preserve"><value>位置</value></data>
+  <data name="CommandLine_ArgumentResolution" xml:space="preserve"><value>分辨率</value></data>
+  <data name="CommandLine_Console" xml:space="preserve"><value>将日志输出到控制台。</value></data>
+  <data name="CommandLine_DataDirectory" xml:space="preserve"><value>使用指定的数据目录。</value></data>
+  <data name="CommandLine_Debug" xml:space="preserve"><value>设置调试输出级别。</value></data>
+  <data name="CommandLine_ExcludeLogType" xml:space="preserve"><value>排除指定类型的日志。不可与 -o 同用。</value></data>
+  <data name="CommandLine_Fullscreen" xml:space="preserve"><value>全屏运行。</value></data>
+  <data name="CommandLine_Help" xml:space="preserve"><value>显示帮助。</value></data>
+  <data name="CommandLine_IncludeLogType" xml:space="preserve"><value>仅记录指定类型的消息。不可与 -x 同用。</value></data>
+  <data name="CommandLine_InvalidDebugLevel" xml:space="preserve"><value>无效的调试级别 {0}。允许范围为 {1} 至 {2}。</value></data>
+  <data name="CommandLine_InvalidLogType" xml:space="preserve"><value>无效的日志类型 {0}。可用类型为 {1}。</value></data>
+  <data name="CommandLine_InvalidMultiplayerMode" xml:space="preserve"><value>无效的多人测试模式 {0}。</value></data>
+  <data name="CommandLine_Load" xml:space="preserve"><value>加载存档。</value></data>
+  <data name="CommandLine_MultiplayerModes" xml:space="preserve"><value>host:CLIENTS[:AI] / join:ADDRESS</value></data>
+  <data name="CommandLine_MultiplayerTest" xml:space="preserve"><value>运行多人测试。host:CLIENTS[:AI] 创建服务器，join:ADDRESS 加入服务器。</value></data>
+  <data name="CommandLine_Position" xml:space="preserve"><value>设置窗口位置（如 0,0）。</value></data>
+  <data name="CommandLine_Resolution" xml:space="preserve"><value>设置分辨率（如 800x600）。</value></data>
+  <data name="CommandLine_UnknownParameter" xml:space="preserve"><value>未知命令行参数“{0}”</value></data>
+  <data name="CommandLine_Usage" xml:space="preserve"><value>用法 {0}</value></data>
+  <data name="Mission_Acorn" xml:space="preserve"><value>ACORN</value></data>
+  <data name="Mission_Beacon" xml:space="preserve"><value>BEACON</value></data>
+  <data name="Mission_Blade" xml:space="preserve"><value>BLADE</value></data>
+  <data name="Mission_Canyon" xml:space="preserve"><value>CANYON</value></data>
+  <data name="Mission_Chopper" xml:space="preserve"><value>CHOPPER</value></data>
+  <data name="Mission_Chude" xml:space="preserve"><value>CHUDE</value></data>
+  <data name="Mission_Export" xml:space="preserve"><value>EXPORT</value></data>
+  <data name="Mission_Fountain" xml:space="preserve"><value>FOUNTAIN</value></data>
+  <data name="Mission_Gate" xml:space="preserve"><value>GATE</value></data>
+  <data name="Mission_Intro" xml:space="preserve"><value>INTRO</value></data>
+  <data name="Mission_Island" xml:space="preserve"><value>ISLAND</value></data>
+  <data name="Mission_Legion" xml:space="preserve"><value>LEGION</value></data>
+  <data name="Mission_Omnus" xml:space="preserve"><value>OMNUS</value></data>
+  <data name="Mission_Option" xml:space="preserve"><value>OPTION</value></data>
+  <data name="Mission_Passive" xml:space="preserve"><value>PASSIVE</value></data>
+  <data name="Mission_Pasture" xml:space="preserve"><value>PASTURE</value></data>
+  <data name="Mission_Piece" xml:space="preserve"><value>PIECE</value></data>
+  <data name="Mission_Pyrdacor" xml:space="preserve"><value>PYRDACOR</value></data>
+  <data name="Mission_Record" xml:space="preserve"><value>RECORD</value></data>
+  <data name="Mission_Repress" xml:space="preserve"><value>REPRESS</value></data>
+  <data name="Mission_Rival" xml:space="preserve"><value>RIVAL</value></data>
+  <data name="Mission_Savage" xml:space="preserve"><value>SAVAGE</value></data>
+  <data name="Mission_Scale" xml:space="preserve"><value>SCALE</value></data>
+  <data name="Mission_Sign" xml:space="preserve"><value>SIGN</value></data>
+  <data name="Mission_Start" xml:space="preserve"><value>START</value></data>
+  <data name="Mission_Station" xml:space="preserve"><value>STATION</value></data>
+  <data name="Mission_Trailer" xml:space="preserve"><value>TRAILER</value></data>
+  <data name="Mission_Tribute" xml:space="preserve"><value>TRIBUTE</value></data>
+  <data name="Mission_Tutorial1" xml:space="preserve"><value>教程 1</value></data>
+  <data name="Mission_Tutorial2" xml:space="preserve"><value>教程 2</value></data>
+  <data name="Mission_Tutorial3" xml:space="preserve"><value>教程 3</value></data>
+  <data name="Mission_Tutorial4" xml:space="preserve"><value>教程 4</value></data>
+  <data name="Mission_Tutorial5" xml:space="preserve"><value>教程 5</value></data>
+  <data name="Mission_Tutorial6" xml:space="preserve"><value>教程 6</value></data>
+  <data name="Mission_Unity" xml:space="preserve"><value>UNITY</value></data>
+  <data name="Mission_Wave" xml:space="preserve"><value>WAVE</value></data>
+  <data name="Mission_Xaver" xml:space="preserve"><value>XAVER</value></data>
+  <data name="Mission_Yoki" xml:space="preserve"><value>YOKI</value></data>
+  <data name="Notification_CallToMenu" xml:space="preserve"><value>你设了提醒，要查看此菜单。</value></data>
+  <data name="Notification_CallToStock" xml:space="preserve"><value>你设了提醒，要查看此仓库。</value></data>
+  <data name="Emergency_Priority" xml:space="preserve"><value>建造伐木屋、锯木厂和采石场，并修路连接它们。应急期间只向这三处供料。</value></data>
+  <data name="Emergency_Recovery" xml:space="preserve"><value>给锯木厂运送原木。木板不足的工地会等候新木板。锯木厂建成并稳定供料一分钟后，其他工地自动复工。</value></data>
+  <data name="Notification_EmergencyActive" xml:space="preserve"><value>木板或石料短缺，已启动应急方案。</value></data>
+  <data name="Notification_EmergencyNeutral" xml:space="preserve"><value>应急结束，所有工地恢复供料。</value></data>
+  <data name="Notification_FoundCoal" xml:space="preserve"><value>地质员发现了煤。</value></data>
+  <data name="Notification_FoundGold" xml:space="preserve"><value>地质员发现了金矿。</value></data>
+  <data name="Notification_FoundIron" xml:space="preserve"><value>地质员发现了铁矿。</value></data>
+  <data name="Notification_FoundStone" xml:space="preserve"><value>地质员发现了石料。</value></data>
+  <data name="Notification_KnightOccupied" xml:space="preserve"><value>骑士进驻了新建筑。</value></data>
+  <data name="Notification_LoseFight" xml:space="preserve"><value>你的骑士战败了。</value></data>
+  <data name="Notification_LostLand" xml:space="preserve"><value>这座敌方建筑使你失去了部分领土。</value></data>
+  <data name="Notification_LostLandWithFire" xml:space="preserve"><value>领土失守，建筑起火了。</value></data>
+  <data name="Notification_MineEmpty" xml:space="preserve"><value>这座矿井已经枯竭。</value></data>
+  <data name="Notification_NewStock" xml:space="preserve"><value>新仓库已建成。</value></data>
+  <data name="Notification_OneHourSinceSave" xml:space="preserve"><value>距上次保存已过一小时。</value></data>
+  <data name="Notification_PlayerLeft" xml:space="preserve"><value>该玩家离开了游戏。</value></data>
+  <data name="Notification_PlayerRejoined" xml:space="preserve"><value>该玩家重新加入了游戏。</value></data>
+  <data name="Notification_ThirtyMinutesSinceSave" xml:space="preserve"><value>距上次保存已过半小时。</value></data>
+  <data name="Notification_UnderAttack" xml:space="preserve"><value>你的聚落正遭到攻击！</value></data>
+  <data name="Notification_UnderSiege" xml:space="preserve"><value>你被围困了！</value></data>
+  <data name="Notification_WinFight" xml:space="preserve"><value>你的骑士夺取了敌方哨所！</value></data>
+  <data name="Popup_BlueVictory" xml:space="preserve"><value>蓝方占了上风</value></data>
+  <data name="Popup_BuildingStock" xml:space="preserve"><value>本建筑库存</value></data>
+  <data name="Popup_SendPatrol" xml:space="preserve"><value>派出巡逻队</value></data>
+  <data name="Popup_Defenders" xml:space="preserve"><value>守军</value></data>
+  <data name="Popup_Demolish" xml:space="preserve"><value>确定要拆除吗？</value></data>
+  <data name="Popup_FastBuilding" xml:space="preserve"><value>快速建造</value></data>
+  <data name="Popup_FastMapclick" xml:space="preserve"><value>快速点击地图</value></data>
+  <data name="Popup_Fullscreen" xml:space="preserve"><value>全屏</value></data>
+  <data name="Popup_GreenVictory" xml:space="preserve"><value>绿方占了上风</value></data>
+  <data name="Popup_GroundAnalysis" xml:space="preserve"><value>地质勘查</value></data>
+  <data name="Popup_HideMouseWhileScrolling" xml:space="preserve"><value>滚动时隐藏光标</value></data>
+  <data name="Popup_InvertScrolling" xml:space="preserve"><value>反向滚动</value></data>
+  <data name="Popup_KnightLevelError" xml:space="preserve"><value>错误</value></data>
+  <data name="Popup_KnightLevelFull" xml:space="preserve"><value>满员</value></data>
+  <data name="Popup_KnightLevelGood" xml:space="preserve"><value>充足</value></data>
+  <data name="Popup_KnightLevelMedium" xml:space="preserve"><value>中等</value></data>
+  <data name="Popup_KnightLevelMinimum" xml:space="preserve"><value>最低</value></data>
+  <data name="Popup_KnightLevelWeak" xml:space="preserve"><value>薄弱</value></data>
+  <data name="Popup_Language" xml:space="preserve"><value>语言</value></data>
+  <data name="Popup_LanguageEnglish" xml:space="preserve"><value>英语</value></data>
+  <data name="Popup_LanguageGerman" xml:space="preserve"><value>德语</value></data>
+  <data name="Popup_LanguageSystem" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="Popup_LoadFail" xml:space="preserve"><value>无法加载存档。</value></data>
+  <data name="Popup_LoadSuccess" xml:space="preserve"><value>存档已加载。</value></data>
+  <data name="Popup_Messages" xml:space="preserve"><value>消息</value></data>
+  <data name="Popup_MessagesAll" xml:space="preserve"><value>全部</value></data>
+  <data name="Popup_MessagesFew" xml:space="preserve"><value>少量</value></data>
+  <data name="Popup_MessagesMost" xml:space="preserve"><value>大部分</value></data>
+  <data name="Popup_MessagesNone" xml:space="preserve"><value>无</value></data>
+  <data name="Popup_MiningOutput" xml:space="preserve"><value>矿山产量</value></data>
+  <data name="Popup_MissionLost" xml:space="preserve"><value>对手赢得了本关。</value></data>
+  <data name="Popup_MissionWon" xml:space="preserve"><value>恭喜，你过关了！</value></data>
+  <data name="Popup_Music" xml:space="preserve"><value>音乐</value></data>
+  <data name="Popup_Prioritize" xml:space="preserve"><value>优先建造</value></data>
+  <data name="Popup_OrderedBuilding" xml:space="preserve"><value>待建建筑</value></data>
+  <data name="Popup_PathwayScrolling" xml:space="preserve"><value>沿路滚动</value></data>
+  <data name="Popup_Percentage" xml:space="preserve"><value>{0}%</value></data>
+  <data name="Popup_QuitNo" xml:space="preserve"><value>否</value></data>
+  <data name="Popup_QuitQuestion" xml:space="preserve"><value>退出本局游戏吗？</value></data>
+  <data name="Popup_QuitSave" xml:space="preserve"><value>保存</value></data>
+  <data name="Popup_QuitYes" xml:space="preserve"><value>是</value></data>
+  <data name="Popup_RedVictory" xml:space="preserve"><value>红方占了上风</value></data>
+  <data name="Popup_ResetMouseAfterScrolling" xml:space="preserve"><value>滚动后重置光标</value></data>
+  <data name="Popup_ResourceAmountAboveAverage" xml:space="preserve"><value>高于平均</value></data>
+  <data name="Popup_ResourceAmountAverage" xml:space="preserve"><value>平均</value></data>
+  <data name="Popup_ResourceAmountBelowAverage" xml:space="preserve"><value>低于平均</value></data>
+  <data name="Popup_ResourceAmountFew" xml:space="preserve"><value>少</value></data>
+  <data name="Popup_ResourceAmountMinimum" xml:space="preserve"><value>最低</value></data>
+  <data name="Popup_ResourceAmountMuch" xml:space="preserve"><value>多</value></data>
+  <data name="Popup_ResourceAmountNotPresent" xml:space="preserve"><value>无</value></data>
+  <data name="Popup_ResourceAmountPerfect" xml:space="preserve"><value>极佳</value></data>
+  <data name="Popup_ResourceAmountVeryFew" xml:space="preserve"><value>很少</value></data>
+  <data name="Popup_ResourceAmountVeryMuch" xml:space="preserve"><value>很多</value></data>
+  <data name="Popup_SaveFail" xml:space="preserve"><value>保存失败。</value></data>
+  <data name="Popup_SaveGame" xml:space="preserve"><value>保存游戏</value></data>
+  <data name="Popup_SaveSuccess" xml:space="preserve"><value>游戏已保存。</value></data>
+  <data name="Popup_SoundEffects" xml:space="preserve"><value>音效</value></data>
+  <data name="Popup_State" xml:space="preserve"><value>状态</value></data>
+  <data name="Popup_TransportInfo" xml:space="preserve"><value>运输信息</value></data>
+  <data name="Popup_TutorialCompleted" xml:space="preserve"><value>教程完成！</value></data>
+  <data name="Popup_TutorialOrder1" xml:space="preserve"><value>各建一座哨屋、瞭望塔和要塞。</value></data>
+  <data name="Popup_TutorialOrder2" xml:space="preserve"><value>生产五块木板和五块石料。</value></data>
+  <data name="Popup_TutorialOrder3" xml:space="preserve"><value>各生产五份鱼、肉和面包。</value></data>
+  <data name="Popup_TutorialOrder4" xml:space="preserve"><value>各冶炼五块钢锭和金锭。</value></data>
+  <data name="Popup_TutorialOrder5" xml:space="preserve"><value>制作五把剑和五面盾牌。</value></data>
+  <data name="Popup_TutorialOrder6" xml:space="preserve"><value>夺取敌人的全部领土。</value></data>
+  <data name="Popup_TutorialOrders" xml:space="preserve"><value>任务</value></data>
+  <data name="Popup_TutorialTitle" xml:space="preserve"><value>教程 {0}</value></data>
+  <data name="Popup_UnsavedQuitQuestion" xml:space="preserve"><value>你已经有一段时间没保存了。确定退出吗？</value></data>
+  <data name="Popup_VioletVictory" xml:space="preserve"><value>紫方占了上风</value></data>
+  <data name="Popup_Volume" xml:space="preserve"><value>音量</value></data>
+  <data name="Popup_YellowVictory" xml:space="preserve"><value>黄方占了上风</value></data>
+  <data name="Server_NotFound" xml:space="preserve"><value>{0} | 未找到</value></data>
+  <data name="Server_Online" xml:space="preserve"><value>{0} | {1} | {2}/{3}</value></data>
+  <data name="Server_Running" xml:space="preserve"><value>{0} | {1} | {2}/{3} | 运行中</value></data>
+  <data name="Server_Saved" xml:space="preserve"><value>{0} | {1} | {2}/{3} | 已保存</value></data>
+  <data name="Setup_AddressLabel" xml:space="preserve"><value>IP 地址</value></data>
+  <data name="Setup_DefaultServerName" xml:space="preserve"><value>Wimpeltal 服务器</value></data>
+  <data name="Setup_Demo" xml:space="preserve"><value>演示</value></data>
+  <data name="Setup_HostGame" xml:space="preserve"><value>创建房间</value></data>
+  <data name="Setup_IdenticalValues" xml:space="preserve"><value>相同设置</value></data>
+  <data name="Setup_LoadGame" xml:space="preserve"><value>加载游戏</value></data>
+  <data name="Setup_MapSmall" xml:space="preserve"><value>小</value></data>
+  <data name="Setup_MapMedium" xml:space="preserve"><value>中</value></data>
+  <data name="Setup_MapLarge" xml:space="preserve"><value>大</value></data>
+  <data name="Setup_MapVeryLarge" xml:space="preserve"><value>很大</value></data>
+  <data name="Setup_MapHuge" xml:space="preserve"><value>巨大</value></data>
+  <data name="Setup_MapEnormous" xml:space="preserve"><value>超大</value></data>
+  <data name="Setup_MapGigantic" xml:space="preserve"><value>特大</value></data>
+  <data name="Setup_MapMaximum" xml:space="preserve"><value>最大</value></data>
+  <data name="Setup_MapSizeLabel" xml:space="preserve"><value>地图</value></data>
+  <data name="Setup_MissionLabel" xml:space="preserve"><value>关卡</value></data>
+  <data name="Setup_Multiplayer" xml:space="preserve"><value>多人游戏</value></data>
+  <data name="Setup_MultiplayerJoin" xml:space="preserve"><value>加入多人游戏</value></data>
+  <data name="Setup_NameLabel" xml:space="preserve"><value>名字</value></data>
+  <data name="Setup_NewGame" xml:space="preserve"><value>新游戏</value></data>
+  <data name="Setup_ServerAddress" xml:space="preserve"><value>IP 地址 {0}</value></data>
+  <data name="Setup_ServerValues" xml:space="preserve"><value>服务器设置</value></data>
+  <data name="Setup_StartMission" xml:space="preserve"><value>开始任务</value></data>
+  <data name="Setup_StartTutorial" xml:space="preserve"><value>开始教程</value></data>
+  <data name="Setup_StartingGame" xml:space="preserve"><value>正在启动游戏</value></data>
+  <data name="Setup_TutorialLabel" xml:space="preserve"><value>教程</value></data>
+  <data name="Vote_Answer_No" xml:space="preserve"><value>否</value></data>
+  <data name="Vote_Answer_Yes" xml:space="preserve"><value>是</value></data>
+  <data name="Vote_OwnRequest_GameSpeed" xml:space="preserve"><value>你想把游戏速度调为 {0}。</value></data>
+  <data name="Vote_OwnRequest_Pause" xml:space="preserve"><value>你想暂停游戏。</value></data>
+  <data name="Vote_OwnRequest_Resume" xml:space="preserve"><value>你想继续游戏。</value></data>
+  <data name="Vote_OwnRequest_Save" xml:space="preserve"><value>你想保存游戏。</value></data>
+  <data name="Vote_OwnRequest_Unknown" xml:space="preserve"><value>你发出了请求。</value></data>
+  <data name="Vote_PlayerName" xml:space="preserve"><value>玩家 {0}</value></data>
+  <data name="Vote_Question_GameSpeed" xml:space="preserve"><value>{0} 想把游戏速度调为 {1}。</value></data>
+  <data name="Vote_Question_Pause" xml:space="preserve"><value>{0} 想暂停游戏。</value></data>
+  <data name="Vote_Question_Resume" xml:space="preserve"><value>{0} 想继续游戏。</value></data>
+  <data name="Vote_Question_Save" xml:space="preserve"><value>{0} 想保存游戏。</value></data>
+  <data name="Vote_Question_Unknown" xml:space="preserve"><value>{0} 发出了请求。</value></data>
+  <data name="Vote_Result_Accepted" xml:space="preserve"><value>已接受。</value></data>
+  <data name="Vote_Result_Refused" xml:space="preserve"><value>现在无法执行。</value></data>
+  <data name="Vote_Result_Rejected" xml:space="preserve"><value>已拒绝。</value></data>
+  <data name="Vote_Status_SecondsLeft" xml:space="preserve"><value>还剩 {0} 秒</value></data>
+  <data name="Vote_Status_Waiting" xml:space="preserve"><value>等待中…</value></data>
+  <data name="Popup_Brewery" xml:space="preserve"><value>酿酒厂</value></data>
+  <data name="Popup_Tavern" xml:space="preserve"><value>酒馆</value></data>
+  <data name="Popup_TrainingArena" xml:space="preserve"><value>训练场</value></data>
+  <data name="Popup_ArenaWaiting" xml:space="preserve"><value>等待两名符合条件的骑士</value></data>
+  <data name="Popup_ArenaTravelling" xml:space="preserve"><value>骑士正在路上</value></data>
+  <data name="Popup_ArenaDuel" xml:space="preserve"><value>决斗中</value></data>
+  <data name="Popup_ResidenceTitle" xml:space="preserve"><value>住宅</value></data>
+  <data name="Popup_ResidenceAdvancedCount" xml:space="preserve"><value>熟练搬运工</value></data>
+  <data name="Popup_CarrierTitle" xml:space="preserve"><value>搬运工</value></data>
+  <data name="Popup_CarrierSpeed" xml:space="preserve"><value>训练后步行速度提高60%。</value></data>
+  <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>穿靴子的熟练搬运工。</value></data>
+  <data name="Popup_CarrierTraining" xml:space="preserve"><value>已预留训练名额。</value></data>
+  <data name="Popup_PromoteCarrier" xml:space="preserve"><value>晋升</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>没有道路可达的空闲住宅。</value></data>
+  <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>已占用</value></data>
+  <data name="Popup_ResidenceFree" xml:space="preserve"><value>有空位</value></data>
+  <data name="Popup_RealmDefeated" xml:space="preserve"><value>主堡失守，你已出局。</value></data>
+  <data name="Notification_HintNoRoad" xml:space="preserve"><value>有建筑没有道路通往主堡。请连接它的旗帜。</value></data>
+  <data name="Notification_HintMineFood" xml:space="preserve"><value>矿工缺少食物。请送去鱼、肉或面包。</value></data>
+  <data name="Notification_HintUnreachableMilitary" xml:space="preserve"><value>骑士无法到达军事建筑。请修路连接旗帜。</value></data>
+  <data name="Notification_HintNoForester" xml:space="preserve"><value>伐木屋附近的树快砍完了。护林员可以种树。</value></data>
+  <data name="MissionGoal_Rule" xml:space="preserve"><value>同时达成所有目标或攻占敌方主堡。</value></data>
+  <data name="MissionGoal_Plank" xml:space="preserve"><value>木板</value></data>
+  <data name="MissionGoal_Stone" xml:space="preserve"><value>石料</value></data>
+  <data name="MissionGoal_Fish" xml:space="preserve"><value>鱼</value></data>
+  <data name="MissionGoal_Wheat" xml:space="preserve"><value>谷物</value></data>
+  <data name="MissionGoal_Bread" xml:space="preserve"><value>面包</value></data>
+  <data name="MissionGoal_Coal" xml:space="preserve"><value>煤</value></data>
+  <data name="MissionGoal_IronOre" xml:space="preserve"><value>铁矿石</value></data>
+  <data name="MissionGoal_Beer" xml:space="preserve"><value>啤酒</value></data>
+  <data name="MissionGoal_Steel" xml:space="preserve"><value>钢</value></data>
+  <data name="MissionGoal_Sword" xml:space="preserve"><value>剑</value></data>
+  <data name="MissionGoal_Shield" xml:space="preserve"><value>盾牌</value></data>
+  <data name="MissionGoal_GoldBar" xml:space="preserve"><value>金锭</value></data>
+  <data name="MissionGoal_Food" xml:space="preserve"><value>鱼、面包和肉的总量</value></data>
+  <data name="MissionGoal_Meat" xml:space="preserve"><value>肉</value></data>
+  <data name="MissionGoal_Posts" xml:space="preserve"><value>驻军哨所</value></data>
+  <data name="MissionGoal_Towers" xml:space="preserve"><value>有驻军的瞭望塔或要塞</value></data>
+  <data name="MissionGoal_Tavern" xml:space="preserve"><value>建成的酒馆</value></data>
+  <data name="MissionGoal_Forester" xml:space="preserve"><value>建成的护林屋</value></data>
+  <data name="MissionGoal_Residence" xml:space="preserve"><value>建成的住宅</value></data>
+  <data name="ClassicMissionText_Start_Subtitle" xml:space="preserve"><value>Balduin 的院墙</value></data>
+  <data name="MissionText_Start_Subtitle" xml:space="preserve"><value>头一回做邻居</value></data>
+  <data name="ClassicMissionText_Start_Briefing" xml:space="preserve"><value>Balduin 在修道院学会了砌墙。他从不出兵进攻，最多只保留六座军事建筑。安心修路建厂，等准备好了再攻下他的主堡。</value></data>
+  <data name="MissionText_Start_Briefing" xml:space="preserve"><value>Balduin 带来了新村子的图纸，偏偏忘了画路。先建伐木屋、锯木厂和采石场，再派骑士进驻两座哨所，守住建房的地皮。放心，Balduin 不会来攻打您。</value></data>
+  <data name="ClassicMissionText_Start_Epilogue" xml:space="preserve"><value>Balduin 交出了大门钥匙，酒窖那把却留在了手里。</value></data>
+  <data name="MissionText_Start_Epilogue" xml:space="preserve"><value>Balduin 把图上的两栋房子往一起挪了挪。「瞧，再来一个邻居也住得下。」</value></data>
+  <data name="ClassicMissionText_Station_Subtitle" xml:space="preserve"><value>绕湖的远路</value></data>
+  <data name="MissionText_Station_Subtitle" xml:space="preserve"><value>Amalie 请客</value></data>
+  <data name="ClassicMissionText_Station_Briefing" xml:space="preserve"><value>Amalie 的塔看着很近，沿湖走起来却远得很。沿岸建渔屋，给矿工们送鱼。Amalie 从不进攻，最多保留十座军事建筑。攻下她的主堡就能获胜。</value></data>
+  <data name="MissionText_Station_Briefing" xml:space="preserve"><value>Amalie 夫人请两个村子的人吃饭。「面包我来烤，谁来打鱼呢？」让渔夫们分头到不同的湖岸撒网吧。这一回也用不着担心敌袭。</value></data>
+  <data name="ClassicMissionText_Station_Epilogue" xml:space="preserve"><value>Amalie 在地图上指出了回家最近的路。连这条路上都有三家渔屋。</value></data>
+  <data name="MissionText_Station_Epilogue" xml:space="preserve"><value>面包早就吃光了，鱼还剩下不少。连面包师都又夹了一块。</value></data>
+  <data name="ClassicMissionText_Unity_Subtitle" xml:space="preserve"><value>Kumpy 的秘密</value></data>
+  <data name="MissionText_Unity_Subtitle" xml:space="preserve"><value>一个面包值多少？</value></data>
+  <data name="ClassicMissionText_Unity_Briefing" xml:space="preserve"><value>Kumpy 把金条都放在塔里。金条能增强哨所、瞭望塔和要塞里骑士的战力。派勘探员进山找金矿，再拿下他的主堡。Kumpy 不会主动进攻。</value></data>
+  <data name="MissionText_Unity_Briefing" xml:space="preserve"><value>「一把金子就能买下你们一季的收成！」Kumpy 夸下了海口。把麦子运到磨坊，面粉交给行会面包坊，烤面包能省三分之一的时间。只要双方都有空地，开局就各有一座磨坊。</value></data>
+  <data name="ClassicMissionText_Unity_Epilogue" xml:space="preserve"><value>「你们怎么找到矿脉的？」勘探员指了指 Kumpy 家的金门把手。</value></data>
+  <data name="MissionText_Unity_Epilogue" xml:space="preserve"><value>Kumpy 捏着一枚金币在炉边等着。「面包头卖多少钱？」</value></data>
+  <data name="ClassicMissionText_Wave_Subtitle" xml:space="preserve"><value>会挪窝的界石</value></data>
+  <data name="MissionText_Wave_Subtitle" xml:space="preserve"><value>林间的新家</value></data>
+  <data name="ClassicMissionText_Wave_Briefing" xml:space="preserve"><value>昨天界石还在草地那头。Frollin 见空地就占，从现在起对手还会主动进攻。派骑士把守边界，拿下 Frollin 的主堡。</value></data>
+  <data name="MissionText_Wave_Briefing" xml:space="preserve"><value>搬运工想在林间空地盖房子。今天一早，Frollin 已经去那里打下了界桩。从现在起对手会发动进攻。守住两位护林人要用的林地。只要双方都有空地，开局就各有一座护林屋。</value></data>
+  <data name="ClassicMissionText_Wave_Epilogue" xml:space="preserve"><value>搬运工把界石滚回了原处。这次他们把坑挖得深了些。</value></data>
+  <data name="MissionText_Wave_Epilogue" xml:space="preserve"><value>新房前挂着一块用 Frollin 的界桩做的招牌。「尚有空房。邻居也欢迎。」</value></data>
+  <data name="ClassicMissionText_Export_Subtitle" xml:space="preserve"><value>矿工的饭篮</value></data>
+  <data name="PreviousMissionText_Export_Subtitle" xml:space="preserve"><value>夜班要用的煤</value></data>
+  <data name="MissionText_Export_Subtitle" xml:space="preserve"><value>早班</value></data>
+  <data name="ClassicMissionText_Export_Briefing" xml:space="preserve"><value>Kallina 派骑士直奔麦田。农场一丢，矿工的饭篮就空了。在腹地建农场，再攻下 Kallina 的主堡。</value></data>
+  <data name="PreviousMissionText_Export_Briefing" xml:space="preserve"><value>Kallina 袭击农场。没饭吃，矿工就会停工。派人把守进村的路，让勘探员去找煤和铁矿。</value></data>
+  <data name="MissionText_Export_Briefing" xml:space="preserve"><value>矿工们已经第三回饿着肚子下井了。Kallina 盯上了面包坊。在「鹰巢」仓库备好口粮，保护从农场通往煤矿的路。</value></data>
+  <data name="ClassicMissionText_Export_Epilogue" xml:space="preserve"><value>矿工们又订了一车面包。头一车刚到就吃光了。</value></data>
+  <data name="PreviousMissionText_Export_Epilogue" xml:space="preserve"><value>矿井前只挂着两盏灯。夜班的人早已下井了。</value></data>
+  <data name="MissionText_Export_Epilogue" xml:space="preserve"><value>早班矿工到时，面包还热着。面包师却靠着面粉袋睡着了。</value></data>
+  <data name="ClassicMissionText_Option_Subtitle" xml:space="preserve"><value>德鲁伊的储备</value></data>
+  <data name="PreviousMissionText_Option_Subtitle" xml:space="preserve"><value>什么算口粮？</value></data>
+  <data name="MissionText_Option_Subtitle" xml:space="preserve"><value>赊来的面包</value></data>
+  <data name="ClassicMissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk 的仓库已经堆到屋顶了。他等得起，就等您的骑士集结出征，边境哨所空虚。进攻他的主堡时，记得留人守卫。</value></data>
+  <data name="PreviousMissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk 的瞭望塔很多，哪里守卫少，他看得一清二楚。守好自己的塔。鱼、面包和肉都算口粮，肉铺出的肉还会单独计数。</value></data>
+  <data name="MissionText_Option_Briefing" xml:space="preserve"><value>整整一个冬天，面包师都让磨坊主赊账。眼看麦子该收了，Rasparuk 却派人守住了粮仓。建起「风冠」磨坊，再派骑士保护自家的麦田。</value></data>
+  <data name="ClassicMissionText_Option_Epilogue" xml:space="preserve"><value>打开仓门，一只苹果滚到守卫脚下。接着又一只。接着是整整一桶。</value></data>
+  <data name="PreviousMissionText_Option_Epilogue" xml:space="preserve"><value>点名时只少了屠夫。他还在挂最后几根要熏的香肠。</value></data>
+  <data name="MissionText_Option_Epilogue" xml:space="preserve"><value>面包师擦去了账板上最后一笔欠款。柜台上放着一袋面粉。</value></data>
+  <data name="ClassicMissionText_Record_Subtitle" xml:space="preserve"><value>伯爵数粮袋</value></data>
+  <data name="PreviousMissionText_Record_Subtitle" xml:space="preserve"><value>给伯爵的一桶酒</value></data>
+  <data name="MissionText_Record_Subtitle" xml:space="preserve"><value>金提琴的舞会</value></data>
+  <data name="ClassicMissionText_Record_Briefing" xml:space="preserve"><value>一间粮仓能装多少袋麦子，Aldaba 伯爵比许多磨坊主都清楚。他的骑士专挑仓库下手。把仓库建在腹地，目标是伯爵的主堡。</value></data>
+  <data name="PreviousMissionText_Record_Briefing" xml:space="preserve"><value>Aldaba 伯爵在酒馆受人款待，手下却四处寻找粮仓。把仓库建在远离边界的地方。记得为酿酒师和面包师各留一份麦子。</value></data>
+  <data name="MissionText_Record_Briefing" xml:space="preserve"><value>Aldaba 伯爵派来手下最好的琴师为丰收节助兴。可他怎么总在打听去粮仓的路？叫守卫多留个心眼。「金提琴」酒馆还缺面包和啤酒。</value></data>
+  <data name="ClassicMissionText_Record_Epilogue" xml:space="preserve"><value>Aldaba 要来了纸笔。他想算算自己损失了多少粮食。</value></data>
+  <data name="PreviousMissionText_Record_Epilogue" xml:space="preserve"><value>伯爵每一桶酒都尝过了。去仓库的路，他一点也想不起来了。</value></data>
+  <data name="MissionText_Record_Epilogue" xml:space="preserve"><value>琴师总算拉起了舞曲。Aldaba 想听探报，只好等到天亮了。</value></data>
+  <data name="ClassicMissionText_Scale_Subtitle" xml:space="preserve"><value>国王的封锁</value></data>
+  <data name="PreviousMissionText_Scale_Subtitle" xml:space="preserve"><value>国王的铁匠铺</value></data>
+  <data name="MissionText_Scale_Subtitle" xml:space="preserve"><value>北门的铰链</value></data>
+  <data name="ClassicMissionText_Scale_Briefing" xml:space="preserve"><value>只要国王 Rolph 切断锯木厂的路，所有工地都会缺木板。伐木屋和采石场也要有守卫照应。拿下 Rolph 的主堡。</value></data>
+  <data name="PreviousMissionText_Scale_Briefing" xml:space="preserve"><value>Rolph 国王想堵住锯木厂通往工地的道路。守住它，别忘了给武器铺送钢。王家熔炉能省下三分之一的熔炼时间。</value></data>
+  <data name="MissionText_Scale_Briefing" xml:space="preserve"><value>自从北门上头的铰链断了，每过一辆车，就得四个人把门抬起来。别让 Rolph 夺走锯木厂。建起「王家熔炉」，炼钢能省三分之一的时间。</value></data>
+  <data name="ClassicMissionText_Scale_Epilogue" xml:space="preserve"><value>锯出的第一块木板做成了路标，指向 Rolph 旧日的城门。</value></data>
+  <data name="PreviousMissionText_Scale_Epilogue" xml:space="preserve"><value>Rolph 用拇指试了试刀锋。铁匠默默递上一卷绷带。</value></data>
+  <data name="MissionText_Scale_Epilogue" xml:space="preserve"><value>一个孩子单手就推开了大门。四个守门人面面相觑。</value></data>
+  <data name="ClassicMissionText_Sign_Subtitle" xml:space="preserve"><value>双角的突袭</value></data>
+  <data name="PreviousMissionText_Sign_Subtitle" xml:space="preserve"><value>边防军的金子</value></data>
+  <data name="MissionText_Sign_Subtitle" xml:space="preserve"><value>雾中的假号声</value></data>
+  <data name="ClassicMissionText_Sign_Briefing" xml:space="preserve"><value>Homen 一发现通往仓库的缺口就会出兵。瞭望塔能驻扎的骑士比哨所多。把守要道，再进攻 Homen 的主堡。</value></data>
+  <data name="PreviousMissionText_Sign_Briefing" xml:space="preserve"><value>Homen 总把塔建在最前沿。赶在他的骑士到达前守住边界。给熔金坊留些煤，小哨所也要派人进驻。</value></data>
+  <data name="MissionText_Sign_Briefing" xml:space="preserve"><value>起雾时，渔夫们听着港口的号声回家。如今 Homen 却在礁石上吹起了同样的调子。派骑士进驻「星火」瞭望塔和另一座塔，让两盏灯火为渔船引路。</value></data>
+  <data name="ClassicMissionText_Sign_Epilogue" xml:space="preserve"><value>几个星期以来，值夜记录里头一回空了一行。</value></data>
+  <data name="PreviousMissionText_Sign_Epilogue" xml:space="preserve"><value>守卫们押上一根金条，赌谁会先听到下一声号角。</value></data>
+  <data name="MissionText_Sign_Epilogue" xml:space="preserve"><value>最后一条船上有只撞瘪的号角。渔家姑娘说，明天正好拿它当漏斗。</value></data>
+  <data name="ClassicMissionText_Acorn_Subtitle" xml:space="preserve"><value>先下手的 Sollok</value></data>
+  <data name="PreviousMissionText_Acorn_Subtitle" xml:space="preserve"><value>声东击西</value></data>
+  <data name="MissionText_Acorn_Subtitle" xml:space="preserve"><value>Sollok 的鱼篓</value></data>
+  <data name="ClassicMissionText_Acorn_Briefing" xml:space="preserve"><value>别人才刚锯出第一块木板，Sollok 的骑士就已经上路了。先守住主堡附近的木材和石料。等工地有了保障，再攻下他的主堡。</value></data>
+  <data name="PreviousMissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok 把骑士派往您的工地。等您抢回木板，武器铺却缺了钢。尽量缩短通往武器铺的路，及时给骑士们送去剑和口粮。</value></data>
+  <data name="MissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok 送来一个没底的篓子，捎话说装咱们那点鱼绰绰有余。他打算封锁湖边的路。建起「苍鹭堡」守住通道，也给补篓子的工匠留几块木板。</value></data>
+  <data name="ClassicMissionText_Acorn_Epilogue" xml:space="preserve"><value>Sollok 收起棋子。「再来一局？这次三个人一起玩。」</value></data>
+  <data name="PreviousMissionText_Acorn_Epilogue" xml:space="preserve"><value>Sollok 收起了牌。「还是两个人玩容易些。」</value></data>
+  <data name="MissionText_Acorn_Epilogue" xml:space="preserve"><value>补好的鱼篓送回了 Sollok 家。这回得两个人抬。</value></data>
+  <data name="ClassicMissionText_Chopper_Subtitle" xml:space="preserve"><value>山中三堡</value></data>
+  <data name="MissionText_Chopper_Subtitle" xml:space="preserve"><value>越过山谷的信</value></data>
+  <data name="ClassicMissionText_Chopper_Briefing" xml:space="preserve"><value>Balduin 的骑士比 Amalie 多。山路狭窄，两家人马容易撞上。趁机把自己的村子建好。最后一座敌方主堡陷落时，您就赢了。</value></data>
+  <data name="MissionText_Chopper_Briefing" xml:space="preserve"><value>山崩冲毁了驿道。Amalie 和 Balduin 只好拉一根绳子，把信吊过山谷。为了修路，「云中栈道」锯木厂需要的木材比整片山林还多。记得早些补种树木。</value></data>
+  <data name="ClassicMissionText_Chopper_Epilogue" xml:space="preserve"><value>Amalie 和 Balduin 结伴上路。通往下个山谷的路只有一条。</value></data>
+  <data name="MissionText_Chopper_Epilogue" xml:space="preserve"><value>新路上送来的头一封信，里面装着买绳子的账单。</value></data>
+  <data name="ClassicMissionText_Gate_Subtitle" xml:space="preserve"><value>山间隘口</value></data>
+  <data name="MissionText_Gate_Subtitle" xml:space="preserve"><value>唱支歌，过道关</value></data>
+  <data name="ClassicMissionText_Gate_Briefing" xml:space="preserve"><value>Kumpy 在山里守着金子。Frollin 的骑士更多，想抢占湖泊之间的土地。先在隘口建塔，再攻下两座主堡。</value></data>
+  <data name="MissionText_Gate_Briefing" xml:space="preserve"><value>Frollin 扼守山口，Kumpy 要每位朝圣者交一枚金币。有人连鞋都卖了。建起「朝圣门」要塞，让大家免费通往两家酒馆。到了店里，唱支歌就能换一块面包。</value></data>
+  <data name="ClassicMissionText_Gate_Epilogue" xml:space="preserve"><value>昨天车夫过关还得带三张通行证，今天点个头就行了。</value></data>
+  <data name="MissionText_Gate_Epilogue" xml:space="preserve"><value>Kumpy 已经唱到第七段了。店主愿意送他一整条面包，只求他别唱了。</value></data>
+  <data name="ClassicMissionText_Island_Subtitle" xml:space="preserve"><value>耐心的德鲁伊</value></data>
+  <data name="MissionText_Island_Subtitle" xml:space="preserve"><value>Balduin 的承诺</value></data>
+  <data name="ClassicMissionText_Island_Briefing" xml:space="preserve"><value>Balduin 建得慢。Rasparuk 手下骑士更多，只等您调空边境的哨所。出征记得留守军。两座敌方主堡都要攻下。</value></data>
+  <data name="MissionText_Island_Briefing" xml:space="preserve"><value>Balduin 答应给每位朝圣者一个面包、一杯啤酒。Rasparuk 在旁数着人数，转身就去抢购麦子。「金穗修道院」的酿酒师得和面包师分好收成，免得三家酒馆都没酒可卖。</value></data>
+  <data name="ClassicMissionText_Island_Epilogue" xml:space="preserve"><value>原来 Balduin 一直在砌一堵墙。墙后头是他的新花园。</value></data>
+  <data name="MissionText_Island_Epilogue" xml:space="preserve"><value>Balduin 倒完最后一杯酒，刚刚坐下，修道院的大门又响了。</value></data>
+  <data name="ClassicMissionText_Legion_Subtitle" xml:space="preserve"><value>腹地的粮仓</value></data>
+  <data name="MissionText_Legion_Subtitle" xml:space="preserve"><value>面包师的比武大会</value></data>
+  <data name="ClassicMissionText_Legion_Briefing" xml:space="preserve"><value>Amalie 的军队更大，可只要 Kallina 能靠近磨坊，几名骑士就够了。农场、磨坊和面包坊都离边界远些。拿下两座主堡。</value></data>
+  <data name="MissionText_Legion_Briefing" xml:space="preserve"><value>Amalie 捐了冠军花冠，Kallina 却埋伏在运面包的路上，想搅黄这场比武。面包师们愿意亲自把面包送到练兵用的「盾牌竞技场」，只要骑士们肯借出盾牌。</value></data>
+  <data name="ClassicMissionText_Legion_Epilogue" xml:space="preserve"><value>磨坊主划掉了最后一张值班表。从明天起，晚上可以睡觉了。</value></data>
+  <data name="MissionText_Legion_Epilogue" xml:space="preserve"><value>骑士们到处找冠军花冠。它正挂在面包坊门楣上，落了薄薄一层面粉。</value></data>
+  <data name="ClassicMissionText_Piece_Subtitle" xml:space="preserve"><value>仓库上的旗子</value></data>
+  <data name="MissionText_Piece_Subtitle" xml:space="preserve"><value>撕碎的和约</value></data>
+  <data name="ClassicMissionText_Piece_Briefing" xml:space="preserve"><value>Frollin 在空地上插旗，Aldaba 伯爵则能带着更多骑士直扑仓库。把仓库建在腹地。两座敌方主堡都是目标。</value></data>
+  <data name="MissionText_Piece_Briefing" xml:space="preserve"><value>Aldaba 伯爵撕毁了和约。原本说好共用的山丘上，Frollin 已经开始插旗。让守卫们带上「誓言之砧」武器铺锻造的盾牌。</value></data>
+  <data name="ClassicMissionText_Piece_Epilogue" xml:space="preserve"><value>仓管员终于能把屋顶的旗子取下来补补了。</value></data>
+  <data name="MissionText_Piece_Epilogue" xml:space="preserve"><value>书记官重新画好了边界。这一次，三方各拿到一份副本。</value></data>
+  <data name="ClassicMissionText_Rival_Subtitle" xml:space="preserve"><value>哨所里的金子</value></data>
+  <data name="MissionText_Rival_Subtitle" xml:space="preserve"><value>一半的渔获</value></data>
+  <data name="ClassicMissionText_Rival_Briefing" xml:space="preserve"><value>Kumpy 守着金子，Rolph 国王手下有更多骑士，想夺走您的建材。把金子送往哨所增强骑士的战力，再攻下两座主堡。</value></data>
+  <data name="MissionText_Rival_Briefing" xml:space="preserve"><value>每运一车木板，Rolph 都要收金子，Kumpy 却一分也不肯出。湖边的渔夫给锯木工出了个主意。谁来修好朽坏的栈桥，谁就分一半的鱼。货物都存进「湖畔集市」仓库。</value></data>
+  <data name="ClassicMissionText_Rival_Epilogue" xml:space="preserve"><value>Kumpy 打开宝箱。「这些你们全都给了守卫？」</value></data>
+  <data name="MissionText_Rival_Epilogue" xml:space="preserve"><value>湖畔集市有两本账。一本带着松香，另一本闻起来全是鱼腥味。</value></data>
+  <data name="ClassicMissionText_Savage_Subtitle" xml:space="preserve"><value>矿井里的午饭</value></data>
+  <data name="MissionText_Savage_Subtitle" xml:space="preserve"><value>裙摆里的种子</value></data>
+  <data name="ClassicMissionText_Savage_Briefing" xml:space="preserve"><value>Rasparuk 备足了几个月的口粮。Kallina 兵力更强，盯着您的农场。矿工饿了肚子就会停工。先保住粮食供应，再拿下两座主堡。</value></data>
+  <data name="MissionText_Savage_Briefing" xml:space="preserve"><value>粮仓归了 Rasparuk，通往农场的路上有 Kallina 的守卫。一位园丁在裙摆里缝了一把麦种，偷偷带了过来。给她一座农场开辟「晨曦御园」，再筑塔保护庄稼。</value></data>
+  <data name="ClassicMissionText_Savage_Epilogue" xml:space="preserve"><value>交班时工头问今天吃什么。现在他还能挑一挑了。</value></data>
+  <data name="MissionText_Savage_Epilogue" xml:space="preserve"><value>园丁拆开最后一针，里面还剩一粒麦子。她把它交给了女儿。</value></data>
+  <data name="ClassicMissionText_Xaver_Subtitle" xml:space="preserve"><value>号角响起之前</value></data>
+  <data name="MissionText_Xaver_Subtitle" xml:space="preserve"><value>潮水来到磨坊前</value></data>
+  <data name="ClassicMissionText_Xaver_Briefing" xml:space="preserve"><value>Balduin 的城墙还没砌好，兵力更强的 Homen 可能已经到了您的门口。留些骑士驻守主堡。两座敌方主堡都要攻下。</value></data>
+  <data name="MissionText_Xaver_Briefing" xml:space="preserve"><value>涨潮时，海水一直漫到「观潮台」门口。Balduin 把船拖上了岸，Homen 守着码头。重建这座磨坊，备好面包和鱼，让滞留的旅客熬过这几天。</value></data>
+  <data name="ClassicMissionText_Xaver_Epilogue" xml:space="preserve"><value>Balduin 把 Homen 的号角挂在门边，让守卫换班时吹。</value></data>
+  <data name="MissionText_Xaver_Epilogue" xml:space="preserve"><value>潮水退了。湿软的沙滩上，几十行脚印从磨坊一直通到村里。</value></data>
+  <data name="ClassicMissionText_Blade_Subtitle" xml:space="preserve"><value>山口的矿脉</value></data>
+  <data name="MissionText_Blade_Subtitle" xml:space="preserve"><value>会唱歌的剑</value></data>
+  <data name="ClassicMissionText_Blade_Briefing" xml:space="preserve"><value>Amalie 暂时不会卷入战斗。Sollok 手下骑士更多，想切断通往矿山的路。趁山口还畅通，派勘探员进山。拿下两座主堡。</value></data>
+  <data name="MissionText_Blade_Briefing" xml:space="preserve"><value>Amalie 用指甲轻轻叩了一下古剑，剑身竟发出钟鸣般的声音。Sollok 知道铸剑的铁出自哪条矿脉。抢先一步开矿，把铁矿石运去供「雷鸣」武器铺铸剑。</value></data>
+  <data name="ClassicMissionText_Blade_Epilogue" xml:space="preserve"><value>山口多了一块新牌子。最富的矿脉就在 Sollok 眼皮底下。</value></data>
+  <data name="MissionText_Blade_Epilogue" xml:space="preserve"><value>Amalie 把每把剑都敲了一遍。有一把，她请铁匠再调调音。</value></data>
+  <data name="ClassicMissionText_Beacon_Subtitle" xml:space="preserve"><value>通往平原的两条路</value></data>
+  <data name="MissionText_Beacon_Subtitle" xml:space="preserve"><value>米拉的口哨</value></data>
+  <data name="ClassicMissionText_Beacon_Briefing" xml:space="preserve"><value>Kallina 袭击农场，Rolph 国王带着更大的军队前往锯木厂。把工坊分散开，免得一次突袭就切断所有道路。拿下两座主堡。</value></data>
+  <data name="MissionText_Beacon_Briefing" xml:space="preserve"><value>信使米拉的马独自回来了。Kallina 偷袭农场时，米拉正在给「龙哨」送麦子和煤。如今 Rolph 又盯上了木材。修好瞭望塔，米拉认得守卫的信号。</value></data>
+  <data name="ClassicMissionText_Beacon_Epilogue" xml:space="preserve"><value>农户们敞开了大门。平原那头，运木头的车已在路上。</value></data>
+  <data name="MissionText_Beacon_Epilogue" xml:space="preserve"><value>林子里传来两短一长的口哨声。米拉的马竖起了耳朵。</value></data>
+  <data name="ClassicMissionText_Pasture_Subtitle" xml:space="preserve"><value>山里的仓库</value></data>
+  <data name="MissionText_Pasture_Subtitle" xml:space="preserve"><value>牛铃里的稻草</value></data>
+  <data name="ClassicMissionText_Pasture_Briefing" xml:space="preserve"><value>Aldaba 伯爵和 Homen 都想抢您的存粮。Homen 手下骑士更多。仓库尽量远离边界，目标是两座主堡。</value></data>
+  <data name="MissionText_Pasture_Briefing" xml:space="preserve"><value>牧人们往牛铃里塞满了稻草，怕 Aldaba 伯爵和 Homen 在山口听见牛群的动静。「铃铛宫」农场里，商贩已经等着开第一桶啤酒了。派人护送牛群。</value></data>
+  <data name="ClassicMissionText_Pasture_Epilogue" xml:space="preserve"><value>仓管员数到第三遍。粮袋一个也没少。</value></data>
+  <data name="MissionText_Pasture_Epilogue" xml:space="preserve"><value>到了牲口市集，牧人才抽出稻草。这下连山口的人都知道哪里在过节了。</value></data>
+  <data name="ClassicMissionText_Omnus_Subtitle" xml:space="preserve"><value>四家分一谷</value></data>
+  <data name="MissionText_Omnus_Subtitle" xml:space="preserve"><value>地图上少了个村子</value></data>
+  <data name="ClassicMissionText_Omnus_Briefing" xml:space="preserve"><value>这次有三位邻居同来安家，Frollin 最强。趁 Amalie 和 Balduin 忙于彼此周旋，抢占土地。最后只能剩下您的主堡。</value></data>
+  <data name="MissionText_Omnus_Briefing" xml:space="preserve"><value>Frollin 从地图上刮掉了我们的村子。Amalie 还留着一份抄本，旧地契则在 Balduin 手里。建造「王家档案馆」仓库保存文书。架子用木板钉，门上配一根钢闩。</value></data>
+  <data name="ClassicMissionText_Omnus_Epilogue" xml:space="preserve"><value>四国交界的石碑留了下来。那是全山谷坐着最舒服的地方。</value></data>
+  <data name="MissionText_Omnus_Epilogue" xml:space="preserve"><value>书记官找不到村名。「这几个字怎么写？」全村人一起教他。</value></data>
+  <data name="ClassicMissionText_Tribute_Subtitle" xml:space="preserve"><value>湖对岸</value></data>
+  <data name="MissionText_Tribute_Subtitle" xml:space="preserve"><value>船夫的赎金</value></data>
+  <data name="ClassicMissionText_Tribute_Briefing" xml:space="preserve"><value>Kallina、Rasparuk 和 Kumpy 各占一段湖岸。Kumpy 的骑士最多。进攻前，先看看绕湖一周要走多远。三座主堡都得拿下。</value></data>
+  <data name="MissionText_Tribute_Briefing" xml:space="preserve"><value>Kumpy 抓走了船夫，Kallina 和 Rasparuk 守着船。赎金得用「天鹅铸币宫」熔金坊铸出的金条来付。给矿工们送些鱼去，他们才有力气继续挖金子。</value></data>
+  <data name="ClassicMissionText_Tribute_Epilogue" xml:space="preserve"><value>渔夫捎上疲惫的骑士回家。从船上看，哪儿都那么近。</value></data>
+  <data name="MissionText_Tribute_Epilogue" xml:space="preserve"><value>Kumpy 把最后一根金条又称了一遍。船夫们早已划远了。</value></data>
+  <data name="ClassicMissionText_Fountain_Subtitle" xml:space="preserve"><value>山坡上的锯木厂</value></data>
+  <data name="MissionText_Fountain_Subtitle" xml:space="preserve"><value>圣泉边的一夜</value></data>
+  <data name="ClassicMissionText_Fountain_Briefing" xml:space="preserve"><value>Amalie、Rolph 国王和 Balduin 在丘陵间安了家。Balduin 最强，但对锯木厂威胁最大的是 Rolph。先守住进厂的路，再攻三座主堡。</value></data>
+  <data name="MissionText_Fountain_Briefing" xml:space="preserve"><value>谁能去泉边取水？Amalie、Rolph 和 Balduin 还在争论，朝圣者已经睡到了渔船上。「圣泉酒坊」有地方放酒桶，安顿客人还得开三家酒馆，多烤些面包。</value></data>
+  <data name="ClassicMissionText_Fountain_Epilogue" xml:space="preserve"><value>锯木厂又开工了。磨坊主终于能来取他早就订好的水轮。</value></data>
+  <data name="MissionText_Fountain_Epilogue" xml:space="preserve"><value>今夜船上空无一人。几个星期以来，渔夫头一回不用先叫醒客人就能出船了。</value></data>
+  <data name="ClassicMissionText_Chude_Subtitle" xml:space="preserve"><value>第二道防线</value></data>
+  <data name="MissionText_Chude_Subtitle" xml:space="preserve"><value>谁守西门？</value></data>
+  <data name="ClassicMissionText_Chude_Briefing" xml:space="preserve"><value>Frollin、Kallina 和 Homen 都会进攻，其中 Homen 的军队最强。头一座哨所要是失守，谁来保护农场？在后方再设一道防线，攻下三座主堡。</value></data>
+  <data name="MissionText_Chude_Briefing" xml:space="preserve"><value>东门号角一响，骑士们全赶了过去。Frollin 却从西边进了城。如今 Kallina 和 Homen 也来了。在「盟誓竞技场」训练骑士，六座塔都要留人把守。</value></data>
+  <data name="ClassicMissionText_Chude_Epilogue" xml:space="preserve"><value>后方的守卫卸下盾牌。今天轮到他们去边界换班。</value></data>
+  <data name="MissionText_Chude_Epilogue" xml:space="preserve"><value>东门的号角又响了。西边那位最年轻的骑士守在自己的岗位上。</value></data>
+  <data name="ClassicMissionText_Trailer_Subtitle" xml:space="preserve"><value>仓门之后</value></data>
+  <data name="MissionText_Trailer_Subtitle" xml:space="preserve"><value>车夫要住店</value></data>
+  <data name="ClassicMissionText_Trailer_Briefing" xml:space="preserve"><value>Rasparuk、Kumpy 和 Aldaba 伯爵都在囤货。伯爵最强。每座主堡仓库里的骑士也能参战。备好后援，攻下三座主堡。</value></data>
+  <data name="MissionText_Trailer_Briefing" xml:space="preserve"><value>Rasparuk 包下了沿途的旅店，Kumpy 连草堆上的铺位都要收金子。Aldaba 伯爵就在附近，车夫们不敢露宿。快开张吧，「月门客栈」每张床都已有三个人在等。</value></data>
+  <data name="ClassicMissionText_Trailer_Epilogue" xml:space="preserve"><value>最后一个桶上写着「围城时用」。桶匠抹去了粉笔字。</value></data>
+  <data name="MissionText_Trailer_Epilogue" xml:space="preserve"><value>一早，店主在马厩里找到了客人。「我们本来只想看一眼马的……」</value></data>
+  <data name="ClassicMissionText_Canyon_Subtitle" xml:space="preserve"><value>峡谷里的五面旗</value></data>
+  <data name="MissionText_Canyon_Subtitle" xml:space="preserve"><value>矿井里敲了三下</value></data>
+  <data name="ClassicMissionText_Canyon_Briefing" xml:space="preserve"><value>Rolph 国王、Frollin、Sollok 和 Balduin 为峡谷争个不休。Balduin 的骑士最多。抢先占住山口的好地段。这回要夺取四座主堡。</value></data>
+  <data name="MissionText_Canyon_Briefing" xml:space="preserve"><value>Rolph、Frollin、Sollok 和 Balduin 正为采石权讨价还价，一位石匠请大家安静。碎石堆下有人在敲！搬开石头，建起「回声堡」守住矿井入口。</value></data>
+  <data name="ClassicMissionText_Canyon_Epilogue" xml:space="preserve"><value>五根旗杆还立着。守卫在中间拉起了晾衣绳。</value></data>
+  <data name="MissionText_Canyon_Epilogue" xml:space="preserve"><value>最后一块石头移开了。矿工眯着眼睛看向亮处。「你们睡得也太沉了吧？」</value></data>
+  <data name="ClassicMissionText_Repress_Subtitle" xml:space="preserve"><value>深入腹地</value></data>
+  <data name="MissionText_Repress_Subtitle" xml:space="preserve"><value>午夜开市</value></data>
+  <data name="ClassicMissionText_Repress_Briefing" xml:space="preserve"><value>Homen 和 Aldaba 伯爵盯着您的仓库。Amalie 不慌不忙地备战，Kumpy 的军队最大。留出通往腹地的路运送补给。拿下四座主堡。</value></data>
+  <data name="MissionText_Repress_Briefing" xml:space="preserve"><value>Homen、Aldaba 伯爵、Amalie 和 Kumpy 禁止日落后做买卖。下晚班的人只能饿着肚子回家。面包师们打算连夜开店，请「雷霆殿」炼钢厂为夜市铸一口钟。</value></data>
+  <data name="ClassicMissionText_Repress_Epilogue" xml:space="preserve"><value>最后一名骑士在回家的路上接过了搬运工肩头的口袋。</value></data>
+  <data name="MissionText_Repress_Epilogue" xml:space="preserve"><value>午夜钟声响了。Homen 把头盔往下拉了拉，排到面包坊的队尾。</value></data>
+  <data name="ClassicMissionText_Yoki_Subtitle" xml:space="preserve"><value>储备的代价</value></data>
+  <data name="MissionText_Yoki_Subtitle" xml:space="preserve"><value>王冠的成色</value></data>
+  <data name="ClassicMissionText_Yoki_Briefing" xml:space="preserve"><value>Kallina 逼近农场，Sollok 找上伐木工，Rasparuk 忙着囤货，Rolph 国王则召集了最大的军队。保住口粮和建材，再向四座主堡进发。</value></data>
+  <data name="MissionText_Yoki_Briefing" xml:space="preserve"><value>Kallina、Sollok、Rasparuk 和 Rolph 都戴着铁皮王冠来参加加冕礼。金匠坚持要验明成色。请「太阳宝座」熔金坊铸出打造真王冠所需的金条，也别忘了给卫队配剑。</value></data>
+  <data name="ClassicMissionText_Yoki_Epilogue" xml:space="preserve"><value>仓管员在空篮后头找到了最后一条面包。他和守卫一人一半。</value></data>
+  <data name="MissionText_Yoki_Epilogue" xml:space="preserve"><value>城堡花园里的稻草人戴上了 Rolph 的王冠。上面还停着一只乌鸦。</value></data>
+  <data name="ClassicMissionText_Passive_Subtitle" xml:space="preserve"><value>伸进湖里的陆地</value></data>
+  <data name="MissionText_Passive_Subtitle" xml:space="preserve"><value>谁坐上首？</value></data>
+  <data name="ClassicMissionText_Passive_Briefing" xml:space="preserve"><value>Aldaba 伯爵、Rolph、Homen 和 Kallina 瓜分了湖岸。Kallina 的骑士最多，可也得绕湖走。守住狭窄的陆路，攻下四座主堡。</value></data>
+  <data name="MissionText_Passive_Briefing" xml:space="preserve"><value>Aldaba 伯爵、Rolph、Homen 和 Kallina 都要坐「湖畔和平宫」的上首。「咱们有多少木料？」木匠问着，在大厅正中的地板上钉了一颗钉子。</value></data>
+  <data name="ClassicMissionText_Passive_Epilogue" xml:space="preserve"><value>一条小船在岸边靠拢，送来了最后一段山路的地图。</value></data>
+  <data name="MissionText_Passive_Epilogue" xml:space="preserve"><value>木匠在钉子上系了根绳，画出一个圆。「来吧，找找上首在哪儿。」</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Subtitle" xml:space="preserve"><value>最后的远征</value></data>
+  <data name="MissionText_Pyrdacor_Subtitle" xml:space="preserve"><value>人人有座</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Briefing" xml:space="preserve"><value>Sollok、Homen、Rolph 国王和 Aldaba 伯爵守着最后四座主堡。伯爵手下骑士最多。山里的金子能增强哨所中骑士的战力。准备好再出征。</value></data>
+  <data name="MissionText_Pyrdacor_Briefing" xml:space="preserve"><value>圆桌分成了四块。Sollok、Homen、Rolph 和 Aldaba 伯爵各带一块，前往「湖畔和平宫」。趁五座地标还在兴建，赶快锻造拼桌用的钢扣，酿好宴席上的啤酒。</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Epilogue" xml:space="preserve"><value>Balduin 寄来了酒窖的钥匙。「现在可以开门了。」</value></data>
+  <data name="MissionText_Pyrdacor_Epilogue" xml:space="preserve"><value>还缺一把椅子。Balduin 往旁边挪了挪。「再来一个邻居也住得下。」</value></data>
+  <data name="Notification_MissionReminder" xml:space="preserve"><value>查看任务目标。</value></data>
+  <data name="Advisor_missionGoals" xml:space="preserve"><value>看看领地报告，离胜利还差哪些目标？</value></data>
+  <data name="MissionGoal_Conquest" xml:space="preserve"><value>攻占所有敌方主堡即可获胜。</value></data>
+  <data name="MissionGoal_Monument5" xml:space="preserve"><value>鹰巢</value></data>
+  <data name="MissionGoal_Monument6" xml:space="preserve"><value>风冠</value></data>
+  <data name="MissionGoal_Monument7" xml:space="preserve"><value>金提琴</value></data>
+  <data name="MissionGoal_Monument8" xml:space="preserve"><value>王家熔炉</value></data>
+  <data name="MissionGoal_Monument9" xml:space="preserve"><value>星火</value></data>
+  <data name="MissionGoal_Monument10" xml:space="preserve"><value>苍鹭堡</value></data>
+  <data name="MissionGoal_Monument11" xml:space="preserve"><value>云中栈道</value></data>
+  <data name="MissionGoal_Monument12" xml:space="preserve"><value>朝圣门</value></data>
+  <data name="MissionGoal_Monument13" xml:space="preserve"><value>金穗修道院</value></data>
+  <data name="MissionGoal_Monument14" xml:space="preserve"><value>盾牌竞技场</value></data>
+  <data name="MissionGoal_Monument15" xml:space="preserve"><value>誓言之砧</value></data>
+  <data name="MissionGoal_Monument16" xml:space="preserve"><value>湖畔集市</value></data>
+  <data name="MissionGoal_Monument17" xml:space="preserve"><value>晨曦御园</value></data>
+  <data name="MissionGoal_Monument18" xml:space="preserve"><value>观潮台</value></data>
+  <data name="MissionGoal_Monument19" xml:space="preserve"><value>雷鸣</value></data>
+  <data name="MissionGoal_Monument20" xml:space="preserve"><value>龙哨</value></data>
+  <data name="MissionGoal_Monument21" xml:space="preserve"><value>铃铛宫</value></data>
+  <data name="MissionGoal_Monument22" xml:space="preserve"><value>王家档案馆</value></data>
+  <data name="MissionGoal_Monument23" xml:space="preserve"><value>天鹅铸币宫</value></data>
+  <data name="MissionGoal_Monument24" xml:space="preserve"><value>圣泉酒坊</value></data>
+  <data name="MissionGoal_Monument25" xml:space="preserve"><value>盟誓竞技场</value></data>
+  <data name="MissionGoal_Monument26" xml:space="preserve"><value>月门客栈</value></data>
+  <data name="MissionGoal_Monument27" xml:space="preserve"><value>回声堡</value></data>
+  <data name="MissionGoal_Monument28" xml:space="preserve"><value>雷霆殿</value></data>
+  <data name="MissionGoal_ProjectRule" xml:space="preserve"><value>建成所有地标，并派兵驻守军事地标。完成其余目标或攻占所有敌方主堡即可获胜。</value></data>
+  <data name="MissionGoal_Monument29" xml:space="preserve"><value>太阳宝座</value></data>
+  <data name="MissionGoal_Monument30" xml:space="preserve"><value>湖畔和平宫</value></data>
+  <data name="MissionGoal_RiverBridge" xml:space="preserve"><value>连通仓库的跨河桥</value></data>
+  <data name="MissionGoal_RiverGuard" xml:space="preserve"><value>河边有骑士驻守的哨所</value></data>
+  <data name="RiverMissionText_Record_Briefing" xml:space="preserve"><value>Aldaba 的琴师抱着琴站在河对岸。「金提琴」酒馆里，舞伴们都在等他。请为他搭一座桥。麦子要留给面包师和酿酒师两家。</value></data>
+  <data name="RiverMissionText_Record_Epilogue" xml:space="preserve"><value>琴师刚拉出头几个音，造桥的工匠们就在新铺的桥板上跳起了舞。</value></data>
+  <data name="RiverMissionText_Piece_Briefing" xml:space="preserve"><value>和约上说好以河为界，Aldaba 伯爵却把和约撕碎退回。Frollin 已经在渡河了。请「誓言之砧」武器铺锻造盾牌，并派骑士驻守一处离河不超过三格的哨所。</value></data>
+  <data name="RiverMissionText_Piece_Epilogue" xml:space="preserve"><value>新和约送到对岸，纸上连一滴水都没沾。守卫借了条船给信使。</value></data>
+  <data name="Notification_TradeArrival" xml:space="preserve"><value>商人已到达。</value></data>
+  <data name="Notification_TradeLost" xml:space="preserve"><value>弓箭手射杀了你的商人。小心这条路线。</value></data>
+  <data name="MissionGoal_Captured" xml:space="preserve"><value>攻占的敌方哨所</value></data>
+  <data name="MissionGoal_CastleTaken" xml:space="preserve"><value>攻占的敌方主堡</value></data>
+  <data name="MissionGoal_Castles" xml:space="preserve"><value>陷落的敌方主堡</value></data>
+  <data name="MissionGoal_Strongholds" xml:space="preserve"><value>攻占的敌方军事建筑</value></data>
+  <data name="MissionGoal_WarRule" xml:space="preserve"><value>完成所有目标。所有敌方主堡必须陷落，敌方军事建筑中不得再有驻军。</value></data>
+  <data name="Notification_MissionLesson" xml:space="preserve"><value>本任务的新内容</value></data>
+  <data name="Notification_RivalLetter" xml:space="preserve"><value>对手来信</value></data>
+  <data name="RivalLetter_LadyAmalie_A" xml:space="preserve"><value>那是我的地。我们还是朋友吧？</value></data>
+  <data name="RivalLetter_LadyAmalie_B" xml:space="preserve"><value>给我留块地种麦子吧。</value></data>
+  <data name="RivalLetter_KumpyOnefinger_A" xml:space="preserve"><value>我的哨所！要多少钱才肯还给我？</value></data>
+  <data name="RivalLetter_KumpyOnefinger_B" xml:space="preserve"><value>哨所归你了。我的金子呢？</value></data>
+  <data name="RivalLetter_Balduin_A" xml:space="preserve"><value>你把我的边界推后了！</value></data>
+  <data name="RivalLetter_Balduin_B" xml:space="preserve"><value>你的哨所离我太近了。</value></data>
+  <data name="RivalLetter_Frollin_A" xml:space="preserve"><value>哎呀！你的哨所归我了。</value></data>
+  <data name="RivalLetter_Frollin_B" xml:space="preserve"><value>多谢你的哨所。我就住下了！</value></data>
+  <data name="RivalLetter_Kallina_A" xml:space="preserve"><value>哨所归你了。谁来送鱼？</value></data>
+  <data name="RivalLetter_Kallina_B" xml:space="preserve"><value>我的哨所丢了。你带口粮了吗？</value></data>
+  <data name="RivalLetter_Rasparuk_A" xml:space="preserve"><value>我的哨所！难道还得多建几座塔？</value></data>
+  <data name="RivalLetter_Rasparuk_B" xml:space="preserve"><value>我的哨所！现在谁来守粮仓？</value></data>
+  <data name="RivalLetter_CountAldaba_A" xml:space="preserve"><value>哨所是我的了。你的仓库呢？</value></data>
+  <data name="RivalLetter_CountAldaba_B" xml:space="preserve"><value>哨所失守了。看好你的粮草！</value></data>
+  <data name="RivalLetter_KingRolph_A" xml:space="preserve"><value>哨所归我了。看好你的木材。</value></data>
+  <data name="RivalLetter_KingRolph_B" xml:space="preserve"><value>哨所失守了。锯木厂还好吧？</value></data>
+  <data name="RivalLetter_HomenDoublehorn_A" xml:space="preserve"><value>归我了！听见我的号角了吗？</value></data>
+  <data name="RivalLetter_HomenDoublehorn_B" xml:space="preserve"><value>哈！我们攻下了你的哨所。</value></data>
+  <data name="RivalLetter_Sollok_A" xml:space="preserve"><value>我来夺回我的哨所了！</value></data>
+  <data name="RivalLetter_Sollok_B" xml:space="preserve"><value>坐稳了？我的骑士杀回来了。</value></data>
+  <data name="RivalLetter_LadyAmalie_C" xml:space="preserve"><value>你好！交个朋友吧？</value></data>
+  <data name="RivalLetter_LadyAmalie_D" xml:space="preserve"><value>欢迎！我喜欢太平日子。</value></data>
+  <data name="RivalLetter_LadyAmalie_E" xml:space="preserve"><value>我的卫兵向你问好。</value></data>
+  <data name="RivalLetter_LadyAmalie_F" xml:space="preserve"><value>愿我的哨所守住这份安宁。</value></data>
+  <data name="RivalLetter_KumpyOnefinger_C" xml:space="preserve"><value>你好！见到金子了吗？</value></data>
+  <data name="RivalLetter_KumpyOnefinger_D" xml:space="preserve"><value>欢迎！带金子来了吗？</value></data>
+  <data name="RivalLetter_KumpyOnefinger_E" xml:space="preserve"><value>我的卫兵做梦都想要金子。</value></data>
+  <data name="RivalLetter_KumpyOnefinger_F" xml:space="preserve"><value>我的哨所还缺点金光。</value></data>
+  <data name="RivalLetter_Balduin_C" xml:space="preserve"><value>你好！你的地盘到哪儿为止？</value></data>
+  <data name="RivalLetter_Balduin_D" xml:space="preserve"><value>欢迎！留意边界。</value></data>
+  <data name="RivalLetter_Balduin_E" xml:space="preserve"><value>我的哨所守着边界。</value></data>
+  <data name="RivalLetter_Balduin_F" xml:space="preserve"><value>我的哨兵认得每一块界碑。</value></data>
+  <data name="RivalLetter_Frollin_C" xml:space="preserve"><value>你好！还有地方吗？</value></data>
+  <data name="RivalLetter_Frollin_D" xml:space="preserve"><value>你好！我正找地盖房子。</value></data>
+  <data name="RivalLetter_Frollin_E" xml:space="preserve"><value>哨所盖好了。接着在哪儿盖呢？</value></data>
+  <data name="RivalLetter_Frollin_F" xml:space="preserve"><value>我的哨所建好了，继续前进！</value></data>
+  <data name="RivalLetter_Kallina_C" xml:space="preserve"><value>你好！鱼咬钩吗？</value></data>
+  <data name="RivalLetter_Kallina_D" xml:space="preserve"><value>欢迎！你也钓鱼吗？</value></data>
+  <data name="RivalLetter_Kallina_E" xml:space="preserve"><value>我的卫兵想吃鱼。</value></data>
+  <data name="RivalLetter_Kallina_F" xml:space="preserve"><value>守在哨所里，我还惦记着钓鱼。</value></data>
+  <data name="RivalLetter_Rasparuk_C" xml:space="preserve"><value>你好！你也建塔吗？</value></data>
+  <data name="RivalLetter_Rasparuk_D" xml:space="preserve"><value>欢迎！我喜欢往高处建。</value></data>
+  <data name="RivalLetter_Rasparuk_E" xml:space="preserve"><value>哨所建好了。够高吗？</value></data>
+  <data name="RivalLetter_Rasparuk_F" xml:space="preserve"><value>我的卫兵还想再登高些。</value></data>
+  <data name="RivalLetter_CountAldaba_C" xml:space="preserve"><value>你好！你囤了些什么？</value></data>
+  <data name="RivalLetter_CountAldaba_D" xml:space="preserve"><value>欢迎！你的箱子都装满了吗？</value></data>
+  <data name="RivalLetter_CountAldaba_E" xml:space="preserve"><value>我的卫兵正留意来往的车。</value></data>
+  <data name="RivalLetter_CountAldaba_F" xml:space="preserve"><value>我的哨所建好了。你的存货在哪儿？</value></data>
+  <data name="RivalLetter_KingRolph_C" xml:space="preserve"><value>你好！木板怎么卖？</value></data>
+  <data name="RivalLetter_KingRolph_D" xml:space="preserve"><value>欢迎！有好木料吗？</value></data>
+  <data name="RivalLetter_KingRolph_E" xml:space="preserve"><value>我的卫兵想要木板。</value></data>
+  <data name="RivalLetter_KingRolph_F" xml:space="preserve"><value>哨所盖好了。木材可珍贵了！</value></data>
+  <data name="RivalLetter_HomenDoublehorn_C" xml:space="preserve"><value>听见我的号角了吗？你好！</value></data>
+  <data name="RivalLetter_HomenDoublehorn_D" xml:space="preserve"><value>总算有对手了！欢迎！</value></data>
+  <data name="RivalLetter_HomenDoublehorn_E" xml:space="preserve"><value>我的卫兵正盼着打一仗。</value></data>
+  <data name="RivalLetter_HomenDoublehorn_F" xml:space="preserve"><value>哨所建好了。谁敢靠近？</value></data>
+  <data name="RivalLetter_Sollok_C" xml:space="preserve"><value>你好！我什么都不会忘。</value></data>
+  <data name="RivalLetter_Sollok_D" xml:space="preserve"><value>欢迎！每笔旧账我都记得。</value></data>
+  <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>这座哨所对我很重要。</value></data>
+  <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>我的卫兵不会忘记仇敌。</value></data>
+  <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>第一发石弹</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin 在河对岸放声大笑。从军事菜单中选择配重投石机，在路的尽头建造一台，击中他的一座建筑。</value></data>
+  <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>对岸安静了下来。Frollin 派来一位手持白旗的信使。</value></data>
+  <data name="MissionGoal_TribockHit" xml:space="preserve"><value>配重投石机击中的建筑</value></data>
+  <data name="Advisor_tribockTrapped" xml:space="preserve"><value>你的投石机从这里到不了前线。取消建造，换个道路畅通的地方吧。</value></data>
+  <data name="Advisor_tribockTip" xml:space="preserve"><value>让两名骑士架好投石机。点一下石球图标，再点一个标出的目标。每次发射消耗一块石头。</value></data>
+  <data name="Advisor_depotTip" xml:space="preserve"><value>在这面旗帜处打开修路菜单，再点石堆。搬运工就会把投石机用的石头运到这里。</value></data>
+  <data name="Trait_LadyAmalie" xml:space="preserve"><value>爱好和平</value></data>
+  <data name="Trait_LadyAmalie_Hint" xml:space="preserve"><value>很少主动进攻。</value></data>
+  <data name="Trait_KumpyOnefinger" xml:space="preserve"><value>贪爱黄金</value></data>
+  <data name="Trait_KumpyOnefinger_Hint" xml:space="preserve"><value>即使只有少量金矿石也会冶炼。</value></data>
+  <data name="Trait_Balduin" xml:space="preserve"><value>重视防守</value></data>
+  <data name="Trait_Balduin_Hint" xml:space="preserve"><value>敌方哨所占去领土时会反击。</value></data>
+  <data name="Trait_Frollin" xml:space="preserve"><value>热衷扩张</value></data>
+  <data name="Trait_Frollin_Hint" xml:space="preserve"><value>修建哨屋来扩张领土。</value></data>
+  <data name="Trait_Kallina" xml:space="preserve"><value>偏爱捕鱼</value></data>
+  <data name="Trait_Kallina_Hint" xml:space="preserve"><value>重视捕鱼，喜欢进攻农场和面包房附近的哨所。</value></data>
+  <data name="Trait_Rasparuk" xml:space="preserve"><value>警惕</value></data>
+  <data name="Trait_Rasparuk_Hint" xml:space="preserve"><value>偏爱修建瞭望塔。</value></data>
+  <data name="Trait_CountAldaba" xml:space="preserve"><value>喜欢劫掠</value></data>
+  <data name="Trait_CountAldaba_Hint" xml:space="preserve"><value>喜欢进攻民居和仓库附近的哨所。</value></data>
+  <data name="Trait_KingRolph" xml:space="preserve"><value>擅长破坏</value></data>
+  <data name="Trait_KingRolph_Hint" xml:space="preserve"><value>喜欢进攻锯木厂和石匠作坊附近的哨所。</value></data>
+  <data name="Trait_HomenDoublehorn" xml:space="preserve"><value>好战</value></data>
+  <data name="Trait_HomenDoublehorn_Hint" xml:space="preserve"><value>经常主动进攻。</value></data>
+  <data name="Trait_Sollok" xml:space="preserve"><value>记仇</value></data>
+  <data name="Trait_Sollok_Hint" xml:space="preserve"><value>会尽快设法夺回失去的哨所。</value></data>
+  <data name="Notification_TribockUnderAttack" xml:space="preserve"><value>你的配重投石机正遭到攻击！</value></data>
+  <data name="Mission_StoneRing" xml:space="preserve"><value>石环</value></data>
+  <data name="MissionText_StoneRing_Subtitle" xml:space="preserve"><value>巨石合围</value></data>
+  <data name="MissionText_StoneRing_Briefing" xml:space="preserve"><value>弗罗林留着你第一次投石后升起的白布。如今，它飘在运石车上。趁投石机尚未合围，切断他的补给。</value></data>
+  <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>最后一座哨所升起了白布。这一次，是弗罗林亲手升起的。</value></data>
+  <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>摧毁弗罗林的主堡，夺取他所有驻军的哨所。</value></data>
+  <data name="Trait_TribockFan" xml:space="preserve"><value>投石机迷</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>建造仓库，为多台投石机供应石料。</value></data>
+  <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>哨所归我了。下一辆运石车就停在这里。</value></data>
+  <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>道路已经通到你的城墙下了。</value></data>
+  <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>别人囤积黄金，我只收石头。</value></data>
+  <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>听见车轮声了吗？我的石匠生意兴隆。</value></data>
+  <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>站在新哨所里，我已经看好了下一处工地。</value></data>
+  <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>好阵地离采石场都不远。</value></data>
+</root>

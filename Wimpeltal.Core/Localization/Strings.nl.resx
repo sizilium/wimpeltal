@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Character_Balduin_Description" xml:space="preserve"><value>Kost een vijandelijke post hem land, dan slaat hij daar terug zodra hij kan.</value></data>
+  <data name="Character_Balduin_Name" xml:space="preserve"><value>Balduin, voormalig monnik</value></data>
+  <data name="Character_CountAldaba_Description" xml:space="preserve"><value>Hij heeft het gemunt op posten bij huizen en pakhuizen.</value></data>
+  <data name="Character_CountAldaba_Name" xml:space="preserve"><value>Graaf Aldaba</value></data>
+  <data name="Character_Enemy_Description" xml:space="preserve"><value>Laatste vijand.</value></data>
+  <data name="Character_Enemy_Name" xml:space="preserve"><value>Vijand</value></data>
+  <data name="Character_Friend_Description" xml:space="preserve"><value>Je bondgenoot.</value></data>
+  <data name="Character_Friend_Name" xml:space="preserve"><value>Vriend</value></data>
+  <data name="Character_Frollin_Description" xml:space="preserve"><value>Hij bakent zijn land graag af met wachthutten.</value></data>
+  <data name="Character_Frollin_Name" xml:space="preserve"><value>Frollin</value></data>
+  <data name="Character_HomenDoublehorn_Description" xml:space="preserve"><value>Hij valt graag aan, en vaak ook.</value></data>
+  <data name="Character_HomenDoublehorn_Name" xml:space="preserve"><value>Homen Doublehorn</value></data>
+  <data name="Character_Kallina_Description" xml:space="preserve"><value>Ze kiest graag voor vissers en valt het liefst posten bij boerderijen en bakkerijen aan.</value></data>
+  <data name="Character_Kallina_Name" xml:space="preserve"><value>Kallina</value></data>
+  <data name="Character_KingRolph_Description" xml:space="preserve"><value>Hij heeft het vooral gemunt op posten bij zagerijen en steenhouwers.</value></data>
+  <data name="Character_KingRolph_Name" xml:space="preserve"><value>Koning Rolph VII</value></data>
+  <data name="Character_KumpyOnefinger_Description" xml:space="preserve"><value>Hij is dol op goud. Een beetje erts lokt hem al naar de smeltoven.</value></data>
+  <data name="Character_KumpyOnefinger_Name" xml:space="preserve"><value>Kumpy Eénvinger</value></data>
+  <data name="Character_LadyAmalie_Description" xml:space="preserve"><value>Ze wil liever vrede en laat vaak een kans om aan te vallen voorbijgaan.</value></data>
+  <data name="Character_LadyAmalie_Name" xml:space="preserve"><value>Vrouwe Amalie</value></data>
+  <data name="Character_None_Description" xml:space="preserve"><value>FOUT</value></data>
+  <data name="Character_None_Name" xml:space="preserve"><value>FOUT</value></data>
+  <data name="Character_Rasparuk_Description" xml:space="preserve"><value>Hij houdt het liefst de wacht vanuit een toren.</value></data>
+  <data name="Character_Rasparuk_Name" xml:space="preserve"><value>Rasparuk de druïde</value></data>
+  <data name="Character_Sollok_Description" xml:space="preserve"><value>Verliest hij een post, dan stuurt hij zijn ridders zo snel mogelijk terug.</value></data>
+  <data name="Character_Sollok_Name" xml:space="preserve"><value>Sollok de nar</value></data>
+  <data name="Character_You_Description" xml:space="preserve"><value>Jij.</value></data>
+  <data name="Character_You_Name" xml:space="preserve"><value>Jij</value></data>
+  <data name="CommandLine_ArgumentDataPath" xml:space="preserve"><value>GEGEVENSPAD</value></data>
+  <data name="CommandLine_ArgumentFile" xml:space="preserve"><value>BESTAND</value></data>
+  <data name="CommandLine_ArgumentLogType" xml:space="preserve"><value>LOGTYPE</value></data>
+  <data name="CommandLine_ArgumentMode" xml:space="preserve"><value>MODUS</value></data>
+  <data name="CommandLine_ArgumentNumber" xml:space="preserve"><value>GETAL</value></data>
+  <data name="CommandLine_ArgumentPosition" xml:space="preserve"><value>POS</value></data>
+  <data name="CommandLine_ArgumentResolution" xml:space="preserve"><value>RES</value></data>
+  <data name="CommandLine_Console" xml:space="preserve"><value>Toon het logboek in de console.</value></data>
+  <data name="CommandLine_DataDirectory" xml:space="preserve"><value>Gebruik de opgegeven gegevensmap.</value></data>
+  <data name="CommandLine_Debug" xml:space="preserve"><value>Stel het foutopsporingsniveau in.</value></data>
+  <data name="CommandLine_ExcludeLogType" xml:space="preserve"><value>Sluit berichten van het opgegeven type uit.&#xA;Niet te combineren met -o.</value></data>
+  <data name="CommandLine_Fullscreen" xml:space="preserve"><value>Start op volledig scherm.</value></data>
+  <data name="CommandLine_Help" xml:space="preserve"><value>Toon deze uitleg.</value></data>
+  <data name="CommandLine_IncludeLogType" xml:space="preserve"><value>Log alleen berichten van het opgegeven type.&#xA;Niet te combineren met -x.</value></data>
+  <data name="CommandLine_InvalidDebugLevel" xml:space="preserve"><value>Ongeldig foutopsporingsniveau {0}. Kies een waarde van {1} tot {2}.</value><comment>{0}: supplied level; {1}: minimum level; {2}: maximum level.</comment></data>
+  <data name="CommandLine_InvalidLogType" xml:space="preserve"><value>Ongeldig logtype {0}. Mogelijke waarden: {1}.</value><comment>{0}: supplied type; {1}: valid type tokens.</comment></data>
+  <data name="CommandLine_InvalidMultiplayerMode" xml:space="preserve"><value>Ongeldige testmodus voor meerdere spelers {0}.</value><comment>{0}: supplied mode.</comment></data>
+  <data name="CommandLine_Load" xml:space="preserve"><value>Laad een opgeslagen spel.</value></data>
+  <data name="CommandLine_MultiplayerModes" xml:space="preserve"><value>host:CLIENTS[:AI] / join:ADRES</value><comment>Keep the accepted command tokens "host" and "join" unchanged.</comment></data>
+  <data name="CommandLine_MultiplayerTest" xml:space="preserve"><value>Start een automatische test voor meerdere spelers.&#xA;host:CLIENTS[:AI] maakt een server, join:ADRES maakt verbinding.</value></data>
+  <data name="CommandLine_Position" xml:space="preserve"><value>Stel de vensterpositie in (bijv. 0,0).</value></data>
+  <data name="CommandLine_Resolution" xml:space="preserve"><value>Stel de resolutie in (bijv. 800x600).</value></data>
+  <data name="CommandLine_UnknownParameter" xml:space="preserve"><value>Onbekende parameter: "{0}"</value><comment>{0}: supplied argument.</comment></data>
+  <data name="CommandLine_Usage" xml:space="preserve"><value>Gebruik: {0}</value><comment>{0}: executable path.</comment></data>
+  <data name="Mission_Acorn" xml:space="preserve"><value>ACORN</value></data>
+  <data name="Mission_Beacon" xml:space="preserve"><value>BEACON</value></data>
+  <data name="Mission_Blade" xml:space="preserve"><value>BLADE</value></data>
+  <data name="Mission_Canyon" xml:space="preserve"><value>CANYON</value></data>
+  <data name="Mission_Chopper" xml:space="preserve"><value>CHOPPER</value></data>
+  <data name="Mission_Chude" xml:space="preserve"><value>CHUDE</value></data>
+  <data name="Mission_Export" xml:space="preserve"><value>EXPORT</value></data>
+  <data name="Mission_Fountain" xml:space="preserve"><value>FOUNTAIN</value></data>
+  <data name="Mission_Gate" xml:space="preserve"><value>GATE</value></data>
+  <data name="Mission_Intro" xml:space="preserve"><value>INTRO</value></data>
+  <data name="Mission_Island" xml:space="preserve"><value>ISLAND</value></data>
+  <data name="Mission_Legion" xml:space="preserve"><value>LEGION</value></data>
+  <data name="Mission_Omnus" xml:space="preserve"><value>OMNUS</value></data>
+  <data name="Mission_Option" xml:space="preserve"><value>OPTION</value></data>
+  <data name="Mission_Passive" xml:space="preserve"><value>PASSIVE</value></data>
+  <data name="Mission_Pasture" xml:space="preserve"><value>PASTURE</value></data>
+  <data name="Mission_Piece" xml:space="preserve"><value>PIECE</value></data>
+  <data name="Mission_Pyrdacor" xml:space="preserve"><value>PYRDACOR</value></data>
+  <data name="Mission_Record" xml:space="preserve"><value>RECORD</value></data>
+  <data name="Mission_Repress" xml:space="preserve"><value>REPRESS</value></data>
+  <data name="Mission_Rival" xml:space="preserve"><value>RIVAL</value></data>
+  <data name="Mission_Savage" xml:space="preserve"><value>SAVAGE</value></data>
+  <data name="Mission_Scale" xml:space="preserve"><value>SCALE</value></data>
+  <data name="Mission_Sign" xml:space="preserve"><value>SIGN</value></data>
+  <data name="Mission_Start" xml:space="preserve"><value>START</value></data>
+  <data name="Mission_Station" xml:space="preserve"><value>STATION</value></data>
+  <data name="Mission_Trailer" xml:space="preserve"><value>TRAILER</value></data>
+  <data name="Mission_Tribute" xml:space="preserve"><value>TRIBUTE</value></data>
+  <data name="Mission_Tutorial1" xml:space="preserve"><value>Les 1</value></data>
+  <data name="Mission_Tutorial2" xml:space="preserve"><value>Les 2</value></data>
+  <data name="Mission_Tutorial3" xml:space="preserve"><value>Les 3</value></data>
+  <data name="Mission_Tutorial4" xml:space="preserve"><value>Les 4</value></data>
+  <data name="Mission_Tutorial5" xml:space="preserve"><value>Les 5</value></data>
+  <data name="Mission_Tutorial6" xml:space="preserve"><value>Les 6</value></data>
+  <data name="Mission_Unity" xml:space="preserve"><value>UNITY</value></data>
+  <data name="Mission_Wave" xml:space="preserve"><value>WAVE</value></data>
+  <data name="Mission_Xaver" xml:space="preserve"><value>XAVER</value></data>
+  <data name="Mission_Yoki" xml:space="preserve"><value>YOKI</value></data>
+  <data name="Notification_CallToMenu" xml:space="preserve"><value>Herinnering voor dit menu</value></data>
+  <data name="Notification_CallToStock" xml:space="preserve"><value>Herinnering voor dit pakhuis</value><comment>Stock means a warehouse building.</comment></data>
+  <data name="Emergency_Priority" xml:space="preserve"><value>Bouw en verbind houthakker, zagerij en steenhouwer. Alleen zij krijgen bouwmateriaal.</value></data>
+  <data name="Emergency_Recovery" xml:space="preserve"><value>Breng stammen naar de zagerij. Een bouwplaats die meer planken nodig heeft dan er over zijn, wacht op nieuwe uit de zagerij. Zodra de zagerij klaar is en de voorraad een spelminuut op peil blijft, gaan de andere bouwplaatsen vanzelf verder.</value></data>
+  <data name="Notification_EmergencyActive" xml:space="preserve"><value>Noodplan actief. Er zijn te weinig planken of stenen.</value></data>
+  <data name="Notification_EmergencyNeutral" xml:space="preserve"><value>Noodplan voorbij. Alle bouwplaatsen krijgen weer materiaal.</value></data>
+  <data name="Notification_FoundCoal" xml:space="preserve"><value>Een geoloog heeft steenkool gevonden</value></data>
+  <data name="Notification_FoundGold" xml:space="preserve"><value>Een geoloog heeft goud gevonden</value></data>
+  <data name="Notification_FoundIron" xml:space="preserve"><value>Een geoloog heeft ijzer gevonden</value></data>
+  <data name="Notification_FoundStone" xml:space="preserve"><value>Een geoloog heeft graniet gevonden</value></data>
+  <data name="Notification_KnightOccupied" xml:space="preserve"><value>Een ridder heeft dit nieuwe gebouw bezet</value></data>
+  <data name="Notification_LoseFight" xml:space="preserve"><value>Je ridders hebben het gevecht verloren</value></data>
+  <data name="Notification_LostLand" xml:space="preserve"><value>Door dit vijandige gebouw verloor je land</value></data>
+  <data name="Notification_LostLandWithFire" xml:space="preserve"><value>Land verloren. Je gebouw staat in brand.</value></data>
+  <data name="Notification_MineEmpty" xml:space="preserve"><value>Deze mijn is uitgeput</value></data>
+  <data name="Notification_NewStock" xml:space="preserve"><value>Er is een nieuw pakhuis gebouwd</value><comment>Stock means a warehouse building.</comment></data>
+  <data name="Notification_OneHourSinceSave" xml:space="preserve"><value>Een uur geleden voor het laatst opgeslagen</value></data>
+  <data name="Notification_PlayerLeft" xml:space="preserve"><value>Deze speler heeft het spel verlaten</value></data>
+  <data name="Notification_PlayerRejoined" xml:space="preserve"><value>Deze speler is terug in het spel</value></data>
+  <data name="Notification_ThirtyMinutesSinceSave" xml:space="preserve"><value>30 minuten geleden voor het laatst opgeslagen</value></data>
+  <data name="Notification_UnderAttack" xml:space="preserve"><value>Je nederzetting wordt aangevallen</value></data>
+  <data name="Notification_UnderSiege" xml:space="preserve"><value>Je wordt belegerd</value></data>
+  <data name="Notification_WinFight" xml:space="preserve"><value>Je ridders hebben de vijandelijke post veroverd!</value></data>
+  <data name="Popup_BlueVictory" xml:space="preserve"><value>DE BLAUWE KOLONISTEN HEBBEN GEWONNEN</value></data>
+  <data name="Popup_BuildingStock" xml:space="preserve"><value>Voorraad van dit gebouw:</value></data>
+  <data name="Popup_SendPatrol" xml:space="preserve"><value>Patrouille</value></data>
+  <data name="Popup_Defenders" xml:space="preserve"><value>Verdedigers:</value></data>
+  <data name="Popup_Demolish" xml:space="preserve"><value>Slopen?&#xA;Klik hier&#xA;om te&#xA;bevestigen</value></data>
+  <data name="Popup_FastBuilding" xml:space="preserve"><value>Snel bouwen</value></data>
+  <data name="Popup_FastMapclick" xml:space="preserve"><value>Snelle kaartklik</value></data>
+  <data name="Popup_Fullscreen" xml:space="preserve"><value>Vol scherm</value></data>
+  <data name="Popup_GreenVictory" xml:space="preserve"><value>DE GROENE KOLONISTEN HEBBEN GEWONNEN</value></data>
+  <data name="Popup_GroundAnalysis" xml:space="preserve"><value>BODEMONDERZOEK:</value></data>
+  <data name="Popup_HideMouseWhileScrolling" xml:space="preserve"><value>Muis verbergen</value></data>
+  <data name="Popup_InvertScrolling" xml:space="preserve"><value>Omgekeerd scrollen</value></data>
+  <data name="Popup_KnightLevelError" xml:space="preserve"><value>FOUT</value></data>
+  <data name="Popup_KnightLevelFull" xml:space="preserve"><value>Vol</value></data>
+  <data name="Popup_KnightLevelGood" xml:space="preserve"><value>Goed</value></data>
+  <data name="Popup_KnightLevelMedium" xml:space="preserve"><value>Matig</value></data>
+  <data name="Popup_KnightLevelMinimum" xml:space="preserve"><value>Minimaal</value></data>
+  <data name="Popup_KnightLevelWeak" xml:space="preserve"><value>Zwak</value></data>
+  <data name="Popup_Language" xml:space="preserve"><value>Taal</value></data>
+  <data name="Popup_LanguageEnglish" xml:space="preserve"><value>Engels</value></data>
+  <data name="Popup_LanguageGerman" xml:space="preserve"><value>Duits</value></data>
+  <data name="Popup_LanguageSystem" xml:space="preserve"><value>Systeem</value></data>
+  <data name="Popup_LoadFail" xml:space="preserve"><value>Laden&#xA;mislukt.</value></data>
+  <data name="Popup_LoadSuccess" xml:space="preserve"><value>Spel&#xA;geladen.</value></data>
+  <data name="Popup_Messages" xml:space="preserve"><value>Berichten</value></data>
+  <data name="Popup_MessagesAll" xml:space="preserve"><value>Alle</value></data>
+  <data name="Popup_MessagesFew" xml:space="preserve"><value>Min.</value></data>
+  <data name="Popup_MessagesMost" xml:space="preserve"><value>Veel</value></data>
+  <data name="Popup_MessagesNone" xml:space="preserve"><value>Geen</value></data>
+  <data name="Popup_MiningOutput" xml:space="preserve"><value>Mijnopbrengst:</value></data>
+  <data name="Popup_MissionLost" xml:space="preserve"><value>EEN TEGENSTANDER HEEFT DEZE MISSIE GEWONNEN.</value></data>
+  <data name="Popup_MissionWon" xml:space="preserve"><value>GEFELICITEERD. JE HEBT DEZE MISSIE GEWONNEN.</value></data>
+  <data name="Popup_Music" xml:space="preserve"><value>Muziek</value></data>
+  <data name="Popup_Prioritize" xml:space="preserve"><value>Voorrang</value></data>
+  <data name="Popup_OrderedBuilding" xml:space="preserve"><value>Bestelling bouwplaats</value></data>
+  <data name="Popup_PathwayScrolling" xml:space="preserve"><value>Wegen volgen</value></data>
+  <data name="Popup_Percentage" xml:space="preserve"><value>{0}%</value><comment>{0}: integer mining output or knight morale percentage; no space before the percent sign.</comment></data>
+  <data name="Popup_QuitNo" xml:space="preserve"><value>Nee</value></data>
+  <data name="Popup_QuitQuestion" xml:space="preserve"><value>Wil je het spel afsluiten?</value></data>
+  <data name="Popup_QuitSave" xml:space="preserve"><value>Opsl.</value><comment>Short label for saving and quitting in a three-choice row.</comment></data>
+  <data name="Popup_QuitYes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Popup_RedVictory" xml:space="preserve"><value>DE RODE KOLONISTEN HEBBEN GEWONNEN</value></data>
+  <data name="Popup_ResetMouseAfterScrolling" xml:space="preserve"><value>Muis centreren</value></data>
+  <data name="Popup_ResourceAmountAboveAverage" xml:space="preserve"><value>Bovengemid.</value></data>
+  <data name="Popup_ResourceAmountAverage" xml:space="preserve"><value>Gemiddeld</value></data>
+  <data name="Popup_ResourceAmountBelowAverage" xml:space="preserve"><value>Ondergemid.</value></data>
+  <data name="Popup_ResourceAmountFew" xml:space="preserve"><value>Weinig</value></data>
+  <data name="Popup_ResourceAmountMinimum" xml:space="preserve"><value>Minimaal</value></data>
+  <data name="Popup_ResourceAmountMuch" xml:space="preserve"><value>Veel</value></data>
+  <data name="Popup_ResourceAmountNotPresent" xml:space="preserve"><value>Afwezig</value></data>
+  <data name="Popup_ResourceAmountPerfect" xml:space="preserve"><value>Perfect</value></data>
+  <data name="Popup_ResourceAmountVeryFew" xml:space="preserve"><value>Zeer weinig</value></data>
+  <data name="Popup_ResourceAmountVeryMuch" xml:space="preserve"><value>Zeer veel</value></data>
+  <data name="Popup_SaveFail" xml:space="preserve"><value>Opslaan&#xA;mislukt.</value></data>
+  <data name="Popup_SaveGame" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="Popup_SaveSuccess" xml:space="preserve"><value>Spel&#xA;opgeslagen.</value></data>
+  <data name="Popup_SoundEffects" xml:space="preserve"><value>Geluiden</value></data>
+  <data name="Popup_State" xml:space="preserve"><value>Status:</value><comment>Military building threat level.</comment></data>
+  <data name="Popup_TransportInfo" xml:space="preserve"><value>Vervoer:</value></data>
+  <data name="Popup_TutorialCompleted" xml:space="preserve"><value>GOED GEDAAN. JE HEBT DEZE LES VOLTOOID.</value></data>
+  <data name="Popup_TutorialOrder1" xml:space="preserve"><value>Bouw een wachthut, een wachttoren en een vesting.</value></data>
+  <data name="Popup_TutorialOrder2" xml:space="preserve"><value>Maak vijf planken en vijf stenen.</value></data>
+  <data name="Popup_TutorialOrder3" xml:space="preserve"><value>Produceer vijf vissen, vijf stukken vlees en vijf broden.</value></data>
+  <data name="Popup_TutorialOrder4" xml:space="preserve"><value>Smelt vijf stalen en vijf gouden staven.</value></data>
+  <data name="Popup_TutorialOrder5" xml:space="preserve"><value>Maak vijf zwaarden en vijf schilden.</value></data>
+  <data name="Popup_TutorialOrder6" xml:space="preserve"><value>Verover al het land van de vijand.</value></data>
+  <data name="Popup_TutorialOrders" xml:space="preserve"><value>OPDRACHTEN:</value></data>
+  <data name="Popup_TutorialTitle" xml:space="preserve"><value>LES {0}</value><comment>{0}: tutorial level, 1 through 6.</comment></data>
+  <data name="Popup_UnsavedQuitQuestion" xml:space="preserve"><value>Je hebt al even niet opgeslagen. Toch afsluiten?</value></data>
+  <data name="Popup_VioletVictory" xml:space="preserve"><value>DE PAARSE KOLONISTEN HEBBEN GEWONNEN</value></data>
+  <data name="Popup_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Popup_YellowVictory" xml:space="preserve"><value>DE GELE KOLONISTEN HEBBEN GEWONNEN</value></data>
+  <data name="Server_NotFound" xml:space="preserve"><value>{0} | niet gevonden</value><comment>{0}: saved server address.</comment></data>
+  <data name="Server_Online" xml:space="preserve"><value>{0} | {1} | {2}/{3}</value><comment>{0}: server name; {1}: host address; {2}: current players; {3}: player limit.</comment></data>
+  <data name="Server_Running" xml:space="preserve"><value>{0} | {1} | {2}/{3} | bezig</value><comment>{0}: server name; {1}: host address; {2}: current players; {3}: player limit.</comment></data>
+  <data name="Server_Saved" xml:space="preserve"><value>{0} | {1} | {2}/{3} | opgeslagen</value><comment>{0}: server name; {1}: host address; {2}: current players; {3}: player limit.</comment></data>
+  <data name="Setup_AddressLabel" xml:space="preserve"><value>IP:</value></data>
+  <data name="Setup_DefaultServerName" xml:space="preserve"><value>Wimpeltal-server</value></data>
+  <data name="Setup_Demo" xml:space="preserve"><value>Demo</value></data>
+  <data name="Setup_HostGame" xml:space="preserve"><value>Spel hosten</value></data>
+  <data name="Setup_IdenticalValues" xml:space="preserve"><value>Gelijke waarden</value></data>
+  <data name="Setup_LoadGame" xml:space="preserve"><value>Spel laden</value></data>
+  <data name="Setup_MapSmall" xml:space="preserve"><value>Klein</value></data>
+  <data name="Setup_MapMedium" xml:space="preserve"><value>Middelgroot</value></data>
+  <data name="Setup_MapLarge" xml:space="preserve"><value>Groot</value></data>
+  <data name="Setup_MapVeryLarge" xml:space="preserve"><value>Zeer groot</value></data>
+  <data name="Setup_MapHuge" xml:space="preserve"><value>Enorm</value></data>
+  <data name="Setup_MapEnormous" xml:space="preserve"><value>Gigantisch</value></data>
+  <data name="Setup_MapGigantic" xml:space="preserve"><value>Kolossaal</value></data>
+  <data name="Setup_MapMaximum" xml:space="preserve"><value>Maximaal</value></data>
+  <data name="Setup_MapSizeLabel" xml:space="preserve"><value>Kaart:</value></data>
+  <data name="Setup_MissionLabel" xml:space="preserve"><value>Missie:</value></data>
+  <data name="Setup_Multiplayer" xml:space="preserve"><value>Samenspelen</value></data>
+  <data name="Setup_MultiplayerJoin" xml:space="preserve"><value>Meedoen</value></data>
+  <data name="Setup_NameLabel" xml:space="preserve"><value>Naam:</value></data>
+  <data name="Setup_NewGame" xml:space="preserve"><value>Nieuw spel</value></data>
+  <data name="Setup_ServerAddress" xml:space="preserve"><value>IP: {0}</value><comment>{0}: server IP address.</comment></data>
+  <data name="Setup_ServerValues" xml:space="preserve"><value>Serverwaarden</value></data>
+  <data name="Setup_StartMission" xml:space="preserve"><value>Missie starten</value></data>
+  <data name="Setup_StartTutorial" xml:space="preserve"><value>Les starten</value></data>
+  <data name="Setup_StartingGame" xml:space="preserve"><value>Spel starten</value></data>
+  <data name="Setup_TutorialLabel" xml:space="preserve"><value>Les:</value></data>
+  <data name="Vote_Answer_No" xml:space="preserve"><value>Nee</value></data>
+  <data name="Vote_Answer_Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Vote_OwnRequest_GameSpeed" xml:space="preserve"><value>Je wilt de snelheid op {0} zetten.</value><comment>{0}: requested game speed.</comment></data>
+  <data name="Vote_OwnRequest_Pause" xml:space="preserve"><value>Je wilt pauzeren.</value></data>
+  <data name="Vote_OwnRequest_Resume" xml:space="preserve"><value>Je wilt verder spelen.</value></data>
+  <data name="Vote_OwnRequest_Save" xml:space="preserve"><value>Je wilt het spel opslaan.</value></data>
+  <data name="Vote_OwnRequest_Unknown" xml:space="preserve"><value>Je wilt iets.</value></data>
+  <data name="Vote_PlayerName" xml:space="preserve"><value>Speler {0}</value><comment>{0}: one-based player number.</comment></data>
+  <data name="Vote_Question_GameSpeed" xml:space="preserve"><value>{0} wil snelheid {1}.</value><comment>{0}: player label; {1}: requested game speed.</comment></data>
+  <data name="Vote_Question_Pause" xml:space="preserve"><value>{0} wil pauzeren.</value><comment>{0}: player label.</comment></data>
+  <data name="Vote_Question_Resume" xml:space="preserve"><value>{0} wil verder spelen.</value><comment>{0}: player label.</comment></data>
+  <data name="Vote_Question_Save" xml:space="preserve"><value>{0} wil opslaan.</value><comment>{0}: player label.</comment></data>
+  <data name="Vote_Question_Unknown" xml:space="preserve"><value>{0} wil iets.</value><comment>{0}: player label.</comment></data>
+  <data name="Vote_Result_Accepted" xml:space="preserve"><value>Aanvaard.</value></data>
+  <data name="Vote_Result_Refused" xml:space="preserve"><value>Nu onmogelijk.</value></data>
+  <data name="Vote_Result_Rejected" xml:space="preserve"><value>Geweigerd.</value></data>
+  <data name="Vote_Status_SecondsLeft" xml:space="preserve"><value>Nog {0} sec.</value><comment>{0}: whole seconds remaining.</comment></data>
+  <data name="Vote_Status_Waiting" xml:space="preserve"><value>Wachten...</value></data>
+  <data name="Popup_Brewery" xml:space="preserve"><value>Brouwerij</value></data>
+  <data name="Popup_Tavern" xml:space="preserve"><value>Taveerne</value></data>
+  <data name="Popup_TrainingArena" xml:space="preserve"><value>Oefenarena</value></data>
+  <data name="Popup_ArenaWaiting" xml:space="preserve"><value>Wacht op twee geschikte ridders</value></data>
+  <data name="Popup_ArenaTravelling" xml:space="preserve"><value>Ridders onderweg</value></data>
+  <data name="Popup_ArenaDuel" xml:space="preserve"><value>Duel bezig</value></data>
+  <data name="Popup_ResidenceTitle" xml:space="preserve"><value>Woonhuis</value></data>
+  <data name="Popup_ResidenceAdvancedCount" xml:space="preserve"><value>Ervaren dragers</value></data>
+  <data name="Popup_CarrierTitle" xml:space="preserve"><value>Drager</value></data>
+  <data name="Popup_CarrierSpeed" xml:space="preserve"><value>Na de cursus loopt hij 60% sneller.</value></data>
+  <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>Ervaren drager met laarzen.</value></data>
+  <data name="Popup_CarrierTraining" xml:space="preserve"><value>Een plek is gereserveerd.</value></data>
+  <data name="Popup_PromoteCarrier" xml:space="preserve"><value>Bevorder</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Geen vrij huis via de weg bereikbaar.</value></data>
+  <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>Plek bezet</value></data>
+  <data name="Popup_ResidenceFree" xml:space="preserve"><value>Plek vrij</value></data>
+  <data name="Popup_RealmDefeated" xml:space="preserve"><value>JE KASTEEL IS GEVALLEN. JE RIJK IS UITGESCHAKELD.</value></data>
+  <data name="Notification_HintNoRoad" xml:space="preserve"><value>Een gebouw heeft geen weg naar het kasteel. Verbind de vlag.</value></data>
+  <data name="Notification_HintMineFood" xml:space="preserve"><value>Je mijnwerkers hebben geen eten: vis, vlees of brood.</value></data>
+  <data name="Notification_HintUnreachableMilitary" xml:space="preserve"><value>Een militair gebouw is onbereikbaar. Verbind de vlag.</value></data>
+  <data name="Notification_HintNoForester" xml:space="preserve"><value>De bomen bij de houthakker raken op. Een boswachter plant nieuwe.</value></data>
+  <data name="MissionGoal_Rule" xml:space="preserve"><value>Haal alle doelen tegelijk of versla het vijandelijke kasteel.</value></data>
+  <data name="MissionGoal_Plank" xml:space="preserve"><value>Planken</value></data>
+  <data name="MissionGoal_Stone" xml:space="preserve"><value>Steen</value></data>
+  <data name="MissionGoal_Fish" xml:space="preserve"><value>Vis</value></data>
+  <data name="MissionGoal_Wheat" xml:space="preserve"><value>Graan</value></data>
+  <data name="MissionGoal_Bread" xml:space="preserve"><value>Brood</value></data>
+  <data name="MissionGoal_Coal" xml:space="preserve"><value>Kolen</value></data>
+  <data name="MissionGoal_IronOre" xml:space="preserve"><value>IJzererts</value></data>
+  <data name="MissionGoal_Beer" xml:space="preserve"><value>Bier</value></data>
+  <data name="MissionGoal_Steel" xml:space="preserve"><value>Staal</value></data>
+  <data name="MissionGoal_Sword" xml:space="preserve"><value>Zwaarden</value></data>
+  <data name="MissionGoal_Shield" xml:space="preserve"><value>Schilden</value></data>
+  <data name="MissionGoal_GoldBar" xml:space="preserve"><value>Goudstaven</value></data>
+  <data name="MissionGoal_Food" xml:space="preserve"><value>Vis, brood en vlees samen</value></data>
+  <data name="MissionGoal_Meat" xml:space="preserve"><value>Vlees</value></data>
+  <data name="MissionGoal_Posts" xml:space="preserve"><value>Bemande posten</value></data>
+  <data name="MissionGoal_Towers" xml:space="preserve"><value>Bemande torens of vestingen</value></data>
+  <data name="MissionGoal_Tavern" xml:space="preserve"><value>Voltooide herbergen</value></data>
+  <data name="MissionGoal_Forester" xml:space="preserve"><value>Voltooide boswachtershutten</value></data>
+  <data name="MissionGoal_Residence" xml:space="preserve"><value>Voltooide huizen</value></data>
+  <data name="ClassicMissionText_Start_Subtitle" xml:space="preserve"><value>De stille buurman</value></data>
+  <data name="MissionText_Start_Subtitle" xml:space="preserve"><value>Hout voor de brug</value></data>
+  <data name="ClassicMissionText_Start_Briefing" xml:space="preserve"><value>Balduin, een bedachtzame voormalige monnik, woont aan de overkant van het dal. Hij valt nooit aan en heeft hooguit zes militaire gebouwen. Bouw rustig op en verover dan zijn kasteel.</value></data>
+  <data name="MissionText_Start_Briefing" xml:space="preserve"><value>Een overstroming sleurde de kloosterbrug mee. Balduin bouwt liever muren dan dat hij vecht. Verzamel in alle rust hout en steen en zet wachten langs de weg.</value></data>
+  <data name="ClassicMissionText_Start_Epilogue" xml:space="preserve"><value>Het kasteel van Balduin is van jou. Verderop in het dal bouwt Vrouwe Amalie bij de meren.</value></data>
+  <data name="MissionText_Start_Epilogue" xml:space="preserve"><value>Balduin luidt de klok. Op het meer antwoordt een vissershoorn.</value></data>
+  <data name="ClassicMissionText_Station_Subtitle" xml:space="preserve"><value>Tussen de meren</value></data>
+  <data name="MissionText_Station_Subtitle" xml:space="preserve"><value>Het net van Amalie</value></data>
+  <data name="ClassicMissionText_Station_Briefing" xml:space="preserve"><value>Vrouwe Amalie werkt rustig, valt nooit aan en heeft hooguit tien militaire gebouwen. Verover haar kasteel. Grote meren dwingen tot omwegen: bouw vroeg visserijen, vis voedt ook je mijnwerkers.</value></data>
+  <data name="MissionText_Station_Briefing" xml:space="preserve"><value>Amalie bakt brood voor de dorpen aan het meer. ‘Wie brengt de vis?’ Bouw vissershutten aan verschillende oevers. Amalie zal nooit aanvallen.</value></data>
+  <data name="ClassicMissionText_Station_Epilogue" xml:space="preserve"><value>Amalie geeft je de sleutels. In de bergen graaft Kumpy al naar goud.</value></data>
+  <data name="MissionText_Station_Epilogue" xml:space="preserve"><value>Bij het avondeten vertelt Amalie over de vreemde weddenschap van Kumpy.</value></data>
+  <data name="ClassicMissionText_Unity_Subtitle" xml:space="preserve"><value>Het goud van Kumpy</value></data>
+  <data name="MissionText_Unity_Subtitle" xml:space="preserve"><value>De weddenschap van de bakkers</value></data>
+  <data name="ClassicMissionText_Unity_Briefing" xml:space="preserve"><value>Kumpy Eénvinger houdt van goud en valt nooit aan. Verover zijn kasteel. Stuur vroeg geologen de bergen in: goud in wachthutten, torens en burchten maakt je ridders sterker.</value></data>
+  <data name="MissionText_Unity_Briefing" xml:space="preserve"><value>‘Goud vult de maag’, zegt Kumpy. Laat hem rustig graven en bewijs het tegendeel met graan, meel en brood. In je gildebakkerijen duurt het bakken een derde korter. Bij voldoende ruimte beginnen beide partijen met een molen.</value></data>
+  <data name="ClassicMissionText_Unity_Epilogue" xml:space="preserve"><value>Het goud van Kumpy glanst nu in jouw torens. Maar achter de weiden loert Frollin op je land.</value></data>
+  <data name="MissionText_Unity_Epilogue" xml:space="preserve"><value>Kumpy ruilt zijn grootste goudklomp voor een warm brood.</value></data>
+  <data name="ClassicMissionText_Wave_Subtitle" xml:space="preserve"><value>Frollins landhonger</value></data>
+  <data name="MissionText_Wave_Subtitle" xml:space="preserve"><value>Een dak voor de dragers</value></data>
+  <data name="ClassicMissionText_Wave_Briefing" xml:space="preserve"><value>Vanaf nu vallen je tegenstanders aan. Frollin pakt elk onbewaakt stuk land. Verover zijn kasteel. Bezet je grensgebouwen met ridders, zodat hij geen gaten vindt.</value></data>
+  <data name="MissionText_Wave_Briefing" xml:space="preserve"><value>Frollin bezet met wachthutten de ene weide na de andere. Vanaf nu dreigen aanvallen. Laat ruimte voor boswachters en bouw een huis voor de dragers. Bij voldoende ruimte beginnen beide partijen met een boswachtershuis.</value></data>
+  <data name="ClassicMissionText_Wave_Epilogue" xml:space="preserve"><value>Frollin kan niets meer pakken. In de heuvels smeedt Kallina haar plannen.</value></data>
+  <data name="MissionText_Wave_Epilogue" xml:space="preserve"><value>De dragers slapen onder hun nieuwe dak. In de bergen branden vuren.</value></data>
+  <data name="ClassicMissionText_Export_Subtitle" xml:space="preserve"><value>De strijd om brood</value></data>
+  <data name="PreviousMissionText_Export_Subtitle" xml:space="preserve"><value>De hongerige mijnen</value></data>
+  <data name="MissionText_Export_Subtitle" xml:space="preserve"><value>De lege broodmanden</value></data>
+  <data name="ClassicMissionText_Export_Briefing" xml:space="preserve"><value>Kallina is een behendige strijdster die het voedsel van haar vijanden aanvalt. Verover haar kasteel. Bouw boerderijen, molens en visserijen ver van de grens en bescherm ze goed.</value></data>
+  <data name="PreviousMissionText_Export_Briefing" xml:space="preserve"><value>Kallina weet dat hongerige mijnwerkers stoppen met werken. Ze valt je voedselvoorziening aan. Bescherm de boerderijen en stuur geologen op zoek naar ijzer en kolen.</value></data>
+  <data name="MissionText_Export_Briefing" xml:space="preserve"><value>De broodmanden komen leeg terug van de bergpas. Kallina wil de aanvoer naar de mijnwerkers afsnijden. Bouw het pakhuis Arendsnest, beman wachtposten, bak brood en win steenkool.</value></data>
+  <data name="ClassicMissionText_Export_Epilogue" xml:space="preserve"><value>Je graanschuren zijn veilig. Achter heuvels en meren vult Rasparuk de druïde zijn opslag.</value></data>
+  <data name="PreviousMissionText_Export_Epilogue" xml:space="preserve"><value>Een bode uit de bergen waarschuwt voor de torens van Rasparuk.</value></data>
+  <data name="MissionText_Export_Epilogue" xml:space="preserve"><value>De manden komen weer leeg terug. Dit keer liggen er kruimels op de bodem.</value></data>
+  <data name="ClassicMissionText_Option_Subtitle" xml:space="preserve"><value>De voorraden van de druïde</value></data>
+  <data name="PreviousMissionText_Option_Subtitle" xml:space="preserve"><value>De voorraad van de druïde</value></data>
+  <data name="MissionText_Option_Subtitle" xml:space="preserve"><value>Het laatste brood</value></data>
+  <data name="ClassicMissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk hamstert grondstoffen en slaat graag toe bij zwak bezette posten. Verover zijn kasteel. Meren en heuvels wisselen elkaar hier af: bezet de wachthutten aan je grens goed.</value></data>
+  <data name="PreviousMissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk geeft de voorkeur aan torens en overvalt wachthutten. Bouw zelf sterke posten. Vlees van de slager telt ook mee voor de totale hoeveelheid voedsel.</value></data>
+  <data name="MissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk houdt zijn graanschuren op slot. Aan het meer verdeelt de veervrouw het laatste brood. Bouw de Windkroon, een windmolen met graanzolder. Oogst graan, bak brood en beman je wachtposten.</value></data>
+  <data name="ClassicMissionText_Option_Epilogue" xml:space="preserve"><value>De volle voorraden van Rasparuk voeden nu je nederzetting. Graaf Aldaba wacht al.</value></data>
+  <data name="PreviousMissionText_Option_Epilogue" xml:space="preserve"><value>Rasparuk vraagt om vrede. Graaf Aldaba stuurt een uitnodiging.</value></data>
+  <data name="MissionText_Option_Epilogue" xml:space="preserve"><value>De veervrouw gooit de trossen los. Dit keer ruikt de hele pont naar vers brood.</value></data>
+  <data name="ClassicMissionText_Record_Subtitle" xml:space="preserve"><value>De rooftocht van de graaf</value></data>
+  <data name="PreviousMissionText_Record_Subtitle" xml:space="preserve"><value>Een vat voor de graaf</value></data>
+  <data name="MissionText_Record_Subtitle" xml:space="preserve"><value>De valse speelman</value></data>
+  <data name="ClassicMissionText_Record_Briefing" xml:space="preserve"><value>Graaf Aldaba valt hard aan en mikt op pakhuizen. Verover zijn kasteel. Bouw nieuwe pakhuizen diep in je eigen land, nooit direct aan de grens.</value></data>
+  <data name="PreviousMissionText_Record_Briefing" xml:space="preserve"><value>Graaf Aldaba nodigt je uit voor een feest terwijl hij je pakhuizen bespiedt. Houd ze ver van de grens. Bakkers en brouwers hebben allebei graan nodig.</value></data>
+  <data name="MissionText_Record_Briefing" xml:space="preserve"><value>De speelman van graaf Aldaba tekent je pakhuizen op de achterkant van de feestkaart. Beman de grensposten en bouw de taveerne De Gouden Viool. Verdeel je graan over brood en bier.</value></data>
+  <data name="ClassicMissionText_Record_Epilogue" xml:space="preserve"><value>Aldaba heeft zich teruggetrokken. Nu laat koning Rolph zelf weten dat hij je verwacht.</value></data>
+  <data name="PreviousMissionText_Record_Epilogue" xml:space="preserve"><value>Aldaba heft zijn kroes. De koning heeft de smeden al ontboden.</value></data>
+  <data name="MissionText_Record_Epilogue" xml:space="preserve"><value>De speelman verscheurt zijn kaart. Het hele dal danst tot zonsopgang op zijn muziek.</value></data>
+  <data name="ClassicMissionText_Scale_Subtitle" xml:space="preserve"><value>De maat van de koning</value></data>
+  <data name="PreviousMissionText_Scale_Subtitle" xml:space="preserve"><value>Het vuur van de koning</value></data>
+  <data name="MissionText_Scale_Subtitle" xml:space="preserve"><value>De gebroken poort</value></data>
+  <data name="ClassicMissionText_Scale_Briefing" xml:space="preserve"><value>Koning Rolph VII is een voorzichtige heerser zonder zwakke plekken. Hij probeert bouwmateriaal af te snijden. Verover zijn kasteel. Bescherm houthakkers, zagerijen en steenhouwers met militaire gebouwen.</value></data>
+  <data name="PreviousMissionText_Scale_Briefing" xml:space="preserve"><value>Koning Rolph wil de aanvoer van bouwmaterialen afsnijden. Bescherm de zagerij en bevoorraad de wapensmid. In je koninklijke staalovens duurt het smelten een derde korter.</value></data>
+  <data name="MissionText_Scale_Briefing" xml:space="preserve"><value>De noordpoort hangt scheef. Rolph wil de houtweg afsluiten. Beman de wachtposten en zaag planken voor de poort. Bouw de Koninklijke Staaloven Vuurkroon om sneller staal te smelten voor de scharnieren.</value></data>
+  <data name="ClassicMissionText_Scale_Epilogue" xml:space="preserve"><value>De koning buigt voor je. Maar Homen Doublehorn heeft van je overwinning gehoord, en dat bevalt hem niet.</value></data>
+  <data name="PreviousMissionText_Scale_Epilogue" xml:space="preserve"><value>Rolph test een zwaard en knikt. In het noorden klinken twee hoorns.</value></data>
+  <data name="MissionText_Scale_Epilogue" xml:space="preserve"><value>De noordpoort zwaait geruisloos open. De eerste wagen vol hout rijdt erdoor.</value></data>
+  <data name="ClassicMissionText_Sign_Subtitle" xml:space="preserve"><value>De uitdaging van Doublehorn</value></data>
+  <data name="PreviousMissionText_Sign_Subtitle" xml:space="preserve"><value>Goud voor de grenswacht</value></data>
+  <data name="MissionText_Sign_Subtitle" xml:space="preserve"><value>Valse signalen</value></data>
+  <data name="ClassicMissionText_Sign_Briefing" xml:space="preserve"><value>Homen Doublehorn valt aan en mikt op pakhuizen. Verover zijn kasteel. Bewaak je grens vanaf het begin: een toren biedt plaats aan meer ridders dan een hut.</value></data>
+  <data name="PreviousMissionText_Sign_Briefing" xml:space="preserve"><value>Homen rukt snel op en bouwt torens. Bewaak de grens voordat zijn ridders aankomen. Ook voor het smelten van goud heb je kolen nodig.</value></data>
+  <data name="MissionText_Sign_Briefing" xml:space="preserve"><value>In de mist lokt Homen met zijn hoorn de vissers naar de rotsen. Bouw het Sterrenbaken als wachttoren. Beman de torens, smeed schilden voor de wacht en vang vis.</value></data>
+  <data name="ClassicMissionText_Sign_Epilogue" xml:space="preserve"><value>De hoorns van Homen zwijgen. Alleen Sollok de nar lacht nog, daarginds bij de meren.</value></data>
+  <data name="PreviousMissionText_Sign_Epilogue" xml:space="preserve"><value>De hoorns vallen stil. Een brief draagt het zegel van Sollok.</value></data>
+  <data name="MissionText_Sign_Epilogue" xml:space="preserve"><value>De laatste boot meert aan. Homens hoorn zit verstrikt in het net op het achterdek.</value></data>
+  <data name="ClassicMissionText_Acorn_Subtitle" xml:space="preserve"><value>De streek van de nar</value></data>
+  <data name="PreviousMissionText_Acorn_Subtitle" xml:space="preserve"><value>De schijnbeweging van de nar</value></data>
+  <data name="MissionText_Acorn_Subtitle" xml:space="preserve"><value>De lege mand</value></data>
+  <data name="ClassicMissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok de nar wil je vanaf het begin van grondstoffen afsnijden. Verover zijn kasteel. Zorg eerst voor hout en steen dicht bij je kasteel en breid pas daarna uit.</value></data>
+  <data name="PreviousMissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok valt al vroeg je bouwmaterialen en wapens aan. Houd de wegen naar de smid kort en zorg voor voedsel terwijl je wachters terrein winnen.</value></data>
+  <data name="MissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok stuurt u een lege vismand. Hij wil de weg langs het meer afsluiten. Vang vis, zaag planken en smeed schilden voor de wacht. Bouw de vesting Reigercitadel.</value></data>
+  <data name="ClassicMissionText_Acorn_Epilogue" xml:space="preserve"><value>De grap van Sollok is voorbij. Vanaf nu sta je tegenover twee rijken tegelijk.</value></data>
+  <data name="PreviousMissionText_Acorn_Epilogue" xml:space="preserve"><value>Sollok toont zijn kaarten. Voorbij de meren wachten voor het eerst twee tegenstanders tegelijk.</value></data>
+  <data name="MissionText_Acorn_Epilogue" xml:space="preserve"><value>De mand gaat vol terug. Boven de meren cirkelen weer reigers.</value></data>
+  <data name="ClassicMissionText_Chopper_Subtitle" xml:space="preserve"><value>Twee buren</value></data>
+  <data name="MissionText_Chopper_Subtitle" xml:space="preserve"><value>De laatste postmand</value></data>
+  <data name="ClassicMissionText_Chopper_Briefing" xml:space="preserve"><value>Vrouwe Amalie en Balduin delen de bergen met je; Balduin heeft het grootste leger. Je wint als er geen vijandelijk kasteel meer overeind staat. Amalie vecht liever tegen andere rijken: laat ze elkaar verzwakken.</value></data>
+  <data name="MissionText_Chopper_Briefing" xml:space="preserve"><value>Amalie en Balduin wachten op post. Sinds de rotslawine hangt de post in een mand boven de afgrond. Bouw de houtzagerij ‘Wolkenviaduct’. Zaag planken, win steen voor de pijlers en bouw boswachtershutten om het bergbos te herstellen.</value></data>
+  <data name="ClassicMissionText_Chopper_Epilogue" xml:space="preserve"><value>In de bergen is het weer stil. Tussen meren en heuvels wachten Kumpy en Frollin.</value></data>
+  <data name="MissionText_Chopper_Epilogue" xml:space="preserve"><value>De eerste postkoets ratelt over de houten brug. In de oude mand nestelen nu valken.</value></data>
+  <data name="ClassicMissionText_Gate_Subtitle" xml:space="preserve"><value>De smalle doorgangen</value></data>
+  <data name="MissionText_Gate_Subtitle" xml:space="preserve"><value>Tol aan het meer</value></data>
+  <data name="ClassicMissionText_Gate_Briefing" xml:space="preserve"><value>Kumpy en Frollin wonen tussen meren en heuvels; Frollin heeft het grootste leger. Je wint als er geen vijandelijk kasteel meer overeind staat. Heuvels en water dwingen tot omwegen: houd de doorgangen met torens.</value></data>
+  <data name="MissionText_Gate_Briefing" xml:space="preserve"><value>Frollin bewaakt de voorde. Kumpy eist goud van elke pelgrim aan het meer. Bouw de vesting Pelgrimspoort. Bak brood voor de reizigers, open herbergen en smeed schilden voor de wacht.</value></data>
+  <data name="ClassicMissionText_Gate_Epilogue" xml:space="preserve"><value>De doorgangen zijn van jou. Daarachter hebben Balduin en Rasparuk zich ingegraven.</value></data>
+  <data name="MissionText_Gate_Epilogue" xml:space="preserve"><value>Bij de Pelgrimspoort betaal je met een lied. Zelfs Kumpy zingt mee.</value></data>
+  <data name="ClassicMissionText_Island_Subtitle" xml:space="preserve"><value>Monnik en druïde</value></data>
+  <data name="MissionText_Island_Subtitle" xml:space="preserve"><value>De gelofte</value></data>
+  <data name="ClassicMissionText_Island_Briefing" xml:space="preserve"><value>Balduin bouwt bedachtzaam, Rasparuk begint met het grootste leger. Je wint als er geen vijandelijk kasteel meer overeind staat. Rasparuk valt zwakke posten aan: bezet je grenshutten voordat je aanvalt.</value></data>
+  <data name="MissionText_Island_Briefing" xml:space="preserve"><value>Rasparuk telt de vaten. Balduin beloofde elke pelgrim brood en bier. Nu zijn de vaten leeg. Bouw de Abdij van de Gouden Aar als brouwerij, open taveernes en verdeel het graan over de bakkerij en de brouwerij.</value></data>
+  <data name="ClassicMissionText_Island_Epilogue" xml:space="preserve"><value>Monnik en druïde zijn verslagen. Kallina en Vrouwe Amalie wachten al.</value></data>
+  <data name="MissionText_Island_Epilogue" xml:space="preserve"><value>Bij het luiden van de avondklok breekt Balduin het eerste brood en geeft je de helft.</value></data>
+  <data name="ClassicMissionText_Legion_Subtitle" xml:space="preserve"><value>Twee dames</value></data>
+  <data name="MissionText_Legion_Subtitle" xml:space="preserve"><value>De spelen van het legioen</value></data>
+  <data name="ClassicMissionText_Legion_Briefing" xml:space="preserve"><value>Kallina plant zorgvuldig, Vrouwe Amalie brengt het grootste leger. Je wint als er geen vijandelijk kasteel meer overeind staat. Kallina mikt op voedsel: houd boerderijen, molens en bakkerijen midden in je land.</value></data>
+  <data name="MissionText_Legion_Briefing" xml:space="preserve"><value>Amalie schenkt de lauwerkrans. Kallina wil de voedseltoevoer naar de spelen van het legioen afsnijden. Bak brood onder de hoede van je wachtposten en smeed schilden voor de duels. Bouw het Schildencolosseum als oefenarena.</value></data>
+  <data name="ClassicMissionText_Legion_Epilogue" xml:space="preserve"><value>Beide dames hebben opgegeven. Frollin en graaf Aldaba breiden zich uit in de heuvels.</value></data>
+  <data name="MissionText_Legion_Epilogue" xml:space="preserve"><value>Bij het laatste duel slaat het hele dal de maat op de schilden. De bakkers nemen de lauwerkrans mee naar huis.</value></data>
+  <data name="ClassicMissionText_Piece_Subtitle" xml:space="preserve"><value>Land en pakhuizen</value></data>
+  <data name="MissionText_Piece_Subtitle" xml:space="preserve"><value>Het verscheurde verdrag</value></data>
+  <data name="ClassicMissionText_Piece_Briefing" xml:space="preserve"><value>Frollin pakt onbewaakt land, graaf Aldaba heeft het grootste leger en mikt op pakhuizen. Je wint als er geen vijandelijk kasteel meer overeind staat. Bezet je grens goed en houd pakhuizen ver naar achteren.</value></data>
+  <data name="MissionText_Piece_Briefing" xml:space="preserve"><value>Frollins vlag wappert op de Vredesheuvel. Graaf Aldaba stuurt het verdrag in flarden terug. Bouw de wapensmederij ‘Aambeeld van de Eed’, smeed schilden en beman de grensposten.</value></data>
+  <data name="ClassicMissionText_Piece_Epilogue" xml:space="preserve"><value>Beiden hebben opgegeven. Kumpy is terug, en deze keer is koning Rolph er ook.</value></data>
+  <data name="MissionText_Piece_Epilogue" xml:space="preserve"><value>Op de Vredesheuvel ligt een nieuw verdrag. Ditmaal draagt elk schild het zegel ervan.</value></data>
+  <data name="ClassicMissionText_Rival_Subtitle" xml:space="preserve"><value>Kumpy en de koning</value></data>
+  <data name="MissionText_Rival_Subtitle" xml:space="preserve"><value>Vis voor planken</value></data>
+  <data name="ClassicMissionText_Rival_Briefing" xml:space="preserve"><value>Kumpy hamstert goud, koning Rolph heeft het grootste leger en valt bouwmateriaal aan. Je wint als er geen vijandelijk kasteel meer overeind staat. Goud maakt ridders alleen sterker in wachthutten, torens en burchten.</value></data>
+  <data name="MissionText_Rival_Briefing" xml:space="preserve"><value>Rolph heft tol. Kumpy hamstert al het goud. De vissers bieden hun vangst aan in ruil voor planken om de rotte steigers te herstellen. Bouw de Meerbeurs als pakhuis, vang vis, zaag planken en beman de wachtposten.</value></data>
+  <data name="ClassicMissionText_Rival_Epilogue" xml:space="preserve"><value>Kumpy en de koning hebben opgegeven. Rasparuk en Kallina verzamelen hun legers.</value></data>
+  <data name="MissionText_Rival_Epilogue" xml:space="preserve"><value>Manden ratelen over de nieuwe steigers. Kumpy mag zijn goud houden.</value></data>
+  <data name="ClassicMissionText_Savage_Subtitle" xml:space="preserve"><value>Twee strategen</value></data>
+  <data name="MissionText_Savage_Subtitle" xml:space="preserve"><value>Het laatste zaaigoed</value></data>
+  <data name="ClassicMissionText_Savage_Briefing" xml:space="preserve"><value>Rasparuk hamstert materiaal, Kallina heeft het grootste leger en mikt op voedsel. Je wint als er geen vijandelijk kasteel meer overeind staat. Bescherm eerst je voedsel: zonder eten liggen je mijnen stil.</value></data>
+  <data name="MissionText_Savage_Briefing" xml:space="preserve"><value>De tuinierster verborg het laatste zaad in haar rokzoom. Rasparuk hamstert voorraden en Kallina bedreigt de aanvoer. Leg de Koninklijke Dageraadstuinen (boerderij) aan, beman torens, oogst graan en bak brood.</value></data>
+  <data name="ClassicMissionText_Savage_Epilogue" xml:space="preserve"><value>Hun plannen zijn mislukt. Bij de meren wachten Balduin en Homen Doublehorn.</value></data>
+  <data name="MissionText_Savage_Epilogue" xml:space="preserve"><value>De tuinierster draagt het eerste brood naar de kasteelpoort. Dit keer is er genoeg voor iedereen.</value></data>
+  <data name="ClassicMissionText_Xaver_Subtitle" xml:space="preserve"><value>Monnik en hoorn</value></data>
+  <data name="MissionText_Xaver_Subtitle" xml:space="preserve"><value>De verdronken voorde</value></data>
+  <data name="ClassicMissionText_Xaver_Briefing" xml:space="preserve"><value>Balduin verdedigt, Homen Doublehorn valt vaak aan en heeft het grootste leger. Je wint als er geen vijandelijk kasteel meer overeind staat. Verwacht Homen vroeg en houd ridders in reserve in je kasteel.</value></data>
+  <data name="MissionText_Xaver_Briefing" xml:space="preserve"><value>De vloed heeft de voorde verzwolgen. Balduin verschanst zich, Homen loert aan de oever. Bouw de Getijdenwacht als molen, beman de posten en geef de gestrande reizigers brood en vis.</value></data>
+  <data name="ClassicMissionText_Xaver_Epilogue" xml:space="preserve"><value>Homen is opnieuw verslagen. Hoog in de bergen wachten Vrouwe Amalie en Sollok.</value></data>
+  <data name="MissionText_Xaver_Epilogue" xml:space="preserve"><value>De molenaar luidt de klok. Bij eb keert iedereen met een volle mand naar huis.</value></data>
+  <data name="ClassicMissionText_Blade_Subtitle" xml:space="preserve"><value>De bergpas</value></data>
+  <data name="MissionText_Blade_Subtitle" xml:space="preserve"><value>Het lied van de zwaarden</value></data>
+  <data name="ClassicMissionText_Blade_Briefing" xml:space="preserve"><value>Vrouwe Amalie blijft rustig, Sollok heeft het grootste leger en snijdt grondstoffen af. Je wint als er geen vijandelijk kasteel meer overeind staat. Het bergland is rijk aan erts: stuur vroeg geologen en voed je mijnwerkers.</value></data>
+  <data name="MissionText_Blade_Briefing" xml:space="preserve"><value>‘Staal kan niet zingen’, spot Sollok terwijl hij de weg naar de mijnen verspert. Vrouwe Amalie kent het oude lied van de bergpas nog. Bouw de wapensmederij ‘Dondergalm’, win ijzererts en smeed zwaarden.</value></data>
+  <data name="ClassicMissionText_Blade_Epilogue" xml:space="preserve"><value>De pas is vrij. Op de vlakte wachten Kallina en koning Rolph.</value></data>
+  <data name="MissionText_Blade_Epilogue" xml:space="preserve"><value>Amalie zingt het eerste couplet. Hoog op de pas vallen je zwaarden in.</value></data>
+  <data name="ClassicMissionText_Beacon_Subtitle" xml:space="preserve"><value>Vuur op de vlakte</value></data>
+  <data name="MissionText_Beacon_Subtitle" xml:space="preserve"><value>Waar is Mira?</value></data>
+  <data name="ClassicMissionText_Beacon_Briefing" xml:space="preserve"><value>Kallina mikt op voedsel, koning Rolph heeft het grootste leger en mikt op bouwmateriaal. Je wint als er geen vijandelijk kasteel meer overeind staat. Spreid je bedrijven en bescherm ze met militaire gebouwen.</value></data>
+  <data name="MissionText_Beacon_Briefing" xml:space="preserve"><value>De seinvuren zijn gedoofd. Koerier Mira is vermist. Kallina bedreigt de boerderijen en koning Rolph de zagerijen. Bouw de wachttoren ‘Drakenwacht’. Oogst graan, zaag planken en win steenkool.</value></data>
+  <data name="ClassicMissionText_Beacon_Epilogue" xml:space="preserve"><value>De vuren zijn gedoofd. Een laatste tweetal wacht in de bergen: graaf Aldaba en Homen.</value></data>
+  <data name="MissionText_Beacon_Epilogue" xml:space="preserve"><value>De vuren branden weer. Iemand fluit bij de poort. Kort, kort, lang. Het teken van Mira!</value></data>
+  <data name="ClassicMissionText_Pasture_Subtitle" xml:space="preserve"><value>De twee krijgsheren</value></data>
+  <data name="MissionText_Pasture_Subtitle" xml:space="preserve"><value>De stille veemarkt</value></data>
+  <data name="ClassicMissionText_Pasture_Briefing" xml:space="preserve"><value>Graaf Aldaba en Homen Doublehorn vallen allebei hard aan en mikken op pakhuizen; Homen heeft het grootste leger. Je wint als er geen vijandelijk kasteel meer overeind staat. Houd pakhuizen diep in je land.</value></data>
+  <data name="MissionText_Pasture_Briefing" xml:space="preserve"><value>Aldaba en Homen liggen op de pas in een hinderlaag. De herders stoppen stro in de koebellen. Bouw het Klokkenpaleis als boerderij, beman je posten en oogst graan om bier te brouwen voor de veemarkt.</value></data>
+  <data name="ClassicMissionText_Pasture_Epilogue" xml:space="preserve"><value>Twee krijgsheren minder. Vanaf nu delen drie rijken het dal met je.</value></data>
+  <data name="MissionText_Pasture_Epilogue" xml:space="preserve"><value>De herders trekken het stro eruit. Bij de eerste handslag klinken de bellen door het hele dal.</value></data>
+  <data name="ClassicMissionText_Omnus_Subtitle" xml:space="preserve"><value>Drie tegelijk</value></data>
+  <data name="MissionText_Omnus_Subtitle" xml:space="preserve"><value>Het uitgewiste dorp</value></data>
+  <data name="ClassicMissionText_Omnus_Briefing" xml:space="preserve"><value>Balduin, Vrouwe Amalie en Frollin delen het land; Frollin is de sterkste. Je wint als er geen vijandelijk kasteel meer overeind staat. Amalie vecht eerst tegen andere rijken: gebruik de tijd om te groeien.</value></data>
+  <data name="MissionText_Omnus_Briefing" xml:space="preserve"><value>Frollin heeft ons dorp van de kaart gekrabd. Balduin en Amalie bewaren oude kopieën. Bouw het Kroonarchief (pakhuis), zaag planken voor de rekken, smelt staal voor de sloten en beman de torens.</value></data>
+  <data name="ClassicMissionText_Omnus_Epilogue" xml:space="preserve"><value>Drie kastelen zijn gevallen. Bij de meren wachten Kallina, Rasparuk en Kumpy op je.</value></data>
+  <data name="MissionText_Omnus_Epilogue" xml:space="preserve"><value>Ons dorp staat weer op de kaart. Frollin tekent zelf de waterput erbij.</value></data>
+  <data name="ClassicMissionText_Tribute_Subtitle" xml:space="preserve"><value>De tol van de meren</value></data>
+  <data name="MissionText_Tribute_Subtitle" xml:space="preserve"><value>Losgeld in de mist</value></data>
+  <data name="ClassicMissionText_Tribute_Briefing" xml:space="preserve"><value>Kallina, Rasparuk en Kumpy wonen rond grote meren; Kumpy is de sterkste. Je wint als er geen vijandelijk kasteel meer overeind staat. Meren betekenen lange omwegen voor elk leger, ook het jouwe: plan je aanvalsroutes.</value></data>
+  <data name="MissionText_Tribute_Briefing" xml:space="preserve"><value>Kumpy houdt de veerlieden gevangen. Kallina en Rasparuk liggen aan de oever op de loer. Bouw de Zwanenmunt (goudsmelterij). Vang vis voor de mijnwerkers en giet goudstaven voor het losgeld.</value></data>
+  <data name="ClassicMissionText_Tribute_Epilogue" xml:space="preserve"><value>Het merenland betaalt je tol. Vrouwe Amalie, koning Rolph en Balduin wachten in de heuvels.</value></data>
+  <data name="MissionText_Tribute_Epilogue" xml:space="preserve"><value>Een fluitsignaal klinkt door de mist. Weer slaan de riemen op het water.</value></data>
+  <data name="ClassicMissionText_Fountain_Subtitle" xml:space="preserve"><value>Heuvels en bronnen</value></data>
+  <data name="MissionText_Fountain_Subtitle" xml:space="preserve"><value>Het pelgrimsmeer</value></data>
+  <data name="ClassicMissionText_Fountain_Briefing" xml:space="preserve"><value>Vrouwe Amalie, koning Rolph en Balduin houden meren en heuvels; Balduin is de sterkste. Je wint als er geen vijandelijk kasteel meer overeind staat. Rolph mikt op bouwmateriaal: bescherm je zagerij.</value></data>
+  <data name="MissionText_Fountain_Briefing" xml:space="preserve"><value>Amalie, Rolph en Balduin strijden om de geneeskrachtige bron. Pelgrims slapen al in de vissersboten. Bouw Brouwerij De Heilfontein en taveernes. Bak brood en brouw bier.</value></data>
+  <data name="ClassicMissionText_Fountain_Epilogue" xml:space="preserve"><value>De bronnen zijn van jou. Frollin, Kallina en Homen maken zich klaar voor de strijd.</value></data>
+  <data name="MissionText_Fountain_Epilogue" xml:space="preserve"><value>De pelgrims zingen bij de haard. Bij dageraad varen de vissers weer uit.</value></data>
+  <data name="ClassicMissionText_Chude_Subtitle" xml:space="preserve"><value>Drie aanvallers</value></data>
+  <data name="MissionText_Chude_Subtitle" xml:space="preserve"><value>De roep van de oostpoort</value></data>
+  <data name="ClassicMissionText_Chude_Briefing" xml:space="preserve"><value>Frollin, Kallina en Homen Doublehorn vallen allemaal aan; Homen is de sterkste. Je wint als er geen vijandelijk kasteel meer overeind staat. Bouw je grens in de diepte, met een tweede rij militaire gebouwen.</value></data>
+  <data name="MissionText_Chude_Briefing" xml:space="preserve"><value>Toen de hoorn bij de oostpoort klonk, zweeg het westen. Frollin, Kallina en Homen Doublehorn rukken op. Bouw de Ring van de Eedbroeders als oefenarena, smeed zwaarden en beman de wachttorens.</value></data>
+  <data name="ClassicMissionText_Chude_Epilogue" xml:space="preserve"><value>De aanvallers zijn verslagen. Rasparuk, Kumpy en graaf Aldaba wachten in de heuvels.</value></data>
+  <data name="MissionText_Chude_Epilogue" xml:space="preserve"><value>Weer klinkt de hoorn bij de oostpoort. Ditmaal geeft elke toren in het westen antwoord.</value></data>
+  <data name="ClassicMissionText_Trailer_Subtitle" xml:space="preserve"><value>De hamsteraars</value></data>
+  <data name="MissionText_Trailer_Subtitle" xml:space="preserve"><value>De stille karavaan</value></data>
+  <data name="ClassicMissionText_Trailer_Briefing" xml:space="preserve"><value>Rasparuk, Kumpy en graaf Aldaba vullen hun opslag; Aldaba is de sterkste. Je wint als er geen vijandelijk kasteel meer overeind staat. Een kasteel wordt verdedigd door alle ridders in zijn opslag: put het uit met meerdere aanvallen.</value></data>
+  <data name="MissionText_Trailer_Briefing" xml:space="preserve"><value>Uit angst voor Rasparuk, Kumpy en graaf Aldaba wikkelen de voerlui hun bellen in doeken. Bouw de Karavanserai aan de Maanpoort (taveerne). Beman de wachtposten, zorg voor proviand en brouw bier.</value></data>
+  <data name="ClassicMissionText_Trailer_Epilogue" xml:space="preserve"><value>De voorraden zijn van jou. Nu wordt het land groter, en vier rijken wachten op je.</value></data>
+  <data name="MissionText_Trailer_Epilogue" xml:space="preserve"><value>Bij de Maanpoort maakt een kind de eerste knoop los. Al gauw rinkelt het hele dal.</value></data>
+  <data name="ClassicMissionText_Canyon_Subtitle" xml:space="preserve"><value>Vier in de kloof</value></data>
+  <data name="MissionText_Canyon_Subtitle" xml:space="preserve"><value>Geklop in de rots</value></data>
+  <data name="ClassicMissionText_Canyon_Briefing" xml:space="preserve"><value>Koning Rolph, Frollin, Sollok en Balduin delen een groot land; Balduin heeft het grootste leger. Je wint als er geen vijandelijk kasteel meer overeind staat. De kaart is groter: breid snel uit naar goede plekken.</value></data>
+  <data name="MissionText_Canyon_Briefing" xml:space="preserve"><value>Rolph, Frollin, Sollok en Balduin strijden om de kloof. Uit de ingestorte mijngang klinkt geklop. Hak steen uit de rots, smeed schilden voor de wacht en bouw de vesting Echowacht.</value></data>
+  <data name="ClassicMissionText_Canyon_Epilogue" xml:space="preserve"><value>In de kloof is het stil. Daarna volgen Homen, graaf Aldaba, Vrouwe Amalie en Kumpy.</value></data>
+  <data name="MissionText_Canyon_Epilogue" xml:space="preserve"><value>De mijnwerkers knipperen in het zonlicht. Op de tinnen tikken de ridders hetzelfde ritme op hun schilden.</value></data>
+  <data name="ClassicMissionText_Repress_Subtitle" xml:space="preserve"><value>De druk neemt toe</value></data>
+  <data name="MissionText_Repress_Subtitle" xml:space="preserve"><value>De vrijheidsklokken</value></data>
+  <data name="ClassicMissionText_Repress_Briefing" xml:space="preserve"><value>Homen Doublehorn, graaf Aldaba, Vrouwe Amalie en Kumpy wachten; Kumpy heeft het grootste leger. Je wint als er geen vijandelijk kasteel meer overeind staat. Homen en Aldaba mikken op pakhuizen: bouw ze diep in je land.</value></data>
+  <data name="MissionText_Repress_Briefing" xml:space="preserve"><value>Homen, Aldaba, Amalie en Kumpy verbieden alle handel na zonsondergang. Bouw de Donderkathedraal (staalfabriek). Smelt staal voor de vrijheidsklokken en bak brood voor de nachtmarkt.</value></data>
+  <data name="ClassicMissionText_Repress_Epilogue" xml:space="preserve"><value>Nog vier kastelen zijn van jou. Kallina, Sollok, Rasparuk en koning Rolph wachten.</value></data>
+  <data name="MissionText_Repress_Epilogue" xml:space="preserve"><value>De klokken slaan middernacht. Homen zet zijn helm af en sluit aan in de rij bij de bakker.</value></data>
+  <data name="ClassicMissionText_Yoki_Subtitle" xml:space="preserve"><value>De strijd om voorraden</value></data>
+  <data name="MissionText_Yoki_Subtitle" xml:space="preserve"><value>De blikken kronen</value></data>
+  <data name="ClassicMissionText_Yoki_Briefing" xml:space="preserve"><value>Kallina, Sollok, Rasparuk en koning Rolph strijden om voorraden; Rolph heeft het grootste leger. Je wint als er geen vijandelijk kasteel meer overeind staat. Ze vallen voedsel en materiaal aan: bescherm je productieketens.</value></data>
+  <data name="MissionText_Yoki_Briefing" xml:space="preserve"><value>Kallina, Sollok, Rasparuk en Rolph komen met blikken kronen naar de kroning. Bouw de Zonnetroon (goudsmelterij). Giet goudstaven voor de kroon en de scepter en smeed zwaarden voor de lijfwacht.</value></data>
+  <data name="ClassicMissionText_Yoki_Epilogue" xml:space="preserve"><value>Hun plannen liepen op niets uit. Bij de meren wachten graaf Aldaba, Rolph, Homen en Kallina.</value></data>
+  <data name="MissionText_Yoki_Epilogue" xml:space="preserve"><value>De lijfwachten heffen hun zwaarden. De vogelverschrikker in de kasteeltuin draagt nu Rolphs kroon.</value></data>
+  <data name="ClassicMissionText_Passive_Subtitle" xml:space="preserve"><value>Stilte voor de storm</value></data>
+  <data name="MissionText_Passive_Subtitle" xml:space="preserve"><value>De ereplaats</value></data>
+  <data name="ClassicMissionText_Passive_Briefing" xml:space="preserve"><value>Graaf Aldaba, koning Rolph, Homen en Kallina wonen rond de meren; Kallina heeft het grootste leger. Je wint als er geen vijandelijk kasteel meer overeind staat. Gebruik het water als bescherming: aanvallers moeten eromheen lopen.</value></data>
+  <data name="MissionText_Passive_Briefing" xml:space="preserve"><value>Aldaba, Rolph, Homen en Kallina willen allemaal aan het hoofd van de tafel zitten. Bouw het Vredespaleis als pakhuis. Zaag planken voor een ronde tafel, bak brood en smelt goud voor de koninklijke zegels.</value></data>
+  <data name="ClassicMissionText_Passive_Epilogue" xml:space="preserve"><value>Er rest nog één beproeving: vier heersers in de bergen.</value></data>
+  <data name="MissionText_Passive_Epilogue" xml:space="preserve"><value>Aan de ronde tafel geeft Homen het brood door aan Kallina. De koninkrijken zijn weer verenigd.</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Subtitle" xml:space="preserve"><value>Het laatste rijk</value></data>
+  <data name="MissionText_Pyrdacor_Subtitle" xml:space="preserve"><value>De vijf monumenten</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Briefing" xml:space="preserve"><value>Sollok, Homen, koning Rolph en graaf Aldaba heersen over het laatste rijk; Aldaba heeft het grootste leger. Je wint als er geen vijandelijk kasteel meer overeind staat. De bergen bevatten goud: het maakt je ridders sterker.</value></data>
+  <data name="MissionText_Pyrdacor_Briefing" xml:space="preserve"><value>Sollok, Homen, Rolph en Aldaba bewaken elk een stuk van de gebroken tafel. Herbouw het Vredespaleis (pakhuis), de oefenarena, de wachttoren, de boerderij en de staalfabriek. Smelt staal voor de krammen en brouw bier.</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Epilogue" xml:space="preserve"><value>Op elk kasteel in het dal wappert jouw wimpel. Het Wimpeltal is verenigd. Goed gedaan!</value></data>
+  <data name="MissionText_Pyrdacor_Epilogue" xml:space="preserve"><value>De tafel houdt het. Sollok heft zijn kroes. ‘Op Wimpeltal!’ Zelfs de bergen proosten mee.</value></data>
+  <data name="Notification_MissionReminder" xml:space="preserve"><value>Bekijk je missiedoelen.</value></data>
+  <data name="Advisor_missionGoals" xml:space="preserve"><value>Kijk in het rijksoverzicht welke doelen je nog moet halen om te winnen.</value></data>
+  <data name="MissionGoal_Conquest" xml:space="preserve"><value>Verover alle vijandelijke kastelen.</value></data>
+  <data name="MissionGoal_Monument5" xml:space="preserve"><value>Arendsnest</value></data>
+  <data name="MissionGoal_Monument6" xml:space="preserve"><value>Windkroon</value></data>
+  <data name="MissionGoal_Monument7" xml:space="preserve"><value>De Gouden Viool</value></data>
+  <data name="MissionGoal_Monument8" xml:space="preserve"><value>Koninklijke Staaloven Vuurkroon</value></data>
+  <data name="MissionGoal_Monument9" xml:space="preserve"><value>Sterrenbaken</value></data>
+  <data name="MissionGoal_Monument10" xml:space="preserve"><value>Reigercitadel</value></data>
+  <data name="MissionGoal_Monument11" xml:space="preserve"><value>Wolkenviaduct</value></data>
+  <data name="MissionGoal_Monument12" xml:space="preserve"><value>Pelgrimspoort</value></data>
+  <data name="MissionGoal_Monument13" xml:space="preserve"><value>Abdij van de Gouden Aar</value></data>
+  <data name="MissionGoal_Monument14" xml:space="preserve"><value>Schildencolosseum</value></data>
+  <data name="MissionGoal_Monument15" xml:space="preserve"><value>Aambeeld van de Eed</value></data>
+  <data name="MissionGoal_Monument16" xml:space="preserve"><value>Meerbeurs</value></data>
+  <data name="MissionGoal_Monument17" xml:space="preserve"><value>Koninklijke Dageraadstuinen</value></data>
+  <data name="MissionGoal_Monument18" xml:space="preserve"><value>Getijdenwacht</value></data>
+  <data name="MissionGoal_Monument19" xml:space="preserve"><value>Dondergalm</value></data>
+  <data name="MissionGoal_Monument20" xml:space="preserve"><value>Drakenwacht</value></data>
+  <data name="MissionGoal_Monument21" xml:space="preserve"><value>Klokkenpaleis</value></data>
+  <data name="MissionGoal_Monument22" xml:space="preserve"><value>Kroonarchief</value></data>
+  <data name="MissionGoal_Monument23" xml:space="preserve"><value>Zwanenmunt</value></data>
+  <data name="MissionGoal_Monument24" xml:space="preserve"><value>Brouwerij De Heilfontein</value></data>
+  <data name="MissionGoal_Monument25" xml:space="preserve"><value>Ring van de Eedbroeders</value></data>
+  <data name="MissionGoal_Monument26" xml:space="preserve"><value>Karavanserai aan de Maanpoort</value></data>
+  <data name="MissionGoal_Monument27" xml:space="preserve"><value>Echowacht</value></data>
+  <data name="MissionGoal_Monument28" xml:space="preserve"><value>Donderkathedraal</value></data>
+  <data name="MissionGoal_ProjectRule" xml:space="preserve"><value>Voltooi alle monumenten en beman de militaire bouwwerken. Haal de overige doelen of verover alle vijandelijke kastelen.</value></data>
+  <data name="MissionGoal_Monument29" xml:space="preserve"><value>Zonnetroon</value></data>
+  <data name="MissionGoal_Monument30" xml:space="preserve"><value>Vredespaleis</value></data>
+  <data name="MissionGoal_RiverBridge" xml:space="preserve"><value>Rivierbrug met magazijnverbinding</value></data>
+  <data name="MissionGoal_RiverGuard" xml:space="preserve"><value>Bemande post aan de rivier</value></data>
+  <data name="RiverMissionText_Record_Briefing" xml:space="preserve"><value>De violist van graaf Aldaba staat aan de overkant. Bouw een brug voor hem. Voor het feest ontbreken nog brood en bier.</value></data>
+  <data name="RiverMissionText_Record_Epilogue" xml:space="preserve"><value>De violist is overgestoken. Bij het ochtendgloren kenden zelfs de timmerlieden de melodie.</value></data>
+  <data name="RiverMissionText_Piece_Briefing" xml:space="preserve"><value>Frollin is de rivier overgestoken. Graaf Aldaba heeft het verdrag verscheurd. Beman een van je zes posten op hoogstens drie vakjes van de rivier en smeed de schilden.</value></data>
+  <data name="RiverMissionText_Piece_Epilogue" xml:space="preserve"><value>Bij zonsopgang zag de wacht een witte vlag. Beide partijen kwamen aan de oever bijeen.</value></data>
+  <data name="Notification_TradeArrival" xml:space="preserve"><value>Handelaar aangekomen.</value></data>
+  <data name="Notification_TradeLost" xml:space="preserve"><value>Boogschutters hebben je handelaar gedood. Pas op met deze route.</value></data>
+  <data name="MissionGoal_Captured" xml:space="preserve"><value>Veroverde vijandelijke posten</value></data>
+  <data name="MissionGoal_CastleTaken" xml:space="preserve"><value>Veroverd vijandelijk kasteel</value></data>
+  <data name="MissionGoal_Castles" xml:space="preserve"><value>Gevallen vijandelijke kastelen</value></data>
+  <data name="MissionGoal_Strongholds" xml:space="preserve"><value>Veroverde vijandelijke militaire gebouwen</value></data>
+  <data name="MissionGoal_WarRule" xml:space="preserve"><value>Haal alle doelen. Alle vijandelijke kastelen moeten vallen en geen vijandelijk militair gebouw mag bemand blijven.</value></data>
+  <data name="Notification_MissionLesson" xml:space="preserve"><value>Nieuw in deze missie</value></data>
+  <data name="Notification_RivalLetter" xml:space="preserve"><value>Brief van een rivaal</value></data>
+  <data name="RivalLetter_LadyAmalie_A" xml:space="preserve"><value>Dat was mijn land. Nog vrienden?</value></data>
+  <data name="RivalLetter_LadyAmalie_B" xml:space="preserve"><value>Laat wat ruimte voor mijn graan.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_A" xml:space="preserve"><value>Mijn post! Wat wilt u ervoor?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_B" xml:space="preserve"><value>U hebt de post. Waar is mijn goud?</value></data>
+  <data name="RivalLetter_Balduin_A" xml:space="preserve"><value>U hebt mijn grens verlegd!</value></data>
+  <data name="RivalLetter_Balduin_B" xml:space="preserve"><value>Uw post staat me te dichtbij.</value></data>
+  <data name="RivalLetter_Frollin_A" xml:space="preserve"><value>Oeps! Uw post is nu van mij.</value></data>
+  <data name="RivalLetter_Frollin_B" xml:space="preserve"><value>Bedankt voor de post. Ik blijf!</value></data>
+  <data name="RivalLetter_Kallina_A" xml:space="preserve"><value>U hebt de post. Wie brengt de vis?</value></data>
+  <data name="RivalLetter_Kallina_B" xml:space="preserve"><value>Mijn post is weg. Hebt u eten bij u?</value></data>
+  <data name="RivalLetter_Rasparuk_A" xml:space="preserve"><value>Mijn post! Heb ik meer torens nodig?</value></data>
+  <data name="RivalLetter_Rasparuk_B" xml:space="preserve"><value>Mijn post! Wie bewaakt de voorraad?</value></data>
+  <data name="RivalLetter_CountAldaba_A" xml:space="preserve"><value>De post is van mij. En uw pakhuizen?</value></data>
+  <data name="RivalLetter_CountAldaba_B" xml:space="preserve"><value>Uw post is gevallen. Bewaak uw voorraad!</value></data>
+  <data name="RivalLetter_KingRolph_A" xml:space="preserve"><value>Mijn post nu. Let op uw hout.</value></data>
+  <data name="RivalLetter_KingRolph_B" xml:space="preserve"><value>Uw post is gevallen. Hoe is het met de zagerij?</value></data>
+  <data name="RivalLetter_HomenDoublehorn_A" xml:space="preserve"><value>Mijn post! Hoort u mijn hoorn?</value></data>
+  <data name="RivalLetter_HomenDoublehorn_B" xml:space="preserve"><value>Ha! We hebben uw post bestormd.</value></data>
+  <data name="RivalLetter_Sollok_A" xml:space="preserve"><value>Ik kom mijn post terughalen!</value></data>
+  <data name="RivalLetter_Sollok_B" xml:space="preserve"><value>Zit u goed? Mijn ridders komen terug.</value></data>
+  <data name="RivalLetter_LadyAmalie_C" xml:space="preserve"><value>Gegroet! Blijven we vrienden?</value></data>
+  <data name="RivalLetter_LadyAmalie_D" xml:space="preserve"><value>Welkom! Ik hou van vrede.</value></data>
+  <data name="RivalLetter_LadyAmalie_E" xml:space="preserve"><value>Mijn wacht laat u groeten.</value></data>
+  <data name="RivalLetter_LadyAmalie_F" xml:space="preserve"><value>Mijn post bewaart de vrede.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_C" xml:space="preserve"><value>Gegroet! Goud gezien?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_D" xml:space="preserve"><value>Welkom! Hebt u goud bij u?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_E" xml:space="preserve"><value>Mijn wachters dromen van goud.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_F" xml:space="preserve"><value>Mijn post kan wel wat goud gebruiken.</value></data>
+  <data name="RivalLetter_Balduin_C" xml:space="preserve"><value>Gegroet! Waar eindigt uw land?</value></data>
+  <data name="RivalLetter_Balduin_D" xml:space="preserve"><value>Welkom! Let op de grens.</value></data>
+  <data name="RivalLetter_Balduin_E" xml:space="preserve"><value>Mijn post bewaakt de grens.</value></data>
+  <data name="RivalLetter_Balduin_F" xml:space="preserve"><value>Mijn wacht kent elke grenssteen.</value></data>
+  <data name="RivalLetter_Frollin_C" xml:space="preserve"><value>Hallo! Is er nog plek?</value></data>
+  <data name="RivalLetter_Frollin_D" xml:space="preserve"><value>Gegroet! Ik zoek bouwgrond.</value></data>
+  <data name="RivalLetter_Frollin_E" xml:space="preserve"><value>Mijn post staat. Waar bouw ik nu?</value></data>
+  <data name="RivalLetter_Frollin_F" xml:space="preserve"><value>Mijn post is af. Verder maar!</value></data>
+  <data name="RivalLetter_Kallina_C" xml:space="preserve"><value>Gegroet! Bijten de vissen?</value></data>
+  <data name="RivalLetter_Kallina_D" xml:space="preserve"><value>Welkom! Vist u ook?</value></data>
+  <data name="RivalLetter_Kallina_E" xml:space="preserve"><value>Mijn wachters vragen om vis.</value></data>
+  <data name="RivalLetter_Kallina_F" xml:space="preserve"><value>Op mijn post droom ik van een mooie vangst.</value></data>
+  <data name="RivalLetter_Rasparuk_C" xml:space="preserve"><value>Gegroet! Bouwt u ook torens?</value></data>
+  <data name="RivalLetter_Rasparuk_D" xml:space="preserve"><value>Welkom! Ik bouw graag hoog.</value></data>
+  <data name="RivalLetter_Rasparuk_E" xml:space="preserve"><value>Mijn post staat. Hoog genoeg?</value></data>
+  <data name="RivalLetter_Rasparuk_F" xml:space="preserve"><value>Mijn wachters willen hogerop.</value></data>
+  <data name="RivalLetter_CountAldaba_C" xml:space="preserve"><value>Gegroet! Wat pot u op?</value></data>
+  <data name="RivalLetter_CountAldaba_D" xml:space="preserve"><value>Welkom! Zijn uw kisten vol?</value></data>
+  <data name="RivalLetter_CountAldaba_E" xml:space="preserve"><value>Mijn wachters letten op de karren.</value></data>
+  <data name="RivalLetter_CountAldaba_F" xml:space="preserve"><value>Mijn post staat. Waar is uw voorraad?</value></data>
+  <data name="RivalLetter_KingRolph_C" xml:space="preserve"><value>Gegroet! Wat kost een plank?</value></data>
+  <data name="RivalLetter_KingRolph_D" xml:space="preserve"><value>Welkom! Hebt u goed hout?</value></data>
+  <data name="RivalLetter_KingRolph_E" xml:space="preserve"><value>Mijn wachters vragen om planken.</value></data>
+  <data name="RivalLetter_KingRolph_F" xml:space="preserve"><value>Mijn post staat. Hout is kostbaar!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_C" xml:space="preserve"><value>Hoort u mijn hoorn? Gegroet!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_D" xml:space="preserve"><value>Eindelijk een rivaal! Welkom!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_E" xml:space="preserve"><value>Mijn wachters willen vechten.</value></data>
+  <data name="RivalLetter_HomenDoublehorn_F" xml:space="preserve"><value>Mijn post staat. Wie durft dichterbij?</value></data>
+  <data name="RivalLetter_Sollok_C" xml:space="preserve"><value>Gegroet! Ik vergeet niets.</value></data>
+  <data name="RivalLetter_Sollok_D" xml:space="preserve"><value>Welkom! Ik onthoud elke ruzie.</value></data>
+  <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>Mijn post is me dierbaar.</value></data>
+  <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>Mijn wachters vergeten geen vijand.</value></data>
+  <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>Het eerste schot</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin lacht vanaf de overkant. Kies de blijde in het militaire menu, bouw hem aan het einde van de weg en raak een van zijn gebouwen.</value></data>
+  <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>Aan de overkant wordt het stil. Frollin stuurt een bode met een witte vlag.</value></data>
+  <data name="MissionGoal_TribockHit" xml:space="preserve"><value>Gebouwen geraakt met de blijde</value></data>
+  <data name="Advisor_tribockTrapped" xml:space="preserve"><value>Je blijde kan van hieruit het front niet bereiken. Breek de bouw af en kies een plek met een vrije doorgang.</value></data>
+  <data name="Advisor_tribockTip" xml:space="preserve"><value>Stel de blijde op met twee ridders. Tik op de stenen kogel en dan op een gemarkeerd doel. Elk schot kost één steen.</value></data>
+  <data name="Advisor_depotTip" xml:space="preserve"><value>Open de wegenbouw bij deze vlag en tik op de stapel stenen. De dragers leggen hier stenen klaar voor je blijde.</value></data>
+  <data name="Trait_LadyAmalie" xml:space="preserve"><value>Vreedzaam</value></data>
+  <data name="Trait_LadyAmalie_Hint" xml:space="preserve"><value>Valt minder vaak aan.</value></data>
+  <data name="Trait_KumpyOnefinger" xml:space="preserve"><value>Goudlustig</value></data>
+  <data name="Trait_KumpyOnefinger_Hint" xml:space="preserve"><value>Smelt zelfs kleine hoeveelheden gouderts.</value></data>
+  <data name="Trait_Balduin" xml:space="preserve"><value>Verdedigend</value></data>
+  <data name="Trait_Balduin_Hint" xml:space="preserve"><value>Slaat terug als een vijandelijke post land inneemt.</value></data>
+  <data name="Trait_Frollin" xml:space="preserve"><value>Expansief</value></data>
+  <data name="Trait_Frollin_Hint" xml:space="preserve"><value>Breidt het rijk uit met wachthutten.</value></data>
+  <data name="Trait_Kallina" xml:space="preserve"><value>Visliefhebber</value></data>
+  <data name="Trait_Kallina_Hint" xml:space="preserve"><value>Zet in op visserij en valt posten bij boerderijen en bakkerijen aan.</value></data>
+  <data name="Trait_Rasparuk" xml:space="preserve"><value>Waakzaam</value></data>
+  <data name="Trait_Rasparuk_Hint" xml:space="preserve"><value>Bouwt het liefst wachttorens.</value></data>
+  <data name="Trait_CountAldaba" xml:space="preserve"><value>Plunderend</value></data>
+  <data name="Trait_CountAldaba_Hint" xml:space="preserve"><value>Valt graag posten bij huizen en pakhuizen aan.</value></data>
+  <data name="Trait_KingRolph" xml:space="preserve"><value>Vernielzuchtig</value></data>
+  <data name="Trait_KingRolph_Hint" xml:space="preserve"><value>Valt graag posten bij zagerijen en steenhouwers aan.</value></data>
+  <data name="Trait_HomenDoublehorn" xml:space="preserve"><value>Agressief</value></data>
+  <data name="Trait_HomenDoublehorn_Hint" xml:space="preserve"><value>Valt vaak aan.</value></data>
+  <data name="Trait_Sollok" xml:space="preserve"><value>Wraakzuchtig</value></data>
+  <data name="Trait_Sollok_Hint" xml:space="preserve"><value>Probeert verloren posten snel te heroveren.</value></data>
+  <data name="Notification_TribockUnderAttack" xml:space="preserve"><value>Je blijde wordt aangevallen</value></data>
+  <data name="Mission_StoneRing" xml:space="preserve"><value>STENEN RING</value></data>
+  <data name="MissionText_StoneRing_Subtitle" xml:space="preserve"><value>De stenen ring</value></data>
+  <data name="MissionText_StoneRing_Briefing" xml:space="preserve"><value>Frollin heeft het witte doek van je eerste schot bewaard. Nu wappert het op een steenwagen. Snijd zijn aanvoer af voordat zijn blijden je omsingelen.</value></data>
+  <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>Op de laatste post wappert het witte doek. Deze keer heeft Frollin het zelf gehesen.</value></data>
+  <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>Vernietig Frollins hoofdburcht en neem al zijn bezette posten in.</value></data>
+  <data name="Trait_TribockFan" xml:space="preserve"><value>Blijdefanaat</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Bouwt pakhuizen en voorziet meerdere blijden van stenen.</value></data>
+  <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>De post is van mij. Hier stopt de volgende steenwagen.</value></data>
+  <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>De weg loopt nu tot aan je muren.</value></data>
+  <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>Anderen verzamelen goud. Ik verzamel stenen.</value></data>
+  <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>Hoor je de wielen? Mijn steenhouwer doet goede zaken.</value></data>
+  <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>Vanaf mijn nieuwe post zie ik de volgende bouwplaats al.</value></data>
+  <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>Een goede stelling ligt dicht bij de groeve.</value></data>
+</root>

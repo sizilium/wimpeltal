@@ -1,0 +1,10 @@
+name: Idea · Idee
+description: Suggest something for the game. Any language is welcome.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea · Deine Idee
+    validations:
+      required: true

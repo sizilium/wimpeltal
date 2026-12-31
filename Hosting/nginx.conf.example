@@ -1,0 +1,77 @@
+# Beispiel: Wimpeltal-Webpaket hinter nginx (nicht mit einem echten nginx geprüft).
+# Annahme: das Paket (Inhalt von publish/web bzw. der Zip-Datei) liegt unter
+# /var/www/site/demos/wimpeltal und wird unter /demos/wimpeltal/ ausgeliefert.
+# Pfade anpassen.
+#
+# - gzip_static liefert die .gz-Datei des Pakets mit dem MIME-Typ der Originaldatei.
+#   brotli_static braucht das Modul ngx_brotli; ohne Modul die Zeile auskommentiert
+#   lassen, dann wird gzip ausgeliefert.
+# - application/wasm: fehlt in älteren mime.types. Der types-Block unten ergänzt den
+#   Typ (mehrere types-Blöcke in einem Kontext werden zusammengeführt). Ein types-Block
+#   in der location würde dagegen alle anderen Typen dort ersetzen.
+# - Range-Anfragen (Musik, mp3) beantwortet nginx für statische Dateien selbst.
+#   mp3 wird nicht vorkomprimiert, daher kein Konflikt mit gzip_static.
+# - Langer Cache nur für Dateien mit Inhaltshash im Namen (_framework/*.<hash>.wasm|js|dat)
+#   und für Anfragen mit ?v=<Inhaltshash> oder ?art=<Inhaltshash> (16 Hex-Zeichen; seit
+#   2.3.77 schreibt Publish-Web.ps1 für jedes Bild den Hash). Eine kurze Zahl wie ?art=25
+#   (Entwickler-Build ohne Publish-Skript) ist kein Inhaltshash: kurzer Standard.
+# - Immer neu prüfen (no-cache): Einstieg, game-config.json, build.json und die
+#   unversionierten Lader blazor.boot.json, blazor.webassembly.js und dotnet.js.
+
+# Der types-Block und beide map-Blöcke gehören in den http-Block, der types-Block
+# nach "include mime.types;". Bei den map-Blöcken gewinnt die erste passende Regex.
+types {
+    application/wasm wasm;
+}
+
+map $uri $wimpeltal_file_cache {
+    default                                                           "";
+    "~/demos/wimpeltal/$"                                             "no-cache";
+    "~/(index\.html|game-config\.json|build\.json|diagnose\.html|wimpeltal\.webmanifest)$" "no-cache";
+    "~/_framework/(tablet/)?(blazor\.boot\.json|blazor\.webassembly\.js|dotnet\.js)$"                   "no-cache";
+    "~\.[a-z0-9]{10}\.(wasm|js|dat|pdb)$"                             "public, max-age=31536000, immutable";
+}
+map "$wimpeltal_file_cache|$arg_v|$arg_art" $wimpeltal_cache {
+    "~^no-cache\|"                    "no-cache";
+    "~^public[^|]*\|"                 "public, max-age=31536000, immutable";
+    "~^\|[0-9A-Fa-f]+\|"              "public, max-age=31536000, immutable";
+    "~^\|\|[0-9A-F]{16}$"             "public, max-age=31536000, immutable";
+    default                           "public, max-age=300";
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name example.org;
+    # ssl_certificate …; ssl_certificate_key …;
+    root /var/www/site;
+
+    # Ohne Schrägstrich lösen die relativen Adressen der Seite falsch auf.
+    location = /demos/wimpeltal {
+        return 308 /demos/wimpeltal/;
+    }
+
+    location /demos/wimpeltal/ {
+        index index.html;
+        gzip_static on;
+        # brotli_static on;   # nur mit ngx_brotli
+        add_header Vary Accept-Encoding always;
+        add_header Cache-Control $wimpeltal_cache always;
+        add_header X-Content-Type-Options nosniff always;
+    }
+
+    # Optionaler Profildienst. Entfernen, wenn nur statisch gehostet wird.
+    location = /demos/wimpeltal/save-sync {
+        client_max_body_size 43m;
+        proxy_set_header X-Wimpeltal-Peer $remote_addr;
+        proxy_set_header Authorization $http_authorization;
+        proxy_pass http://127.0.0.1:8765;
+        proxy_cache off;
+        access_log off;
+    }
+
+    # Optionaler Fehlerbericht-Empfänger (siehe README.md), sonst weglassen.
+    # location = /demos/wimpeltal/crash-report.php {
+    #     proxy_pass http://127.0.0.1:8791;
+    # }
+}

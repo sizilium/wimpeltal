@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Wimpeltal profile cleanup (%i)
+
+[Timer]
+OnCalendar=*-*-* 04:15:00 UTC
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

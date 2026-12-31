@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Character_Balduin_Description" xml:space="preserve"><value>إذا خسر أرضًا بسبب موقع للعدو شنّ هجومًا مضادًا عليه متى استطاع.</value></data>
+  <data name="Character_Balduin_Name" xml:space="preserve"><value>الراهب السابق Balduin</value></data>
+  <data name="Character_CountAldaba_Description" xml:space="preserve"><value>يستهدف المخافر القريبة من البيوت والمخازن.</value></data>
+  <data name="Character_CountAldaba_Name" xml:space="preserve"><value>الكونت Aldaba</value></data>
+  <data name="Character_Enemy_Description" xml:space="preserve"><value>العدو الأخير.</value></data>
+  <data name="Character_Enemy_Name" xml:space="preserve"><value>العدو</value></data>
+  <data name="Character_Friend_Description" xml:space="preserve"><value>حليفك.</value></data>
+  <data name="Character_Friend_Name" xml:space="preserve"><value>صديق</value></data>
+  <data name="Character_Frollin_Description" xml:space="preserve"><value>يحب أن يرسم حدود أرضه بأكواخ الحراسة.</value></data>
+  <data name="Character_Frollin_Name" xml:space="preserve"><value>Frollin</value></data>
+  <data name="Character_HomenDoublehorn_Description" xml:space="preserve"><value>يحب الهجوم ويهاجم كثيرًا.</value></data>
+  <data name="Character_HomenDoublehorn_Name" xml:space="preserve"><value>ذو القرنين Homen</value></data>
+  <data name="Character_Kallina_Description" xml:space="preserve"><value>تعتمد على الصيادين وتحب مهاجمة المواقع القريبة من المزارع والمخابز.</value></data>
+  <data name="Character_Kallina_Name" xml:space="preserve"><value>Kallina</value></data>
+  <data name="Character_KingRolph_Description" xml:space="preserve"><value>يستهدف خصوصًا المواقع القريبة من المناشر ومحالّ نحت الحجر.</value></data>
+  <data name="Character_KingRolph_Name" xml:space="preserve"><value>الملك Rolph السابع</value></data>
+  <data name="Character_KumpyOnefinger_Description" xml:space="preserve"><value>يعشق الذهب. يكفي قليل من الخام ليجذبه إلى الفرن.</value></data>
+  <data name="Character_KumpyOnefinger_Name" xml:space="preserve"><value>ذو الإصبع الواحدة Kumpy</value></data>
+  <data name="Character_LadyAmalie_Description" xml:space="preserve"><value>تفضّل السلام وكثيرًا ما تفوّت فرصة الهجوم.</value></data>
+  <data name="Character_LadyAmalie_Name" xml:space="preserve"><value>السيدة Amalie</value></data>
+  <data name="Character_None_Description" xml:space="preserve"><value>خطأ</value></data>
+  <data name="Character_None_Name" xml:space="preserve"><value>خطأ</value></data>
+  <data name="Character_Rasparuk_Description" xml:space="preserve"><value>يحب أن يراقب من أعلى برج الحراسة.</value></data>
+  <data name="Character_Rasparuk_Name" xml:space="preserve"><value>الكاهن Rasparuk</value></data>
+  <data name="Character_Sollok_Description" xml:space="preserve"><value>إذا خسر مخفرًا أعاد فرسانه إليه ما إن تسنح الفرصة.</value></data>
+  <data name="Character_Sollok_Name" xml:space="preserve"><value>المهرّج Sollok</value></data>
+  <data name="Character_You_Description" xml:space="preserve"><value>أنت.</value></data>
+  <data name="Character_You_Name" xml:space="preserve"><value>أنت</value></data>
+  <data name="CommandLine_ArgumentDataPath" xml:space="preserve"><value>مسار البيانات</value></data>
+  <data name="CommandLine_ArgumentFile" xml:space="preserve"><value>ملف</value></data>
+  <data name="CommandLine_ArgumentLogType" xml:space="preserve"><value>نوع السجل</value></data>
+  <data name="CommandLine_ArgumentMode" xml:space="preserve"><value>الوضع</value></data>
+  <data name="CommandLine_ArgumentNumber" xml:space="preserve"><value>العدد</value></data>
+  <data name="CommandLine_ArgumentPosition" xml:space="preserve"><value>الموضع</value></data>
+  <data name="CommandLine_ArgumentResolution" xml:space="preserve"><value>الدقة</value></data>
+  <data name="CommandLine_Console" xml:space="preserve"><value>عرض السجل في وحدة التحكم.</value></data>
+  <data name="CommandLine_DataDirectory" xml:space="preserve"><value>استخدام مجلد البيانات المحدد.</value></data>
+  <data name="CommandLine_Debug" xml:space="preserve"><value>ضبط مستوى التصحيح.</value></data>
+  <data name="CommandLine_ExcludeLogType" xml:space="preserve"><value>استبعاد رسائل النوع المحدد. لا يُستخدم مع ‎-o.</value></data>
+  <data name="CommandLine_Fullscreen" xml:space="preserve"><value>التشغيل بملء الشاشة.</value></data>
+  <data name="CommandLine_Help" xml:space="preserve"><value>عرض المساعدة.</value></data>
+  <data name="CommandLine_IncludeLogType" xml:space="preserve"><value>تسجيل رسائل النوع المحدد فقط. لا يُستخدم مع ‎-x.</value></data>
+  <data name="CommandLine_InvalidDebugLevel" xml:space="preserve"><value>مستوى التصحيح {0} غير صالح. اختر من {1} إلى {2}.</value></data>
+  <data name="CommandLine_InvalidLogType" xml:space="preserve"><value>نوع السجل {0} غير صالح. الأنواع المتاحة {1}.</value></data>
+  <data name="CommandLine_InvalidMultiplayerMode" xml:space="preserve"><value>وضع اختبار اللعب الجماعي {0} غير صالح.</value></data>
+  <data name="CommandLine_Load" xml:space="preserve"><value>تحميل لعبة محفوظة.</value></data>
+  <data name="CommandLine_MultiplayerModes" xml:space="preserve"><value>host:CLIENTS[:AI] / join:ADDRESS</value></data>
+  <data name="CommandLine_MultiplayerTest" xml:space="preserve"><value>تشغيل اختبار تلقائي للعب الجماعي. يُنشئ host:CLIENTS[:AI] خادمًا ويتصل join:ADDRESS به.</value></data>
+  <data name="CommandLine_Position" xml:space="preserve"><value>تحديد موضع النافذة (مثل 0,0).</value></data>
+  <data name="CommandLine_Resolution" xml:space="preserve"><value>تحديد دقة العرض (مثل 800x600).</value></data>
+  <data name="CommandLine_UnknownParameter" xml:space="preserve"><value>معامل سطر أوامر غير معروف «{0}»</value></data>
+  <data name="CommandLine_Usage" xml:space="preserve"><value>الاستخدام {0}</value></data>
+  <data name="Mission_Acorn" xml:space="preserve"><value>ACORN</value></data>
+  <data name="Mission_Beacon" xml:space="preserve"><value>BEACON</value></data>
+  <data name="Mission_Blade" xml:space="preserve"><value>BLADE</value></data>
+  <data name="Mission_Canyon" xml:space="preserve"><value>CANYON</value></data>
+  <data name="Mission_Chopper" xml:space="preserve"><value>CHOPPER</value></data>
+  <data name="Mission_Chude" xml:space="preserve"><value>CHUDE</value></data>
+  <data name="Mission_Export" xml:space="preserve"><value>EXPORT</value></data>
+  <data name="Mission_Fountain" xml:space="preserve"><value>FOUNTAIN</value></data>
+  <data name="Mission_Gate" xml:space="preserve"><value>GATE</value></data>
+  <data name="Mission_Intro" xml:space="preserve"><value>INTRO</value></data>
+  <data name="Mission_Island" xml:space="preserve"><value>ISLAND</value></data>
+  <data name="Mission_Legion" xml:space="preserve"><value>LEGION</value></data>
+  <data name="Mission_Omnus" xml:space="preserve"><value>OMNUS</value></data>
+  <data name="Mission_Option" xml:space="preserve"><value>OPTION</value></data>
+  <data name="Mission_Passive" xml:space="preserve"><value>PASSIVE</value></data>
+  <data name="Mission_Pasture" xml:space="preserve"><value>PASTURE</value></data>
+  <data name="Mission_Piece" xml:space="preserve"><value>PIECE</value></data>
+  <data name="Mission_Pyrdacor" xml:space="preserve"><value>PYRDACOR</value></data>
+  <data name="Mission_Record" xml:space="preserve"><value>RECORD</value></data>
+  <data name="Mission_Repress" xml:space="preserve"><value>REPRESS</value></data>
+  <data name="Mission_Rival" xml:space="preserve"><value>RIVAL</value></data>
+  <data name="Mission_Savage" xml:space="preserve"><value>SAVAGE</value></data>
+  <data name="Mission_Scale" xml:space="preserve"><value>SCALE</value></data>
+  <data name="Mission_Sign" xml:space="preserve"><value>SIGN</value></data>
+  <data name="Mission_Start" xml:space="preserve"><value>START</value></data>
+  <data name="Mission_Station" xml:space="preserve"><value>STATION</value></data>
+  <data name="Mission_Trailer" xml:space="preserve"><value>TRAILER</value></data>
+  <data name="Mission_Tribute" xml:space="preserve"><value>TRIBUTE</value></data>
+  <data name="Mission_Tutorial1" xml:space="preserve"><value>التدريب 1</value></data>
+  <data name="Mission_Tutorial2" xml:space="preserve"><value>التدريب 2</value></data>
+  <data name="Mission_Tutorial3" xml:space="preserve"><value>التدريب 3</value></data>
+  <data name="Mission_Tutorial4" xml:space="preserve"><value>التدريب 4</value></data>
+  <data name="Mission_Tutorial5" xml:space="preserve"><value>التدريب 5</value></data>
+  <data name="Mission_Tutorial6" xml:space="preserve"><value>التدريب 6</value></data>
+  <data name="Mission_Unity" xml:space="preserve"><value>UNITY</value></data>
+  <data name="Mission_Wave" xml:space="preserve"><value>WAVE</value></data>
+  <data name="Mission_Xaver" xml:space="preserve"><value>XAVER</value></data>
+  <data name="Mission_Yoki" xml:space="preserve"><value>YOKI</value></data>
+  <data name="Notification_CallToMenu" xml:space="preserve"><value>طلبت تذكيرك بهذه القائمة.</value></data>
+  <data name="Notification_CallToStock" xml:space="preserve"><value>طلبت تذكيرك بهذا المخزن.</value></data>
+  <data name="Emergency_Priority" xml:space="preserve"><value>ابنِ كوخ حطّاب ومنشرة ومحجرًا واربطها بشبكة الطرق. ستُرسل المواد إليها وحدها.</value></data>
+  <data name="Emergency_Recovery" xml:space="preserve"><value>زوّد المنشرة بالجذوع. إذا لم تكفِ الألواح لأحد المواقع فسوف ينتظر إنتاج المنشرة. بعد اكتمالها واستقرار الإمدادات لدقيقة من وقت اللعب تُستأنف الأعمال الأخرى تلقائيًا.</value></data>
+  <data name="Notification_EmergencyActive" xml:space="preserve"><value>نقص في الألواح أو الحجارة. فُعّلت خطة الطوارئ.</value></data>
+  <data name="Notification_EmergencyNeutral" xml:space="preserve"><value>انتهت الطوارئ. استؤنف التوريد إلى جميع مواقع البناء.</value></data>
+  <data name="Notification_FoundCoal" xml:space="preserve"><value>اكتشف الجيولوجي فحمًا.</value></data>
+  <data name="Notification_FoundGold" xml:space="preserve"><value>اكتشف الجيولوجي ذهبًا.</value></data>
+  <data name="Notification_FoundIron" xml:space="preserve"><value>اكتشف الجيولوجي حديدًا.</value></data>
+  <data name="Notification_FoundStone" xml:space="preserve"><value>اكتشف الجيولوجي حجارة.</value></data>
+  <data name="Notification_KnightOccupied" xml:space="preserve"><value>تسلّم فارس حراسة المبنى الجديد.</value></data>
+  <data name="Notification_LoseFight" xml:space="preserve"><value>خسر فرسانك المعركة.</value></data>
+  <data name="Notification_LostLand" xml:space="preserve"><value>فقدت جزءًا من أراضيك بسبب هذا المبنى المعادي.</value></data>
+  <data name="Notification_LostLandWithFire" xml:space="preserve"><value>فقدت الأرض واشتعل مبناك.</value></data>
+  <data name="Notification_MineEmpty" xml:space="preserve"><value>نفدت موارد هذا المنجم.</value></data>
+  <data name="Notification_NewStock" xml:space="preserve"><value>اكتمل بناء مخزن جديد.</value></data>
+  <data name="Notification_OneHourSinceSave" xml:space="preserve"><value>مرّت ساعة على آخر حفظ.</value></data>
+  <data name="Notification_PlayerLeft" xml:space="preserve"><value>غادر هذا اللاعب اللعبة.</value></data>
+  <data name="Notification_PlayerRejoined" xml:space="preserve"><value>عاد هذا اللاعب إلى اللعبة.</value></data>
+  <data name="Notification_ThirtyMinutesSinceSave" xml:space="preserve"><value>مرّت نصف ساعة على آخر حفظ.</value></data>
+  <data name="Notification_UnderAttack" xml:space="preserve"><value>تتعرّض مستوطنتك لهجوم!</value></data>
+  <data name="Notification_UnderSiege" xml:space="preserve"><value>أنتم تحت الحصار!</value></data>
+  <data name="Notification_WinFight" xml:space="preserve"><value>استولى فرسانك على مخفر العدو!</value></data>
+  <data name="Popup_BlueVictory" xml:space="preserve"><value>الفريق الأزرق متقدّم</value></data>
+  <data name="Popup_BuildingStock" xml:space="preserve"><value>مخزون المبنى</value></data>
+  <data name="Popup_SendPatrol" xml:space="preserve"><value>إرسال دورية</value></data>
+  <data name="Popup_Defenders" xml:space="preserve"><value>المدافعون</value></data>
+  <data name="Popup_Demolish" xml:space="preserve"><value>تأكيد الهدم؟</value></data>
+  <data name="Popup_FastBuilding" xml:space="preserve"><value>بناء سريع</value></data>
+  <data name="Popup_FastMapclick" xml:space="preserve"><value>نقر سريع على الخريطة</value></data>
+  <data name="Popup_Fullscreen" xml:space="preserve"><value>ملء الشاشة</value></data>
+  <data name="Popup_GreenVictory" xml:space="preserve"><value>الفريق الأخضر متقدّم</value></data>
+  <data name="Popup_GroundAnalysis" xml:space="preserve"><value>مسح الأرض</value></data>
+  <data name="Popup_HideMouseWhileScrolling" xml:space="preserve"><value>إخفاء المؤشر عند التمرير</value></data>
+  <data name="Popup_InvertScrolling" xml:space="preserve"><value>عكس اتجاه التمرير</value></data>
+  <data name="Popup_KnightLevelError" xml:space="preserve"><value>خطأ</value></data>
+  <data name="Popup_KnightLevelFull" xml:space="preserve"><value>مكتمل</value></data>
+  <data name="Popup_KnightLevelGood" xml:space="preserve"><value>جيد</value></data>
+  <data name="Popup_KnightLevelMedium" xml:space="preserve"><value>متوسط</value></data>
+  <data name="Popup_KnightLevelMinimum" xml:space="preserve"><value>الحد الأدنى</value></data>
+  <data name="Popup_KnightLevelWeak" xml:space="preserve"><value>ضعيف</value></data>
+  <data name="Popup_Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Popup_LanguageEnglish" xml:space="preserve"><value>الإنجليزية</value></data>
+  <data name="Popup_LanguageGerman" xml:space="preserve"><value>الألمانية</value></data>
+  <data name="Popup_LanguageSystem" xml:space="preserve"><value>لغة النظام</value></data>
+  <data name="Popup_LoadFail" xml:space="preserve"><value>تعذر تحميل اللعبة.</value></data>
+  <data name="Popup_LoadSuccess" xml:space="preserve"><value>تم تحميل اللعبة.</value></data>
+  <data name="Popup_Messages" xml:space="preserve"><value>الرسائل</value></data>
+  <data name="Popup_MessagesAll" xml:space="preserve"><value>الكل</value></data>
+  <data name="Popup_MessagesFew" xml:space="preserve"><value>القليل</value></data>
+  <data name="Popup_MessagesMost" xml:space="preserve"><value>المعظم</value></data>
+  <data name="Popup_MessagesNone" xml:space="preserve"><value>لا شيء</value></data>
+  <data name="Popup_MiningOutput" xml:space="preserve"><value>إنتاج المنجم</value></data>
+  <data name="Popup_MissionLost" xml:space="preserve"><value>فاز خصمك في هذه المهمة.</value></data>
+  <data name="Popup_MissionWon" xml:space="preserve"><value>تهانينا، أنجزت المهمة!</value></data>
+  <data name="Popup_Music" xml:space="preserve"><value>الموسيقى</value></data>
+  <data name="Popup_Prioritize" xml:space="preserve"><value>منح الأولوية</value></data>
+  <data name="Popup_OrderedBuilding" xml:space="preserve"><value>المبنى المطلوب</value></data>
+  <data name="Popup_PathwayScrolling" xml:space="preserve"><value>التمرير على طول الطريق</value></data>
+  <data name="Popup_Percentage" xml:space="preserve"><value>{0}٪</value></data>
+  <data name="Popup_QuitNo" xml:space="preserve"><value>لا</value></data>
+  <data name="Popup_QuitQuestion" xml:space="preserve"><value>هل تريد مغادرة اللعبة؟</value></data>
+  <data name="Popup_QuitSave" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Popup_QuitYes" xml:space="preserve"><value>نعم</value></data>
+  <data name="Popup_RedVictory" xml:space="preserve"><value>الفريق الأحمر متقدّم</value></data>
+  <data name="Popup_ResetMouseAfterScrolling" xml:space="preserve"><value>إعادة المؤشر بعد التمرير</value></data>
+  <data name="Popup_ResourceAmountAboveAverage" xml:space="preserve"><value>فوق المتوسط</value></data>
+  <data name="Popup_ResourceAmountAverage" xml:space="preserve"><value>متوسط</value></data>
+  <data name="Popup_ResourceAmountBelowAverage" xml:space="preserve"><value>دون المتوسط</value></data>
+  <data name="Popup_ResourceAmountFew" xml:space="preserve"><value>قليل</value></data>
+  <data name="Popup_ResourceAmountMinimum" xml:space="preserve"><value>الحد الأدنى</value></data>
+  <data name="Popup_ResourceAmountMuch" xml:space="preserve"><value>كثير</value></data>
+  <data name="Popup_ResourceAmountNotPresent" xml:space="preserve"><value>غير موجود</value></data>
+  <data name="Popup_ResourceAmountPerfect" xml:space="preserve"><value>ممتاز</value></data>
+  <data name="Popup_ResourceAmountVeryFew" xml:space="preserve"><value>قليل جدًا</value></data>
+  <data name="Popup_ResourceAmountVeryMuch" xml:space="preserve"><value>كثير جدًا</value></data>
+  <data name="Popup_SaveFail" xml:space="preserve"><value>تعذر حفظ اللعبة.</value></data>
+  <data name="Popup_SaveGame" xml:space="preserve"><value>حفظ اللعبة</value></data>
+  <data name="Popup_SaveSuccess" xml:space="preserve"><value>تم حفظ اللعبة.</value></data>
+  <data name="Popup_SoundEffects" xml:space="preserve"><value>المؤثرات الصوتية</value></data>
+  <data name="Popup_State" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Popup_TransportInfo" xml:space="preserve"><value>معلومات النقل</value></data>
+  <data name="Popup_TutorialCompleted" xml:space="preserve"><value>أحسنت! أكملت التدريب.</value></data>
+  <data name="Popup_TutorialOrder1" xml:space="preserve"><value>ابنِ مخفرًا وبرج مراقبة وحصنًا.</value></data>
+  <data name="Popup_TutorialOrder2" xml:space="preserve"><value>أنتج خمسة ألواح وخمسة أحجار.</value></data>
+  <data name="Popup_TutorialOrder3" xml:space="preserve"><value>أنتج خمس وحدات من كل من السمك واللحم والخبز.</value></data>
+  <data name="Popup_TutorialOrder4" xml:space="preserve"><value>اصهر خمس سبائك من الفولاذ وخمسًا من الذهب.</value></data>
+  <data name="Popup_TutorialOrder5" xml:space="preserve"><value>اصنع خمسة سيوف وخمسة دروع.</value></data>
+  <data name="Popup_TutorialOrder6" xml:space="preserve"><value>استولِ على كل أراضي العدو.</value></data>
+  <data name="Popup_TutorialOrders" xml:space="preserve"><value>الأهداف</value></data>
+  <data name="Popup_TutorialTitle" xml:space="preserve"><value>التدريب {0}</value></data>
+  <data name="Popup_UnsavedQuitQuestion" xml:space="preserve"><value>مضى وقت منذ آخر حفظ. هل تريد المغادرة؟</value></data>
+  <data name="Popup_VioletVictory" xml:space="preserve"><value>الفريق البنفسجي متقدّم</value></data>
+  <data name="Popup_Volume" xml:space="preserve"><value>مستوى الصوت</value></data>
+  <data name="Popup_YellowVictory" xml:space="preserve"><value>الفريق الأصفر متقدّم</value></data>
+  <data name="Server_NotFound" xml:space="preserve"><value>{0} | غير موجود</value></data>
+  <data name="Server_Online" xml:space="preserve"><value>{0} | {1} | {2}/{3}</value></data>
+  <data name="Server_Running" xml:space="preserve"><value>{0} | {1} | {2}/{3} | قيد التشغيل</value></data>
+  <data name="Server_Saved" xml:space="preserve"><value>{0} | {1} | {2}/{3} | محفوظ</value></data>
+  <data name="Setup_AddressLabel" xml:space="preserve"><value>عنوان IP</value></data>
+  <data name="Setup_DefaultServerName" xml:space="preserve"><value>خادم Wimpeltal</value></data>
+  <data name="Setup_Demo" xml:space="preserve"><value>عرض تجريبي</value></data>
+  <data name="Setup_HostGame" xml:space="preserve"><value>استضافة لعبة</value></data>
+  <data name="Setup_IdenticalValues" xml:space="preserve"><value>قيم متطابقة</value></data>
+  <data name="Setup_LoadGame" xml:space="preserve"><value>تحميل لعبة</value></data>
+  <data name="Setup_MapSmall" xml:space="preserve"><value>صغيرة</value></data>
+  <data name="Setup_MapMedium" xml:space="preserve"><value>متوسطة</value></data>
+  <data name="Setup_MapLarge" xml:space="preserve"><value>كبيرة</value></data>
+  <data name="Setup_MapVeryLarge" xml:space="preserve"><value>كبيرة جدًا</value></data>
+  <data name="Setup_MapHuge" xml:space="preserve"><value>ضخمة</value></data>
+  <data name="Setup_MapEnormous" xml:space="preserve"><value>هائلة</value></data>
+  <data name="Setup_MapGigantic" xml:space="preserve"><value>عملاقة</value></data>
+  <data name="Setup_MapMaximum" xml:space="preserve"><value>الحجم الأقصى</value></data>
+  <data name="Setup_MapSizeLabel" xml:space="preserve"><value>الخريطة</value></data>
+  <data name="Setup_MissionLabel" xml:space="preserve"><value>المهمة</value></data>
+  <data name="Setup_Multiplayer" xml:space="preserve"><value>اللعب الجماعي</value></data>
+  <data name="Setup_MultiplayerJoin" xml:space="preserve"><value>الانضمام إلى لعبة</value></data>
+  <data name="Setup_NameLabel" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Setup_NewGame" xml:space="preserve"><value>لعبة جديدة</value></data>
+  <data name="Setup_ServerAddress" xml:space="preserve"><value>عنوان IP ‏{0}</value></data>
+  <data name="Setup_ServerValues" xml:space="preserve"><value>إعدادات الخادم</value></data>
+  <data name="Setup_StartMission" xml:space="preserve"><value>بدء المهمة</value></data>
+  <data name="Setup_StartTutorial" xml:space="preserve"><value>بدء التدريب</value></data>
+  <data name="Setup_StartingGame" xml:space="preserve"><value>جارٍ بدء اللعبة</value></data>
+  <data name="Setup_TutorialLabel" xml:space="preserve"><value>التدريب</value></data>
+  <data name="Vote_Answer_No" xml:space="preserve"><value>لا</value></data>
+  <data name="Vote_Answer_Yes" xml:space="preserve"><value>نعم</value></data>
+  <data name="Vote_OwnRequest_GameSpeed" xml:space="preserve"><value>تريد ضبط سرعة اللعبة على {0}.</value></data>
+  <data name="Vote_OwnRequest_Pause" xml:space="preserve"><value>تريد إيقاف اللعبة مؤقتًا.</value></data>
+  <data name="Vote_OwnRequest_Resume" xml:space="preserve"><value>تريد استئناف اللعبة.</value></data>
+  <data name="Vote_OwnRequest_Save" xml:space="preserve"><value>تريد حفظ اللعبة.</value></data>
+  <data name="Vote_OwnRequest_Unknown" xml:space="preserve"><value>أرسلت طلبًا.</value></data>
+  <data name="Vote_PlayerName" xml:space="preserve"><value>اللاعب {0}</value></data>
+  <data name="Vote_Question_GameSpeed" xml:space="preserve"><value>يريد {0} ضبط سرعة اللعبة على {1}.</value></data>
+  <data name="Vote_Question_Pause" xml:space="preserve"><value>يريد {0} إيقاف اللعبة مؤقتًا.</value></data>
+  <data name="Vote_Question_Resume" xml:space="preserve"><value>يريد {0} استئناف اللعبة.</value></data>
+  <data name="Vote_Question_Save" xml:space="preserve"><value>يريد {0} حفظ اللعبة.</value></data>
+  <data name="Vote_Question_Unknown" xml:space="preserve"><value>أرسل {0} طلبًا.</value></data>
+  <data name="Vote_Result_Accepted" xml:space="preserve"><value>تم القبول.</value></data>
+  <data name="Vote_Result_Refused" xml:space="preserve"><value>يتعذر ذلك الآن.</value></data>
+  <data name="Vote_Result_Rejected" xml:space="preserve"><value>تم الرفض.</value></data>
+  <data name="Vote_Status_SecondsLeft" xml:space="preserve"><value>بقي {0} ثانية</value></data>
+  <data name="Vote_Status_Waiting" xml:space="preserve"><value>بانتظار الرد…</value></data>
+  <data name="Popup_Brewery" xml:space="preserve"><value>مصنع الجعة</value></data>
+  <data name="Popup_Tavern" xml:space="preserve"><value>الحانة</value></data>
+  <data name="Popup_TrainingArena" xml:space="preserve"><value>ساحة التدريب</value></data>
+  <data name="Popup_ArenaWaiting" xml:space="preserve"><value>بانتظار فارسين مؤهلين</value></data>
+  <data name="Popup_ArenaTravelling" xml:space="preserve"><value>الفرسان في الطريق</value></data>
+  <data name="Popup_ArenaDuel" xml:space="preserve"><value>المبارزة جارية</value></data>
+  <data name="Popup_ResidenceTitle" xml:space="preserve"><value>المسكن</value></data>
+  <data name="Popup_ResidenceAdvancedCount" xml:space="preserve"><value>حمّالون مدرّبون</value></data>
+  <data name="Popup_CarrierTitle" xml:space="preserve"><value>حمّال</value></data>
+  <data name="Popup_CarrierSpeed" xml:space="preserve"><value>يزيد التدريب سرعة المشي بنسبة 60٪.</value></data>
+  <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>حمّال مدرّب يرتدي حذاءً.</value></data>
+  <data name="Popup_CarrierTraining" xml:space="preserve"><value>حُجز مكان للتدريب.</value></data>
+  <data name="Popup_PromoteCarrier" xml:space="preserve"><value>ترقية</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>لا يوجد مسكن شاغر متصل بطريق.</value></data>
+  <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>مكان مشغول</value></data>
+  <data name="Popup_ResidenceFree" xml:space="preserve"><value>مكان شاغر</value></data>
+  <data name="Popup_RealmDefeated" xml:space="preserve"><value>سقطت قلعتك وخرجت مملكتك من اللعبة.</value></data>
+  <data name="Notification_HintNoRoad" xml:space="preserve"><value>مبنى بلا طريق إلى قلعتك. اربط رايته بطريق.</value></data>
+  <data name="Notification_HintMineFood" xml:space="preserve"><value>عمال المناجم جائعون. أرسل سمكًا أو لحمًا أو خبزًا.</value></data>
+  <data name="Notification_HintUnreachableMilitary" xml:space="preserve"><value>لا يستطيع الفرسان بلوغ مبنى عسكري. اربط رايته بطريق.</value></data>
+  <data name="Notification_HintNoForester" xml:space="preserve"><value>أوشكت الأشجار قرب الحطّاب على النفاد. يستطيع الحرّاج غرس المزيد.</value></data>
+  <data name="MissionGoal_Rule" xml:space="preserve"><value>حقّق كل الأهداف معًا أو استولِ على قلعة العدو.</value></data>
+  <data name="MissionGoal_Plank" xml:space="preserve"><value>ألواح</value></data>
+  <data name="MissionGoal_Stone" xml:space="preserve"><value>حجارة</value></data>
+  <data name="MissionGoal_Fish" xml:space="preserve"><value>سمك</value></data>
+  <data name="MissionGoal_Wheat" xml:space="preserve"><value>حبوب</value></data>
+  <data name="MissionGoal_Bread" xml:space="preserve"><value>خبز</value></data>
+  <data name="MissionGoal_Coal" xml:space="preserve"><value>فحم</value></data>
+  <data name="MissionGoal_IronOre" xml:space="preserve"><value>خام الحديد</value></data>
+  <data name="MissionGoal_Beer" xml:space="preserve"><value>جعة</value></data>
+  <data name="MissionGoal_Steel" xml:space="preserve"><value>فولاذ</value></data>
+  <data name="MissionGoal_Sword" xml:space="preserve"><value>سيوف</value></data>
+  <data name="MissionGoal_Shield" xml:space="preserve"><value>دروع</value></data>
+  <data name="MissionGoal_GoldBar" xml:space="preserve"><value>سبائك ذهب</value></data>
+  <data name="MissionGoal_Food" xml:space="preserve"><value>مجموع السمك والخبز واللحم</value></data>
+  <data name="MissionGoal_Meat" xml:space="preserve"><value>لحم</value></data>
+  <data name="MissionGoal_Posts" xml:space="preserve"><value>مخافر مأهولة</value></data>
+  <data name="MissionGoal_Towers" xml:space="preserve"><value>أبراج أو حصون فيها حامية</value></data>
+  <data name="MissionGoal_Tavern" xml:space="preserve"><value>حانات مكتملة</value></data>
+  <data name="MissionGoal_Forester" xml:space="preserve"><value>أكواخ حرّاجين مكتملة</value></data>
+  <data name="MissionGoal_Residence" xml:space="preserve"><value>مساكن مكتملة</value></data>
+  <data name="ClassicMissionText_Start_Subtitle" xml:space="preserve"><value>سور الدير</value></data>
+  <data name="MissionText_Start_Subtitle" xml:space="preserve"><value>أول الجيران</value></data>
+  <data name="ClassicMissionText_Start_Briefing" xml:space="preserve"><value>تعلّم Balduin في الدير بناء الأسوار. لا يهاجم قطّ ولا يملك أكثر من ستة مبانٍ عسكرية. خذ وقتك في شقّ الطرق وبناء الورش قبل أن تستولي على قلعته الرئيسية.</value></data>
+  <data name="MissionText_Start_Briefing" xml:space="preserve"><value>جاء Balduin بخريطة القرية الجديدة ونسي أن يرسم الطرق. ابدأ بكوخ الحطاب والمنشرة والمحجر، ثم أرسل فرسانك إلى مخفرين ليحموا أرض البناء. لن يهاجمك Balduin.</value></data>
+  <data name="ClassicMissionText_Start_Epilogue" xml:space="preserve"><value>سلّمك Balduin مفتاح البوابة. أما مفتاح قبو الشراب فاحتفظ به لنفسه.</value></data>
+  <data name="MissionText_Start_Epilogue" xml:space="preserve"><value>قرّب Balduin بيتين على الخريطة وقال «أرأيت؟ عندنا دائماً متسع لجار آخر».</value></data>
+  <data name="ClassicMissionText_Station_Subtitle" xml:space="preserve"><value>الدرب حول البحيرة</value></data>
+  <data name="MissionText_Station_Subtitle" xml:space="preserve"><value>دعوة على العشاء</value></data>
+  <data name="ClassicMissionText_Station_Briefing" xml:space="preserve"><value>تبدو أبراج Amalie قريبة، لكن الدرب حول البحيرات طويل. ابنِ أكواخ الصيد على الضفاف لتطعم عمّال المناجم. لا تهاجم Amalie قطّ ولا تملك أكثر من عشرة مبانٍ عسكرية. استولِ على قلعتها الرئيسية.</value></data>
+  <data name="MissionText_Station_Briefing" xml:space="preserve"><value>دعت السيدة Amalie أهل القريتين إلى العشاء. «عليّ الخبز، فمن يأتينا بالسمك؟» وزّع صياديك على ضفاف مختلفة ليلقوا شباكهم. ما زلت في مأمن من الهجوم.</value></data>
+  <data name="ClassicMissionText_Station_Epilogue" xml:space="preserve"><value>دلّتك Amalie على أقصر طريق للعودة. حتى هذا الطريق يمرّ بثلاثة صيادين.</value></data>
+  <data name="MissionText_Station_Epilogue" xml:space="preserve"><value>نفد خبز Amalie منذ وقت طويل، أما السمك فحتى الخباز طلب منه قطعة أخرى.</value></data>
+  <data name="ClassicMissionText_Unity_Subtitle" xml:space="preserve"><value>سرّ الذهب</value></data>
+  <data name="MissionText_Unity_Subtitle" xml:space="preserve"><value>كم ثمن الرغيف؟</value></data>
+  <data name="ClassicMissionText_Unity_Briefing" xml:space="preserve"><value>يحتفظ Kumpy في أبراجه بذهب أكثر مما في خزانته. تقوّي السبائك فرسان المخافر والأبراج والحصون. أرسل المنقّبين إلى الجبال ثم استولِ على قلعته الرئيسية. لن يبدأك Kumpy بالهجوم.</value></data>
+  <data name="MissionText_Unity_Briefing" xml:space="preserve"><value>تباهى Kumpy قائلاً «بحفنة من الذهب أشتري محصولكم كله». أرسل القمح إلى الطاحونة. في مخبز النقابة يقصر وقت الخَبز بمقدار الثلث. إن اتسعت الأرض لدى الطرفين، يبدأ كل منهما بطاحونة.</value></data>
+  <data name="ClassicMissionText_Unity_Epilogue" xml:space="preserve"><value>«كيف وجدتم عرق الذهب؟» أشار المنقّب إلى مقابض أبواب Kumpy الذهبية.</value></data>
+  <data name="MissionText_Unity_Epilogue" xml:space="preserve"><value>وقف Kumpy أمام الفرن وفي يده قطعة ذهبية. «وكم ثمن طرف الرغيف وحده؟»</value></data>
+  <data name="ClassicMissionText_Wave_Subtitle" xml:space="preserve"><value>حجر الحدود المتنقّل</value></data>
+  <data name="MissionText_Wave_Subtitle" xml:space="preserve"><value>بيت بين الأشجار</value></data>
+  <data name="ClassicMissionText_Wave_Briefing" xml:space="preserve"><value>كان حجر الحدود أمس في الطرف الآخر من المرج. يضمّ Frollin كل أرض تخلو من الحرس. ومن الآن يبدأ الخصوم بالهجوم. وزّع فرسانك على الحدود ثم استولِ على قلعة Frollin الرئيسية.</value></data>
+  <data name="MissionText_Wave_Briefing" xml:space="preserve"><value>يريد الحمّالون بناء بيت في فسحة الغابة، لكن Frollin سبقهم ودقّ أوتاده فيها فجراً. من الآن قد يهاجمك خصومك. احمِ الغابة من أجل حرّاسها. إن اتسعت الأرض لدى الطرفين، يبدأ كل منهما بكوخ حارس غابة.</value></data>
+  <data name="ClassicMissionText_Wave_Epilogue" xml:space="preserve"><value>دحرج الحمّالون الحجر إلى موضعه القديم. هذه المرة حفروا له أعمق.</value></data>
+  <data name="MissionText_Wave_Epilogue" xml:space="preserve"><value>صنع الحمّالون من أوتاد Frollin لافتة للبيت الجديد. «غرفة شاغرة، والجيران مرحّب بهم أيضاً».</value></data>
+  <data name="ClassicMissionText_Export_Subtitle" xml:space="preserve"><value>سلال عمّال المناجم</value></data>
+  <data name="PreviousMissionText_Export_Subtitle" xml:space="preserve"><value>فحم لنوبة الليل</value></data>
+  <data name="MissionText_Export_Subtitle" xml:space="preserve"><value>نوبة الصباح</value></data>
+  <data name="ClassicMissionText_Export_Briefing" xml:space="preserve"><value>ترسل Kallina فرسانها حيث ينبت قمحك. إن خسرت المزارع فرغت سلال العمّال. ازرع في الداخل وخذ قلعة Kallina الرئيسية.</value></data>
+  <data name="PreviousMissionText_Export_Briefing" xml:space="preserve"><value>تهاجم Kallina المزارع. إذا انقطع الطعام أضرب العمّال. ضع حرساً على الطرق وأرسل المنقّبين للبحث عن الفحم وخام الحديد.</value></data>
+  <data name="MissionText_Export_Briefing" xml:space="preserve"><value>للمرة الثالثة ينزل العمّال جياعاً إلى المنجم. تستهدف Kallina المخابز. خزّن المؤن في مستودع «عش النسر» واحرس الطريق من المزارع إلى منجم الفحم.</value></data>
+  <data name="ClassicMissionText_Export_Epilogue" xml:space="preserve"><value>طلب العمّال عربة خبز أخرى. فرغت الأولى حالما وصلت.</value></data>
+  <data name="PreviousMissionText_Export_Epilogue" xml:space="preserve"><value>لم يبقَ عند مدخل المنجم سوى مصباحين. عمّال الليل تحت الأرض منذ حين.</value></data>
+  <data name="MissionText_Export_Epilogue" xml:space="preserve"><value>وصل عمّال الصباح والخبز لا يزال ساخناً. أما الخباز فغلبه النوم على كيس دقيق.</value></data>
+  <data name="ClassicMissionText_Option_Subtitle" xml:space="preserve"><value>مخازن الكاهن</value></data>
+  <data name="PreviousMissionText_Option_Subtitle" xml:space="preserve"><value>ما الذي يُعدّ من المؤن؟</value></data>
+  <data name="MissionText_Option_Subtitle" xml:space="preserve"><value>خبز بالدَّين</value></data>
+  <data name="ClassicMissionText_Option_Briefing" xml:space="preserve"><value>ملأ Rasparuk مخازنه حتى السقف. بوسعه أن ينتظر حتى تجمع فرسانك للحملة. لا تترك له مخفراً قليل الحرس حين تسير إلى قلعته الرئيسية.</value></data>
+  <data name="PreviousMissionText_Option_Briefing" xml:space="preserve"><value>لدى Rasparuk أبراج تكشف له كل مخفر ضعيف الحراسة. أبقِ فرساناً في أبراجك. يُحسب السمك والخبز واللحم ضمن المؤن، ويُحسب لحم الجزّار أيضاً على حدة.</value></data>
+  <data name="MissionText_Option_Briefing" xml:space="preserve"><value>طوال الشتاء كانت الخبازة تعطي الطحّانة خبزاً بالدَّين. ها قد حان الحصاد، لكن Rasparuk وضع حرساً على مخازن الغلال. ابنِ طاحونة «تاج الريح» وأمّن حقولك.</value></data>
+  <data name="ClassicMissionText_Option_Epilogue" xml:space="preserve"><value>فتح الحارس الباب فتدحرجت إلى قدميه تفاحة، ثم ثانية، ثم برميل بأكمله.</value></data>
+  <data name="PreviousMissionText_Option_Epilogue" xml:space="preserve"><value>لم يتغيّب عن النداء سوى الجزّار. ما زال يعلّق آخر قطع النقانق لتدخينها.</value></data>
+  <data name="MissionText_Option_Epilogue" xml:space="preserve"><value>محت الخبازة آخر دَين عن اللوح. على منضدتها الآن كيس دقيق.</value></data>
+  <data name="ClassicMissionText_Record_Subtitle" xml:space="preserve"><value>الكونت يعدّ الأكياس</value></data>
+  <data name="PreviousMissionText_Record_Subtitle" xml:space="preserve"><value>برميل للكونت</value></data>
+  <data name="MissionText_Record_Subtitle" xml:space="preserve"><value>رقصة في الكمان الذهبي</value></data>
+  <data name="ClassicMissionText_Record_Briefing" xml:space="preserve"><value>يعرف الكونت Aldaba كم كيساً يتّسع له المخزن أكثر من بعض الطحّانين. يفضّل فرسانه مهاجمة المستودعات. ابنِها بعيداً عن الحدود واستولِ على قلعة الكونت الرئيسية.</value></data>
+  <data name="PreviousMissionText_Record_Briefing" xml:space="preserve"><value>يحتفل الكونت Aldaba في الحانة ويرسل رجاله للبحث عن مخازنك. أبعدها عن الحدود واقسم القمح بين الخبّاز وصانع الجعة بما يكفي الاثنين.</value></data>
+  <data name="MissionText_Record_Briefing" xml:space="preserve"><value>أرسل الكونت Aldaba أمهر عازفيه إلى عيد الحصاد. لِمَ يكرّر السؤال عن الطريق إلى مخزن القمح؟ دَع الحرس يراقبونه. لا يزال ينقص حانة «الكمان الذهبي» خبز وجعة للعيد.</value></data>
+  <data name="ClassicMissionText_Record_Epilogue" xml:space="preserve"><value>طلب Aldaba ورقة وقلماً. يريد أن يحسب كم من القمح قد خسر.</value></data>
+  <data name="PreviousMissionText_Record_Epilogue" xml:space="preserve"><value>ذاق الكونت من كل برميل. ولم يعد يذكر أين الطريق إلى المخزن.</value></data>
+  <data name="MissionText_Record_Epilogue" xml:space="preserve"><value>ما إن بدأ العازف حتى امتلأت الساحة بالراقصين. على Aldaba أن ينتظر حتى الصباح ليسمع أخبار المخزن.</value></data>
+  <data name="ClassicMissionText_Scale_Subtitle" xml:space="preserve"><value>حصار الملك</value></data>
+  <data name="PreviousMissionText_Scale_Subtitle" xml:space="preserve"><value>ورشة الملك</value></data>
+  <data name="MissionText_Scale_Subtitle" xml:space="preserve"><value>مفصلات بوابة الشمال</value></data>
+  <data name="ClassicMissionText_Scale_Briefing" xml:space="preserve"><value>يكفي أن يقطع الملك Rolph طريق المنشرة حتى تفتقر ورش البناء كلها إلى الألواح. احرس الحطّابين والحجّارين أيضاً ثم استولِ على قلعة الملك الرئيسية.</value></data>
+  <data name="PreviousMissionText_Scale_Briefing" xml:space="preserve"><value>يريد الملك Rolph إغلاق الطريق بين المنشرة وورش البناء. احمِه وأوصل الفولاذ إلى ورشة السلاح. في مسبك التاج يقصر زمن الصهر بمقدار الثلث.</value></data>
+  <data name="MissionText_Scale_Briefing" xml:space="preserve"><value>منذ انكسرت المفصلة العليا، يضطر أربعة رجال إلى رفع البوابة كلما مرّت عربة. احمِ المنشرة من Rolph وابنِ «مسبك التاج» حيث يستغرق صهر الفولاذ وقتاً أقل بثلث المدة.</value></data>
+  <data name="ClassicMissionText_Scale_Epilogue" xml:space="preserve"><value>صار أول لوح من المنشرة لافتة تدلّ على بوابة Rolph القديمة.</value></data>
+  <data name="PreviousMissionText_Scale_Epilogue" xml:space="preserve"><value>اختبر Rolph حدّ السيف بإبهامه. ناوله الحدّاد ضمادة بصمت.</value></data>
+  <data name="MissionText_Scale_Epilogue" xml:space="preserve"><value>دفع صبي البوابة الثقيلة بيد واحدة. تبادل الحرّاس الأربعة النظرات.</value></data>
+  <data name="ClassicMissionText_Sign_Subtitle" xml:space="preserve"><value>صاحب البوقين</value></data>
+  <data name="PreviousMissionText_Sign_Subtitle" xml:space="preserve"><value>ذهب لحرس الحدود</value></data>
+  <data name="MissionText_Sign_Subtitle" xml:space="preserve"><value>البوق المزيّف</value></data>
+  <data name="ClassicMissionText_Sign_Briefing" xml:space="preserve"><value>ما إن يجد Homen ثغرة تؤدّي إلى مخازنك حتى يهاجم. يتّسع برج المراقبة لفرسان أكثر من المخفر. احرس المداخل المهمة وخذ قلعة Homen الرئيسية.</value></data>
+  <data name="PreviousMissionText_Sign_Briefing" xml:space="preserve"><value>يدفع Homen بأبراجه إلى أقصى ما يستطيع. أمّن الحدود قبل أن يصل فرسانه. خصّص فحماً لمسبك الذهب وأرسل حرساً إلى المخافر الصغيرة أيضاً.</value></data>
+  <data name="MissionText_Sign_Briefing" xml:space="preserve"><value>في الضباب يهتدي الصيادون بصوت بوق المرفأ. والآن ينفخ Homen النغمة نفسها من فوق الصخور. أرسل الفرسان إلى برج «شعلة النجوم» وبرج آخر لتدلّ النار في البرجين القوارب على طريق العودة.</value></data>
+  <data name="ClassicMissionText_Sign_Epilogue" xml:space="preserve"><value>لأول مرة منذ أسابيع بقي سطر فارغ في سجل الحراسة.</value></data>
+  <data name="PreviousMissionText_Sign_Epilogue" xml:space="preserve"><value>راهن الحرّاس بسبيكة ذهب على أوّل من يسمع البوق من جديد.</value></data>
+  <data name="MissionText_Sign_Epilogue" xml:space="preserve"><value>عثرنا في القارب الأخير على بوق منبعج. ستستعمله الصيّادة غداً قمعاً.</value></data>
+  <data name="ClassicMissionText_Acorn_Subtitle" xml:space="preserve"><value>السبّاق إلى الخشب</value></data>
+  <data name="PreviousMissionText_Acorn_Subtitle" xml:space="preserve"><value>حيلة عند ورشة البناء</value></data>
+  <data name="MissionText_Acorn_Subtitle" xml:space="preserve"><value>سلة بلا قاع</value></data>
+  <data name="ClassicMissionText_Acorn_Briefing" xml:space="preserve"><value>يخرج فرسان Sollok والآخرون ما زالوا ينشرون أول لوح. أمّن الخشب والحجر قرب قلعتك أولاً. حين تضمن إمدادات البناء توجّه إلى قلعة Sollok الرئيسية.</value></data>
+  <data name="PreviousMissionText_Acorn_Briefing" xml:space="preserve"><value>يوجّه Sollok فرسانه إلى ورش البناء. وبينما تنقذ ألواحك ينفد فولاذ ورشة السلاح. اجعل الطريق إليها قصيراً وأرسل السيوف والمؤن إلى الفرسان في الوقت المناسب.</value></data>
+  <data name="MissionText_Acorn_Briefing" xml:space="preserve"><value>بعث Sollok بسلة بلا قاع، وقال إنها تسع كل ما نصطاد وزيادة. ينوي قطع طريق الشاطئ. ابنِ «قلعة مالك الحزين» لحماية الطريق واترك بضعة ألواح لمَن سيصلح السلة.</value></data>
+  <data name="ClassicMissionText_Acorn_Epilogue" xml:space="preserve"><value>جمع Sollok قطع اللعب. «ما رأيكم بجولة أخرى؟ هذه المرة نكون ثلاثة».</value></data>
+  <data name="PreviousMissionText_Acorn_Epilogue" xml:space="preserve"><value>جمع Sollok أوراق اللعب وتمتم «كانت أسهل حين كنّا اثنين».</value></data>
+  <data name="MissionText_Acorn_Epilogue" xml:space="preserve"><value>عادت السلة إلى Sollok بعد إصلاحها. هذه المرة احتاج حملها إلى رجلين.</value></data>
+  <data name="ClassicMissionText_Chopper_Subtitle" xml:space="preserve"><value>ثلاث قلاع في الجبال</value></data>
+  <data name="MissionText_Chopper_Subtitle" xml:space="preserve"><value>بريد فوق الهاوية</value></data>
+  <data name="ClassicMissionText_Chopper_Briefing" xml:space="preserve"><value>يفوق فرسان Balduin فرسان السيدة Amalie عدداً. ستضيق بهما دروب الجبال. استغلّ انشغالهما ببعضهما لبناء قريتك. تفوز حين تسقط آخر قلعة رئيسية للخصوم.</value></data>
+  <data name="MissionText_Chopper_Briefing" xml:space="preserve"><value>طمر انهيار صخري طريق البريد. صار كل من Amalie وBalduin يرسل رسائله على حبل مشدود فوق الوادي. تحتاج منشرة «جسر السحاب» للطريق الجديد إلى خشب أكثر مما في غابة الجبل. بادر بغرس الأشجار.</value></data>
+  <data name="ClassicMissionText_Chopper_Epilogue" xml:space="preserve"><value>رحل كل من Amalie وBalduin في صحبة الآخر. ليس إلى الوادي التالي سوى طريق واحد.</value></data>
+  <data name="MissionText_Chopper_Epilogue" xml:space="preserve"><value>وصلت مع أول بريد رسالة واحدة. في داخلها فاتورة الحبل.</value></data>
+  <data name="ClassicMissionText_Gate_Subtitle" xml:space="preserve"><value>المضيق</value></data>
+  <data name="MissionText_Gate_Subtitle" xml:space="preserve"><value>أغنية بدل رسم العبور</value></data>
+  <data name="ClassicMissionText_Gate_Briefing" xml:space="preserve"><value>يحرس Kumpy ذهبه في التلال. لدى Frollin فرسان أكثر وهو يطمع في الأرض بين البحيرات. ابنِ أبراجاً عند المعابر قبل مهاجمة القلعتين الرئيسيتين.</value></data>
+  <data name="MissionText_Gate_Briefing" xml:space="preserve"><value>يمسك Frollin بالممر ويطالب Kumpy كل حاج بقطعة ذهبية. بعضهم باع حذاءه. افتح بحصن «باب الحجاج» طريقاً بلا رسوم إلى الحانتين. هناك تكفي أغنية لشراء كسرة خبز.</value></data>
+  <data name="ClassicMissionText_Gate_Epilogue" xml:space="preserve"><value>كان على كل سائق أمس أن يحمل ثلاثة تصاريح لعبور الممر. اليوم تكفي إيماءة.</value></data>
+  <data name="MissionText_Gate_Epilogue" xml:space="preserve"><value>بلغ Kumpy المقطع السابع. عرض عليه صاحب الحانة رغيفاً كاملاً إن كفّ عن الغناء.</value></data>
+  <data name="ClassicMissionText_Island_Subtitle" xml:space="preserve"><value>صبر الكاهن</value></data>
+  <data name="MissionText_Island_Subtitle" xml:space="preserve"><value>وعد للحجاج</value></data>
+  <data name="ClassicMissionText_Island_Briefing" xml:space="preserve"><value>يتأنّى Balduin في البناء. لدى Rasparuk فرسان أكثر وهو ينتظر أن تخلي مخافر الحدود لتبدأ حملتك. أبقِ فيها حرساً. لا تنتهي الحملة حتى تسقط القلعتان الرئيسيتان.</value></data>
+  <data name="MissionText_Island_Briefing" xml:space="preserve"><value>وعد Balduin كل حاج برغيف وقدح جعة. أحصى Rasparuk الحجاج ثم اشترى كل ما وجده من قمح. على صانعي الجعة في «دير السنبلة الذهبية» أن يتقاسموا المحصول مع الخبازين كي لا تفرغ براميل الحانات الثلاث.</value></data>
+  <data name="ClassicMissionText_Island_Epilogue" xml:space="preserve"><value>قضى Balduin هذا الوقت كله يبني سوراً. خلفه حديقته الجديدة.</value></data>
+  <data name="MissionText_Island_Epilogue" xml:space="preserve"><value>صبّ Balduin آخر قدح وجلس أخيراً. وإذا بأحد يطرق باب الدير.</value></data>
+  <data name="ClassicMissionText_Legion_Subtitle" xml:space="preserve"><value>قمح في قلب البلاد</value></data>
+  <data name="MissionText_Legion_Subtitle" xml:space="preserve"><value>بطولة الخبازين</value></data>
+  <data name="ClassicMissionText_Legion_Briefing" xml:space="preserve"><value>تقود السيدة Amalie الجيش الأكبر. لكن حفنة من الفرسان تكفي Kallina إن بلغت طواحينك. أبعد المزارع والطواحين والمخابز عن الحدود واستولِ على القلعتين الرئيسيتين.</value></data>
+  <data name="MissionText_Legion_Briefing" xml:space="preserve"><value>قدّمت Amalie إكليلاً للفائز. أما Kallina فتكمن لعربات الخبز كي تفسد البطولة. الخبازون مستعدون لإيصال الخبز بأنفسهم إلى ساحة التدريب «حلبة التروس» إن أعارهم الفرسان تروسهم.</value></data>
+  <data name="ClassicMissionText_Legion_Epilogue" xml:space="preserve"><value>شطبت الطحّانة آخر جدول للحراسة. بدءاً من الغد سننام الليل.</value></data>
+  <data name="MissionText_Legion_Epilogue" xml:space="preserve"><value>يبحث الفرسان عن إكليل النصر. إنه معلّق فوق باب المخبز وعليه رشة دقيق.</value></data>
+  <data name="ClassicMissionText_Piece_Subtitle" xml:space="preserve"><value>راية فوق المخزن</value></data>
+  <data name="MissionText_Piece_Subtitle" xml:space="preserve"><value>معاهدة ممزقة</value></data>
+  <data name="ClassicMissionText_Piece_Briefing" xml:space="preserve"><value>يغرس Frollin راياته في كل أرض خالية. أما الكونت Aldaba فجيشه أكبر وبوسعه بلوغ مخازنك مباشرة. أبعدها عن الحدود. هدفك القلعتان الرئيسيتان للخصمين.</value></data>
+  <data name="MissionText_Piece_Briefing" xml:space="preserve"><value>مزّق الكونت Aldaba معاهدة الصلح، وبدأ Frollin يغرس راياته على التل الذي اتفقنا أن نتقاسمه. زوّد الحرّاس بتروس من ورشة السلاح «سندان العهد».</value></data>
+  <data name="ClassicMissionText_Piece_Epilogue" xml:space="preserve"><value>أنزل أمين المخزن الراية عن السطح. سيجد أخيراً وقتاً لرتقها.</value></data>
+  <data name="MissionText_Piece_Epilogue" xml:space="preserve"><value>رسم الكتبة الحدود من جديد. هذه المرة حصل كل طرف من الأطراف الثلاثة على نسخته.</value></data>
+  <data name="ClassicMissionText_Rival_Subtitle" xml:space="preserve"><value>ذهب في غرفة الحرس</value></data>
+  <data name="MissionText_Rival_Subtitle" xml:space="preserve"><value>نصف الصيد</value></data>
+  <data name="ClassicMissionText_Rival_Briefing" xml:space="preserve"><value>يجلس Kumpy على ذهبه. للملك Rolph فرسان أكثر ويريد أن يحرمك مواد البناء. أرسل الذهب إلى الحرس ليقوى فرسانك. تكسب النزاع بسقوط القلعتين الرئيسيتين.</value></data>
+  <data name="MissionText_Rival_Briefing" xml:space="preserve"><value>يفرض Rolph رسماً بالذهب على كل عربة ألواح، ويرفض Kumpy دفع فلس واحد. يقترح الصيادون على النشّارين صفقة. من يصلح الأرصفة البالية فله نصف الصيد. وليكن مستودع «سوق البحيرة» مكان التسليم.</value></data>
+  <data name="ClassicMissionText_Rival_Epilogue" xml:space="preserve"><value>فتح Kumpy صندوقه. «أعطيتم كل هذا للحرّاس؟»</value></data>
+  <data name="MissionText_Rival_Epilogue" xml:space="preserve"><value>في سوق البحيرة دفتران للحسابات. تفوح من أحدهما رائحة الصنوبر ومن الآخر رائحة السمك.</value></data>
+  <data name="ClassicMissionText_Savage_Subtitle" xml:space="preserve"><value>خبز للمنجم</value></data>
+  <data name="MissionText_Savage_Subtitle" xml:space="preserve"><value>حبّات في ثنية الثوب</value></data>
+  <data name="ClassicMissionText_Savage_Briefing" xml:space="preserve"><value>يخزّن Rasparuk مؤن شهور. تقود Kallina جيشاً أكبر وتستهدف المزارع. بلا طعام سيتوقّف عمّال المناجم عن العمل. أمّن المؤن قبل الاستيلاء على القلعتين الرئيسيتين.</value></data>
+  <data name="MissionText_Savage_Briefing" xml:space="preserve"><value>المخازن في يد Rasparuk، وحرّاس Kallina على دروب المزارع. خبّأت بستانية حفنة قمح في ثنية ثوبها وأتت بها إلينا. أعطها مزرعة تنشئ فيها «حدائق الفجر الملكية» واحمِ الزرع بالأبراج.</value></data>
+  <data name="ClassicMissionText_Savage_Epilogue" xml:space="preserve"><value>عند تبديل النوبة سأل رئيس العمّال عن طعام اليوم. هذه المرّة كان له أن يختار.</value></data>
+  <data name="MissionText_Savage_Epilogue" xml:space="preserve"><value>فكّت البستانية آخر غرزة فوجدت حبّة أخرى. تركت لابنتها أن تزرعها.</value></data>
+  <data name="ClassicMissionText_Xaver_Subtitle" xml:space="preserve"><value>قبل أول نفخة</value></data>
+  <data name="MissionText_Xaver_Subtitle" xml:space="preserve"><value>حين يعلو المد</value></data>
+  <data name="ClassicMissionText_Xaver_Briefing" xml:space="preserve"><value>قبل أن ينتهي Balduin من أسواره قد يصل Homen بجيشه الأكبر إلى بابك. أبقِ فرساناً في قلعتك الرئيسية. عليك إسقاط القلعتين الرئيسيتين المجاورتين.</value></data>
+  <data name="MissionText_Xaver_Briefing" xml:space="preserve"><value>يبلغ الماء عند المد باب «مرصد المد». سحب Balduin القوارب إلى اليابسة ويحرس Homen الرصيف. أعد بناء الطاحونة وأطعم المسافرين العالقين خبزاً وسمكاً حتى ينحسر الماء.</value></data>
+  <data name="ClassicMissionText_Xaver_Epilogue" xml:space="preserve"><value>علّق Balduin بوق Homen عند البوابة ليستخدمه الحرّاس عند تبديل النوبة.</value></data>
+  <data name="MissionText_Xaver_Epilogue" xml:space="preserve"><value>انحسر المد. على الرمل المبلل عشرات من آثار الأقدام تمتد من الطاحونة إلى القرية.</value></data>
+  <data name="ClassicMissionText_Blade_Subtitle" xml:space="preserve"><value>عرق الخام عند الممر</value></data>
+  <data name="MissionText_Blade_Subtitle" xml:space="preserve"><value>سيوف تغنّي</value></data>
+  <data name="ClassicMissionText_Blade_Briefing" xml:space="preserve"><value>تتجنّب Amalie القتال في البداية. لدى Sollok فرسان أكثر وهو يريد قطع طريق الخام. أرسل المنقّبين إلى الجبال ما دام الممر مفتوحاً واستولِ على القلعتين الرئيسيتين.</value></data>
+  <data name="MissionText_Blade_Briefing" xml:space="preserve"><value>نقرت Amalie سيفاً عتيقاً بظفرها فرنّ نصله كالجرس. يعرف Sollok من أي عرق استُخرج حديده. اسبقه إلى المنجم وأمدّ ورشة السلاح «دوي الرعد» بما يلزم لصنع السيوف.</value></data>
+  <data name="ClassicMissionText_Blade_Epilogue" xml:space="preserve"><value>وُضعت لافتة عند الممر. كان أغنى عرق للخام تحت أنف Sollok.</value></data>
+  <data name="MissionText_Blade_Epilogue" xml:space="preserve"><value>جرّبت Amalie كل نصل على حدة. أعادت واحداً إلى الحدّاد ليضبط نغمته.</value></data>
+  <data name="ClassicMissionText_Beacon_Subtitle" xml:space="preserve"><value>طريقان إلى السهل</value></data>
+  <data name="MissionText_Beacon_Subtitle" xml:space="preserve"><value>صفارة ميرا</value></data>
+  <data name="ClassicMissionText_Beacon_Briefing" xml:space="preserve"><value>تهاجم Kallina المزارع بينما يسير الملك Rolph بجيشه الأكبر إلى المناشر. وزّع الورش كي لا تقطع غارة واحدة كل الطرق. أسقط القلعتين الرئيسيتين.</value></data>
+  <data name="MissionText_Beacon_Briefing" xml:space="preserve"><value>عاد جواد ميرا وحده. كانت تحمل القمح والفحم إلى «برج التنين» حين أغارت Kallina على المزارع. والآن يطمع Rolph في الخشب. أصلح برج المراقبة، فميرا تعرف إشارة الحرّاس.</value></data>
+  <data name="ClassicMissionText_Beacon_Epilogue" xml:space="preserve"><value>فتح الفلاحون أبواب مزارعهم. ومن طرف السهل الآخر أقبلت أولى عربات الخشب.</value></data>
+  <data name="MissionText_Beacon_Epilogue" xml:space="preserve"><value>سمعنا من الغابة صفارتين قصيرتين وثالثة طويلة. انتصبت أذنا جواد ميرا.</value></data>
+  <data name="ClassicMissionText_Pasture_Subtitle" xml:space="preserve"><value>المستودع الجبلي</value></data>
+  <data name="MissionText_Pasture_Subtitle" xml:space="preserve"><value>تبن في أجراس البقر</value></data>
+  <data name="ClassicMissionText_Pasture_Briefing" xml:space="preserve"><value>يطمع الكونت Aldaba وHomen في مؤنك، ولدى Homen فرسان أكثر. أبعد المستودعات عن الحدود ما استطعت واستولِ على القلعتين الرئيسيتين.</value></data>
+  <data name="MissionText_Pasture_Briefing" xml:space="preserve"><value>حشا الرعاة أجراس البقر بالتبن كي لا يسمع الكونت Aldaba وHomen القطيع في الممر الجبلي. وفي مزرعة «قصر الأجراس» ينتظر التجار فتح أول برميل جعة. أرسل الحرس لمرافقة الرعاة.</value></data>
+  <data name="ClassicMissionText_Pasture_Epilogue" xml:space="preserve"><value>أعاد أمين المستودع العدّ للمرة الثالثة. لم ينقص كيس واحد.</value></data>
+  <data name="MissionText_Pasture_Epilogue" xml:space="preserve"><value>لم ينزع الرعاة التبن إلا وسط سوق الماشية. الآن يعرف كل من في الممر أين تُقام الحفلة.</value></data>
+  <data name="ClassicMissionText_Omnus_Subtitle" xml:space="preserve"><value>وادٍ لأربعة</value></data>
+  <data name="MissionText_Omnus_Subtitle" xml:space="preserve"><value>قرية مفقودة</value></data>
+  <data name="ClassicMissionText_Omnus_Briefing" xml:space="preserve"><value>ثلاثة جيران يريدون الاستقرار هنا، أقواهم Frollin. حين تنشغل Amalie بمواجهة Balduin اغتنم الفرصة لتوسيع أرضك. في النهاية يجب ألّا تبقى سوى قلعتك الرئيسية.</value></data>
+  <data name="MissionText_Omnus_Briefing" xml:space="preserve"><value>كشط Frollin قريتنا من الخريطة. لدى Amalie نسخة منها، وعند Balduin صكوك الحدود القديمة. ابنِ مستودع «دار السجلات الملكية» لحفظ الوثائق. نحتاج إلى ألواح للرفوف ومزلاج من الفولاذ للباب.</value></data>
+  <data name="ClassicMissionText_Omnus_Epilogue" xml:space="preserve"><value>بقي حجر الحدود حيث كانت تلتقي الممالك الأربع. إنه أريح مقعد في الوادي.</value></data>
+  <data name="MissionText_Omnus_Epilogue" xml:space="preserve"><value>سأل الكاتب «كيف يُكتب اسم القرية؟» فأخذ أهلها جميعاً يملونه عليه حرفاً حرفاً.</value></data>
+  <data name="ClassicMissionText_Tribute_Subtitle" xml:space="preserve"><value>الضفة الأخرى</value></data>
+  <data name="MissionText_Tribute_Subtitle" xml:space="preserve"><value>فدية الملّاحين</value></data>
+  <data name="ClassicMissionText_Tribute_Briefing" xml:space="preserve"><value>يقتسم Kallina وRasparuk وKumpy ضفاف البحيرات. لدى Kumpy أكبر عدد من الفرسان. قبل الهجوم قدّر طول المسير حول الماء. لا بد من إسقاط القلاع الرئيسية الثلاث.</value></data>
+  <data name="MissionText_Tribute_Briefing" xml:space="preserve"><value>أسر Kumpy الملّاحين ويتولى كل من Kallina وRasparuk حراسة القوارب. اشترطوا أن تكون الفدية سبائك من مسبك الذهب «دار سك البجع». أرسل السمك إلى العمّال ليواصلوا استخراج الذهب.</value></data>
+  <data name="ClassicMissionText_Tribute_Epilogue" xml:space="preserve"><value>أعاد صيّاد الفرسان المتعبين في قاربه. من الماء بدا كل شيء قريباً.</value></data>
+  <data name="MissionText_Tribute_Epilogue" xml:space="preserve"><value>أعاد Kumpy وزن آخر سبيكة. كان الملّاحون قد ابتعدوا بقواربهم منذ حين.</value></data>
+  <data name="ClassicMissionText_Fountain_Subtitle" xml:space="preserve"><value>المنشرة على السفح</value></data>
+  <data name="MissionText_Fountain_Subtitle" xml:space="preserve"><value>ليلة عند نبع الشفاء</value></data>
+  <data name="ClassicMissionText_Fountain_Briefing" xml:space="preserve"><value>استقرّت Amalie بين التلال مع الملك Rolph وBalduin. أقواهم Balduin، لكن الخطر الأكبر على منشرتك يأتي من Rolph. احرس الطريق إليها قبل أن تزحف إلى القلاع الرئيسية الثلاث.</value></data>
+  <data name="MissionText_Fountain_Briefing" xml:space="preserve"><value>من له أن يشرب من النبع؟ ما زال الخلاف قائماً بين Amalie وRolph وBalduin، والحجاج ينامون في قوارب الصيد. في «مخمرة نبع الشفاء» متسع للبراميل. أما الضيوف فيحتاجون إلى ثلاث حانات وكثير من الخبز.</value></data>
+  <data name="ClassicMissionText_Fountain_Epilogue" xml:space="preserve"><value>عادت المنشرة إلى العمل. أخيراً سيستلم الطحّان العجلة التي طلبها منذ زمن.</value></data>
+  <data name="MissionText_Fountain_Epilogue" xml:space="preserve"><value>خلت القوارب الليلة. لأول مرة منذ أسابيع يخرج الصيادون من غير أن يوقظوا أحداً.</value></data>
+  <data name="ClassicMissionText_Chude_Subtitle" xml:space="preserve"><value>صفّ ثانٍ</value></data>
+  <data name="MissionText_Chude_Subtitle" xml:space="preserve"><value>من يحرس الغرب؟</value></data>
+  <data name="ClassicMissionText_Chude_Briefing" xml:space="preserve"><value>سيهاجمك كل من Frollin وKallina وHomen. أقوى الجيوش جيش Homen. إذا سقط المخفر الأول فمن يحمي المزارع؟ ابنِ صفّاً ثانياً خلفه وخذ القلاع الرئيسية الثلاث.</value></data>
+  <data name="MissionText_Chude_Briefing" xml:space="preserve"><value>حين دوّى البوق عند البوابة الشرقية، ركض الفرسان كلهم إليها. فدخل Frollin من الغرب. وها هما Kallina وHomen يقتربان. درّب الفرسان في «حلبة رفاق العهد» ولا تترك برجاً من الأبراج الستة بلا حرس.</value></data>
+  <data name="ClassicMissionText_Chude_Epilogue" xml:space="preserve"><value>حان دور حرّاس الصف الثاني في التوجّه إلى الحدود لإراحة رفاقهم.</value></data>
+  <data name="MissionText_Chude_Epilogue" xml:space="preserve"><value>دوّى البوق عند البوابة الشرقية مرة أخرى. بقي أصغر فرسان الغرب في موقعه.</value></data>
+  <data name="ClassicMissionText_Trailer_Subtitle" xml:space="preserve"><value>خلف أبواب المستودعات</value></data>
+  <data name="MissionText_Trailer_Subtitle" xml:space="preserve"><value>غرفة لسائقي العربات</value></data>
+  <data name="ClassicMissionText_Trailer_Briefing" xml:space="preserve"><value>يكدّس Rasparuk وKumpy والكونت Aldaba المؤن، وأقواهم الكونت. حتى الفرسان في مخزن القلعة الرئيسية يشاركون في الدفاع عنها. جهّز إمداداتك لفتح القلاع الثلاث.</value></data>
+  <data name="MissionText_Trailer_Briefing" xml:space="preserve"><value>استأجر Rasparuk كل النزل، ويطلب Kumpy ذهباً حتى للمبيت على كومة قش. ولا يجرؤ السائقون على النوم في العراء والكونت Aldaba قريب. افتح «خان باب القمر»، فعلى الباب ثلاثة ينتظرون كل سرير.</value></data>
+  <data name="ClassicMissionText_Trailer_Epilogue" xml:space="preserve"><value>على البرميل الأخير عبارة بالطبشور «لأيام الحصار». مسحها صانع البراميل.</value></data>
+  <data name="MissionText_Trailer_Epilogue" xml:space="preserve"><value>وجد صاحب الخان ضيوفه في الإسطبل صباحاً. «أردنا أن نطمئن على الخيل لحظة وحسب».</value></data>
+  <data name="ClassicMissionText_Canyon_Subtitle" xml:space="preserve"><value>خمس رايات في الوادي</value></data>
+  <data name="MissionText_Canyon_Subtitle" xml:space="preserve"><value>ثلاث طرقات تحت الصخر</value></data>
+  <data name="ClassicMissionText_Canyon_Briefing" xml:space="preserve"><value>يتنازع الملك Rolph وFrollin وSollok وBalduin على الوادي. يتفوّق Balduin بعدد الفرسان. اسبقهم إلى مواضع البناء الجيّدة عند الممر. هذه المرّة عليك إسقاط أربع قلاع رئيسية.</value></data>
+  <data name="MissionText_Canyon_Briefing" xml:space="preserve"><value>بينما يساوم Rolph وFrollin وSollok وBalduin على حقوق المحجر، طلب حجّار من الجميع أن يسكتوا. هناك من يطرق تحت الركام! أزح الصخور واحمِ مدخل المنجم ببناء «حصن الصدى».</value></data>
+  <data name="ClassicMissionText_Canyon_Epilogue" xml:space="preserve"><value>ما زالت السواري الخمس قائمة. مدّ الحرّاس حبل الغسيل بين اثنتين منها.</value></data>
+  <data name="MissionText_Canyon_Epilogue" xml:space="preserve"><value>سقط الحجر الأخير. أغمض العامل عينيه من شدة الضوء وقال «أكنتم جميعاً غارقين في النوم؟»</value></data>
+  <data name="ClassicMissionText_Repress_Subtitle" xml:space="preserve"><value>درب الإمدادات</value></data>
+  <data name="MissionText_Repress_Subtitle" xml:space="preserve"><value>سوق منتصف الليل</value></data>
+  <data name="ClassicMissionText_Repress_Briefing" xml:space="preserve"><value>يستهدف Homen والكونت Aldaba مستودعاتك. تتسلّح Amalie على مهل ويقود Kumpy أكبر جيش. أبقِ الطريق إلى الداخل مفتوحاً للإمدادات وخذ القلاع الرئيسية الأربع.</value></data>
+  <data name="MissionText_Repress_Briefing" xml:space="preserve"><value>منع Homen والكونت Aldaba والسيدة Amalie وKumpy البيع بعد الغروب. يعود عمّال المساء جياعاً. يريد الخبازون فتح دكاكينهم ليلاً، وسيُصنع جرس السوق في مسبك الفولاذ «قبة الرعد».</value></data>
+  <data name="ClassicMissionText_Repress_Epilogue" xml:space="preserve"><value>في طريق العودة حمل آخر الفرسان كيساً عن أحد الحمّالين.</value></data>
+  <data name="MissionText_Repress_Epilogue" xml:space="preserve"><value>دقّ الجرس عند منتصف الليل. سحب Homen خوذته على وجهه ووقف في طابور المخبز.</value></data>
+  <data name="ClassicMissionText_Yoki_Subtitle" xml:space="preserve"><value>ثمن المؤن</value></data>
+  <data name="MissionText_Yoki_Subtitle" xml:space="preserve"><value>امتحان التيجان</value></data>
+  <data name="ClassicMissionText_Yoki_Briefing" xml:space="preserve"><value>تضغط Kallina على المزارع ويلاحق Sollok الحطّابين. يملأ Rasparuk المخازن ويجمع الملك Rolph أكبر جيش. أمّن الغذاء ومواد البناء أولاً ثم هاجم القلاع الرئيسية الأربع.</value></data>
+  <data name="MissionText_Yoki_Briefing" xml:space="preserve"><value>جاء كل من Kallina وSollok وRasparuk وRolph إلى حفل التتويج وعلى رأس كل منهم تاج من الصفيح. أصرّت الصائغة على فحصها. صبّ في مسبك «عرش الشمس» سبائك الذهب اللازمة للتاج الحقيقي وجهّز الحرس بالسيوف.</value></data>
+  <data name="ClassicMissionText_Yoki_Epilogue" xml:space="preserve"><value>وجد أمين المخزن رغيفاً أخيراً خلف السلال الفارغة. اقتسمه مع الحارس.</value></data>
+  <data name="MissionText_Yoki_Epilogue" xml:space="preserve"><value>تضع فزّاعة حديقة القصر تاج Rolph الآن. وعلى التاج غراب.</value></data>
+  <data name="ClassicMissionText_Passive_Subtitle" xml:space="preserve"><value>لسان الأرض</value></data>
+  <data name="MissionText_Passive_Subtitle" xml:space="preserve"><value>صدر المائدة</value></data>
+  <data name="ClassicMissionText_Passive_Briefing" xml:space="preserve"><value>تقاسم الكونت Aldaba وRolph وHomen وKallina الشواطئ. لدى Kallina فرسان أكثر من الجميع، لكن جيشها أيضاً يضطر للالتفاف حول البحيرات. أمّن الممرّات الضيّقة وافتح القلاع الرئيسية الأربع.</value></data>
+  <data name="MissionText_Passive_Briefing" xml:space="preserve"><value>يريد كل من الكونت Aldaba وRolph وHomen وKallina الجلوس في صدر المائدة في «قصر السلام على البحيرات». سأل النجّار «كم عندنا من الخشب؟» ودقّ مسماراً في أرض القاعة عند منتصفها.</value></data>
+  <data name="ClassicMissionText_Passive_Epilogue" xml:space="preserve"><value>رسا قارب عند طرف اليابسة يحمل خرائط الرحلة الأخيرة في الجبال.</value></data>
+  <data name="MissionText_Passive_Epilogue" xml:space="preserve"><value>ربط النجّار خيطاً بالمسمار ورسم دائرة. «تفضّلوا، أين صدر المائدة الآن؟»</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Subtitle" xml:space="preserve"><value>الحملة الأخيرة</value></data>
+  <data name="MissionText_Pyrdacor_Subtitle" xml:space="preserve"><value>متّسع للجميع</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Briefing" xml:space="preserve"><value>يحرس Sollok وHomen والملك Rolph والكونت Aldaba آخر أربع قلاع رئيسية. للكونت أكبر عدد من الفرسان. في الجبال ذهب لمخافرك. قوّ به فرسانك قبل الحملة الأخيرة.</value></data>
+  <data name="MissionText_Pyrdacor_Briefing" xml:space="preserve"><value>يحمل كل من Sollok وHomen وRolph والكونت Aldaba ربع المائدة المستديرة إلى «قصر السلام على البحيرات». ريثما تكتمل المعالم الخمسة، اصنع مشابك الفولاذ لجمع أجزاء المائدة وحضّر جعة العيد.</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Epilogue" xml:space="preserve"><value>بعث Balduin بمفتاح القبو. «يمكنكم الآن فتح الباب».</value></data>
+  <data name="MissionText_Pyrdacor_Epilogue" xml:space="preserve"><value>ينقصنا كرسي. تنحّى Balduin قليلاً وقال «عندنا دائماً متسع لجار آخر».</value></data>
+  <data name="Notification_MissionReminder" xml:space="preserve"><value>راجع أهداف المهمة.</value></data>
+  <data name="Advisor_missionGoals" xml:space="preserve"><value>ألقِ نظرة على تقرير المملكة لترى ما تبقّى لك من أهداف لتحقيق النصر.</value></data>
+  <data name="MissionGoal_Conquest" xml:space="preserve"><value>استولِ على قلاع الأعداء للفوز.</value></data>
+  <data name="MissionGoal_Monument5" xml:space="preserve"><value>عش النسر</value></data>
+  <data name="MissionGoal_Monument6" xml:space="preserve"><value>تاج الريح</value></data>
+  <data name="MissionGoal_Monument7" xml:space="preserve"><value>الكمان الذهبي</value></data>
+  <data name="MissionGoal_Monument8" xml:space="preserve"><value>مسبك التاج</value></data>
+  <data name="MissionGoal_Monument9" xml:space="preserve"><value>شعلة النجوم</value></data>
+  <data name="MissionGoal_Monument10" xml:space="preserve"><value>قلعة مالك الحزين</value></data>
+  <data name="MissionGoal_Monument11" xml:space="preserve"><value>جسر السحاب</value></data>
+  <data name="MissionGoal_Monument12" xml:space="preserve"><value>باب الحجاج</value></data>
+  <data name="MissionGoal_Monument13" xml:space="preserve"><value>دير السنبلة الذهبية</value></data>
+  <data name="MissionGoal_Monument14" xml:space="preserve"><value>حلبة التروس</value></data>
+  <data name="MissionGoal_Monument15" xml:space="preserve"><value>سندان العهد</value></data>
+  <data name="MissionGoal_Monument16" xml:space="preserve"><value>سوق البحيرة</value></data>
+  <data name="MissionGoal_Monument17" xml:space="preserve"><value>حدائق الفجر الملكية</value></data>
+  <data name="MissionGoal_Monument18" xml:space="preserve"><value>مرصد المد</value></data>
+  <data name="MissionGoal_Monument19" xml:space="preserve"><value>دوي الرعد</value></data>
+  <data name="MissionGoal_Monument20" xml:space="preserve"><value>برج التنين</value></data>
+  <data name="MissionGoal_Monument21" xml:space="preserve"><value>قصر الأجراس</value></data>
+  <data name="MissionGoal_Monument22" xml:space="preserve"><value>دار السجلات الملكية</value></data>
+  <data name="MissionGoal_Monument23" xml:space="preserve"><value>دار سك البجع</value></data>
+  <data name="MissionGoal_Monument24" xml:space="preserve"><value>مخمرة نبع الشفاء</value></data>
+  <data name="MissionGoal_Monument25" xml:space="preserve"><value>حلبة رفاق العهد</value></data>
+  <data name="MissionGoal_Monument26" xml:space="preserve"><value>خان باب القمر</value></data>
+  <data name="MissionGoal_Monument27" xml:space="preserve"><value>حصن الصدى</value></data>
+  <data name="MissionGoal_Monument28" xml:space="preserve"><value>قبة الرعد</value></data>
+  <data name="MissionGoal_ProjectRule" xml:space="preserve"><value>أكمل جميع المعالم وضع حامية في المعالم العسكرية. للفوز حقّق الأهداف المتبقية أو استولِ على قلاع الخصوم كلها.</value></data>
+  <data name="MissionGoal_Monument29" xml:space="preserve"><value>عرش الشمس</value></data>
+  <data name="MissionGoal_Monument30" xml:space="preserve"><value>قصر السلام على البحيرات</value></data>
+  <data name="MissionGoal_RiverBridge" xml:space="preserve"><value>جسر على النهر متصل بالمستودع</value></data>
+  <data name="MissionGoal_RiverGuard" xml:space="preserve"><value>مخفر يحرسه الفرسان قرب النهر</value></data>
+  <data name="RiverMissionText_Record_Briefing" xml:space="preserve"><value>عازف الكونت Aldaba واقف بكمانه على الضفة الأخرى والراقصون ينتظرونه في حانة «الكمان الذهبي». ابنِ له جسراً فوق النهر. يتقاسم الخباز وصانع الجعة محصول القمح.</value></data>
+  <data name="RiverMissionText_Record_Epilogue" xml:space="preserve"><value>ما إن عزف أولى النغمات حتى أخذ بنّاؤو الجسر يرقصون على ألواحه الجديدة.</value></data>
+  <data name="RiverMissionText_Piece_Briefing" xml:space="preserve"><value>اتفقنا أن يكون النهر حدّاً بيننا. أعاد الكونت Aldaba المعاهدة ممزّقة، وبدأ Frollin العبور. اصنع التروس في «سندان العهد» وأرسل فرساناً إلى مخفر لا يبعد عن النهر أكثر من ثلاث خانات.</value></data>
+  <data name="RiverMissionText_Piece_Epilogue" xml:space="preserve"><value>وصلت المعاهدة الجديدة إلى الضفة الأخرى جافّة. أعار الحرّاس الرسول قارباً.</value></data>
+  <data name="Notification_TradeArrival" xml:space="preserve"><value>وصل التاجر.</value></data>
+  <data name="Notification_TradeLost" xml:space="preserve"><value>قتل الرماة تاجرك. احذر هذا الطريق.</value></data>
+  <data name="MissionGoal_Captured" xml:space="preserve"><value>مخافر العدو المستولى عليها</value></data>
+  <data name="MissionGoal_CastleTaken" xml:space="preserve"><value>قلعة العدو المستولى عليها</value></data>
+  <data name="MissionGoal_Castles" xml:space="preserve"><value>قلاع العدو الساقطة</value></data>
+  <data name="MissionGoal_Strongholds" xml:space="preserve"><value>مباني العدو العسكرية المستولى عليها</value></data>
+  <data name="MissionGoal_WarRule" xml:space="preserve"><value>حقّق جميع الأهداف. يجب أن تسقط قلاع العدو كلها وألا تبقى حامية في أي مبنى عسكري للعدو.</value></data>
+  <data name="Notification_MissionLesson" xml:space="preserve"><value>جديد في هذه المهمة</value></data>
+  <data name="Notification_RivalLetter" xml:space="preserve"><value>رسالة من خصم</value></data>
+  <data name="RivalLetter_LadyAmalie_A" xml:space="preserve"><value>كانت هذه أرضي. هل ما زلنا أصدقاء؟</value></data>
+  <data name="RivalLetter_LadyAmalie_B" xml:space="preserve"><value>اتركوا لي مكانًا لقمحي.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_A" xml:space="preserve"><value>موقعي! كم تريدون لردّه؟</value></data>
+  <data name="RivalLetter_KumpyOnefinger_B" xml:space="preserve"><value>أخذتم الموقع. أين ذهبي؟</value></data>
+  <data name="RivalLetter_Balduin_A" xml:space="preserve"><value>لقد غيّرتم حدود أرضي!</value></data>
+  <data name="RivalLetter_Balduin_B" xml:space="preserve"><value>موقعكم قريب جدًا من أرضي.</value></data>
+  <data name="RivalLetter_Frollin_A" xml:space="preserve"><value>يا للعجب! صار موقعكم لي.</value></data>
+  <data name="RivalLetter_Frollin_B" xml:space="preserve"><value>شكرًا على الموقع. سأبقى هنا!</value></data>
+  <data name="RivalLetter_Kallina_A" xml:space="preserve"><value>الموقع لكم. من سيجلب السمك؟</value></data>
+  <data name="RivalLetter_Kallina_B" xml:space="preserve"><value>فقدت موقعي. هل أحضرتم الزاد؟</value></data>
+  <data name="RivalLetter_Rasparuk_A" xml:space="preserve"><value>موقعي! هل أحتاج إلى مزيد من الأبراج؟</value></data>
+  <data name="RivalLetter_Rasparuk_B" xml:space="preserve"><value>موقعي! من يحرس المؤن الآن؟</value></data>
+  <data name="RivalLetter_CountAldaba_A" xml:space="preserve"><value>الموقع لي. وماذا عن مخازنكم؟</value></data>
+  <data name="RivalLetter_CountAldaba_B" xml:space="preserve"><value>سقط موقعكم. احرسوا مؤنكم!</value></data>
+  <data name="RivalLetter_KingRolph_A" xml:space="preserve"><value>الموقع لي. انتبهوا لأخشابكم.</value></data>
+  <data name="RivalLetter_KingRolph_B" xml:space="preserve"><value>سقط الموقع. كيف حال المنشرة؟</value></data>
+  <data name="RivalLetter_HomenDoublehorn_A" xml:space="preserve"><value>صار لي! هل سمعتم بوقي؟</value></data>
+  <data name="RivalLetter_HomenDoublehorn_B" xml:space="preserve"><value>ها! اقتحمنا موقعكم.</value></data>
+  <data name="RivalLetter_Sollok_A" xml:space="preserve"><value>أنا قادم لاسترداد موقعي!</value></data>
+  <data name="RivalLetter_Sollok_B" xml:space="preserve"><value>هل استرحتم؟ فرساني عائدون.</value></data>
+  <data name="RivalLetter_LadyAmalie_C" xml:space="preserve"><value>أهلاً! هل نصبح صديقين؟</value></data>
+  <data name="RivalLetter_LadyAmalie_D" xml:space="preserve"><value>مرحباً! أحب السلام.</value></data>
+  <data name="RivalLetter_LadyAmalie_E" xml:space="preserve"><value>حرّاسي يبعثون إليك بالسلام.</value></data>
+  <data name="RivalLetter_LadyAmalie_F" xml:space="preserve"><value>ليحرس موقعي السلام.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_C" xml:space="preserve"><value>أهلاً! هل رأيت ذهباً؟</value></data>
+  <data name="RivalLetter_KumpyOnefinger_D" xml:space="preserve"><value>مرحباً! هل جلبت ذهباً؟</value></data>
+  <data name="RivalLetter_KumpyOnefinger_E" xml:space="preserve"><value>حرّاسي يحلمون بالذهب.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_F" xml:space="preserve"><value>ينقص موقعي بعض الذهب.</value></data>
+  <data name="RivalLetter_Balduin_C" xml:space="preserve"><value>أهلاً! أين تنتهي أرضك؟</value></data>
+  <data name="RivalLetter_Balduin_D" xml:space="preserve"><value>مرحباً! انتبه للحدود.</value></data>
+  <data name="RivalLetter_Balduin_E" xml:space="preserve"><value>موقعي يحرس الحدود.</value></data>
+  <data name="RivalLetter_Balduin_F" xml:space="preserve"><value>حرسي يعرفون كل حجر حدودي.</value></data>
+  <data name="RivalLetter_Frollin_C" xml:space="preserve"><value>أهلاً! هل بقي متسع؟</value></data>
+  <data name="RivalLetter_Frollin_D" xml:space="preserve"><value>مرحباً! أبحث عن أرض للبناء.</value></data>
+  <data name="RivalLetter_Frollin_E" xml:space="preserve"><value>موقعي جاهز. أين أبني الآن؟</value></data>
+  <data name="RivalLetter_Frollin_F" xml:space="preserve"><value>اكتمل موقعي. إلى الأمام!</value></data>
+  <data name="RivalLetter_Kallina_C" xml:space="preserve"><value>أهلاً! هل يعضّ السمك الطعم؟</value></data>
+  <data name="RivalLetter_Kallina_D" xml:space="preserve"><value>مرحباً! هل تصطاد السمك أيضاً؟</value></data>
+  <data name="RivalLetter_Kallina_E" xml:space="preserve"><value>حرّاسي يطلبون السمك.</value></data>
+  <data name="RivalLetter_Kallina_F" xml:space="preserve"><value>أحلم بصيد وفير وأنا في موقعي.</value></data>
+  <data name="RivalLetter_Rasparuk_C" xml:space="preserve"><value>أهلاً! هل تبني أبراجاً أيضاً؟</value></data>
+  <data name="RivalLetter_Rasparuk_D" xml:space="preserve"><value>مرحباً! أحب البناء العالي.</value></data>
+  <data name="RivalLetter_Rasparuk_E" xml:space="preserve"><value>موقعي جاهز. هل هو عالٍ بما يكفي؟</value></data>
+  <data name="RivalLetter_Rasparuk_F" xml:space="preserve"><value>حرّاسي يريدون الصعود أكثر.</value></data>
+  <data name="RivalLetter_CountAldaba_C" xml:space="preserve"><value>أهلاً! ماذا تدّخر؟</value></data>
+  <data name="RivalLetter_CountAldaba_D" xml:space="preserve"><value>مرحباً! هل صناديقك ممتلئة؟</value></data>
+  <data name="RivalLetter_CountAldaba_E" xml:space="preserve"><value>حرّاسي يترقبون العربات.</value></data>
+  <data name="RivalLetter_CountAldaba_F" xml:space="preserve"><value>موقعي جاهز. أين مؤنك؟</value></data>
+  <data name="RivalLetter_KingRolph_C" xml:space="preserve"><value>أهلاً! ما ثمن لوح الخشب؟</value></data>
+  <data name="RivalLetter_KingRolph_D" xml:space="preserve"><value>مرحباً! هل عندك خشب جيد؟</value></data>
+  <data name="RivalLetter_KingRolph_E" xml:space="preserve"><value>حرّاسي يطلبون ألواحاً.</value></data>
+  <data name="RivalLetter_KingRolph_F" xml:space="preserve"><value>موقعي جاهز. الخشب ثمين!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_C" xml:space="preserve"><value>هل سمعت بوقي؟ أهلاً!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_D" xml:space="preserve"><value>أخيراً وجدت منافساً! مرحباً!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_E" xml:space="preserve"><value>حرّاسي يتوقون للقتال.</value></data>
+  <data name="RivalLetter_HomenDoublehorn_F" xml:space="preserve"><value>موقعي جاهز. من يجرؤ على الاقتراب؟</value></data>
+  <data name="RivalLetter_Sollok_C" xml:space="preserve"><value>أهلاً! لا أنسى شيئاً.</value></data>
+  <data name="RivalLetter_Sollok_D" xml:space="preserve"><value>مرحباً! أتذكر كل خصام.</value></data>
+  <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>موقعي عزيز عليّ.</value></data>
+  <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>حرّاسي لا ينسون عدواً.</value></data>
+  <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>الرمية الأولى</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>يضحك Frollin من الضفة المقابلة. اختر المنجنيق من القائمة العسكرية وابنه في نهاية الطريق ثم أصب أحد مبانيه.</value></data>
+  <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>ساد الصمت على الضفة المقابلة. أرسل Frollin رسولًا يحمل راية بيضاء.</value></data>
+  <data name="MissionGoal_TribockHit" xml:space="preserve"><value>مبانٍ أصابها المنجنيق</value></data>
+  <data name="Advisor_tribockTrapped" xml:space="preserve"><value>لن يصل منجنيقك إلى الجبهة من هنا. ألغِ البناء واختر مكانًا له طريق سالك.</value></data>
+  <data name="Advisor_tribockTip" xml:space="preserve"><value>انصب المنجنيق بمساعدة فارسين. اضغط على الكرة الحجرية، ثم على أحد الأهداف المحددة. تستهلك كل رمية حجرًا واحدًا.</value></data>
+  <data name="Advisor_depotTip" xml:space="preserve"><value>افتح قائمة بناء الطرق عند هذه الراية واضغط على كومة الحجارة. سيجمع الحمّالون هنا حجارة لمنجنيقك.</value></data>
+  <data name="Trait_LadyAmalie" xml:space="preserve"><value>مسالم</value></data>
+  <data name="Trait_LadyAmalie_Hint" xml:space="preserve"><value>يقلّل من هجماته.</value></data>
+  <data name="Trait_KumpyOnefinger" xml:space="preserve"><value>محب للذهب</value></data>
+  <data name="Trait_KumpyOnefinger_Hint" xml:space="preserve"><value>يصهر حتى الكميات القليلة من خام الذهب.</value></data>
+  <data name="Trait_Balduin" xml:space="preserve"><value>دفاعي</value></data>
+  <data name="Trait_Balduin_Hint" xml:space="preserve"><value>يردّ الهجوم إذا انتزع موقع معادٍ جزءًا من أرضه.</value></data>
+  <data name="Trait_Frollin" xml:space="preserve"><value>توسعي</value></data>
+  <data name="Trait_Frollin_Hint" xml:space="preserve"><value>يوسّع مملكته ببناء أكواخ الحراسة.</value></data>
+  <data name="Trait_Kallina" xml:space="preserve"><value>محب للسمك</value></data>
+  <data name="Trait_Kallina_Hint" xml:space="preserve"><value>يهتم بالصيد ويهاجم المواقع القريبة من المزارع والمخابز.</value></data>
+  <data name="Trait_Rasparuk" xml:space="preserve"><value>يقظ</value></data>
+  <data name="Trait_Rasparuk_Hint" xml:space="preserve"><value>يفضّل بناء أبراج المراقبة.</value></data>
+  <data name="Trait_CountAldaba" xml:space="preserve"><value>نهّاب</value></data>
+  <data name="Trait_CountAldaba_Hint" xml:space="preserve"><value>يستهدف المواقع القريبة من البيوت والمخازن.</value></data>
+  <data name="Trait_KingRolph" xml:space="preserve"><value>تخريبي</value></data>
+  <data name="Trait_KingRolph_Hint" xml:space="preserve"><value>يستهدف المواقع القريبة من المناشر ونحّاتي الحجارة.</value></data>
+  <data name="Trait_HomenDoublehorn" xml:space="preserve"><value>هجومي</value></data>
+  <data name="Trait_HomenDoublehorn_Hint" xml:space="preserve"><value>يهاجم كثيرًا.</value></data>
+  <data name="Trait_Sollok" xml:space="preserve"><value>انتقامي</value></data>
+  <data name="Trait_Sollok_Hint" xml:space="preserve"><value>يحاول استعادة المواقع التي خسرها بسرعة.</value></data>
+  <data name="Notification_TribockUnderAttack" xml:space="preserve"><value>منجنيقك يتعرّض لهجوم!</value></data>
+  <data name="Mission_StoneRing" xml:space="preserve"><value>طوق الحجارة</value></data>
+  <data name="MissionText_StoneRing_Subtitle" xml:space="preserve"><value>طوق الحجارة</value></data>
+  <data name="MissionText_StoneRing_Briefing" xml:space="preserve"><value>احتفظ فرولين بالراية البيضاء من رميتك الأولى. وهي ترفرف اليوم فوق عربة حجارة. اقطع الإمدادات قبل أن تحكم منجنيقاته الطوق.</value></data>
+  <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>ترتفع الراية البيضاء فوق آخر موقع. هذه المرة رفعها فرولين بنفسه.</value></data>
+  <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>دمّر قلعة فرولين الرئيسية واستولِ على كل مواقعه المأهولة بالجنود.</value></data>
+  <data name="Trait_TribockFan" xml:space="preserve"><value>هاوي المنجنيق</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>يبني مخازن ويمدّ عدة منجنيقات بالحجارة.</value></data>
+  <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>صار الموقع لي. هنا ستقف عربة الحجارة التالية.</value></data>
+  <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>الطريق يصل الآن إلى أسوارك.</value></data>
+  <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>غيري يجمع الذهب. أنا أجمع الحجارة.</value></data>
+  <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>أتسمع العجلات؟ تجارتي بالحجارة مزدهرة.</value></data>
+  <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>من موقعي الجديد أرى مكان البناء التالي.</value></data>
+  <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>الموقع الجيد قريب من المحجر.</value></data>
+</root>

@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Wimpeltal</RootNamespace>
+    <NeutralLanguage>en</NeutralLanguage>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(BrowserBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);WIMPELTAL_BROWSER</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BrowserBuild)' == 'true'">
+    <Compile Remove="UI/MultiplayerTestDriver.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="assets\friendmask.png" />
+    <None Remove="assets\youmask.png" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(DesktopGraphics)' != 'false'">
+    <EmbeddedResource Include="assets\friendmask.png" />
+    <EmbeddedResource Include="assets\ui_font.png" />
+    <EmbeddedResource Include="assets\youmask.png" />
+    <EmbeddedResource Include="assets\residence.png" />
+    <EmbeddedResource Include="assets\residence-shadow.png" />
+    <EmbeddedResource Include="assets\brewery.png" />
+    <EmbeddedResource Include="assets\tavern.png" />
+    <EmbeddedResource Include="assets\merchant.png" />
+    <EmbeddedResource Include="assets\tavern-guests.png" />
+    <EmbeddedResource Include="assets\beer.png" />
+    <EmbeddedResource Include="assets\beer-load.png" />
+    <EmbeddedResource Include="assets\arena.png" />
+    <EmbeddedResource Include="assets\monuments\*.png" />
+    <EmbeddedResource Include="assets\arena-shadow.png" />
+    <EmbeddedResource Include="assets\arena-frame.png" />
+    <EmbeddedResource Include="assets\arena-frame-shadow.png" />
+    <EmbeddedResource Include="assets\arena-away.png" />
+    <EmbeddedResource Include="assets\arena-promotion.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="StbImageSharp" Version="2.30.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Localization/Strings.resx">
+      <StronglyTypedLanguage>C#</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Wimpeltal.Localization</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <PublicClass>true</PublicClass>
+      <!-- Keep generated source isolated by configuration and runtime. -->
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.g.cs</StronglyTypedFileName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

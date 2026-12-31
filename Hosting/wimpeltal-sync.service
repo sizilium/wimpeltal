@@ -1,0 +1,21 @@
+[Unit]
+Description=Wimpeltal profile and save service
+After=network.target
+
+[Service]
+User=wimpeltal
+Group=wimpeltal
+WorkingDirectory=/opt/wimpeltal/sync
+EnvironmentFile=/etc/wimpeltal/sync.env
+StateDirectory=wimpeltal
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/wimpeltal/venv/bin/gunicorn --bind 127.0.0.1:8765 --workers 2 --timeout 60 save_sync:application
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

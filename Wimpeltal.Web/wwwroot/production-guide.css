@@ -1,0 +1,85 @@
+.hub-cards .guide-link svg { width:90%; height:90%; margin:5%; }
+#production-guide {
+    --gold:#f6ca80;
+    --safe-x:max(6px,env(safe-area-inset-left),env(safe-area-inset-right));
+    --safe-y:max(6px,env(safe-area-inset-top),env(safe-area-inset-bottom));
+    position:fixed; inset:0; margin:auto; z-index:400;
+    box-sizing:border-box; width:min(80rem,100vw - 2 * var(--safe-x));
+    height:min(52rem,100vh - 2 * var(--safe-y));
+    height:min(52rem,100dvh - 2 * var(--safe-y));
+    max-width:none; max-height:none; padding:0 clamp(10px,1.5vw,24px);
+    color:#fff0d0; border:1px solid #eac27d; border-radius:20px;
+    background:radial-gradient(ellipse at 32% -15%,#37553e,transparent 66%),#112b26;
+    box-shadow:inset 0 0 0 4px #ffffff08, 0 16px 60px #0009,0 0 0 150vmax #07181399;
+    font:500 1rem/1.25 "Segoe UI",system-ui,sans-serif;
+}
+#production-guide[open] {display:flex; flex-direction:column; overflow:hidden}
+#production-guide::backdrop {background:#06141040}
+#production-guide header,#production-guide footer {
+    display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 0
+}
+#production-guide h2, #production-guide h3 {font-family:Georgia,serif; margin:0; line-height:1.08}
+#production-guide h2 {font-size:clamp(min(1.25rem,5.3vw),3.3vw,2.15rem); text-align:center; text-wrap:balance; overflow-wrap:anywhere}
+#production-guide header button {flex:0 0 44px; height:44px; padding:0; font-size:1.55rem; border-radius:50%}
+#production-guide nav {display:flex; gap:4px}
+#production-guide nav button {width:44px; height:44px; padding:0; font-size:1.35rem}
+#chain-tip {margin:0 0 .6rem; text-align:center; text-wrap:balance; color:#d9e4d4}
+#production-guide footer>button {
+    min-height:44px; max-width:49%; flex:none; color:#38210c; font-weight:750;
+    background:linear-gradient(#ffe7a7,#eeb256); border:1px solid #fcdc8a; padding:.3rem 1.2rem;
+}
+#production-guide footer>button:hover {background:#ffe7a7}
+.chain-viewport {
+    flex:1; min-height:0; display:flex; overflow:auto; overscroll-behavior:contain;
+    touch-action:pan-x pan-y; border:1px solid #c89b5455; border-radius:14px;
+    background:radial-gradient(ellipse at 45% 40%,#264337,#10261f);
+    scrollbar-color:#b89057 #142b23;
+}
+.chain-viewport>div {margin:auto; flex:none; overflow:hidden; overflow:clip; position:relative}
+.chain-board {position:absolute; inset:0 auto auto 0; transform-origin:0 0; width:var(--chain-width); height:var(--chain-height)}
+.chain-board svg {position:absolute; inset:0}
+.chain-board.tall {width:var(--chain-height); height:var(--chain-width)}
+.chain-board.tall svg {transform-origin:0 0; transform:matrix(0,1,1,0,0,0)}
+.chain-board.tall button {width:100px; height:134px; gap:3px}
+.chain-board.tall span {max-width:90px}
+.chain-board.tall button strong {font-size:14px}
+.chain-board.tall i canvas {width:24px; height:24px}
+.chain-board.tall canvas {width:48px}
+.chain-board.tall .chain-hub canvas:not(:only-child) {width:31px}
+.chain-board.tall :is([data-chain=WeaponSmith],[data-chain=Bowyer]) span {flex-wrap:wrap}
+.chain-board.tall :is([data-chain=WeaponSmith],[data-chain=Bowyer]) span>canvas {width:100%; height:35px}
+.chain-board:not(.tall) [data-chain=Bowyer] span>canvas {height:45px}
+.chain-board.tall :is([data-chain=WeaponSmith],[data-chain=Bowyer]) i {margin:-5px 1px 0}
+.chain-board svg>path {stroke:#f5c475; fill:none; stroke-width:2.5; stroke-linecap:round}
+.chain-board button {
+    position:absolute; transform:translate(-50%,-50%); padding:3px;
+    width:134px; height:100px; display:flex; align-items:center; justify-content:center;
+    flex-direction:column; border-radius:14px; line-height:1.04;
+    background:linear-gradient(165deg,#34544a,#192e2a); border:1px solid #92ab8766;
+    box-shadow:0 3px 5px #051b1699, inset 0 1px #fff1;
+}
+.chain-board button.chain-hub {
+    background:radial-gradient(ellipse at center,#745930,#423222); border-color:#eab763;
+    border-radius:36px;
+}
+.chain-board span {display:flex; align-items:center; justify-content:center; margin-bottom:3px}
+.chain-board canvas {width:58px; height:54px; filter:drop-shadow(0 2px 2px #0006)}
+.chain-board .chain-hub canvas:not(:only-child) {width:38px}
+.chain-board .chain-hub canvas:nth-child(2) {margin:0 -4px; z-index:1; transform:scale(1.15)}
+.chain-board i {display:grid; place-items:center; border:1px solid #ccab69; background:#16291e; border-radius:50%; align-self:end; margin:0 1px 1px -5px; z-index:1}
+.chain-board i canvas {width:32px; height:32px; margin:2px}
+.chain-board strong {hyphens:manual; font-size:14px; font-weight:650; text-wrap:balance; overflow-wrap:anywhere}
+.chain-board small {font-size:13px; color:#ffda8f; margin-top:2px}
+.chain-board .quiet {opacity:.4}
+@media (pointer:coarse) {
+    .chain-board button::after {content:""; position:absolute; inset:-9px -16px}
+    .chain-board.tall button::after {inset:-16px -9px}
+}
+.chain-board button[aria-pressed=true], .chain-board button:hover, .chain-board button:focus-visible {
+    opacity:1; border-color:#ffda8f; box-shadow:0 0 0 2px #ffcc76,0 0 22px #ffbf5455;
+}
+@media (max-width:730px), (max-height:480px) {
+    #production-guide header,#production-guide footer {padding:4px 0; gap:5px}
+    #chain-tip {font-size:.875rem; margin-bottom:.3rem}
+    #production-guide footer>button {padding:.25rem .4rem; font-size:.86rem; min-width:0; flex:0 1 auto}
+}

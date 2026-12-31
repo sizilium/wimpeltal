@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Wimpeltal.Core/Wimpeltal.Core.csproj" AdditionalProperties="DesktopGraphics=false;BrowserBuild=true" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="9.0.23" />
+  </ItemGroup>
+</Project>

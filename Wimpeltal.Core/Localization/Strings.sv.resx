@@ -1,0 +1,895 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Character_Balduin_Description" xml:space="preserve"><value>Om en fientlig post tar mark från honom slår han tillbaka där så snart han kan.</value></data>
+  <data name="Character_Balduin_Name" xml:space="preserve"><value>Balduin, en före detta munk</value></data>
+  <data name="Character_CountAldaba_Description" xml:space="preserve"><value>Han siktar in sig på poster nära hus och lager.</value></data>
+  <data name="Character_CountAldaba_Name" xml:space="preserve"><value>Greve Aldaba</value></data>
+  <data name="Character_Enemy_Description" xml:space="preserve"><value>Sista fienden.</value></data>
+  <data name="Character_Enemy_Name" xml:space="preserve"><value>Fienden</value></data>
+  <data name="Character_Friend_Description" xml:space="preserve"><value>Din partner.</value></data>
+  <data name="Character_Friend_Name" xml:space="preserve"><value>Vän</value></data>
+  <data name="Character_Frollin_Description" xml:space="preserve"><value>Han märker gärna ut sina gränser med vaktstugor.</value></data>
+  <data name="Character_Frollin_Name" xml:space="preserve"><value>Frollin</value></data>
+  <data name="Character_HomenDoublehorn_Description" xml:space="preserve"><value>Han anfaller gärna, och ofta.</value></data>
+  <data name="Character_HomenDoublehorn_Name" xml:space="preserve"><value>Homen Dubbelhorn</value></data>
+  <data name="Character_Kallina_Description" xml:space="preserve"><value>Hon satsar på fiskare och anfaller gärna poster nära gårdar och bagerier.</value></data>
+  <data name="Character_Kallina_Name" xml:space="preserve"><value>Kallina</value></data>
+  <data name="Character_KingRolph_Description" xml:space="preserve"><value>Han siktar särskilt på poster vid sågverk och stenhuggare.</value></data>
+  <data name="Character_KingRolph_Name" xml:space="preserve"><value>Kung Rolph VII</value></data>
+  <data name="Character_KumpyOnefinger_Description" xml:space="preserve"><value>Han älskar guld. Lite malm räcker för att locka honom till smältugnen.</value></data>
+  <data name="Character_KumpyOnefinger_Name" xml:space="preserve"><value>Kumpy Enfinger</value></data>
+  <data name="Character_LadyAmalie_Description" xml:space="preserve"><value>Hon föredrar fred och låter ofta ett tillfälle att anfalla gå förbi.</value></data>
+  <data name="Character_LadyAmalie_Name" xml:space="preserve"><value>Fru Amalie</value></data>
+  <data name="Character_None_Description" xml:space="preserve"><value>Error</value></data>
+  <data name="Character_None_Name" xml:space="preserve"><value>Error</value></data>
+  <data name="Character_Rasparuk_Description" xml:space="preserve"><value>Han håller helst vakt från ett torn.</value></data>
+  <data name="Character_Rasparuk_Name" xml:space="preserve"><value>Rasparuk druid</value></data>
+  <data name="Character_Sollok_Description" xml:space="preserve"><value>Förlorar han en post skickar han tillbaka sina riddare så fort han kan.</value></data>
+  <data name="Character_Sollok_Name" xml:space="preserve"><value>Narren Sollok</value></data>
+  <data name="Character_You_Description" xml:space="preserve"><value>Du.</value></data>
+  <data name="Character_You_Name" xml:space="preserve"><value>Du</value></data>
+  <data name="CommandLine_ArgumentDataPath" xml:space="preserve"><value>DATA-PATH</value></data>
+  <data name="CommandLine_ArgumentFile" xml:space="preserve"><value>Bilen</value></data>
+  <data name="CommandLine_ArgumentLogType" xml:space="preserve"><value>LOG-TYPE</value></data>
+  <data name="CommandLine_ArgumentMode" xml:space="preserve"><value>MODE</value></data>
+  <data name="CommandLine_ArgumentNumber" xml:space="preserve"><value>NUM</value></data>
+  <data name="CommandLine_ArgumentPosition" xml:space="preserve"><value>POS</value></data>
+  <data name="CommandLine_ArgumentResolution" xml:space="preserve"><value>RES</value></data>
+  <data name="CommandLine_Console" xml:space="preserve"><value>Logga in på konsolfönstret.</value></data>
+  <data name="CommandLine_DataDirectory" xml:space="preserve"><value>Använd specificerad datakatalog.</value></data>
+  <data name="CommandLine_Debug" xml:space="preserve"><value>Ställ in debug-utgångsnivå</value></data>
+  <data name="CommandLine_ExcludeLogType" xml:space="preserve">
+    <value>Logga bara meddelanden inte av den givna typen.&#xA;Kan inte användas med -o-alternativ.</value>
+  </data>
+  <data name="CommandLine_Fullscreen" xml:space="preserve"><value>Kör i fullscreen mode.</value></data>
+  <data name="CommandLine_Help" xml:space="preserve"><value>Visa denna hjälptext.</value></data>
+  <data name="CommandLine_IncludeLogType" xml:space="preserve">
+    <value>Logga bara meddelanden av den givna typen.&#xA;Kan inte användas med -x alternativ.</value>
+  </data>
+  <data name="CommandLine_InvalidDebugLevel" xml:space="preserve">
+    <value>Invalid debug output level {0}. Possbile values are {1} ~ {2}.</value>
+    <comment>{0}: supplied level; {1}: minimum level; {2}: maximum level.</comment>
+  </data>
+  <data name="CommandLine_InvalidLogType" xml:space="preserve">
+    <value>Invalid log type {0}. Possible values are: {1}.</value>
+    <comment>{0}: supplied type; {1}: valid type tokens.</comment>
+  </data>
+  <data name="CommandLine_InvalidMultiplayerMode" xml:space="preserve">
+    <value>Invalid multiplayer testläge {0}.</value>
+    <comment>{0}: supplied mode.</comment>
+  </data>
+  <data name="CommandLine_Load" xml:space="preserve"><value>Load sparat spel.</value></data>
+  <data name="CommandLine_MultiplayerModes" xml:space="preserve">
+    <value>värd: CLIENTS[:AI] | Följ:ADDRESS</value>
+    <comment>Keep the accepted command tokens "host" and "join" unchanged.</comment>
+  </data>
+  <data name="CommandLine_MultiplayerTest" xml:space="preserve">
+    <value>Kör ett automatiskt flerspelartest.&#xA;host:CLIENTS[:AI] skapar en server, join:ADDRESS ansluter till en server.</value>
+  </data>
+  <data name="CommandLine_Position" xml:space="preserve"><value>Ställ in fönsterposition (t.ex. 0,0).</value></data>
+  <data name="CommandLine_Resolution" xml:space="preserve"><value>Ställ in displayupplösning (t.ex. 800x600).</value></data>
+  <data name="CommandLine_UnknownParameter" xml:space="preserve">
+    <value>Okänd kommandoradsparameter: "{0}"</value>
+    <comment>{0}: supplied argument.</comment>
+  </data>
+  <data name="CommandLine_Usage" xml:space="preserve">
+    <value>Användning: {0}</value>
+    <comment>{0}: executable path.</comment>
+  </data>
+  <data name="Mission_Acorn" xml:space="preserve"><value>ACORN</value></data>
+  <data name="Mission_Beacon" xml:space="preserve"><value>BEACON</value></data>
+  <data name="Mission_Blade" xml:space="preserve"><value>BLADE</value></data>
+  <data name="Mission_Canyon" xml:space="preserve"><value>CANYON</value></data>
+  <data name="Mission_Chopper" xml:space="preserve"><value>CHOPPER</value></data>
+  <data name="Mission_Chude" xml:space="preserve"><value>CHUDE</value></data>
+  <data name="Mission_Export" xml:space="preserve"><value>EXPORT</value></data>
+  <data name="Mission_Fountain" xml:space="preserve"><value>FOUNTAIN</value></data>
+  <data name="Mission_Gate" xml:space="preserve"><value>GATE</value></data>
+  <data name="Mission_Intro" xml:space="preserve"><value>INTRO</value></data>
+  <data name="Mission_Island" xml:space="preserve"><value>ISLAND</value></data>
+  <data name="Mission_Legion" xml:space="preserve"><value>LEGION</value></data>
+  <data name="Mission_Omnus" xml:space="preserve"><value>OMNUS</value></data>
+  <data name="Mission_Option" xml:space="preserve"><value>OPTION</value></data>
+  <data name="Mission_Passive" xml:space="preserve"><value>PASSIVE</value></data>
+  <data name="Mission_Pasture" xml:space="preserve"><value>PASTURE</value></data>
+  <data name="Mission_Piece" xml:space="preserve"><value>PIECE</value></data>
+  <data name="Mission_Pyrdacor" xml:space="preserve"><value>PYRDACOR</value></data>
+  <data name="Mission_Record" xml:space="preserve"><value>RECORD</value></data>
+  <data name="Mission_Repress" xml:space="preserve"><value>REPRESS</value></data>
+  <data name="Mission_Rival" xml:space="preserve"><value>RIVAL</value></data>
+  <data name="Mission_Savage" xml:space="preserve"><value>SAVAGE</value></data>
+  <data name="Mission_Scale" xml:space="preserve"><value>SCALE</value></data>
+  <data name="Mission_Sign" xml:space="preserve"><value>SIGN</value></data>
+  <data name="Mission_Start" xml:space="preserve"><value>START</value></data>
+  <data name="Mission_Station" xml:space="preserve"><value>STATION</value></data>
+  <data name="Mission_Trailer" xml:space="preserve"><value>TRAILER</value></data>
+  <data name="Mission_Tribute" xml:space="preserve"><value>TRIBUTE</value></data>
+  <data name="Mission_Tutorial1" xml:space="preserve"><value>Tutorial 1</value></data>
+  <data name="Mission_Tutorial2" xml:space="preserve"><value>Tutorial 2</value></data>
+  <data name="Mission_Tutorial3" xml:space="preserve"><value>Tutorial 3</value></data>
+  <data name="Mission_Tutorial4" xml:space="preserve"><value>Tutorial 4</value></data>
+  <data name="Mission_Tutorial5" xml:space="preserve"><value>Tutorial 5</value></data>
+  <data name="Mission_Tutorial6" xml:space="preserve"><value>Tutorial 6</value></data>
+  <data name="Mission_Unity" xml:space="preserve"><value>UNITY</value></data>
+  <data name="Mission_Wave" xml:space="preserve"><value>WAVE</value></data>
+  <data name="Mission_Xaver" xml:space="preserve"><value>XAVER</value></data>
+  <data name="Mission_Yoki" xml:space="preserve"><value>YOKI</value></data>
+  <data name="Notification_CallToMenu" xml:space="preserve">
+    <value>Du ville att jag skulle ringa dig till den här menyn</value>
+  </data>
+  <data name="Notification_CallToStock" xml:space="preserve">
+    <value>Du ville att jag skulle ringa dig till detta lager</value>
+    <comment>Stock means a warehouse building.</comment>
+  </data>
+  <data name="Emergency_Priority" xml:space="preserve"><value>Bygg och anslut en träskärare, sågverk och stenklippare. Bara de får material.</value></data>
+  <data name="Emergency_Recovery" xml:space="preserve"><value>Leverera sågverket med stockar. En webbplats som behöver fler brädor än lämnas väntar på nya från sågverket. När kvarnen är klar och förnödenheterna håller i en spelminute, återupptar andra webbplatser automatiskt.</value></data>
+  <data name="Notification_EmergencyActive" xml:space="preserve">
+    <value>Nödplanen är aktiv. Det råder brist på plankor eller sten.</value>
+  </data>
+  <data name="Notification_EmergencyNeutral" xml:space="preserve">
+    <value>Alla byggplatser kan få material igen.</value>
+  </data>
+  <data name="Notification_FoundCoal" xml:space="preserve">
+    <value>En geolog har hittat kol</value>
+  </data>
+  <data name="Notification_FoundGold" xml:space="preserve">
+    <value>En geolog har hittat guld</value>
+  </data>
+  <data name="Notification_FoundIron" xml:space="preserve">
+    <value>En geolog har hittat järn</value>
+  </data>
+  <data name="Notification_FoundStone" xml:space="preserve">
+    <value>En geolog har hittat sten</value>
+  </data>
+  <data name="Notification_KnightOccupied" xml:space="preserve">
+    <value>En riddare har ockuperat denna nya byggnad</value>
+  </data>
+  <data name="Notification_LoseFight" xml:space="preserve">
+    <value>Dina riddare förlorade bara kampen</value>
+  </data>
+  <data name="Notification_LostLand" xml:space="preserve">
+    <value>På grund av denna fiende byggnad du förlorade något land</value>
+  </data>
+  <data name="Notification_LostLandWithFire" xml:space="preserve">
+    <value>Du har förlorat mark. Din byggnad brinner.</value>
+  </data>
+  <data name="Notification_MineEmpty" xml:space="preserve">
+    <value>Fyndigheten i gruvan är slut.</value>
+  </data>
+  <data name="Notification_NewStock" xml:space="preserve">
+    <value>Ett nytt lager har byggts.</value>
+    <comment>Stock means a warehouse building.</comment>
+  </data>
+  <data name="Notification_OneHourSinceSave" xml:space="preserve">
+    <value>En timme har gått sedan du sparade spelet.</value>
+  </data>
+  <data name="Notification_PlayerLeft" xml:space="preserve">
+    <value>Denna spelare har lämnat spelet</value>
+  </data>
+  <data name="Notification_PlayerRejoined" xml:space="preserve">
+    <value>Denna spelare har återförenat spelet</value>
+  </data>
+  <data name="Notification_ThirtyMinutesSinceSave" xml:space="preserve">
+    <value>Det har gått 30 minuter sedan du sparade spelet.</value>
+  </data>
+  <data name="Notification_UnderAttack" xml:space="preserve">
+    <value>Din bosättning är under anfall!</value>
+  </data>
+  <data name="Notification_UnderSiege" xml:space="preserve">
+    <value>Du är belägrad</value>
+  </data>
+  <data name="Notification_WinFight" xml:space="preserve">
+    <value>Dina riddare fångade fiendens utpost!</value>
+  </data>
+  <data name="Popup_BlueVictory" xml:space="preserve">
+    <value>Blå har fått övertaget.</value>
+  </data>
+  <data name="Popup_BuildingStock" xml:space="preserve">
+    <value>Byggnadens lager</value>
+  </data>
+  <data name="Popup_SendPatrol" xml:space="preserve"><value>Skicka patrull</value></data>
+  <data name="Popup_Defenders" xml:space="preserve">
+    <value>Försvarare:</value>
+  </data>
+  <data name="Popup_Demolish" xml:space="preserve">
+    <value>Riv byggnad&#xA;Klicka här&#xA;för att&#xA;bekräfta.</value>
+  </data>
+  <data name="Popup_FastBuilding" xml:space="preserve">
+    <value>Snabbbygge</value>
+  </data>
+  <data name="Popup_FastMapclick" xml:space="preserve">
+    <value>Snabbklick på kartan</value>
+  </data>
+  <data name="Popup_Fullscreen" xml:space="preserve">
+    <value>Helskärm</value>
+  </data>
+  <data name="Popup_GreenVictory" xml:space="preserve">
+    <value>Gröna har fått övertaget.</value>
+  </data>
+  <data name="Popup_GroundAnalysis" xml:space="preserve">
+    <value>Markanalys</value>
+  </data>
+  <data name="Popup_HideMouseWhileScrolling" xml:space="preserve">
+    <value>Dölj pekaren vid rullning</value>
+  </data>
+  <data name="Popup_InvertScrolling" xml:space="preserve">
+    <value>Omvänd rullning</value>
+  </data>
+  <data name="Popup_KnightLevelError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Popup_KnightLevelFull" xml:space="preserve">
+    <value>Fullt</value>
+  </data>
+  <data name="Popup_KnightLevelGood" xml:space="preserve">
+    <value>Bra</value>
+  </data>
+  <data name="Popup_KnightLevelMedium" xml:space="preserve">
+    <value>Medel</value>
+  </data>
+  <data name="Popup_KnightLevelMinimum" xml:space="preserve">
+    <value>Minst</value>
+  </data>
+  <data name="Popup_KnightLevelWeak" xml:space="preserve">
+    <value>Svag</value>
+  </data>
+  <data name="Popup_Language" xml:space="preserve"><value>Språk</value></data>
+  <data name="Popup_LanguageEnglish" xml:space="preserve"><value>Engelska</value></data>
+  <data name="Popup_LanguageGerman" xml:space="preserve"><value>Tyska</value></data>
+  <data name="Popup_LanguageSystem" xml:space="preserve"><value>System</value></data>
+  <data name="Popup_LoadFail" xml:space="preserve">
+    <value>Det gick inte att&#xA;läsa in spelet.</value>
+  </data>
+  <data name="Popup_LoadSuccess" xml:space="preserve">
+    <value>Spelet har&#xA;lästs in.</value>
+  </data>
+  <data name="Popup_Messages" xml:space="preserve">
+    <value>Meddelanden</value>
+  </data>
+  <data name="Popup_MessagesAll" xml:space="preserve">
+    <value>Alla</value>
+  </data>
+  <data name="Popup_MessagesFew" xml:space="preserve">
+    <value>Få</value>
+  </data>
+  <data name="Popup_MessagesMost" xml:space="preserve">
+    <value>De flesta</value>
+  </data>
+  <data name="Popup_MessagesNone" xml:space="preserve">
+    <value>Ingen</value>
+  </data>
+  <data name="Popup_MiningOutput" xml:space="preserve">
+    <value>Gruvproduktion</value>
+  </data>
+  <data name="Popup_MissionLost" xml:space="preserve">
+    <value>Du förlorade uppdraget. En motståndare fick övertaget.</value>
+  </data>
+  <data name="Popup_MissionWon" xml:space="preserve">
+    <value>Grattis! Du har klarat uppdraget.</value>
+  </data>
+  <data name="Popup_Music" xml:space="preserve">
+    <value>Musik</value>
+  </data>
+  <data name="Popup_Prioritize" xml:space="preserve"><value>Prioritera</value></data>
+  <data name="Popup_OrderedBuilding" xml:space="preserve">
+    <value>Beställd byggnad</value>
+  </data>
+  <data name="Popup_PathwayScrolling" xml:space="preserve">
+    <value>Rulla längs vägen</value>
+  </data>
+  <data name="Popup_Percentage" xml:space="preserve">
+    <value>{0}%</value>
+    <comment>{0}: integer mining output or knight morale percentage; no space before the percent sign.</comment>
+  </data>
+  <data name="Popup_QuitNo" xml:space="preserve"><value>Nej</value></data>
+  <data name="Popup_QuitQuestion" xml:space="preserve">
+    <value>Vill du avsluta spelet?</value>
+  </data>
+  <data name="Popup_QuitSave" xml:space="preserve"><value>Spara</value><comment>Short label for saving and quitting in a three-choice row.</comment></data>
+  <data name="Popup_QuitYes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Popup_RedVictory" xml:space="preserve">
+    <value>Röda har fått övertaget.</value>
+  </data>
+  <data name="Popup_ResetMouseAfterScrolling" xml:space="preserve">
+    <value>Återställ pekaren efter rullning</value>
+  </data>
+  <data name="Popup_ResourceAmountAboveAverage" xml:space="preserve">
+    <value>Över genomsnittet</value>
+  </data>
+  <data name="Popup_ResourceAmountAverage" xml:space="preserve">
+    <value>Genomsnittlig</value>
+  </data>
+  <data name="Popup_ResourceAmountBelowAverage" xml:space="preserve">
+    <value>Nedan Medelvärde</value>
+  </data>
+  <data name="Popup_ResourceAmountFew" xml:space="preserve">
+    <value>Få</value>
+  </data>
+  <data name="Popup_ResourceAmountMinimum" xml:space="preserve">
+    <value>Minst</value>
+  </data>
+  <data name="Popup_ResourceAmountMuch" xml:space="preserve">
+    <value>Mycket</value>
+  </data>
+  <data name="Popup_ResourceAmountNotPresent" xml:space="preserve">
+    <value>Inte närvarande</value>
+  </data>
+  <data name="Popup_ResourceAmountPerfect" xml:space="preserve">
+    <value>Perfekt</value>
+  </data>
+  <data name="Popup_ResourceAmountVeryFew" xml:space="preserve">
+    <value>Mycket få</value>
+  </data>
+  <data name="Popup_ResourceAmountVeryMuch" xml:space="preserve">
+    <value>Mycket mycket</value>
+  </data>
+  <data name="Popup_SaveFail" xml:space="preserve">
+    <value>Det gick inte att&#xA;spara spelet.</value>
+  </data>
+  <data name="Popup_SaveGame" xml:space="preserve">
+    <value>Spara spel</value>
+  </data>
+  <data name="Popup_SaveSuccess" xml:space="preserve">
+    <value>Spelet har&#xA;sparats.</value>
+  </data>
+  <data name="Popup_SoundEffects" xml:space="preserve">
+    <value>Ljudeffekter</value>
+  </data>
+  <data name="Popup_State" xml:space="preserve">
+    <value>Staten:</value>
+    <comment>Military building threat level.</comment>
+  </data>
+  <data name="Popup_TransportInfo" xml:space="preserve">
+    <value>Transportinformation:</value>
+  </data>
+  <data name="Popup_TutorialCompleted" xml:space="preserve">
+    <value>Bra gjort! Du har klarat övningen.</value>
+  </data>
+  <data name="Popup_TutorialOrder1" xml:space="preserve">
+    <value>Bygg en vaktstuga, ett vakttorn och en fästning.</value>
+  </data>
+  <data name="Popup_TutorialOrder2" xml:space="preserve">
+    <value>Producera fem plankor och fem stenar.</value>
+  </data>
+  <data name="Popup_TutorialOrder3" xml:space="preserve">
+    <value>Fånga fem fiskar, producera fem köttbitar och baka fem bröd.</value>
+  </data>
+  <data name="Popup_TutorialOrder4" xml:space="preserve">
+    <value>Smält fem stålstänger och fem guldtackor.</value>
+  </data>
+  <data name="Popup_TutorialOrder5" xml:space="preserve">
+    <value>Smid fem svärd och fem sköldar.</value>
+  </data>
+  <data name="Popup_TutorialOrder6" xml:space="preserve">
+    <value>Erövra fiendens hela område.</value>
+  </data>
+  <data name="Popup_TutorialOrders" xml:space="preserve">
+    <value>Uppgifter</value>
+  </data>
+  <data name="Popup_TutorialTitle" xml:space="preserve">
+    <value>Övning {0}</value>
+    <comment>{0}: tutorial level, 1 through 6.</comment>
+  </data>
+  <data name="Popup_UnsavedQuitQuestion" xml:space="preserve">
+    <value>Spelet har inte sparats nyligen. Är du säker?</value>
+  </data>
+  <data name="Popup_VioletVictory" xml:space="preserve">
+    <value>Lila har fått övertaget.</value>
+  </data>
+  <data name="Popup_Volume" xml:space="preserve">
+    <value>Volym</value>
+  </data>
+  <data name="Popup_YellowVictory" xml:space="preserve">
+    <value>Gula har fått övertaget.</value>
+  </data>
+  <data name="Server_NotFound" xml:space="preserve">
+    <value>{0} | inte hittat</value>
+    <comment>{0}: saved server address.</comment>
+  </data>
+  <data name="Server_Online" xml:space="preserve">
+    <value>{0} | {1} | {2}/{3}</value>
+    <comment>{0}: server name; {1}: host address; {2}: current players; {3}: player limit.</comment>
+  </data>
+  <data name="Server_Running" xml:space="preserve">
+    <value>{0} | {1} | {2}/{3} | springa</value>
+    <comment>{0}: server name; {1}: host address; {2}: current players; {3}: player limit.</comment>
+  </data>
+  <data name="Server_Saved" xml:space="preserve">
+    <value>{0} | {1} | {2}/{3} | Sparad</value>
+    <comment>{0}: server name; {1}: host address; {2}: current players; {3}: player limit.</comment>
+  </data>
+  <data name="Setup_AddressLabel" xml:space="preserve"><value>IP:</value></data>
+  <data name="Setup_DefaultServerName" xml:space="preserve"><value>Wimpeltal Server</value></data>
+  <data name="Setup_Demo" xml:space="preserve"><value>Demo</value></data>
+  <data name="Setup_HostGame" xml:space="preserve"><value>Stå värd för ett spel</value></data>
+  <data name="Setup_IdenticalValues" xml:space="preserve"><value>Identiska värden</value></data>
+  <data name="Setup_LoadGame" xml:space="preserve"><value>Ladda spel</value></data>
+  <data name="Setup_MapSmall" xml:space="preserve"><value>Liten</value></data>
+  <data name="Setup_MapMedium" xml:space="preserve"><value>Medel</value></data>
+  <data name="Setup_MapLarge" xml:space="preserve"><value>Stor</value></data>
+  <data name="Setup_MapVeryLarge" xml:space="preserve"><value>Mycket stor</value></data>
+  <data name="Setup_MapHuge" xml:space="preserve"><value>Väldig</value></data>
+  <data name="Setup_MapEnormous" xml:space="preserve"><value>Enorm</value></data>
+  <data name="Setup_MapGigantic" xml:space="preserve"><value>Gigantisk</value></data>
+  <data name="Setup_MapMaximum" xml:space="preserve"><value>Maximum</value></data>
+  <data name="Setup_MapSizeLabel" xml:space="preserve"><value>Karta:</value></data>
+  <data name="Setup_MissionLabel" xml:space="preserve"><value>Uppdrag</value></data>
+  <data name="Setup_Multiplayer" xml:space="preserve"><value>Flerspelarläge</value></data>
+  <data name="Setup_MultiplayerJoin" xml:space="preserve"><value>Anslut till spel</value></data>
+  <data name="Setup_NameLabel" xml:space="preserve"><value>Namn:</value></data>
+  <data name="Setup_NewGame" xml:space="preserve"><value>Nytt spel</value></data>
+  <data name="Setup_ServerAddress" xml:space="preserve">
+    <value>IP: {0}</value>
+    <comment>{0}: server IP address.</comment>
+  </data>
+  <data name="Setup_ServerValues" xml:space="preserve"><value>Servervärden</value></data>
+  <data name="Setup_StartMission" xml:space="preserve"><value>Starta uppdrag</value></data>
+  <data name="Setup_StartTutorial" xml:space="preserve"><value>Starta övning</value></data>
+  <data name="Setup_StartingGame" xml:space="preserve"><value>Startar spelet</value></data>
+  <data name="Setup_TutorialLabel" xml:space="preserve"><value>Övning</value></data>
+  <data name="Vote_Answer_No" xml:space="preserve">
+    <value>Nej</value>
+  </data>
+  <data name="Vote_Answer_Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Vote_OwnRequest_GameSpeed" xml:space="preserve">
+    <value>Du vill ställa in spelhastigheten till {0}.</value>
+    <comment>{0}: requested game speed.</comment>
+  </data>
+  <data name="Vote_OwnRequest_Pause" xml:space="preserve">
+    <value>Du vill pausa spelet.</value>
+  </data>
+  <data name="Vote_OwnRequest_Resume" xml:space="preserve">
+    <value>Du vill återuppta spelet.</value>
+  </data>
+  <data name="Vote_OwnRequest_Save" xml:space="preserve">
+    <value>Du vill spara spelet.</value>
+  </data>
+  <data name="Vote_OwnRequest_Unknown" xml:space="preserve">
+    <value>Du vill ha något.</value>
+  </data>
+  <data name="Vote_PlayerName" xml:space="preserve">
+    <value>Spelare {0}</value>
+    <comment>{0}: one-based player number.</comment>
+  </data>
+  <data name="Vote_Question_GameSpeed" xml:space="preserve">
+    <value>{0} vill ändra spelhastigheten till {1}.</value>
+    <comment>{0}: player label; {1}: requested game speed.</comment>
+  </data>
+  <data name="Vote_Question_Pause" xml:space="preserve">
+    <value>{0} vill pausa spelet.</value>
+    <comment>{0}: player label.</comment>
+  </data>
+  <data name="Vote_Question_Resume" xml:space="preserve">
+    <value>{0} vill återuppta spelet.</value>
+    <comment>{0}: player label.</comment>
+  </data>
+  <data name="Vote_Question_Save" xml:space="preserve">
+    <value>{0} vill spara spelet.</value>
+    <comment>{0}: player label.</comment>
+  </data>
+  <data name="Vote_Question_Unknown" xml:space="preserve">
+    <value>{0} vill ha något.</value>
+    <comment>{0}: player label.</comment>
+  </data>
+  <data name="Vote_Result_Accepted" xml:space="preserve">
+    <value>Accepterad.</value>
+  </data>
+  <data name="Vote_Result_Refused" xml:space="preserve">
+    <value>Inte möjligt nu.</value>
+  </data>
+  <data name="Vote_Result_Rejected" xml:space="preserve">
+    <value>Avvisad.</value>
+  </data>
+  <data name="Vote_Status_SecondsLeft" xml:space="preserve">
+    <value>{0} sekunder kvar</value>
+    <comment>{0}: whole seconds remaining.</comment>
+  </data>
+  <data name="Vote_Status_Waiting" xml:space="preserve">
+    <value>Väntar...</value>
+  </data>
+  <data name="Popup_Brewery" xml:space="preserve"><value>Bryggeri</value></data>
+  <data name="Popup_Tavern" xml:space="preserve"><value>Värdshus</value></data>
+  <data name="Popup_TrainingArena" xml:space="preserve"><value>Träningsarena</value></data>
+  <data name="Popup_ArenaWaiting" xml:space="preserve"><value>Väntar på två lämpliga riddare</value></data>
+  <data name="Popup_ArenaTravelling" xml:space="preserve"><value>Riddarna är på väg</value></data>
+  <data name="Popup_ArenaDuel" xml:space="preserve"><value>Duell pågår</value></data>
+  <data name="Popup_ResidenceTitle" xml:space="preserve"><value>Bostad</value></data>
+  <data name="Popup_ResidenceAdvancedCount" xml:space="preserve"><value>Erfarna bärare</value></data>
+  <data name="Popup_CarrierTitle" xml:space="preserve"><value>Bärare</value></data>
+  <data name="Popup_CarrierSpeed" xml:space="preserve"><value>60% snabbare till fots efter träning.</value></data>
+  <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>Erfaren bärare med stövlar.</value></data>
+  <data name="Popup_CarrierTraining" xml:space="preserve"><value>En träningsplats är reserverad.</value></data>
+  <data name="Popup_PromoteCarrier" xml:space="preserve"><value>Befordra</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Ingen ledig bostad kan nås via väg.</value></data>
+  <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>Platsen är upptagen</value></data>
+  <data name="Popup_ResidenceFree" xml:space="preserve"><value>Ledig plats</value></data>
+  <data name="Popup_RealmDefeated" xml:space="preserve"><value>Ditt slott har fallit. Ditt rike är utslaget.</value></data>
+  <data name="Notification_HintNoRoad" xml:space="preserve"><value>En byggnad har ingen väg till ditt slott. Anslut dess flagga.</value></data>
+  <data name="Notification_HintMineFood" xml:space="preserve"><value>Gruvarbetarna saknar mat. Ge dem fisk, kött eller bröd så att de kan fortsätta arbeta.</value></data>
+  <data name="Notification_HintUnreachableMilitary" xml:space="preserve"><value>Riddarna kan inte nå en militärbyggnad. Anslut flaggan till vägnätet.</value></data>
+  <data name="Notification_HintNoForester" xml:space="preserve"><value>Träden börjar ta slut nära skogshuggaren. En skogvaktare planterar nya.</value></data>
+  <data name="MissionGoal_Rule" xml:space="preserve"><value>Uppfyll alla mål samtidigt eller erövra fiendens slott.</value></data>
+  <data name="MissionGoal_Plank" xml:space="preserve"><value>Plankor</value></data>
+  <data name="MissionGoal_Stone" xml:space="preserve"><value>Sten</value></data>
+  <data name="MissionGoal_Fish" xml:space="preserve"><value>Fisk</value></data>
+  <data name="MissionGoal_Wheat" xml:space="preserve"><value>Spannmål</value></data>
+  <data name="MissionGoal_Bread" xml:space="preserve"><value>Bröd</value></data>
+  <data name="MissionGoal_Coal" xml:space="preserve"><value>Kol</value></data>
+  <data name="MissionGoal_IronOre" xml:space="preserve"><value>Järnmalm</value></data>
+  <data name="MissionGoal_Beer" xml:space="preserve"><value>Öl</value></data>
+  <data name="MissionGoal_Steel" xml:space="preserve"><value>Stål</value></data>
+  <data name="MissionGoal_Sword" xml:space="preserve"><value>Svärd</value></data>
+  <data name="MissionGoal_Shield" xml:space="preserve"><value>Sköldar</value></data>
+  <data name="MissionGoal_GoldBar" xml:space="preserve"><value>Guldtackor</value></data>
+  <data name="MissionGoal_Food" xml:space="preserve"><value>Fisk, bröd och kött kombinerat</value></data>
+  <data name="MissionGoal_Meat" xml:space="preserve"><value>Kött</value></data>
+  <data name="MissionGoal_Posts" xml:space="preserve"><value>Bemannade poster</value></data>
+  <data name="MissionGoal_Towers" xml:space="preserve"><value>Bemannade torn eller fästningar</value></data>
+  <data name="MissionGoal_Tavern" xml:space="preserve"><value>Färdiga värdshus</value></data>
+  <data name="MissionGoal_Forester" xml:space="preserve"><value>Färdiga skogvaktarstugor</value></data>
+  <data name="MissionGoal_Residence" xml:space="preserve"><value>Fullbordade bostäder</value></data>
+  <data name="ClassicMissionText_Start_Subtitle" xml:space="preserve"><value>Den lugna grannen</value></data>
+  <data name="MissionText_Start_Subtitle" xml:space="preserve"><value>Timmer till bron</value></data>
+  <data name="ClassicMissionText_Start_Briefing" xml:space="preserve"><value>Balduin, en försiktig före detta munk, bor över dalen. Han attackerar aldrig och håller i de flesta sex militära byggnader. Bygg upp i fred, ta sedan hans slott för att vinna.</value></data>
+  <data name="MissionText_Start_Briefing" xml:space="preserve"><value>En översvämning har spolat bort klosterbron. Balduin bygger hellre murar än slåss. Samla timmer och sten medan det är fred och ställ ut vakter längs vägen.</value></data>
+  <data name="ClassicMissionText_Start_Epilogue" xml:space="preserve"><value>Balduins slott är ditt. Längre ner i dalen bygger Lady Amalie av sjöarna.</value></data>
+  <data name="MissionText_Start_Epilogue" xml:space="preserve"><value>Balduin ringer i klockan. Ett horn svarar från en fiskebåt på sjön.</value></data>
+  <data name="ClassicMissionText_Station_Subtitle" xml:space="preserve"><value>Mellan sjöarna</value></data>
+  <data name="MissionText_Station_Subtitle" xml:space="preserve"><value>Amalies nät</value></data>
+  <data name="ClassicMissionText_Station_Briefing" xml:space="preserve"><value>Lady Amalie arbetar tyst, attackerar aldrig och håller i de flesta tio militära byggnader. Ta hennes slott för att vinna. Stora sjöar tvinga omvägar: bygga fiske tidigt, fisk matar också dina gruvarbetare.</value></data>
+  <data name="MissionText_Station_Briefing" xml:space="preserve"><value>Amalie bakar bröd åt byarna vid sjön. ”Vem tar med fisken?” Bygg fiskarstugor på olika stränder. Amalie går aldrig till anfall.</value></data>
+  <data name="ClassicMissionText_Station_Epilogue" xml:space="preserve"><value>Amalie händer över sina nycklar. I bergen gräver Kumpy redan guld.</value></data>
+  <data name="MissionText_Station_Epilogue" xml:space="preserve"><value>Vid middagen berättar Amalie om Kumpys märkliga vad.</value></data>
+  <data name="ClassicMissionText_Unity_Subtitle" xml:space="preserve"><value>Kumpys guld</value></data>
+  <data name="MissionText_Unity_Subtitle" xml:space="preserve"><value>Bagarnas vad</value></data>
+  <data name="ClassicMissionText_Unity_Briefing" xml:space="preserve"><value>Kumpy Enfinger älskar guld och attackerar aldrig. Ta hans slott för att vinna. Skicka geologer till bergen tidigt: guld i vakthyddor, torn och fästningar stärker dina riddare.</value></data>
+  <data name="MissionText_Unity_Briefing" xml:space="preserve"><value>”Guld mättar”, säger Kumpy. Låt honom gräva i fred. Visa att han har fel med spannmål, mjöl och bröd. I dina skråbagerier blir gräddningstiden en tredjedel kortare. Om det finns plats får båda sidor en kvarn från början.</value></data>
+  <data name="ClassicMissionText_Unity_Epilogue" xml:space="preserve"><value>Kumpys guld lyser nu i dina torn. Men bortom änkorna tittar Frollin på ditt land.</value></data>
+  <data name="MissionText_Unity_Epilogue" xml:space="preserve"><value>Kumpy byter sin största guldklimp mot en varm limpa.</value></data>
+  <data name="ClassicMissionText_Wave_Subtitle" xml:space="preserve"><value>Frollins mark hunger</value></data>
+  <data name="MissionText_Wave_Subtitle" xml:space="preserve"><value>Tak över huvudet åt bärarna</value></data>
+  <data name="ClassicMissionText_Wave_Briefing" xml:space="preserve"><value>Från och med nu attackerar dina motståndare. Frollin griper alla länder som lämnas oväntade. Ta hans slott för att vinna. Håll riddare i dina gränsbyggnader så han hittar inga luckor.</value></data>
+  <data name="MissionText_Wave_Briefing" xml:space="preserve"><value>Frollin tar äng efter äng med sina vaktstugor. Räkna med anfall från och med nu. Lämna plats åt skogvaktarna och bygg ett hem åt bärarna. Om det finns plats får båda sidor en skogvaktarstuga från början.</value></data>
+  <data name="ClassicMissionText_Wave_Epilogue" xml:space="preserve"><value>Frollin har inget kvar att ta tag i. I kullarna gör Kallina sina planer.</value></data>
+  <data name="MissionText_Wave_Epilogue" xml:space="preserve"><value>Bärarna sover under sitt nya tak. Eldar glöder i bergen.</value></data>
+  <data name="ClassicMissionText_Export_Subtitle" xml:space="preserve"><value>Kampen för mat</value></data>
+  <data name="PreviousMissionText_Export_Subtitle" xml:space="preserve"><value>De hungriga gruvorna</value></data>
+  <data name="MissionText_Export_Subtitle" xml:space="preserve"><value>Tomma brödkorgar</value></data>
+  <data name="ClassicMissionText_Export_Briefing" xml:space="preserve"><value>Kallina är en skicklig kämpe som går efter sina fienders matförsörjning. Ta hennes slott för att vinna. Bygg gårdar, bruk och fiske bort från gränsen och skydda dem väl.</value></data>
+  <data name="PreviousMissionText_Export_Briefing" xml:space="preserve"><value>Kallina vet att hungriga gruvarbetare slutar fungera. Hon riktar sig till din matförsörjning. Bevaka dina gårdar och skicka geologer för att hitta järn och kol.</value></data>
+  <data name="MissionText_Export_Briefing" xml:space="preserve"><value>Från passet kommer brödkorgarna tillbaka tomma. Kallina vill stoppa matleveranserna till gruvarbetarna. Bygg lagret Örnnästet, bemanna utposterna, baka bröd och bryt kol.</value></data>
+  <data name="ClassicMissionText_Export_Epilogue" xml:space="preserve"><value>Dina granar är säkra. Över kullarna och sjöarna, Rasparuk druid fyller sina butiker.</value></data>
+  <data name="PreviousMissionText_Export_Epilogue" xml:space="preserve"><value>En budbärare från bergen varnar dig för Rasparuks torn.</value></data>
+  <data name="MissionText_Export_Epilogue" xml:space="preserve"><value>Korgarna kommer tillbaka tomma igen. Den här gången ligger det smulor i botten.</value></data>
+  <data name="ClassicMissionText_Option_Subtitle" xml:space="preserve"><value>Druid's butiker</value></data>
+  <data name="PreviousMissionText_Option_Subtitle" xml:space="preserve"><value>Druidens förråd</value></data>
+  <data name="MissionText_Option_Subtitle" xml:space="preserve"><value>Den sista limpan</value></data>
+  <data name="ClassicMissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk hyllar råvaror och gillar att slå på svagt bemannade utposter. Ta hans slott för att vinna. Sjöar och kullar växlar här: man vakthyddor på din gräns väl.</value></data>
+  <data name="PreviousMissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk gynnar torn och räder vakthyddor. Bygg starka inlägg av din egen. Kött från slaktaren räknas också mot totala bestämmelser.</value></data>
+  <data name="MissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk håller sina spannmålsmagasin låsta. Vid sjön delar färjkvinnan ut den sista limpan. Bygg Vindarnas krona, en väderkvarn med spannmålsmagasin. Skörda vete, baka bröd och bemanna utposterna.</value></data>
+  <data name="ClassicMissionText_Option_Epilogue" xml:space="preserve"><value>Rasparuks fulla butiker matar nu din bosättning. greve Aldaba väntar redan.</value></data>
+  <data name="PreviousMissionText_Option_Epilogue" xml:space="preserve"><value>Rasparuk ber om fred. greve Aldaba skickar en inbjudan.</value></data>
+  <data name="MissionText_Option_Epilogue" xml:space="preserve"><value>Färjkvinnan lägger ut. Den här gången doftar hela båten nybakat bröd.</value></data>
+  <data name="ClassicMissionText_Record_Subtitle" xml:space="preserve"><value>Räkenskapens raid</value></data>
+  <data name="PreviousMissionText_Record_Subtitle" xml:space="preserve"><value>En fat för räkningen</value></data>
+  <data name="MissionText_Record_Subtitle" xml:space="preserve"><value>Den falske spelmannen</value></data>
+  <data name="ClassicMissionText_Record_Briefing" xml:space="preserve"><value>Greve Aldaba attackerar hårt och syftar till lager. Ta hans slott för att vinna. Bygg nya lager djupt inuti ditt land, aldrig direkt vid gränsen.</value></data>
+  <data name="PreviousMissionText_Record_Briefing" xml:space="preserve"><value>Greve Aldaba bjuder dig på fest medan han spanar efter dina lager. Håll dem långt från gränsen. Både bagare och bryggare behöver spannmål.</value></data>
+  <data name="MissionText_Record_Briefing" xml:space="preserve"><value>Greve Aldabas spelman märker ut dina lager på baksidan av inbjudan till festen. Bemanna gränsposteringarna och bygg värdshuset Gyllene fiolen. Dela spannmålen mellan bröd och öl.</value></data>
+  <data name="ClassicMissionText_Record_Epilogue" xml:space="preserve"><value>Aldaba har dragit sig tillbaka. Nu skickar kung Rolph själv ord: han förväntar dig.</value></data>
+  <data name="PreviousMissionText_Record_Epilogue" xml:space="preserve"><value>Aldaba höjer en mugg. Kungen har redan kallat smederna.</value></data>
+  <data name="MissionText_Record_Epilogue" xml:space="preserve"><value>Spelmannen river sönder kartan. Hela dalen dansar till hans musik tills det gryr.</value></data>
+  <data name="ClassicMissionText_Scale_Subtitle" xml:space="preserve"><value>Kungens mått</value></data>
+  <data name="PreviousMissionText_Scale_Subtitle" xml:space="preserve"><value>Kungens eld</value></data>
+  <data name="MissionText_Scale_Subtitle" xml:space="preserve"><value>Den trasiga porten</value></data>
+  <data name="ClassicMissionText_Scale_Briefing" xml:space="preserve"><value>Kung Rolph VII är en försiktig härskare utan svaga fläckar. Han försöker skära av byggnadsmaterial. Ta hans slott för att vinna. Skydda träskärare, sågverk och stenklippare med militära byggnader i närheten.</value></data>
+  <data name="PreviousMissionText_Scale_Briefing" xml:space="preserve"><value>Kung Rolph vill stoppa dina leveranser av byggmaterial. Skydda sågverket och förse vapensmeden med råvaror. Dina kungliga stålverk kortar tiden i ugnen med en tredjedel.</value></data>
+  <data name="MissionText_Scale_Briefing" xml:space="preserve"><value>Norra porten hänger snett. Rolph vill spärra timmervägen. Bemanna utposterna och såga plankor till porten. Bygg det kungliga stålverket Glödkronan för att snabbare smälta stål till gångjärnen.</value></data>
+  <data name="ClassicMissionText_Scale_Epilogue" xml:space="preserve"><value>Konungen böjer sig för dig, men Homen Dubbelhorn har hört talas om din seger och han gillar inte den.</value></data>
+  <data name="PreviousMissionText_Scale_Epilogue" xml:space="preserve"><value>Rolph testar ett blad och nickar. Två horn låter i norr.</value></data>
+  <data name="MissionText_Scale_Epilogue" xml:space="preserve"><value>Norra porten öppnas ljudlöst. Den första timmervagnen rullar igenom.</value></data>
+  <data name="ClassicMissionText_Sign_Subtitle" xml:space="preserve"><value>Doublehorns utmaning</value></data>
+  <data name="PreviousMissionText_Sign_Subtitle" xml:space="preserve"><value>Guld för gränsvakten</value></data>
+  <data name="MissionText_Sign_Subtitle" xml:space="preserve"><value>Falska signaler</value></data>
+  <data name="ClassicMissionText_Sign_Briefing" xml:space="preserve"><value>Homen Dubbelhorn attacker och går för lager. Ta hans slott för att vinna. Håll en stark vakt på din gräns från början: torn håller fler riddare än stugor.</value></data>
+  <data name="PreviousMissionText_Sign_Briefing" xml:space="preserve"><value>Homen Dubbelhorn rycker snabbt fram och bygger torn. Bevaka gränsen innan hans riddare når fram. Även guldsmältverk behöver kol.</value></data>
+  <data name="MissionText_Sign_Briefing" xml:space="preserve"><value>I dimman blåser Homen i sitt horn för att locka fiskebåtarna på grund. Bygg vakttornet Stjärnfyren. Bemanna tornen, smid sköldar åt vakterna och fånga fisk.</value></data>
+  <data name="ClassicMissionText_Sign_Epilogue" xml:space="preserve"><value>Homens horn är tysta. Endast narren Sollok skrattar fortfarande, över av sjöarna.</value></data>
+  <data name="PreviousMissionText_Sign_Epilogue" xml:space="preserve"><value>Hornen faller tyst. Ett förseglat brev bär Solloks märke.</value></data>
+  <data name="MissionText_Sign_Epilogue" xml:space="preserve"><value>Den sista båten lägger till. Homens horn har fastnat i nätet i aktern.</value></data>
+  <data name="ClassicMissionText_Acorn_Subtitle" xml:space="preserve"><value>Narrens knep</value></data>
+  <data name="PreviousMissionText_Acorn_Subtitle" xml:space="preserve"><value>Narrens fint</value></data>
+  <data name="MissionText_Acorn_Subtitle" xml:space="preserve"><value>Den tomma korgen</value></data>
+  <data name="ClassicMissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok försöker stoppa dina råvaruleveranser redan från början. Erövra hans slott för att vinna. Säkra först trä och sten nära ditt slott innan du utvidgar ditt rike.</value></data>
+  <data name="PreviousMissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok slår tidigt på dina byggnadsmaterial och vapen. Håll vägar till den smutsiga korta och mat riklig medan dina vakter hävdar mark.</value></data>
+  <data name="MissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok skickar en tom fiskkorg. Han vill spärra vägen längs sjön. Fånga fisk, såga plankor och smid sköldar åt vakterna. Bygg fästningen Hägerborgen.</value></data>
+  <data name="ClassicMissionText_Acorn_Epilogue" xml:space="preserve"><value>Solloks skämt är över. Från och med nu möter du två kungariken samtidigt.</value></data>
+  <data name="PreviousMissionText_Acorn_Epilogue" xml:space="preserve"><value>Sollok visar sin hand. Utöver sjöarna väntar två rivaler på dig samtidigt för första gången.</value></data>
+  <data name="MissionText_Acorn_Epilogue" xml:space="preserve"><value>Korgen går tillbaka full. Hägrarna kretsar över sjöarna igen.</value></data>
+  <data name="ClassicMissionText_Chopper_Subtitle" xml:space="preserve"><value>Två grannar</value></data>
+  <data name="MissionText_Chopper_Subtitle" xml:space="preserve"><value>Den sista repkorgen</value></data>
+  <data name="ClassicMissionText_Chopper_Briefing" xml:space="preserve"><value>Amalie och Balduin delar bergen med dig. Balduin har den större armén. Erövra alla fiendens slott för att vinna. Amalie angriper helst andra riken. Låt dem trötta ut varandra.</value></data>
+  <data name="MissionText_Chopper_Briefing" xml:space="preserve"><value>Amalie och Balduin väntar på brev. Efter ett ras hänger posten i en korg över ravinen. Bygg sågverket Molnviadukten. Såga plankor, bryt sten till bropelarna och bygg skogvaktarstugor så att skogen åter växer på bergen.</value></data>
+  <data name="ClassicMissionText_Chopper_Epilogue" xml:space="preserve"><value>Bergen är tysta igen. Bland sjöar och kullar väntar Kumpy och Frollin.</value></data>
+  <data name="MissionText_Chopper_Epilogue" xml:space="preserve"><value>Den första postvagnen skramlar över träbron. I den gamla korgen häckar falkar.</value></data>
+  <data name="ClassicMissionText_Gate_Subtitle" xml:space="preserve"><value>De smala passager</value></data>
+  <data name="MissionText_Gate_Subtitle" xml:space="preserve"><value>Tullen vid sjön</value></data>
+  <data name="ClassicMissionText_Gate_Briefing" xml:space="preserve"><value>Kumpy och Frollin bor bland sjöar och kullar. Frollin har den större armén. Erövra alla fiendens slott för att vinna. Kullar och sjöar tvingar dig att ta omvägar. Försvara passagerna med torn.</value></data>
+  <data name="MissionText_Gate_Briefing" xml:space="preserve"><value>Frollin vaktar vadstället. Kumpy kräver guld av varje pilgrim vid sjön. Bygg fästningen Pilgrimsporten. Baka bröd åt resenärerna, öppna värdshus och smid sköldar åt vakterna.</value></data>
+  <data name="ClassicMissionText_Gate_Epilogue" xml:space="preserve"><value>De passager är dina. Utöver dem har Balduin och Rasparuk grävt in.</value></data>
+  <data name="MissionText_Gate_Epilogue" xml:space="preserve"><value>Vid Pilgrimsporten betalar man tullen med en sång. Till och med Kumpy sjunger med.</value></data>
+  <data name="ClassicMissionText_Island_Subtitle" xml:space="preserve"><value>Munk och druid</value></data>
+  <data name="MissionText_Island_Subtitle" xml:space="preserve"><value>Löftet</value></data>
+  <data name="ClassicMissionText_Island_Briefing" xml:space="preserve"><value>Balduin bygger noga, Rasparuk börjar med den större armén. Erövra alla fiendens slott för att vinna. Rasparuk slår på svaga utposter: man dina gränshyddor innan du attackerar.</value></data>
+  <data name="MissionText_Island_Briefing" xml:space="preserve"><value>Rasparuk räknar tunnorna. Balduin har lovat varje pilgrim bröd och öl. Nu är tunnorna tomma. Bygg bryggeriet Gyllene kärvens kloster, öppna värdshus och fördela spannmålen mellan ugn och bryggkittel.</value></data>
+  <data name="ClassicMissionText_Island_Epilogue" xml:space="preserve"><value>Munk och druid besegras. Kallina och Lady Amalie väntar.</value></data>
+  <data name="MissionText_Island_Epilogue" xml:space="preserve"><value>Vid aftonbönen bryter Balduin den första limpan och räcker dig hälften.</value></data>
+  <data name="ClassicMissionText_Legion_Subtitle" xml:space="preserve"><value>Två damer</value></data>
+  <data name="MissionText_Legion_Subtitle" xml:space="preserve"><value>Legionens spel</value></data>
+  <data name="ClassicMissionText_Legion_Briefing" xml:space="preserve"><value>Kallina planerar noga, Lady Amalie tar med sig den större armén. Erövra alla fiendens slott för att vinna. Kallina går till mat: håll jordbruk, bruk och bagerier mitt i ditt land.</value></data>
+  <data name="MissionText_Legion_Briefing" xml:space="preserve"><value>Amalie utlovar en lagerkrans. Kallina vill stoppa leveranserna till legionens spel. Baka bröd i skydd av utposterna och smid sköldar till duellerna. Bygg träningsarenan Sköldarnas kolosseum.</value></data>
+  <data name="ClassicMissionText_Legion_Epilogue" xml:space="preserve"><value>Båda damerna har gett upp. Frollin och greve Aldaba sprider sig genom kullarna.</value></data>
+  <data name="MissionText_Legion_Epilogue" xml:space="preserve"><value>Vid sista duellen slår hela dalen takten på sköldar. Bagarna tar hem lagerkransen.</value></data>
+  <data name="ClassicMissionText_Piece_Subtitle" xml:space="preserve"><value>Land och lager</value></data>
+  <data name="MissionText_Piece_Subtitle" xml:space="preserve"><value>Det sönderrivna avtalet</value></data>
+  <data name="ClassicMissionText_Piece_Briefing" xml:space="preserve"><value>Frollin griper obevakad mark, greve Aldaba har den större armén och går för lager. Erövra alla fiendens slott för att vinna. Mannen din gräns väl och hålla lager långt tillbaka.</value></data>
+  <data name="MissionText_Piece_Briefing" xml:space="preserve"><value>Frollins fana vajar över Fredskullen. Greve Aldaba har skickat tillbaka avtalet i bitar. Bygg vapensmedjan Edens städ, smid sköldar och bemanna gränsposteringarna.</value></data>
+  <data name="ClassicMissionText_Piece_Epilogue" xml:space="preserve"><value>Båda har gett upp. Kumpy är tillbaka, och den här gången finns kung Rolph där också.</value></data>
+  <data name="MissionText_Piece_Epilogue" xml:space="preserve"><value>Ett nytt avtal ligger på Fredskullen. Den här gången bär varje sköld dess sigill.</value></data>
+  <data name="ClassicMissionText_Rival_Subtitle" xml:space="preserve"><value>Kumpy och kungen</value></data>
+  <data name="MissionText_Rival_Subtitle" xml:space="preserve"><value>Fisk mot plankor</value></data>
+  <data name="ClassicMissionText_Rival_Briefing" xml:space="preserve"><value>Kumpy hamstrar guld, kung Rolph har den större armén och attackerar byggmaterial. Erövra alla fiendens slott för att vinna. Guld stärker riddare endast i vakthyddor, torn och fästningar.</value></data>
+  <data name="MissionText_Rival_Briefing" xml:space="preserve"><value>Rolph tar upp tull. Kumpy samlar på guld. Fiskarna erbjuder sin fångst i utbyte mot plankor till de murkna bryggorna. Bygg lagret Sjöbörsen, fånga fisk, såga plankor och bemanna utposterna.</value></data>
+  <data name="ClassicMissionText_Rival_Epilogue" xml:space="preserve"><value>Kumpy och kungen har gett upp. Rasparuk och Kallina samlar sina arméer.</value></data>
+  <data name="MissionText_Rival_Epilogue" xml:space="preserve"><value>Korgarna skramlar på de nya bryggorna. Kumpy får behålla sitt guld.</value></data>
+  <data name="ClassicMissionText_Savage_Subtitle" xml:space="preserve"><value>Två strateger</value></data>
+  <data name="MissionText_Savage_Subtitle" xml:space="preserve"><value>De sista fröna</value></data>
+  <data name="ClassicMissionText_Savage_Briefing" xml:space="preserve"><value>Rasparuk hamrar material, Kallina har den större armén och går till mat. Erövra alla fiendens slott för att vinna. Skydda din livsmedelskedja först: utan mat stoppar dina gruvor.</value></data>
+  <data name="MissionText_Savage_Briefing" xml:space="preserve"><value>Trädgårdsmästaren har gömt de sista fröna i kjolfållen. Rasparuk hamstrar förråd och Kallina hotar brödleveranserna. Bygg gården Gryningens kungsträdgårdar, bemanna tornen, skörda spannmål och baka bröd.</value></data>
+  <data name="ClassicMissionText_Savage_Epilogue" xml:space="preserve"><value>Deras planer har misslyckats. Vid sjöarna väntar Balduin och Homen Dubbelhorn.</value></data>
+  <data name="MissionText_Savage_Epilogue" xml:space="preserve"><value>Trädgårdsmästaren bär den första limpan till slottsporten. Den här gången räcker det åt alla.</value></data>
+  <data name="ClassicMissionText_Xaver_Subtitle" xml:space="preserve"><value>Munk och horn</value></data>
+  <data name="MissionText_Xaver_Subtitle" xml:space="preserve"><value>Vadstället under vatten</value></data>
+  <data name="ClassicMissionText_Xaver_Briefing" xml:space="preserve"><value>Balduin försvarar, attackerar Homen Dubbelhorn ofta och har den större armén. Erövra alla fiendens slott för att vinna. Förvänta Homen tidigt och håll riddare i reserv på ditt slott.</value></data>
+  <data name="MissionText_Xaver_Briefing" xml:space="preserve"><value>Floden har dränkt vadstället. Balduin förskansar sig medan Homen ligger i bakhåll på stranden. Bygg kvarnen Tidvattenobservatoriet, bemanna posteringarna och ge de strandsatta resenärerna bröd och fisk.</value></data>
+  <data name="ClassicMissionText_Xaver_Epilogue" xml:space="preserve"><value>Homen slås ännu en gång. Högt i bergen, Lady Amalie och Sollok väntar.</value></data>
+  <data name="MissionText_Xaver_Epilogue" xml:space="preserve"><value>Mjölnaren ringer i klockan. Vid ebb går alla hem med fulla korgar.</value></data>
+  <data name="ClassicMissionText_Blade_Subtitle" xml:space="preserve"><value>Bergspasset</value></data>
+  <data name="MissionText_Blade_Subtitle" xml:space="preserve"><value>Klingornas sång</value></data>
+  <data name="ClassicMissionText_Blade_Briefing" xml:space="preserve"><value>Lady Amalie förblir lugn, Sollok har den större armén och skär av råvaror. Erövra alla fiendens slott för att vinna. Höglandet är rikt på malm: skicka geologer tidigt och mata dina gruvarbetare.</value></data>
+  <data name="MissionText_Blade_Briefing" xml:space="preserve"><value>”Stål kan inte sjunga”, hånar Sollok medan han spärrar vägen till gruvorna. Amalie minns den gamla sången om passet. Bygg den sägenomspunna vapensmedjan Åskhallen, bryt järnmalm och smid svärd.</value></data>
+  <data name="ClassicMissionText_Blade_Epilogue" xml:space="preserve"><value>Passet är öppet. På slätten väntar Kallina och kung Rolph.</value></data>
+  <data name="MissionText_Blade_Epilogue" xml:space="preserve"><value>Amalie sjunger första versen. Högt uppe i passet stämmer dina klingor in.</value></data>
+  <data name="ClassicMissionText_Beacon_Subtitle" xml:space="preserve"><value>Eldar på slätten</value></data>
+  <data name="MissionText_Beacon_Subtitle" xml:space="preserve"><value>Var är Mira?</value></data>
+  <data name="ClassicMissionText_Beacon_Briefing" xml:space="preserve"><value>Kallina riktar sig till mat, kung Rolph har större armé och mål byggnadsmaterial. Erövra alla fiendens slott för att vinna. Sprid din produktion och skydda den med militära byggnader.</value></data>
+  <data name="MissionText_Beacon_Briefing" xml:space="preserve"><value>Vårdkasarna har slocknat. Kuriren Mira är försvunnen. Kallina hotar gårdarna och kung Rolph sågverken. Bygg vakttornet Drakvakten. Skörda spannmål, såga plankor och bryt kol.</value></data>
+  <data name="ClassicMissionText_Beacon_Epilogue" xml:space="preserve"><value>Bränderna är ute. Ett sista par väntar i bergen: greve Aldaba och Homen.</value></data>
+  <data name="MissionText_Beacon_Epilogue" xml:space="preserve"><value>Eldarna flammar igen. Någon visslar utanför porten. Kort, kort, långt. Miras signal!</value></data>
+  <data name="ClassicMissionText_Pasture_Subtitle" xml:space="preserve"><value>De två krigsherrarna</value></data>
+  <data name="MissionText_Pasture_Subtitle" xml:space="preserve"><value>Den tysta boskapsmarknaden</value></data>
+  <data name="ClassicMissionText_Pasture_Briefing" xml:space="preserve"><value>Greve Aldaba och Homen Dubbelhorn både attackera hårt och syftar till lager; Homen har den större armén. Erövra alla fiendens slott för att vinna. Håll lager djupt inne i ditt land.</value></data>
+  <data name="MissionText_Pasture_Briefing" xml:space="preserve"><value>Aldaba och Homen ligger i bakhåll vid passet. Herdarna stoppar halm i koskällorna. Bygg gården Klockpalatset, bemanna posteringarna och skörda spannmål för att brygga öl till boskapsmarknaden.</value></data>
+  <data name="ClassicMissionText_Pasture_Epilogue" xml:space="preserve"><value>Två krigsherrar färre. Från och med nu delar tre kungariken dalen med dig.</value></data>
+  <data name="MissionText_Pasture_Epilogue" xml:space="preserve"><value>Herdarna drar ut halmen. Vid det första handslaget klingar skällorna över hela dalen.</value></data>
+  <data name="ClassicMissionText_Omnus_Subtitle" xml:space="preserve"><value>Tre på en gång</value></data>
+  <data name="MissionText_Omnus_Subtitle" xml:space="preserve"><value>Byn som suddades ut</value></data>
+  <data name="ClassicMissionText_Omnus_Briefing" xml:space="preserve"><value>Balduin, Lady Amalie och Frollin delar marken; F rollin är den starkaste. Erövra alla fiendens slott för att vinna. Amalie slåss mot andra kungariken först: använd tiden för att växa.</value></data>
+  <data name="MissionText_Omnus_Briefing" xml:space="preserve"><value>Frollin suddade ut vår by från kartan. Balduin och Amalie vaktar gamla kopior. Bygg lagret Kronans arkiv, såga plankor till hyllorna, smält stål till låsen och bemanna tornen.</value></data>
+  <data name="ClassicMissionText_Omnus_Epilogue" xml:space="preserve"><value>Tre slott har fallit. Vid sjöarna väntar Kallina, Rasparuk och Kumpy dig.</value></data>
+  <data name="MissionText_Omnus_Epilogue" xml:space="preserve"><value>Vår by finns på kartan igen. Frollin ritar själv in brunnen.</value></data>
+  <data name="ClassicMissionText_Tribute_Subtitle" xml:space="preserve"><value>Hyllning av sjöarna</value></data>
+  <data name="MissionText_Tribute_Subtitle" xml:space="preserve"><value>Lösensumma i dimman</value></data>
+  <data name="ClassicMissionText_Tribute_Briefing" xml:space="preserve"><value>Kallina, Rasparuk och Kumpy bor runt stora sjöar; Kumpy är den starkaste. Erövra alla fiendens slott för att vinna. Sjöarna betyder långa omvägar för varje armé, din också: planera dina attackrutter.</value></data>
+  <data name="MissionText_Tribute_Briefing" xml:space="preserve"><value>Kumpy håller färjkarlarna fångna. Kallina och Rasparuk ligger i bakhåll på stranden. Bygg guldsmältverket Svanens myntverk. Fånga fisk åt gruvarbetarna och gjut guldtackor till lösensumman.</value></data>
+  <data name="ClassicMissionText_Tribute_Epilogue" xml:space="preserve"><value>Sjölandet hyllar dig. Lady Amalie, kung Rolph och Balduin väntar i bergen.</value></data>
+  <data name="MissionText_Tribute_Epilogue" xml:space="preserve"><value>En vissling skär genom dimman. Årorna slår åter i vattnet.</value></data>
+  <data name="ClassicMissionText_Fountain_Subtitle" xml:space="preserve"><value>Kullar och fontäner</value></data>
+  <data name="MissionText_Fountain_Subtitle" xml:space="preserve"><value>Pilgrimssjön</value></data>
+  <data name="ClassicMissionText_Fountain_Briefing" xml:space="preserve"><value>Lady Amalie, kung Rolph och Balduin håller sjöar och kullar; Balduin är den starkaste. Erövra alla fiendens slott för att vinna. Rolph går för byggmaterial: skydda din sågverk.</value></data>
+  <data name="MissionText_Fountain_Briefing" xml:space="preserve"><value>Amalie, Rolph och Balduin tvistar om den helande källan. Pilgrimerna sover numera i fiskebåtarna. Bygg Hälsokällans bryggeri och värdshus. Baka bröd och brygg öl.</value></data>
+  <data name="ClassicMissionText_Fountain_Epilogue" xml:space="preserve"><value>Fontänerna är er. Frollin, Kallina och Homen förbereder sig för strid.</value></data>
+  <data name="MissionText_Fountain_Epilogue" xml:space="preserve"><value>Pilgrimerna sjunger vid härden. I gryningen lägger fiskebåtarna ut igen.</value></data>
+  <data name="ClassicMissionText_Chude_Subtitle" xml:space="preserve"><value>Tre angripare</value></data>
+  <data name="MissionText_Chude_Subtitle" xml:space="preserve"><value>Östra portens rop</value></data>
+  <data name="ClassicMissionText_Chude_Briefing" xml:space="preserve"><value>Frollin, Kallina och Homen Dubbelhorn alla attacker; Homen är den starkaste. Erövra alla fiendens slott för att vinna. Bygg din gräns på djupet, med en andra rad militära byggnader.</value></data>
+  <data name="MissionText_Chude_Briefing" xml:space="preserve"><value>När hornet ljöd vid östra porten tystnade allt i väster. Frollin, Kallina och Homen närmar sig. Bygg träningsarenan Edsbrödernas ring, smid svärd och bemanna vakttornen.</value></data>
+  <data name="ClassicMissionText_Chude_Epilogue" xml:space="preserve"><value>Angriparna misshandlas. Rasparuk, Kumpy och greve Aldaba väntar i kullarna.</value></data>
+  <data name="MissionText_Chude_Epilogue" xml:space="preserve"><value>Hornet ljuder åter vid östra porten. Den här gången svarar varje torn i väster.</value></data>
+  <data name="ClassicMissionText_Trailer_Subtitle" xml:space="preserve"><value>Hamstrarna</value></data>
+  <data name="MissionText_Trailer_Subtitle" xml:space="preserve"><value>Den tysta karavanen</value></data>
+  <data name="ClassicMissionText_Trailer_Briefing" xml:space="preserve"><value>Rasparuk, Kumpy och greve Aldaba fyller sina lager. Aldaba är starkast. Erövra alla fiendens slott för att vinna. Alla riddare i ett slott försvarar det. Trötta ut dem med flera anfall.</value></data>
+  <data name="MissionText_Trailer_Briefing" xml:space="preserve"><value>Av rädsla för Rasparuk, Kumpy och greve Aldaba lindar kuskarna tyg om bjällrorna. Bygg värdshuset Månportens karavanseraj. Bemanna utposterna, laga mat och brygg öl.</value></data>
+  <data name="ClassicMissionText_Trailer_Epilogue" xml:space="preserve"><value>Hästarna är dina. Nu växer landet större, och fyra kungariken väntar på dig.</value></data>
+  <data name="MissionText_Trailer_Epilogue" xml:space="preserve"><value>Vid Månporten löser ett barn upp den första knuten. Snart klingar hela dalen.</value></data>
+  <data name="ClassicMissionText_Canyon_Subtitle" xml:space="preserve"><value>Fyra i kanjonen</value></data>
+  <data name="MissionText_Canyon_Subtitle" xml:space="preserve"><value>Knackningar i berget</value></data>
+  <data name="ClassicMissionText_Canyon_Briefing" xml:space="preserve"><value>Kung Rolph, Frollin, Sollok och Balduin delar ett stort land; Balduin har den största armén. Erövra alla fiendens slott för att vinna. Kartan är större: expandera snabbt för att göra anspråk på bra byggplatser.</value></data>
+  <data name="MissionText_Canyon_Briefing" xml:space="preserve"><value>Rolph, Frollin, Sollok och Balduin kämpar om ravinen. Från den rasade gruvan hörs knackningar. Bryt sten, smid sköldar åt vakterna och bygg fästningen Ekovakten.</value></data>
+  <data name="ClassicMissionText_Canyon_Epilogue" xml:space="preserve"><value>Ravinen är tyst. Nu väntar Homen, greve Aldaba, Amalie och Kumpy.</value></data>
+  <data name="MissionText_Canyon_Epilogue" xml:space="preserve"><value>Gruvarbetarna kisar i solljuset. På muren knackar riddarna samma rytm på sina sköldar.</value></data>
+  <data name="ClassicMissionText_Repress_Subtitle" xml:space="preserve"><value>Trycket växer</value></data>
+  <data name="MissionText_Repress_Subtitle" xml:space="preserve"><value>Frihetens klockor</value></data>
+  <data name="ClassicMissionText_Repress_Briefing" xml:space="preserve"><value>Homen Dubbelhorn, greve Aldaba, Lady Amalie och Kumpy väntar; Kumpy har den största armén. Erövra alla fiendens slott för att vinna. Homen och Aldaba går för lager: bygga dem djupt inuti.</value></data>
+  <data name="MissionText_Repress_Briefing" xml:space="preserve"><value>Homen, Aldaba, Amalie och Kumpy har förbjudit all handel efter mörkrets inbrott. Bygg stålverket Åskans katedral. Smält stål till frihetens klockor och baka bröd till nattmarknaden.</value></data>
+  <data name="ClassicMissionText_Repress_Epilogue" xml:space="preserve"><value>Fyra fler slott är dina. Kallina, Sollok, Rasparuk och kung Rolph väntar.</value></data>
+  <data name="MissionText_Repress_Epilogue" xml:space="preserve"><value>Klockorna slår midnatt. Homen tar av sig hjälmen och ställer sig i kön vid bagarens stånd.</value></data>
+  <data name="ClassicMissionText_Yoki_Subtitle" xml:space="preserve"><value>Kampen för leveranser</value></data>
+  <data name="MissionText_Yoki_Subtitle" xml:space="preserve"><value>Kronor av tenn</value></data>
+  <data name="ClassicMissionText_Yoki_Briefing" xml:space="preserve"><value>Kallina, Sollok, Rasparuk och kung Rolph kämpar över förnödenheter; Rolph har den största armén. Erövra alla fiendens slott för att vinna. De angriper mat och material: skyddar dina produktionskedjor.</value></data>
+  <data name="MissionText_Yoki_Briefing" xml:space="preserve"><value>Kallina, Sollok, Rasparuk och Rolph anländer till kröningen med tennkronor på huvudet. Bygg guldsmältverket Soltronen. Gjut guldtackor till kronan och spiran och smid svärd åt kungens livvakt.</value></data>
+  <data name="ClassicMissionText_Yoki_Epilogue" xml:space="preserve"><value>Deras planer kom till ingenting. Greve Aldaba, Rolph, Homen och Kallina väntar på dig vid sjöarna.</value></data>
+  <data name="MissionText_Yoki_Epilogue" xml:space="preserve"><value>Vakterna höjer sina svärd. Fågelskrämman i slottsträdgården bär nu Rolphs tennkrona.</value></data>
+  <data name="ClassicMissionText_Passive_Subtitle" xml:space="preserve"><value>Lugn före stormen</value></data>
+  <data name="MissionText_Passive_Subtitle" xml:space="preserve"><value>Hedersplatsen</value></data>
+  <data name="ClassicMissionText_Passive_Briefing" xml:space="preserve"><value>Greve Aldaba, kung Rolph, Homen och Kallina bor runt sjöarna; Kallina har den största armén. Erövra alla fiendens slott för att vinna. Använd vattnet som skydd: angripare måste gå runt det.</value></data>
+  <data name="MissionText_Passive_Briefing" xml:space="preserve"><value>Aldaba, Rolph, Homen och Kallina vill alla sitta vid bordets kortända. Bygg lagret Fredspalatset vid sjön. Såga plankor till ett runt bord, baka bröd och smält guld till de kungliga sigillen.</value></data>
+  <data name="ClassicMissionText_Passive_Epilogue" xml:space="preserve"><value>Endast en utmaning kvarstår: fyra härskare i bergen.</value></data>
+  <data name="MissionText_Passive_Epilogue" xml:space="preserve"><value>Homen räcker Kallina brödet över det runda bordet. Rikena är åter förenade.</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Subtitle" xml:space="preserve"><value>Det sista riket</value></data>
+  <data name="MissionText_Pyrdacor_Subtitle" xml:space="preserve"><value>De fem monumenten</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Briefing" xml:space="preserve"><value>Sollok, Homen, kung Rolph och greve Aldaba styr den sista sfären; Aldaba har den största armén. Erövra alla fiendens slott för att vinna. Bergen håller guld: det gör dina riddare starkare.</value></data>
+  <data name="MissionText_Pyrdacor_Briefing" xml:space="preserve"><value>Sollok, Homen, Rolph och Aldaba vaktar varsin del av det trasiga runda bordet. Återuppbygg Fredspalatset vid sjön (lager), träningsarenan, vakttornet, gården och stålverket. Smält stål till beslagen och brygg öl.</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Epilogue" xml:space="preserve"><value>Varje slott i dalen flyger din pennant. Wimpeltal är förenat.</value></data>
+  <data name="MissionText_Pyrdacor_Epilogue" xml:space="preserve"><value>Bordet håller. Sollok höjer sin bägare. ”För Wimpeltal!” Till och med bergen stämmer in i skålen.</value></data>
+  <data name="Notification_MissionReminder" xml:space="preserve"><value>Kontrollera uppdragsmålen.</value></data>
+  <data name="Advisor_missionGoals" xml:space="preserve"><value>Titta i lägesrapporten för att se vilka mål du har kvar för att vinna.</value></data>
+  <data name="MissionGoal_Conquest" xml:space="preserve"><value>Erövra fiendens slott för att vinna.</value></data>
+  <data name="MissionGoal_Monument5" xml:space="preserve"><value>Örnnästet</value></data>
+  <data name="MissionGoal_Monument6" xml:space="preserve"><value>Vindarnas krona</value></data>
+  <data name="MissionGoal_Monument7" xml:space="preserve"><value>Gyllene fiolen</value></data>
+  <data name="MissionGoal_Monument8" xml:space="preserve"><value>Glödkronan</value></data>
+  <data name="MissionGoal_Monument9" xml:space="preserve"><value>Stjärnfyren</value></data>
+  <data name="MissionGoal_Monument10" xml:space="preserve"><value>Hägerborgen</value></data>
+  <data name="MissionGoal_Monument11" xml:space="preserve"><value>Molnviadukten</value></data>
+  <data name="MissionGoal_Monument12" xml:space="preserve"><value>Pilgrimsporten</value></data>
+  <data name="MissionGoal_Monument13" xml:space="preserve"><value>Gyllene kärvens kloster</value></data>
+  <data name="MissionGoal_Monument14" xml:space="preserve"><value>Sköldarnas kolosseum</value></data>
+  <data name="MissionGoal_Monument15" xml:space="preserve"><value>Edens städ</value></data>
+  <data name="MissionGoal_Monument16" xml:space="preserve"><value>Sjöbörsen</value></data>
+  <data name="MissionGoal_Monument17" xml:space="preserve"><value>Gryningens kungsträdgårdar</value></data>
+  <data name="MissionGoal_Monument18" xml:space="preserve"><value>Tidvattenobservatoriet</value></data>
+  <data name="MissionGoal_Monument19" xml:space="preserve"><value>Åskhallen</value></data>
+  <data name="MissionGoal_Monument20" xml:space="preserve"><value>Drakvakten</value></data>
+  <data name="MissionGoal_Monument21" xml:space="preserve"><value>Klockpalatset</value></data>
+  <data name="MissionGoal_Monument22" xml:space="preserve"><value>Kronans arkiv</value></data>
+  <data name="MissionGoal_Monument23" xml:space="preserve"><value>Svanens myntverk</value></data>
+  <data name="MissionGoal_Monument24" xml:space="preserve"><value>Hälsokällans bryggeri</value></data>
+  <data name="MissionGoal_Monument25" xml:space="preserve"><value>Edsbrödernas ring</value></data>
+  <data name="MissionGoal_Monument26" xml:space="preserve"><value>Månportens karavanseraj</value></data>
+  <data name="MissionGoal_Monument27" xml:space="preserve"><value>Ekovakten</value></data>
+  <data name="MissionGoal_Monument28" xml:space="preserve"><value>Åskans katedral</value></data>
+  <data name="MissionGoal_ProjectRule" xml:space="preserve"><value>Färdigställ alla landmärken och bemanna de militära. Uppfyll övriga mål eller ta alla motståndarnas slott.</value></data>
+  <data name="MissionGoal_Monument29" xml:space="preserve"><value>Soltronen</value></data>
+  <data name="MissionGoal_Monument30" xml:space="preserve"><value>Fredspalatset vid sjön</value></data>
+  <data name="MissionGoal_RiverBridge" xml:space="preserve"><value>Flodbro med väg till ett lager</value></data>
+  <data name="MissionGoal_RiverGuard" xml:space="preserve"><value>Bemannad post vid floden</value></data>
+  <data name="RiverMissionText_Record_Briefing" xml:space="preserve"><value>Greve Aldabas spelman väntar på andra stranden. Bygg en bro åt honom. Det saknas fortfarande bröd och öl till dansen.</value></data>
+  <data name="RiverMissionText_Record_Epilogue" xml:space="preserve"><value>Spelmannen kom över. I gryningen kunde till och med snickarna melodin.</value></data>
+  <data name="RiverMissionText_Piece_Briefing" xml:space="preserve"><value>Frollin har gått över floden. Greve Aldaba har rivit sönder avtalet. Bemanna en av dina sex poster högst tre rutor från floden och smid sköldarna.</value></data>
+  <data name="RiverMissionText_Piece_Epilogue" xml:space="preserve"><value>Vid gryningen såg vakten en vit flagga. Båda sidor möttes på stranden.</value></data>
+  <data name="Notification_TradeArrival" xml:space="preserve"><value>Handlaren är här.</value></data>
+  <data name="Notification_TradeLost" xml:space="preserve"><value>Bågskyttar har dödat din handlare. Se upp med den här vägen.</value></data>
+  <data name="MissionGoal_Captured" xml:space="preserve"><value>Erövrade fiendeposter</value></data>
+  <data name="MissionGoal_CastleTaken" xml:space="preserve"><value>Erövrat fiendeslott</value></data>
+  <data name="MissionGoal_Castles" xml:space="preserve"><value>Fallna fiendeslott</value></data>
+  <data name="MissionGoal_Strongholds" xml:space="preserve"><value>Erövrade militärbyggnader</value></data>
+  <data name="MissionGoal_WarRule" xml:space="preserve"><value>Uppfyll alla mål. Alla fiendeslott måste falla och ingen fientlig militärbyggnad får vara bemannad.</value></data>
+  <data name="Notification_MissionLesson" xml:space="preserve"><value>Nytt i detta uppdrag</value></data>
+  <data name="Notification_RivalLetter" xml:space="preserve"><value>Brev från en rival</value></data>
+  <data name="RivalLetter_LadyAmalie_A" xml:space="preserve"><value>Det var min mark. Är vi ännu vänner?</value></data>
+  <data name="RivalLetter_LadyAmalie_B" xml:space="preserve"><value>Lämna lite plats åt mitt vete.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_A" xml:space="preserve"><value>Min postering! Vad vill ni ha för den?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_B" xml:space="preserve"><value>Ni fick posten. Var är mitt guld?</value></data>
+  <data name="RivalLetter_Balduin_A" xml:space="preserve"><value>Ni har flyttat min gräns!</value></data>
+  <data name="RivalLetter_Balduin_B" xml:space="preserve"><value>Er postering ligger för nära mig.</value></data>
+  <data name="RivalLetter_Frollin_A" xml:space="preserve"><value>Hoppsan! Er postering är min nu.</value></data>
+  <data name="RivalLetter_Frollin_B" xml:space="preserve"><value>Tack för posteringen. Jag stannar!</value></data>
+  <data name="RivalLetter_Kallina_A" xml:space="preserve"><value>Posten är er. Vem tar med fisken?</value></data>
+  <data name="RivalLetter_Kallina_B" xml:space="preserve"><value>Min post är borta. Har ni mat med er?</value></data>
+  <data name="RivalLetter_Rasparuk_A" xml:space="preserve"><value>Min post! Behöver jag fler torn?</value></data>
+  <data name="RivalLetter_Rasparuk_B" xml:space="preserve"><value>Min post! Vem vaktar förråden nu?</value></data>
+  <data name="RivalLetter_CountAldaba_A" xml:space="preserve"><value>Posten är min. Och era lager?</value></data>
+  <data name="RivalLetter_CountAldaba_B" xml:space="preserve"><value>Er post föll. Vakta era förråd!</value></data>
+  <data name="RivalLetter_KingRolph_A" xml:space="preserve"><value>Posten är min. Se upp med ert virke.</value></data>
+  <data name="RivalLetter_KingRolph_B" xml:space="preserve"><value>Er post föll. Hur går det med sågen?</value></data>
+  <data name="RivalLetter_HomenDoublehorn_A" xml:space="preserve"><value>Min post! Hör ni mitt horn?</value></data>
+  <data name="RivalLetter_HomenDoublehorn_B" xml:space="preserve"><value>Ha! Vi stormade er postering.</value></data>
+  <data name="RivalLetter_Sollok_A" xml:space="preserve"><value>Jag kommer för att ta tillbaka posten!</value></data>
+  <data name="RivalLetter_Sollok_B" xml:space="preserve"><value>Trivs ni? Mina riddare är på väg tillbaka.</value></data>
+  <data name="RivalLetter_LadyAmalie_C" xml:space="preserve"><value>Hej! Ska vi bli vänner?</value></data>
+  <data name="RivalLetter_LadyAmalie_D" xml:space="preserve"><value>Välkommen! Jag vill ha fred.</value></data>
+  <data name="RivalLetter_LadyAmalie_E" xml:space="preserve"><value>Mina vakter hälsar.</value></data>
+  <data name="RivalLetter_LadyAmalie_F" xml:space="preserve"><value>Min post ska bevara freden.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_C" xml:space="preserve"><value>Hej! Har du sett något guld?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_D" xml:space="preserve"><value>Välkommen! Har du guld med dig?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_E" xml:space="preserve"><value>Mina vakter drömmer om guld.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_F" xml:space="preserve"><value>Min post behöver lite mer guld.</value></data>
+  <data name="RivalLetter_Balduin_C" xml:space="preserve"><value>Hej! Var slutar ditt land?</value></data>
+  <data name="RivalLetter_Balduin_D" xml:space="preserve"><value>Välkommen! Håll koll på gränsen.</value></data>
+  <data name="RivalLetter_Balduin_E" xml:space="preserve"><value>Min post bevakar gränsen.</value></data>
+  <data name="RivalLetter_Balduin_F" xml:space="preserve"><value>Min vakt känner varje gränssten.</value></data>
+  <data name="RivalLetter_Frollin_C" xml:space="preserve"><value>Hallå! Finns det plats kvar?</value></data>
+  <data name="RivalLetter_Frollin_D" xml:space="preserve"><value>Hej! Jag söker mark att bygga på.</value></data>
+  <data name="RivalLetter_Frollin_E" xml:space="preserve"><value>Min post är klar. Var bygger jag nu?</value></data>
+  <data name="RivalLetter_Frollin_F" xml:space="preserve"><value>Posten står klar. Framåt!</value></data>
+  <data name="RivalLetter_Kallina_C" xml:space="preserve"><value>Hej! Nappar det?</value></data>
+  <data name="RivalLetter_Kallina_D" xml:space="preserve"><value>Välkommen! Fiskar du också?</value></data>
+  <data name="RivalLetter_Kallina_E" xml:space="preserve"><value>Mina vakter ber om fisk.</value></data>
+  <data name="RivalLetter_Kallina_F" xml:space="preserve"><value>Vid min post drömmer jag om storfångst.</value></data>
+  <data name="RivalLetter_Rasparuk_C" xml:space="preserve"><value>Hej! Bygger du också torn?</value></data>
+  <data name="RivalLetter_Rasparuk_D" xml:space="preserve"><value>Välkommen! Jag bygger gärna högt.</value></data>
+  <data name="RivalLetter_Rasparuk_E" xml:space="preserve"><value>Min post är klar. Hög nog?</value></data>
+  <data name="RivalLetter_Rasparuk_F" xml:space="preserve"><value>Mina vakter vill högre upp.</value></data>
+  <data name="RivalLetter_CountAldaba_C" xml:space="preserve"><value>Hej! Vad gömmer du undan?</value></data>
+  <data name="RivalLetter_CountAldaba_D" xml:space="preserve"><value>Välkommen! Är dina kistor fulla?</value></data>
+  <data name="RivalLetter_CountAldaba_E" xml:space="preserve"><value>Mina vakter håller utkik efter vagnar.</value></data>
+  <data name="RivalLetter_CountAldaba_F" xml:space="preserve"><value>Min post är klar. Var är dina förråd?</value></data>
+  <data name="RivalLetter_KingRolph_C" xml:space="preserve"><value>Hej! Vad kostar en planka?</value></data>
+  <data name="RivalLetter_KingRolph_D" xml:space="preserve"><value>Välkommen! Har du bra virke?</value></data>
+  <data name="RivalLetter_KingRolph_E" xml:space="preserve"><value>Mina vakter ber om plankor.</value></data>
+  <data name="RivalLetter_KingRolph_F" xml:space="preserve"><value>Posten är klar. Virke är dyrbart!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_C" xml:space="preserve"><value>Hör du mitt horn? Hej!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_D" xml:space="preserve"><value>Äntligen en rival! Välkommen!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_E" xml:space="preserve"><value>Mina vakter längtar efter strid.</value></data>
+  <data name="RivalLetter_HomenDoublehorn_F" xml:space="preserve"><value>Posten är klar. Vem vågar komma nära?</value></data>
+  <data name="RivalLetter_Sollok_C" xml:space="preserve"><value>Hej! Jag glömmer inget.</value></data>
+  <data name="RivalLetter_Sollok_D" xml:space="preserve"><value>Välkommen! Jag minns varje oförrätt.</value></data>
+  <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>Min post är mig kär.</value></data>
+  <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>Mina vakter glömmer aldrig en fiende.</value></data>
+  <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>Första skottet</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin skrattar från andra stranden. Välj en blida i militärmenyn, bygg den vid vägens slut och träffa en av hans byggnader.</value></data>
+  <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>Det blir tyst på andra stranden. Frollin skickar ett bud med vit flagg.</value></data>
+  <data name="MissionGoal_TribockHit" xml:space="preserve"><value>Byggnader träffade med blida</value></data>
+  <data name="Advisor_tribockTrapped" xml:space="preserve"><value>Din blida kan inte nå fronten härifrån. Avbryt bygget och välj en plats med fri väg fram.</value></data>
+  <data name="Advisor_tribockTip" xml:space="preserve"><value>Ställ upp blidan med två riddare. Tryck på stenkulan och sedan på ett markerat mål. Varje skott kostar en sten.</value></data>
+  <data name="Advisor_depotTip" xml:space="preserve"><value>Öppna vägbygget vid den här flaggan och tryck på stenhögen. Bärarna samlar sten här åt din blida.</value></data>
+  <data name="Trait_LadyAmalie" xml:space="preserve"><value>Fredlig</value></data>
+  <data name="Trait_LadyAmalie_Hint" xml:space="preserve"><value>Anfaller mer sällan.</value></data>
+  <data name="Trait_KumpyOnefinger" xml:space="preserve"><value>Guldgirig</value></data>
+  <data name="Trait_KumpyOnefinger_Hint" xml:space="preserve"><value>Smälter även små mängder guldmalm.</value></data>
+  <data name="Trait_Balduin" xml:space="preserve"><value>Defensiv</value></data>
+  <data name="Trait_Balduin_Hint" xml:space="preserve"><value>Slår tillbaka när en fiendepost tar mark.</value></data>
+  <data name="Trait_Frollin" xml:space="preserve"><value>Expansiv</value></data>
+  <data name="Trait_Frollin_Hint" xml:space="preserve"><value>Utvidgar riket med vaktstugor.</value></data>
+  <data name="Trait_Kallina" xml:space="preserve"><value>Fiskälskare</value></data>
+  <data name="Trait_Kallina_Hint" xml:space="preserve"><value>Satsar på fiske och anfaller poster nära gårdar och bagerier.</value></data>
+  <data name="Trait_Rasparuk" xml:space="preserve"><value>Vaksam</value></data>
+  <data name="Trait_Rasparuk_Hint" xml:space="preserve"><value>Bygger helst vakttorn.</value></data>
+  <data name="Trait_CountAldaba" xml:space="preserve"><value>Plundrare</value></data>
+  <data name="Trait_CountAldaba_Hint" xml:space="preserve"><value>Anfaller poster nära hus och lager.</value></data>
+  <data name="Trait_KingRolph" xml:space="preserve"><value>Förstörande</value></data>
+  <data name="Trait_KingRolph_Hint" xml:space="preserve"><value>Anfaller poster nära sågverk och stenhuggare.</value></data>
+  <data name="Trait_HomenDoublehorn" xml:space="preserve"><value>Aggressiv</value></data>
+  <data name="Trait_HomenDoublehorn_Hint" xml:space="preserve"><value>Anfaller ofta.</value></data>
+  <data name="Trait_Sollok" xml:space="preserve"><value>Hämndlysten</value></data>
+  <data name="Trait_Sollok_Hint" xml:space="preserve"><value>Försöker snabbt återta förlorade poster.</value></data>
+  <data name="Notification_TribockUnderAttack" xml:space="preserve"><value>Din blida är under attack</value></data>
+  <data name="Mission_StoneRing" xml:space="preserve"><value>STENRINGEN</value></data>
+  <data name="MissionText_StoneRing_Subtitle" xml:space="preserve"><value>Stenringen</value></data>
+  <data name="MissionText_StoneRing_Briefing" xml:space="preserve"><value>Frollin sparade det vita tyget från ditt första skott. Nu fladdrar det på en stenvagn. Skär av leveranserna innan hans blidor sluter ringen.</value></data>
+  <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>Det vita tyget vajar över sista posten. Den här gången hissade Frollin det själv.</value></data>
+  <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>Förstör Frollins huvudborg och inta alla hans bemannade poster.</value></data>
+  <data name="Trait_TribockFan" xml:space="preserve"><value>Kastmaskinsfantast</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Bygger lager och förser flera blidor med sten.</value></data>
+  <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>Posten är min. Här stannar nästa stenvagn.</value></data>
+  <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>Nu går vägen ända fram till dina murar.</value></data>
+  <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>Andra samlar guld. Jag samlar sten.</value></data>
+  <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>Hör du hjulen? Min stenhuggare gör goda affärer.</value></data>
+  <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>Från min nya post ser jag redan nästa byggplats.</value></data>
+  <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>Ett bra läge är nära stenbrottet.</value></data>
+</root>

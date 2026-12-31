@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Wimpeltal": {
+      "commandName": "Project",
+      "commandLineArgs": "-d 0"
+    }
+  }
+}

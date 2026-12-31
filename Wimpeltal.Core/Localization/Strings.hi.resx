@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Character_Balduin_Description" xml:space="preserve"><value>दुश्मन की चौकी से उनकी ज़मीन छिन जाए तो वे मौका मिलते ही वहीं पलटवार करते हैं।</value></data>
+  <data name="Character_Balduin_Name" xml:space="preserve"><value>पूर्व भिक्षु Balduin</value></data>
+  <data name="Character_CountAldaba_Description" xml:space="preserve"><value>वह घरों और गोदामों के पास की चौकियों को निशाना बनाता है।</value></data>
+  <data name="Character_CountAldaba_Name" xml:space="preserve"><value>काउंट Aldaba</value></data>
+  <data name="Character_Enemy_Description" xml:space="preserve"><value>आखिरी दुश्मन।</value></data>
+  <data name="Character_Enemy_Name" xml:space="preserve"><value>दुश्मन</value></data>
+  <data name="Character_Friend_Description" xml:space="preserve"><value>आपका साथी।</value></data>
+  <data name="Character_Friend_Name" xml:space="preserve"><value>मित्र</value></data>
+  <data name="Character_Frollin_Description" xml:space="preserve"><value>वह पहरे की झोपड़ियों से अपनी सीमा तय करना पसंद करता है।</value></data>
+  <data name="Character_Frollin_Name" xml:space="preserve"><value>Frollin</value></data>
+  <data name="Character_HomenDoublehorn_Description" xml:space="preserve"><value>उसे हमला करना पसंद है और वह अक्सर हमला करता है।</value></data>
+  <data name="Character_HomenDoublehorn_Name" xml:space="preserve"><value>दो सींग वाला Homen</value></data>
+  <data name="Character_Kallina_Description" xml:space="preserve"><value>उन्हें मछुआरे पसंद हैं और वे अक्सर खेतों और बेकरी के पास की चौकियों पर हमला करती हैं।</value></data>
+  <data name="Character_Kallina_Name" xml:space="preserve"><value>Kallina</value></data>
+  <data name="Character_KingRolph_Description" xml:space="preserve"><value>वे खासकर आरा मिलों और पत्थर तराशने वालों के पास की चौकियों को निशाना बनाते हैं।</value></data>
+  <data name="Character_KingRolph_Name" xml:space="preserve"><value>राजा Rolph सप्तम</value></data>
+  <data name="Character_KumpyOnefinger_Description" xml:space="preserve"><value>उसे सोने से प्यार है। थोड़ा सा अयस्क भी उसे भट्ठी तक खींच लाता है।</value></data>
+  <data name="Character_KumpyOnefinger_Name" xml:space="preserve"><value>एक उँगली वाला Kumpy</value></data>
+  <data name="Character_LadyAmalie_Description" xml:space="preserve"><value>उन्हें शांति पसंद है और वे अक्सर हमले का मौका जाने देती हैं।</value></data>
+  <data name="Character_LadyAmalie_Name" xml:space="preserve"><value>लेडी Amalie</value></data>
+  <data name="Character_None_Description" xml:space="preserve"><value>त्रुटि</value></data>
+  <data name="Character_None_Name" xml:space="preserve"><value>त्रुटि</value></data>
+  <data name="Character_Rasparuk_Description" xml:space="preserve"><value>उसे मीनार से पहरा देना सबसे ज़्यादा पसंद है।</value></data>
+  <data name="Character_Rasparuk_Name" xml:space="preserve"><value>द्रुइड Rasparuk</value></data>
+  <data name="Character_Sollok_Description" xml:space="preserve"><value>चौकी हाथ से निकल जाए तो वह मौका मिलते ही अपने शूरवीरों को वापस भेजता है।</value></data>
+  <data name="Character_Sollok_Name" xml:space="preserve"><value>मसखरा Sollok</value></data>
+  <data name="Character_You_Description" xml:space="preserve"><value>आप स्वयं।</value></data>
+  <data name="Character_You_Name" xml:space="preserve"><value>आप</value></data>
+  <data name="CommandLine_ArgumentDataPath" xml:space="preserve"><value>डेटा-पथ</value></data>
+  <data name="CommandLine_ArgumentFile" xml:space="preserve"><value>फ़ाइल</value></data>
+  <data name="CommandLine_ArgumentLogType" xml:space="preserve"><value>लॉग-प्रकार</value></data>
+  <data name="CommandLine_ArgumentMode" xml:space="preserve"><value>मोड</value></data>
+  <data name="CommandLine_ArgumentNumber" xml:space="preserve"><value>संख्या</value></data>
+  <data name="CommandLine_ArgumentPosition" xml:space="preserve"><value>स्थान</value></data>
+  <data name="CommandLine_ArgumentResolution" xml:space="preserve"><value>रिज़ॉल्यूशन</value></data>
+  <data name="CommandLine_Console" xml:space="preserve"><value>कंसोल में लॉग दिखाएँ।</value></data>
+  <data name="CommandLine_DataDirectory" xml:space="preserve"><value>निर्दिष्ट डेटा फ़ोल्डर का उपयोग करें।</value></data>
+  <data name="CommandLine_Debug" xml:space="preserve"><value>डीबग स्तर चुनें।</value></data>
+  <data name="CommandLine_ExcludeLogType" xml:space="preserve"><value>इस प्रकार के संदेश छोड़ें। -o के साथ उपयोग नहीं कर सकते।</value></data>
+  <data name="CommandLine_Fullscreen" xml:space="preserve"><value>पूर्ण स्क्रीन में चलाएँ।</value></data>
+  <data name="CommandLine_Help" xml:space="preserve"><value>मदद दिखाएँ।</value></data>
+  <data name="CommandLine_IncludeLogType" xml:space="preserve"><value>केवल इस प्रकार के संदेश दर्ज करें। -x के साथ उपयोग नहीं कर सकते।</value></data>
+  <data name="CommandLine_InvalidDebugLevel" xml:space="preserve"><value>डीबग स्तर {0} अमान्य है। {1} से {2} तक चुनें।</value></data>
+  <data name="CommandLine_InvalidLogType" xml:space="preserve"><value>लॉग प्रकार {0} अमान्य है। मान्य प्रकार {1} हैं।</value></data>
+  <data name="CommandLine_InvalidMultiplayerMode" xml:space="preserve"><value>मल्टीप्लेयर परीक्षण मोड {0} अमान्य है।</value></data>
+  <data name="CommandLine_Load" xml:space="preserve"><value>सहेजा गेम लोड करें।</value></data>
+  <data name="CommandLine_MultiplayerModes" xml:space="preserve"><value>host:CLIENTS[:AI] / join:ADDRESS</value></data>
+  <data name="CommandLine_MultiplayerTest" xml:space="preserve"><value>स्वचालित मल्टीप्लेयर परीक्षण चलाएँ। host:CLIENTS[:AI] से सर्वर बनाएँ, join:ADDRESS से जुड़ें।</value></data>
+  <data name="CommandLine_Position" xml:space="preserve"><value>विंडो का स्थान चुनें (जैसे 0,0)।</value></data>
+  <data name="CommandLine_Resolution" xml:space="preserve"><value>रिज़ॉल्यूशन चुनें (जैसे 800x600)।</value></data>
+  <data name="CommandLine_UnknownParameter" xml:space="preserve"><value>अज्ञात कमांड लाइन पैरामीटर “{0}”</value></data>
+  <data name="CommandLine_Usage" xml:space="preserve"><value>उपयोग {0}</value></data>
+  <data name="Mission_Acorn" xml:space="preserve"><value>ACORN</value></data>
+  <data name="Mission_Beacon" xml:space="preserve"><value>BEACON</value></data>
+  <data name="Mission_Blade" xml:space="preserve"><value>BLADE</value></data>
+  <data name="Mission_Canyon" xml:space="preserve"><value>CANYON</value></data>
+  <data name="Mission_Chopper" xml:space="preserve"><value>CHOPPER</value></data>
+  <data name="Mission_Chude" xml:space="preserve"><value>CHUDE</value></data>
+  <data name="Mission_Export" xml:space="preserve"><value>EXPORT</value></data>
+  <data name="Mission_Fountain" xml:space="preserve"><value>FOUNTAIN</value></data>
+  <data name="Mission_Gate" xml:space="preserve"><value>GATE</value></data>
+  <data name="Mission_Intro" xml:space="preserve"><value>INTRO</value></data>
+  <data name="Mission_Island" xml:space="preserve"><value>ISLAND</value></data>
+  <data name="Mission_Legion" xml:space="preserve"><value>LEGION</value></data>
+  <data name="Mission_Omnus" xml:space="preserve"><value>OMNUS</value></data>
+  <data name="Mission_Option" xml:space="preserve"><value>OPTION</value></data>
+  <data name="Mission_Passive" xml:space="preserve"><value>PASSIVE</value></data>
+  <data name="Mission_Pasture" xml:space="preserve"><value>PASTURE</value></data>
+  <data name="Mission_Piece" xml:space="preserve"><value>PIECE</value></data>
+  <data name="Mission_Pyrdacor" xml:space="preserve"><value>PYRDACOR</value></data>
+  <data name="Mission_Record" xml:space="preserve"><value>RECORD</value></data>
+  <data name="Mission_Repress" xml:space="preserve"><value>REPRESS</value></data>
+  <data name="Mission_Rival" xml:space="preserve"><value>RIVAL</value></data>
+  <data name="Mission_Savage" xml:space="preserve"><value>SAVAGE</value></data>
+  <data name="Mission_Scale" xml:space="preserve"><value>SCALE</value></data>
+  <data name="Mission_Sign" xml:space="preserve"><value>SIGN</value></data>
+  <data name="Mission_Start" xml:space="preserve"><value>START</value></data>
+  <data name="Mission_Station" xml:space="preserve"><value>STATION</value></data>
+  <data name="Mission_Trailer" xml:space="preserve"><value>TRAILER</value></data>
+  <data name="Mission_Tribute" xml:space="preserve"><value>TRIBUTE</value></data>
+  <data name="Mission_Tutorial1" xml:space="preserve"><value>अभ्यास 1</value></data>
+  <data name="Mission_Tutorial2" xml:space="preserve"><value>अभ्यास 2</value></data>
+  <data name="Mission_Tutorial3" xml:space="preserve"><value>अभ्यास 3</value></data>
+  <data name="Mission_Tutorial4" xml:space="preserve"><value>अभ्यास 4</value></data>
+  <data name="Mission_Tutorial5" xml:space="preserve"><value>अभ्यास 5</value></data>
+  <data name="Mission_Tutorial6" xml:space="preserve"><value>अभ्यास 6</value></data>
+  <data name="Mission_Unity" xml:space="preserve"><value>UNITY</value></data>
+  <data name="Mission_Wave" xml:space="preserve"><value>WAVE</value></data>
+  <data name="Mission_Xaver" xml:space="preserve"><value>XAVER</value></data>
+  <data name="Mission_Yoki" xml:space="preserve"><value>YOKI</value></data>
+  <data name="Notification_CallToMenu" xml:space="preserve"><value>आपने इस मेनू का रिमाइंडर लगाया था।</value></data>
+  <data name="Notification_CallToStock" xml:space="preserve"><value>आपने इस गोदाम का रिमाइंडर लगाया था।</value></data>
+  <data name="Emergency_Priority" xml:space="preserve"><value>लकड़हारे की झोपड़ी, आरा मिल और पत्थर की खदान बनाकर सड़क से जोड़ें। अभी केवल इन्हें सामग्री मिलेगी।</value></data>
+  <data name="Emergency_Recovery" xml:space="preserve"><value>आरा मिल को लट्ठे भेजें। तख्ते कम पड़ने पर निर्माण स्थल नए तख्तों का इंतज़ार करेंगे। मिल बन जाने और खेल में एक मिनट तक आपूर्ति बनी रहने के बाद बाकी काम अपने आप शुरू हो जाएँगे।</value></data>
+  <data name="Notification_EmergencyActive" xml:space="preserve"><value>तख्तों या पत्थरों की कमी है। आपात योजना लागू है।</value></data>
+  <data name="Notification_EmergencyNeutral" xml:space="preserve"><value>संकट टला। सभी निर्माण स्थलों को फिर से सामग्री मिल सकती है।</value></data>
+  <data name="Notification_FoundCoal" xml:space="preserve"><value>भूवैज्ञानिक को कोयला मिला।</value></data>
+  <data name="Notification_FoundGold" xml:space="preserve"><value>भूवैज्ञानिक को सोना मिला।</value></data>
+  <data name="Notification_FoundIron" xml:space="preserve"><value>भूवैज्ञानिक को लोहा मिला।</value></data>
+  <data name="Notification_FoundStone" xml:space="preserve"><value>भूवैज्ञानिक को पत्थर मिला।</value></data>
+  <data name="Notification_KnightOccupied" xml:space="preserve"><value>एक योद्धा ने नई इमारत सँभाली।</value></data>
+  <data name="Notification_LoseFight" xml:space="preserve"><value>आपके योद्धा लड़ाई हार गए।</value></data>
+  <data name="Notification_LostLand" xml:space="preserve"><value>शत्रु की इस इमारत से आपका कुछ इलाका छिन गया।</value></data>
+  <data name="Notification_LostLandWithFire" xml:space="preserve"><value>इलाका हाथ से गया। इमारत में आग लगी है।</value></data>
+  <data name="Notification_MineEmpty" xml:space="preserve"><value>इस खान से अब खनिज नहीं निकलते।</value></data>
+  <data name="Notification_NewStock" xml:space="preserve"><value>नया गोदाम बन गया।</value></data>
+  <data name="Notification_OneHourSinceSave" xml:space="preserve"><value>गेम सहेजे एक घंटा हो गया है।</value></data>
+  <data name="Notification_PlayerLeft" xml:space="preserve"><value>यह खिलाड़ी खेल छोड़ गया।</value></data>
+  <data name="Notification_PlayerRejoined" xml:space="preserve"><value>यह खिलाड़ी वापस आ गया।</value></data>
+  <data name="Notification_ThirtyMinutesSinceSave" xml:space="preserve"><value>गेम सहेजे आधा घंटा हो गया है।</value></data>
+  <data name="Notification_UnderAttack" xml:space="preserve"><value>आपकी बस्ती पर हमला हो रहा है!</value></data>
+  <data name="Notification_UnderSiege" xml:space="preserve"><value>आपकी घेराबंदी हो गई है!</value></data>
+  <data name="Notification_WinFight" xml:space="preserve"><value>आपके योद्धाओं ने दुश्मन की चौकी जीत ली!</value></data>
+  <data name="Popup_BlueVictory" xml:space="preserve"><value>नीला दल आगे है</value></data>
+  <data name="Popup_BuildingStock" xml:space="preserve"><value>यहाँ का भंडार</value></data>
+  <data name="Popup_SendPatrol" xml:space="preserve"><value>गश्त भेजें</value></data>
+  <data name="Popup_Defenders" xml:space="preserve"><value>रक्षक</value></data>
+  <data name="Popup_Demolish" xml:space="preserve"><value>इसे ढहा दें?</value></data>
+  <data name="Popup_FastBuilding" xml:space="preserve"><value>तेज़ निर्माण</value></data>
+  <data name="Popup_FastMapclick" xml:space="preserve"><value>नक्शे पर तेज़ क्लिक</value></data>
+  <data name="Popup_Fullscreen" xml:space="preserve"><value>पूर्ण स्क्रीन</value></data>
+  <data name="Popup_GreenVictory" xml:space="preserve"><value>हरा दल आगे है</value></data>
+  <data name="Popup_GroundAnalysis" xml:space="preserve"><value>भूमि सर्वेक्षण</value></data>
+  <data name="Popup_HideMouseWhileScrolling" xml:space="preserve"><value>स्क्रॉल करते समय कर्सर छिपाएँ</value></data>
+  <data name="Popup_InvertScrolling" xml:space="preserve"><value>उलटी दिशा में स्क्रॉल करें</value></data>
+  <data name="Popup_KnightLevelError" xml:space="preserve"><value>त्रुटि</value></data>
+  <data name="Popup_KnightLevelFull" xml:space="preserve"><value>पूरा</value></data>
+  <data name="Popup_KnightLevelGood" xml:space="preserve"><value>अच्छा</value></data>
+  <data name="Popup_KnightLevelMedium" xml:space="preserve"><value>मध्यम</value></data>
+  <data name="Popup_KnightLevelMinimum" xml:space="preserve"><value>न्यूनतम</value></data>
+  <data name="Popup_KnightLevelWeak" xml:space="preserve"><value>कमज़ोर</value></data>
+  <data name="Popup_Language" xml:space="preserve"><value>भाषा</value></data>
+  <data name="Popup_LanguageEnglish" xml:space="preserve"><value>अंग्रेज़ी</value></data>
+  <data name="Popup_LanguageGerman" xml:space="preserve"><value>जर्मन</value></data>
+  <data name="Popup_LanguageSystem" xml:space="preserve"><value>सिस्टम की भाषा</value></data>
+  <data name="Popup_LoadFail" xml:space="preserve"><value>गेम लोड नहीं हुआ।</value></data>
+  <data name="Popup_LoadSuccess" xml:space="preserve"><value>गेम लोड हो गया।</value></data>
+  <data name="Popup_Messages" xml:space="preserve"><value>संदेश</value></data>
+  <data name="Popup_MessagesAll" xml:space="preserve"><value>सभी</value></data>
+  <data name="Popup_MessagesFew" xml:space="preserve"><value>कुछ</value></data>
+  <data name="Popup_MessagesMost" xml:space="preserve"><value>ज़्यादातर</value></data>
+  <data name="Popup_MessagesNone" xml:space="preserve"><value>कोई नहीं</value></data>
+  <data name="Popup_MiningOutput" xml:space="preserve"><value>खनिज उत्पादन</value></data>
+  <data name="Popup_MissionLost" xml:space="preserve"><value>प्रतिद्वंद्वी ने मिशन जीता।</value></data>
+  <data name="Popup_MissionWon" xml:space="preserve"><value>बधाई! आपने मिशन जीत लिया।</value></data>
+  <data name="Popup_Music" xml:space="preserve"><value>संगीत</value></data>
+  <data name="Popup_Prioritize" xml:space="preserve"><value>प्राथमिकता दें</value></data>
+  <data name="Popup_OrderedBuilding" xml:space="preserve"><value>निर्माण का आदेश</value></data>
+  <data name="Popup_PathwayScrolling" xml:space="preserve"><value>रास्ते पर स्क्रॉल करें</value></data>
+  <data name="Popup_Percentage" xml:space="preserve"><value>{0}%</value></data>
+  <data name="Popup_QuitNo" xml:space="preserve"><value>नहीं</value></data>
+  <data name="Popup_QuitQuestion" xml:space="preserve"><value>गेम छोड़ना चाहते हैं?</value></data>
+  <data name="Popup_QuitSave" xml:space="preserve"><value>सेव</value></data>
+  <data name="Popup_QuitYes" xml:space="preserve"><value>हाँ</value></data>
+  <data name="Popup_RedVictory" xml:space="preserve"><value>लाल दल आगे है</value></data>
+  <data name="Popup_ResetMouseAfterScrolling" xml:space="preserve"><value>स्क्रॉल के बाद कर्सर वापस लाएँ</value></data>
+  <data name="Popup_ResourceAmountAboveAverage" xml:space="preserve"><value>औसत से अधिक</value></data>
+  <data name="Popup_ResourceAmountAverage" xml:space="preserve"><value>औसत</value></data>
+  <data name="Popup_ResourceAmountBelowAverage" xml:space="preserve"><value>औसत से कम</value></data>
+  <data name="Popup_ResourceAmountFew" xml:space="preserve"><value>कम</value></data>
+  <data name="Popup_ResourceAmountMinimum" xml:space="preserve"><value>न्यूनतम</value></data>
+  <data name="Popup_ResourceAmountMuch" xml:space="preserve"><value>अधिक</value></data>
+  <data name="Popup_ResourceAmountNotPresent" xml:space="preserve"><value>नहीं है</value></data>
+  <data name="Popup_ResourceAmountPerfect" xml:space="preserve"><value>उत्तम</value></data>
+  <data name="Popup_ResourceAmountVeryFew" xml:space="preserve"><value>बहुत कम</value></data>
+  <data name="Popup_ResourceAmountVeryMuch" xml:space="preserve"><value>बहुत अधिक</value></data>
+  <data name="Popup_SaveFail" xml:space="preserve"><value>गेम सहेजा नहीं जा सका।</value></data>
+  <data name="Popup_SaveGame" xml:space="preserve"><value>गेम सहेजें</value></data>
+  <data name="Popup_SaveSuccess" xml:space="preserve"><value>गेम सहेज लिया गया।</value></data>
+  <data name="Popup_SoundEffects" xml:space="preserve"><value>ध्वनि प्रभाव</value></data>
+  <data name="Popup_State" xml:space="preserve"><value>स्थिति</value></data>
+  <data name="Popup_TransportInfo" xml:space="preserve"><value>परिवहन की जानकारी</value></data>
+  <data name="Popup_TutorialCompleted" xml:space="preserve"><value>शाबाश! अभ्यास पूरा हुआ।</value></data>
+  <data name="Popup_TutorialOrder1" xml:space="preserve"><value>एक चौकी, एक मीनार और एक दुर्ग बनाएँ।</value></data>
+  <data name="Popup_TutorialOrder2" xml:space="preserve"><value>पाँच तख्ते और पाँच पत्थर तैयार करें।</value></data>
+  <data name="Popup_TutorialOrder3" xml:space="preserve"><value>मछली, मांस और रोटी की पाँच-पाँच इकाइयाँ बनाएँ।</value></data>
+  <data name="Popup_TutorialOrder4" xml:space="preserve"><value>इस्पात और सोने की पाँच-पाँच सिल्लियाँ बनाएँ।</value></data>
+  <data name="Popup_TutorialOrder5" xml:space="preserve"><value>पाँच तलवारें और पाँच ढालें बनाएँ।</value></data>
+  <data name="Popup_TutorialOrder6" xml:space="preserve"><value>शत्रु का पूरा इलाका जीतें।</value></data>
+  <data name="Popup_TutorialOrders" xml:space="preserve"><value>लक्ष्य</value></data>
+  <data name="Popup_TutorialTitle" xml:space="preserve"><value>अभ्यास {0}</value></data>
+  <data name="Popup_UnsavedQuitQuestion" xml:space="preserve"><value>गेम सहेजे काफ़ी समय हो गया है। फिर भी छोड़ें?</value></data>
+  <data name="Popup_VioletVictory" xml:space="preserve"><value>बैंगनी दल आगे है</value></data>
+  <data name="Popup_Volume" xml:space="preserve"><value>आवाज़</value></data>
+  <data name="Popup_YellowVictory" xml:space="preserve"><value>पीला दल आगे है</value></data>
+  <data name="Server_NotFound" xml:space="preserve"><value>{0} | नहीं मिला</value></data>
+  <data name="Server_Online" xml:space="preserve"><value>{0} | {1} | {2}/{3}</value></data>
+  <data name="Server_Running" xml:space="preserve"><value>{0} | {1} | {2}/{3} | चल रहा है</value></data>
+  <data name="Server_Saved" xml:space="preserve"><value>{0} | {1} | {2}/{3} | सहेजा गया</value></data>
+  <data name="Setup_AddressLabel" xml:space="preserve"><value>आईपी</value></data>
+  <data name="Setup_DefaultServerName" xml:space="preserve"><value>Wimpeltal सर्वर</value></data>
+  <data name="Setup_Demo" xml:space="preserve"><value>डेमो</value></data>
+  <data name="Setup_HostGame" xml:space="preserve"><value>गेम की मेज़बानी करें</value></data>
+  <data name="Setup_IdenticalValues" xml:space="preserve"><value>समान मान</value></data>
+  <data name="Setup_LoadGame" xml:space="preserve"><value>गेम लोड करें</value></data>
+  <data name="Setup_MapSmall" xml:space="preserve"><value>छोटा</value></data>
+  <data name="Setup_MapMedium" xml:space="preserve"><value>मध्यम</value></data>
+  <data name="Setup_MapLarge" xml:space="preserve"><value>बड़ा</value></data>
+  <data name="Setup_MapVeryLarge" xml:space="preserve"><value>बहुत बड़ा</value></data>
+  <data name="Setup_MapHuge" xml:space="preserve"><value>विशाल</value></data>
+  <data name="Setup_MapEnormous" xml:space="preserve"><value>अति विशाल</value></data>
+  <data name="Setup_MapGigantic" xml:space="preserve"><value>विराट</value></data>
+  <data name="Setup_MapMaximum" xml:space="preserve"><value>अधिकतम</value></data>
+  <data name="Setup_MapSizeLabel" xml:space="preserve"><value>नक्शा</value></data>
+  <data name="Setup_MissionLabel" xml:space="preserve"><value>मिशन</value></data>
+  <data name="Setup_Multiplayer" xml:space="preserve"><value>मल्टीप्लेयर</value></data>
+  <data name="Setup_MultiplayerJoin" xml:space="preserve"><value>मल्टीप्लेयर में जुड़ें</value></data>
+  <data name="Setup_NameLabel" xml:space="preserve"><value>नाम</value></data>
+  <data name="Setup_NewGame" xml:space="preserve"><value>नया गेम</value></data>
+  <data name="Setup_ServerAddress" xml:space="preserve"><value>आईपी {0}</value></data>
+  <data name="Setup_ServerValues" xml:space="preserve"><value>सर्वर सेटिंग</value></data>
+  <data name="Setup_StartMission" xml:space="preserve"><value>मिशन शुरू करें</value></data>
+  <data name="Setup_StartTutorial" xml:space="preserve"><value>अभ्यास शुरू करें</value></data>
+  <data name="Setup_StartingGame" xml:space="preserve"><value>गेम शुरू हो रहा है</value></data>
+  <data name="Setup_TutorialLabel" xml:space="preserve"><value>अभ्यास</value></data>
+  <data name="Vote_Answer_No" xml:space="preserve"><value>नहीं</value></data>
+  <data name="Vote_Answer_Yes" xml:space="preserve"><value>हाँ</value></data>
+  <data name="Vote_OwnRequest_GameSpeed" xml:space="preserve"><value>आप खेल की गति {0} करना चाहते हैं।</value></data>
+  <data name="Vote_OwnRequest_Pause" xml:space="preserve"><value>आप खेल रोकना चाहते हैं।</value></data>
+  <data name="Vote_OwnRequest_Resume" xml:space="preserve"><value>आप खेल फिर शुरू करना चाहते हैं।</value></data>
+  <data name="Vote_OwnRequest_Save" xml:space="preserve"><value>आप खेल सहेजना चाहते हैं।</value></data>
+  <data name="Vote_OwnRequest_Unknown" xml:space="preserve"><value>आपने अनुरोध किया है।</value></data>
+  <data name="Vote_PlayerName" xml:space="preserve"><value>खिलाड़ी {0}</value></data>
+  <data name="Vote_Question_GameSpeed" xml:space="preserve"><value>{0} खेल की गति {1} करना चाहते हैं।</value></data>
+  <data name="Vote_Question_Pause" xml:space="preserve"><value>{0} खेल रोकना चाहते हैं।</value></data>
+  <data name="Vote_Question_Resume" xml:space="preserve"><value>{0} खेल फिर शुरू करना चाहते हैं।</value></data>
+  <data name="Vote_Question_Save" xml:space="preserve"><value>{0} खेल सहेजना चाहते हैं।</value></data>
+  <data name="Vote_Question_Unknown" xml:space="preserve"><value>{0} ने अनुरोध किया है।</value></data>
+  <data name="Vote_Result_Accepted" xml:space="preserve"><value>स्वीकार हुआ।</value></data>
+  <data name="Vote_Result_Refused" xml:space="preserve"><value>अभी संभव नहीं है।</value></data>
+  <data name="Vote_Result_Rejected" xml:space="preserve"><value>अस्वीकार हुआ।</value></data>
+  <data name="Vote_Status_SecondsLeft" xml:space="preserve"><value>{0} सेकंड बाकी</value></data>
+  <data name="Vote_Status_Waiting" xml:space="preserve"><value>प्रतीक्षा जारी है…</value></data>
+  <data name="Popup_Brewery" xml:space="preserve"><value>बीयर कारखाना</value></data>
+  <data name="Popup_Tavern" xml:space="preserve"><value>सराय</value></data>
+  <data name="Popup_TrainingArena" xml:space="preserve"><value>प्रशिक्षण अखाड़ा</value></data>
+  <data name="Popup_ArenaWaiting" xml:space="preserve"><value>दो योग्य योद्धाओं की प्रतीक्षा है</value></data>
+  <data name="Popup_ArenaTravelling" xml:space="preserve"><value>योद्धा रास्ते में हैं</value></data>
+  <data name="Popup_ArenaDuel" xml:space="preserve"><value>द्वंद्व जारी है</value></data>
+  <data name="Popup_ResidenceTitle" xml:space="preserve"><value>आवास</value></data>
+  <data name="Popup_ResidenceAdvancedCount" xml:space="preserve"><value>प्रशिक्षित वाहक</value></data>
+  <data name="Popup_CarrierTitle" xml:space="preserve"><value>वाहक</value></data>
+  <data name="Popup_CarrierSpeed" xml:space="preserve"><value>प्रशिक्षण के बाद पैदल चलने की रफ़्तार 60% बढ़ती है।</value></data>
+  <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>जूते पहने प्रशिक्षित वाहक।</value></data>
+  <data name="Popup_CarrierTraining" xml:space="preserve"><value>प्रशिक्षण के लिए जगह आरक्षित है।</value></data>
+  <data name="Popup_PromoteCarrier" xml:space="preserve"><value>पदोन्नति दें</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>सड़क से जुड़ा कोई खाली आवास नहीं है।</value></data>
+  <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>जगह भरी है</value></data>
+  <data name="Popup_ResidenceFree" xml:space="preserve"><value>जगह खाली है</value></data>
+  <data name="Popup_RealmDefeated" xml:space="preserve"><value>आपका किला गिर गया। आपका राज्य खेल से बाहर है।</value></data>
+  <data name="Notification_HintNoRoad" xml:space="preserve"><value>इमारत किले से नहीं जुड़ी है। उसके झंडे तक सड़क बनाएँ।</value></data>
+  <data name="Notification_HintMineFood" xml:space="preserve"><value>खनिक भूखे हैं। मछली, मांस या रोटी भेजें।</value></data>
+  <data name="Notification_HintUnreachableMilitary" xml:space="preserve"><value>योद्धा सैन्य इमारत तक नहीं पहुँच सकते। झंडे तक सड़क बनाएँ।</value></data>
+  <data name="Notification_HintNoForester" xml:space="preserve"><value>लकड़हारे के पास पेड़ कम बचे हैं। वनपाल नए पेड़ लगाता है।</value></data>
+  <data name="MissionGoal_Rule" xml:space="preserve"><value>सभी लक्ष्य एक साथ पूरे करें या दुश्मन का किला जीतें।</value></data>
+  <data name="MissionGoal_Plank" xml:space="preserve"><value>तख्ते</value></data>
+  <data name="MissionGoal_Stone" xml:space="preserve"><value>पत्थर</value></data>
+  <data name="MissionGoal_Fish" xml:space="preserve"><value>मछली</value></data>
+  <data name="MissionGoal_Wheat" xml:space="preserve"><value>अनाज</value></data>
+  <data name="MissionGoal_Bread" xml:space="preserve"><value>रोटी</value></data>
+  <data name="MissionGoal_Coal" xml:space="preserve"><value>कोयला</value></data>
+  <data name="MissionGoal_IronOre" xml:space="preserve"><value>लौह अयस्क</value></data>
+  <data name="MissionGoal_Beer" xml:space="preserve"><value>बीयर</value></data>
+  <data name="MissionGoal_Steel" xml:space="preserve"><value>इस्पात</value></data>
+  <data name="MissionGoal_Sword" xml:space="preserve"><value>तलवारें</value></data>
+  <data name="MissionGoal_Shield" xml:space="preserve"><value>ढालें</value></data>
+  <data name="MissionGoal_GoldBar" xml:space="preserve"><value>सोने की सिल्लियाँ</value></data>
+  <data name="MissionGoal_Food" xml:space="preserve"><value>मछली, रोटी और मांस का कुल योग</value></data>
+  <data name="MissionGoal_Meat" xml:space="preserve"><value>मांस</value></data>
+  <data name="MissionGoal_Posts" xml:space="preserve"><value>पहरे वाली चौकियाँ</value></data>
+  <data name="MissionGoal_Towers" xml:space="preserve"><value>पहरे वाली मीनारें या दुर्ग</value></data>
+  <data name="MissionGoal_Tavern" xml:space="preserve"><value>बनी हुई सराय</value></data>
+  <data name="MissionGoal_Forester" xml:space="preserve"><value>वनपाल की बनी हुई झोपड़ियाँ</value></data>
+  <data name="MissionGoal_Residence" xml:space="preserve"><value>बने हुए आवास</value></data>
+  <data name="ClassicMissionText_Start_Subtitle" xml:space="preserve"><value>मठ की दीवार</value></data>
+  <data name="MissionText_Start_Subtitle" xml:space="preserve"><value>पहले पड़ोसी</value></data>
+  <data name="ClassicMissionText_Start_Briefing" xml:space="preserve"><value>Balduin ने मठ में दीवारें बनाना सीखा है। वह कभी हमला नहीं करते और छह से ज़्यादा सैन्य इमारतें नहीं रखते। पहले आराम से रास्ते और कार्यशालाएँ बनाइए, फिर उनके मुख्य किले पर कब्ज़ा कीजिए।</value></data>
+  <data name="MissionText_Start_Briefing" xml:space="preserve"><value>Balduin नए गाँव का नक्शा लाए हैं। रास्ते बनाना ही भूल गए! पहले लकड़हारे की झोपड़ी, आरा मिल और पत्थर की खदान बनाइए। दो चौकियों पर शूरवीर तैनात करके बस्ती की ज़मीन सुरक्षित कर लीजिए। Balduin हमला नहीं करेंगे।</value></data>
+  <data name="ClassicMissionText_Start_Epilogue" xml:space="preserve"><value>Balduin ने फाटक की चाबी आपको दे दी। तहखाने की चाबी अपने पास रख ली।</value></data>
+  <data name="MissionText_Start_Epilogue" xml:space="preserve"><value>Balduin ने नक्शे पर दो घर पास खिसकाए। «देखा? एक और पड़ोसी की जगह हमेशा निकल आती है।»</value></data>
+  <data name="ClassicMissionText_Station_Subtitle" xml:space="preserve"><value>झील का लंबा चक्कर</value></data>
+  <data name="MissionText_Station_Subtitle" xml:space="preserve"><value>Amalie की दावत</value></data>
+  <data name="ClassicMissionText_Station_Briefing" xml:space="preserve"><value>Amalie की मीनारें पास दिखती हैं मगर झीलों का चक्कर लंबा है। किनारे पर मछुआरों की झोपड़ियाँ बनाकर खदानों तक मछली भेजिए। Amalie कभी हमला नहीं करतीं और दस से ज़्यादा सैन्य इमारतें नहीं रखतीं। उनका मुख्य किला जीतिए।</value></data>
+  <data name="MissionText_Station_Briefing" xml:space="preserve"><value>Amalie ने दोनों गाँवों को दावत दी है। «रोटियाँ मैं सेंक लूँगी। मछली कौन लाएगा?» मछुआरों से अलग-अलग किनारों पर जाल डलवाइए। इस बार भी हमले की चिंता नहीं है।</value></data>
+  <data name="ClassicMissionText_Station_Epilogue" xml:space="preserve"><value>Amalie ने नक्शे पर घर लौटने का सबसे छोटा रास्ता दिखाया। उस पर भी तीन मछुआरों के घर हैं।</value></data>
+  <data name="MissionText_Station_Epilogue" xml:space="preserve"><value>Amalie की रोटियाँ कब की ख़त्म हो गईं। मछली इतनी बची कि नानबाई ने भी एक टुकड़ा और ले लिया।</value></data>
+  <data name="ClassicMissionText_Unity_Subtitle" xml:space="preserve"><value>सोने का राज़</value></data>
+  <data name="MissionText_Unity_Subtitle" xml:space="preserve"><value>एक रोटी का दाम</value></data>
+  <data name="ClassicMissionText_Unity_Briefing" xml:space="preserve"><value>Kumpy के खज़ाने से ज़्यादा सोना उनकी मीनारों में है। चौकियों, मीनारों और किलों में सोने की सिल्लियाँ शूरवीरों की ताकत बढ़ाती हैं। पहाड़ों में भूवैज्ञानिक भेजिए और मुख्य किला जीतिए। Kumpy कभी हमला नहीं करते।</value></data>
+  <data name="MissionText_Unity_Briefing" xml:space="preserve"><value>«मुट्ठी भर सोने में तुम्हारी पूरी फ़सल खरीद लूँगा», Kumpy ने डींग हाँकी। गेहूँ चक्की भेजिए। नानबाइयों की साझी बेकरी में रोटी सेंकने में एक तिहाई कम समय लगता है। पर्याप्त जगह हो तो दोनों पक्षों को शुरू में एक-एक चक्की मिलती है।</value></data>
+  <data name="ClassicMissionText_Unity_Epilogue" xml:space="preserve"><value>«तुम्हें मेरी खदान कैसे मिली?» भूवैज्ञानिक ने Kumpy के दरवाज़े के सोने के हत्थे दिखाए।</value></data>
+  <data name="MissionText_Unity_Epilogue" xml:space="preserve"><value>Kumpy भट्ठी के पास सोने का सिक्का लिये खड़े हैं। «सिर्फ़ कुरकुरे सिरे का क्या दाम लोगे?»</value></data>
+  <data name="ClassicMissionText_Wave_Subtitle" xml:space="preserve"><value>सरहद का चलता पत्थर</value></data>
+  <data name="MissionText_Wave_Subtitle" xml:space="preserve"><value>जंगल के बीच एक घर</value></data>
+  <data name="ClassicMissionText_Wave_Briefing" xml:space="preserve"><value>कल सरहद का पत्थर मैदान के उस पार था। Frollin खाली ज़मीन देखते ही हथिया लेते हैं। अब दुश्मन हमले भी करेंगे। सीमा पर शूरवीर तैनात कीजिए और Frollin का मुख्य किला जीतिए।</value></data>
+  <data name="MissionText_Wave_Briefing" xml:space="preserve"><value>ढुलाई करने वाले जंगल की खुली जगह में घर बनाना चाहते हैं। आज सुबह Frollin ने वहाँ खूँटे गाड़ दिए। अब दुश्मन हमले कर सकते हैं। दोनों वनपालों के लिए जंगल बचाइए। जगह हो तो दोनों पक्षों को शुरू में एक-एक वनपाल की झोपड़ी मिलती है।</value></data>
+  <data name="ClassicMissionText_Wave_Epilogue" xml:space="preserve"><value>ढुलाई वालों ने पत्थर लुढ़काकर पुरानी जगह पहुँचा दिया। इस बार गड्ढा ज़रा गहरा खोदा है।</value></data>
+  <data name="MissionText_Wave_Epilogue" xml:space="preserve"><value>नए घर के आगे Frollin के खूँटों से बना एक तख्ता टँगा है। «कमरा खाली है। पड़ोसी भी आ सकते हैं।»</value></data>
+  <data name="ClassicMissionText_Export_Subtitle" xml:space="preserve"><value>मज़दूरों की टोकरियाँ</value></data>
+  <data name="PreviousMissionText_Export_Subtitle" xml:space="preserve"><value>रात की पाली का कोयला</value></data>
+  <data name="MissionText_Export_Subtitle" xml:space="preserve"><value>सुबह की पाली</value></data>
+  <data name="ClassicMissionText_Export_Briefing" xml:space="preserve"><value>Kallina अपने शूरवीरों को वहीं भेजती हैं जहाँ आप गेहूँ उगाते हैं। खेत गए तो खदानों में रोटी की टोकरियाँ खाली रहेंगी। खेत सरहद से दूर रखिए और Kallina के मुख्य किले पर कब्ज़ा कीजिए।</value></data>
+  <data name="PreviousMissionText_Export_Briefing" xml:space="preserve"><value>Kallina खेतों पर हमला करती हैं। खाना बंद हुआ तो मज़दूर काम छोड़ देंगे। रास्तों पर पहरा बिठाइए और कोयला व लौह अयस्क खोजने के लिए भूवैज्ञानिक भेजिए।</value></data>
+  <data name="MissionText_Export_Briefing" xml:space="preserve"><value>तीसरी बार मज़दूर खाली पेट खदान में उतरे हैं। Kallina की नज़र बेकरियों पर है। «गरुड़ का बसेरा» गोदाम में राशन रखिए और खेतों से कोयले की खदान तक के रास्ते पर पहरा बिठाइए।</value></data>
+  <data name="ClassicMissionText_Export_Epilogue" xml:space="preserve"><value>मज़दूरों ने एक और गाड़ी भरकर रोटियाँ मँगवाईं। पहली गाड़ी आते ही खाली हो गई थी।</value></data>
+  <data name="PreviousMissionText_Export_Epilogue" xml:space="preserve"><value>खदान के बाहर बस दो लालटेनें टँगी हैं। रात की पाली कब की नीचे उतर गई।</value></data>
+  <data name="MissionText_Export_Epilogue" xml:space="preserve"><value>सुबह की पाली आई तो रोटियाँ अभी गर्म थीं। नानबाई आटे की बोरी पर सिर रखकर सो गया था।</value></data>
+  <data name="ClassicMissionText_Option_Subtitle" xml:space="preserve"><value>साधु का भंडार</value></data>
+  <data name="PreviousMissionText_Option_Subtitle" xml:space="preserve"><value>राशन में क्या गिना जाता है?</value></data>
+  <data name="MissionText_Option_Subtitle" xml:space="preserve"><value>उधार की रोटियाँ</value></data>
+  <data name="ClassicMissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk के भंडार छत तक भरे हैं। वह इंतज़ार कर सकते हैं कि आप कब अपने शूरवीरों को हमले के लिए इकट्ठा करें। जब उनके मुख्य किले की ओर बढ़ें तो सीमा की चौकियों पर पूरा पहरा छोड़िए।</value></data>
+  <data name="PreviousMissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk की मीनारों से कम पहरे वाली हर चौकी दिखती है। अपनी मीनारों पर शूरवीर तैनात रखिए। राशन में मछली, रोटी और मांस गिने जाते हैं। कसाई का मांस अलग से भी गिना जाता है।</value></data>
+  <data name="MissionText_Option_Briefing" xml:space="preserve"><value>पूरी सर्दी नानबाई ने चक्की चलाने वाली को उधार रोटियाँ दीं। अब फ़सल पकने को है मगर Rasparuk ने अनाज के भंडारों पर पहरा बिठा दिया है। «पवन मुकुट» चक्की बनाइए और अपने खेतों की रक्षा कीजिए।</value></data>
+  <data name="ClassicMissionText_Option_Epilogue" xml:space="preserve"><value>गोदाम खुला तो एक सेब पहरेदार के पैरों तक लुढ़क आया। फिर एक और। फिर पूरा पीपा।</value></data>
+  <data name="PreviousMissionText_Option_Epilogue" xml:space="preserve"><value>हाज़िरी में बस कसाई नहीं आया। वह धुआँ देने के लिए आखिरी सॉसेज लटका रहा है।</value></data>
+  <data name="MissionText_Option_Epilogue" xml:space="preserve"><value>नानबाई ने तख्ती से उधार की आखिरी लकीर मिटा दी। दुकान में आटे की बोरी रखी है।</value></data>
+  <data name="ClassicMissionText_Record_Subtitle" xml:space="preserve"><value>बोरियाँ गिनते नवाब</value></data>
+  <data name="PreviousMissionText_Record_Subtitle" xml:space="preserve"><value>मेहमान के लिए एक पीपा</value></data>
+  <data name="MissionText_Record_Subtitle" xml:space="preserve"><value>सुनहरी सारंगी में नाच</value></data>
+  <data name="ClassicMissionText_Record_Briefing" xml:space="preserve"><value>एक भंडार में कितनी बोरियाँ आती हैं, यह Aldaba को कई चक्कीवालों से बेहतर मालूम है। उनके शूरवीर गोदामों को निशाना बनाते हैं। गोदाम सीमा से दूर बनाइए। आपका निशाना है Aldaba का मुख्य किला।</value></data>
+  <data name="PreviousMissionText_Record_Briefing" xml:space="preserve"><value>सराय में Aldaba की आवभगत हो रही है और उनके लोग गोदाम ढूँढ़ रहे हैं। गोदाम सीमा से दूर रखिए। गेहूँ इस तरह बाँटिए कि नानबाई और बीयर बनाने वाले दोनों का काम चले।</value></data>
+  <data name="MissionText_Record_Briefing" xml:space="preserve"><value>फ़सल के मेले में Aldaba ने अपना सबसे अच्छा साज़िंदा भेजा है। वह बार-बार अनाज के गोदाम का रास्ता क्यों पूछता है? पहरेदारों से उस पर नज़र रखने को कहिए। «सुनहरी सारंगी» सराय में अभी रोटी और बीयर की कमी है।</value></data>
+  <data name="ClassicMissionText_Record_Epilogue" xml:space="preserve"><value>Aldaba ने कागज़ और कलम माँगे हैं। वह हिसाब लगाना चाहते हैं कि कितना गेहूँ गया।</value></data>
+  <data name="PreviousMissionText_Record_Epilogue" xml:space="preserve"><value>Aldaba ने हर पीपे से बीयर चखी। अब गोदाम का रास्ता याद नहीं रहा।</value></data>
+  <data name="MissionText_Record_Epilogue" xml:space="preserve"><value>आखिर साज़िंदे ने तान छेड़ दी। अब ख़बर के लिए Aldaba को सुबह तक इंतज़ार करना होगा।</value></data>
+  <data name="ClassicMissionText_Scale_Subtitle" xml:space="preserve"><value>राजा की नाकाबंदी</value></data>
+  <data name="PreviousMissionText_Scale_Subtitle" xml:space="preserve"><value>राजा की हथियारशाला</value></data>
+  <data name="MissionText_Scale_Subtitle" xml:space="preserve"><value>उत्तरी फाटक का कब्ज़ा</value></data>
+  <data name="ClassicMissionText_Scale_Briefing" xml:space="preserve"><value>राजा Rolph आरा मिल का रास्ता रोक दें तो हर निर्माण स्थल पर तख्ते कम पड़ेंगे। लकड़हारों और पत्थरतराशों को भी पहरे की आड़ दीजिए। Rolph का मुख्य किला जीतिए।</value></data>
+  <data name="PreviousMissionText_Scale_Briefing" xml:space="preserve"><value>राजा Rolph आरा मिल से निर्माण स्थलों तक जाने वाला रास्ता रोकना चाहते हैं। उसकी रक्षा कीजिए और हथियारशाला में इस्पात भेजिए। शाही भट्ठी में गलाने का समय एक तिहाई कम है।</value></data>
+  <data name="MissionText_Scale_Briefing" xml:space="preserve"><value>ऊपर का कब्ज़ा टूट गया है। अब हर गाड़ी के लिए चार आदमी उत्तरी फाटक उठाते हैं। आरा मिल को Rolph से बचाइए और «शाही भट्ठी» बनाइए। वहाँ इस्पात गलाने में एक तिहाई कम समय लगता है।</value></data>
+  <data name="ClassicMissionText_Scale_Epilogue" xml:space="preserve"><value>मिल के पहले तख्ते से रास्ते का तीर बनाया गया। वह Rolph के पुराने फाटक की ओर इशारा करता है।</value></data>
+  <data name="PreviousMissionText_Scale_Epilogue" xml:space="preserve"><value>Rolph ने अँगूठे से धार जाँची। लुहार ने चुपचाप पट्टी बढ़ा दी।</value></data>
+  <data name="MissionText_Scale_Epilogue" xml:space="preserve"><value>एक बच्चे ने एक हाथ से भारी फाटक खोल दिया। चारों पहरेदार एक-दूसरे का मुँह ताकने लगे।</value></data>
+  <data name="ClassicMissionText_Sign_Subtitle" xml:space="preserve"><value>दो तुरहियों वाला</value></data>
+  <data name="PreviousMissionText_Sign_Subtitle" xml:space="preserve"><value>सीमा के लिए सोना</value></data>
+  <data name="MissionText_Sign_Subtitle" xml:space="preserve"><value>धुंध में झूठा इशारा</value></data>
+  <data name="ClassicMissionText_Sign_Briefing" xml:space="preserve"><value>गोदाम तक खुली राह दिखते ही Homen हमला करते हैं। मीनार में चौकी से ज़्यादा शूरवीर रह सकते हैं। ज़रूरी रास्तों पर पहरा रखिए और Homen का मुख्य किला जीतिए।</value></data>
+  <data name="PreviousMissionText_Sign_Briefing" xml:space="preserve"><value>Homen जहाँ तक बढ़ सकते हैं वहाँ तक मीनारें बनाते हैं। उनके शूरवीर आने से पहले सीमा सुरक्षित कीजिए। सोने की भट्ठी के लिए कोयला रखिए और छोटी चौकियों पर भी पहरा बिठाइए।</value></data>
+  <data name="MissionText_Sign_Briefing" xml:space="preserve"><value>कोहरा घिरने पर मछुआरे घाट से आती तुरही की आवाज़ सुनकर लौटते हैं। अब Homen वही धुन चट्टानों पर खड़े होकर बजा रहे हैं। «तारों की लौ» और एक दूसरी मीनार पर पहरा बिठाइए। दोनों की रोशनी से नावों को रास्ता मिलेगा।</value></data>
+  <data name="ClassicMissionText_Sign_Epilogue" xml:space="preserve"><value>हफ़्तों बाद पहली बार पहरे के रजिस्टर में एक पंक्ति खाली रही।</value></data>
+  <data name="PreviousMissionText_Sign_Epilogue" xml:space="preserve"><value>पहरेदारों ने एक सिल्ली की शर्त लगाई है। अगली तुरही सबसे पहले कौन सुनेगा?</value></data>
+  <data name="MissionText_Sign_Epilogue" xml:space="preserve"><value>आखिरी नाव में एक पिचकी हुई तुरही मिली। मछुआरिन कल से उसे कीप की तरह इस्तेमाल करेगी।</value></data>
+  <data name="ClassicMissionText_Acorn_Subtitle" xml:space="preserve"><value>पहली चाल किसकी?</value></data>
+  <data name="PreviousMissionText_Acorn_Subtitle" xml:space="preserve"><value>ध्यान बँटाने की चाल</value></data>
+  <data name="MissionText_Acorn_Subtitle" xml:space="preserve"><value>बिना तली की टोकरी</value></data>
+  <data name="ClassicMissionText_Acorn_Briefing" xml:space="preserve"><value>दूसरे अभी पहला तख्ता चीर रहे होते हैं कि Sollok अपने शूरवीर रवाना कर देते हैं। पहले अपने किले के पास लकड़ी और पत्थर सुरक्षित कर लीजिए। निर्माण के लिए सामान मिलने लगे तो Sollok का मुख्य किला जीतिए।</value></data>
+  <data name="PreviousMissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok निर्माण स्थलों पर शूरवीर भेजते हैं। आप तख्ते बचाने में लगे रहते हैं और हथियारशाला में इस्पात कम पड़ जाता है। वहाँ तक का रास्ता छोटा रखिए और शूरवीरों को समय पर तलवारें और राशन दीजिए।</value></data>
+  <data name="MissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok ने बिना तली की टोकरी भेजी है। कहते हैं कि हमारे हिस्से की सारी मछलियाँ इसमें आ जाएँगी। वह झील का रास्ता बंद करना चाहते हैं। «बगुलों का किला» बनाकर रास्ता खुला रखिए। टोकरी की मरम्मत के लिए कुछ तख्ते भी बचा लीजिए।</value></data>
+  <data name="ClassicMissionText_Acorn_Epilogue" xml:space="preserve"><value>Sollok ने मोहरे समेट लिये। «एक बाज़ी और? इस बार हम तीन खेलेंगे।»</value></data>
+  <data name="PreviousMissionText_Acorn_Epilogue" xml:space="preserve"><value>Sollok ने पत्ते समेटे। «दो खिलाड़ियों में आसान था», वह बुदबुदाए।</value></data>
+  <data name="MissionText_Acorn_Epilogue" xml:space="preserve"><value>टोकरी मरम्मत के बाद Sollok के पास लौटी। इस बार उसे उठाने के लिए दो लोग लगे।</value></data>
+  <data name="ClassicMissionText_Chopper_Subtitle" xml:space="preserve"><value>पहाड़ों में तीन किले</value></data>
+  <data name="MissionText_Chopper_Subtitle" xml:space="preserve"><value>रस्सी पर डाक</value></data>
+  <data name="ClassicMissionText_Chopper_Briefing" xml:space="preserve"><value>Balduin के पास Amalie से ज़्यादा शूरवीर हैं। सँकरे पहाड़ी रास्तों पर दोनों जल्दी ही एक-दूसरे के आड़े आएँगे। तब तक अपनी बस्ती बढ़ाइए। विरोधियों का आखिरी मुख्य किला गिरते ही आप जीतेंगे।</value></data>
+  <data name="MissionText_Chopper_Briefing" xml:space="preserve"><value>पहाड़ खिसका तो डाक का रास्ता दब गया। Amalie और Balduin अब खाई के ऊपर रस्सी तानकर चिट्ठियाँ भेजते हैं। नई सड़क के लिए «बादलों का पुल» आरा मिल को इतने पेड़ चाहिए कि पहाड़ी जंगल भी छोटा पड़ जाएगा। अभी से पौधे लगवाइए।</value></data>
+  <data name="ClassicMissionText_Chopper_Epilogue" xml:space="preserve"><value>Amalie और Balduin साथ रवाना हुए। अगली घाटी के लिए रास्ता ही एक है।</value></data>
+  <data name="MissionText_Chopper_Epilogue" xml:space="preserve"><value>नई सड़क से पहली डाक आई। एक ही लिफ़ाफ़ा था। अंदर रस्सी का बिल था।</value></data>
+  <data name="ClassicMissionText_Gate_Subtitle" xml:space="preserve"><value>सँकरा दर्रा</value></data>
+  <data name="MissionText_Gate_Subtitle" xml:space="preserve"><value>एक गीत में रास्ता</value></data>
+  <data name="ClassicMissionText_Gate_Briefing" xml:space="preserve"><value>Kumpy पहाड़ियों में सोने की रखवाली कर रहे हैं। Frollin के पास ज़्यादा शूरवीर हैं और उनकी नज़र झीलों के बीच की ज़मीन पर है। दोनों मुख्य किलों पर हमले से पहले दर्रों पर मीनारें खड़ी कीजिए।</value></data>
+  <data name="MissionText_Gate_Briefing" xml:space="preserve"><value>दर्रे पर Frollin का पहरा है। Kumpy हर यात्री से सोने का एक सिक्का माँगते हैं। कुछ लोग जूते तक बेच चुके हैं। «तीर्थद्वार» किले की मदद से दोनों सरायों तक मुफ़्त रास्ता खोलिए। वहाँ रोटी के बदले एक गीत भी चलेगा।</value></data>
+  <data name="ClassicMissionText_Gate_Epilogue" xml:space="preserve"><value>कल तक दर्रा पार करने के लिए गाड़ीवान को तीन परवाने चाहिए थे। आज बस सिर हिलाना काफ़ी है।</value></data>
+  <data name="MissionText_Gate_Epilogue" xml:space="preserve"><value>Kumpy सातवाँ अंतरा गा रहे हैं। सरायवाला कहता है कि अभी चुप हो जाएँ तो पूरी रोटी उनकी।</value></data>
+  <data name="ClassicMissionText_Island_Subtitle" xml:space="preserve"><value>साधु का धीरज</value></data>
+  <data name="MissionText_Island_Subtitle" xml:space="preserve"><value>Balduin का वादा</value></data>
+  <data name="ClassicMissionText_Island_Briefing" xml:space="preserve"><value>Balduin धीरे-धीरे निर्माण करते हैं। Rasparuk के पास ज़्यादा शूरवीर हैं। वह बस आपके सीमा से पहरा हटाने की राह देखते हैं। कुछ पहरेदार पीछे छोड़िए। दोनों दुश्मनों के मुख्य किले गिरने पर ही अभियान पूरा होगा।</value></data>
+  <data name="MissionText_Island_Briefing" xml:space="preserve"><value>Balduin ने हर तीर्थयात्री को रोटी और बीयर का प्याला देने का वादा किया। Rasparuk ने सबको गिना और गेहूँ खरीदना शुरू कर दिया। «सुनहरी बाली का मठ» में बीयर बनाने वालों और नानबाइयों को फ़सल बाँटनी होगी, वरना तीनों सरायों के पीपे खाली रह जाएँगे।</value></data>
+  <data name="ClassicMissionText_Island_Epilogue" xml:space="preserve"><value>Balduin इतने दिन एक दीवार बना रहे थे। उसके पीछे अब उनका बग़ीचा है।</value></data>
+  <data name="MissionText_Island_Epilogue" xml:space="preserve"><value>आखिरी प्याला भरकर Balduin बैठे ही थे कि मठ के दरवाज़े पर फिर दस्तक हुई।</value></data>
+  <data name="ClassicMissionText_Legion_Subtitle" xml:space="preserve"><value>बस्ती के बीच अनाज</value></data>
+  <data name="MissionText_Legion_Subtitle" xml:space="preserve"><value>नानबाइयों का मुकाबला</value></data>
+  <data name="ClassicMissionText_Legion_Briefing" xml:space="preserve"><value>Amalie की सेना बड़ी है मगर चक्कियों तक पहुँचने के लिए Kallina को मुट्ठी भर शूरवीर ही चाहिए। खेत, चक्कियाँ और बेकरियाँ सीमा से दूर रखिए और दोनों मुख्य किले जीतिए।</value></data>
+  <data name="MissionText_Legion_Briefing" xml:space="preserve"><value>Amalie ने विजेता के लिए फूलों का मुकुट भेजा है। खेल रुकवाने के लिए Kallina रोटी की गाड़ियों पर घात लगाए बैठी हैं। शूरवीर ढालें उधार दे दें तो नानबाई खुद «ढालों का अखाड़ा» तक रोटियाँ पहुँचा देंगे।</value></data>
+  <data name="ClassicMissionText_Legion_Epilogue" xml:space="preserve"><value>चक्कीवाली ने पहरे की आखिरी सूची काट दी। कल से रात को सो सकेंगे।</value></data>
+  <data name="MissionText_Legion_Epilogue" xml:space="preserve"><value>शूरवीर मुकुट ढूँढ़ रहे हैं। वह बेकरी के दरवाज़े पर टँगा है और उस पर थोड़ा आटा लगा है।</value></data>
+  <data name="ClassicMissionText_Piece_Subtitle" xml:space="preserve"><value>गोदाम पर झंडा</value></data>
+  <data name="MissionText_Piece_Subtitle" xml:space="preserve"><value>संधि के टुकड़े</value></data>
+  <data name="ClassicMissionText_Piece_Briefing" xml:space="preserve"><value>Frollin खाली ज़मीन पर झंडे गाड़ते हैं। Aldaba अपनी बड़ी सेना लेकर सीधे गोदामों तक आ सकते हैं। गोदाम बस्ती के अंदर बनाइए। दोनों विरोधियों के मुख्य किले जीतने हैं।</value></data>
+  <data name="MissionText_Piece_Briefing" xml:space="preserve"><value>Aldaba ने शांति संधि फाड़ दी। जिस पहाड़ी को हमने मिलकर रखने की बात की थी, उस पर Frollin के झंडे लगने लगे हैं। «शपथ की निहाई» हथियारशाला में बनी ढालें पहरेदारों को दीजिए।</value></data>
+  <data name="ClassicMissionText_Piece_Epilogue" xml:space="preserve"><value>गोदाम के रखवाले ने छत से झंडा उतारा। आख़िर उसे फटा हुआ कोना सीने का वक़्त मिला।</value></data>
+  <data name="MissionText_Piece_Epilogue" xml:space="preserve"><value>मुंशियों ने फिर से सरहद खींची है। इस बार तीनों के पास एक-एक प्रति है।</value></data>
+  <data name="ClassicMissionText_Rival_Subtitle" xml:space="preserve"><value>चौकी में सोना</value></data>
+  <data name="MissionText_Rival_Subtitle" xml:space="preserve"><value>आधी मछलियाँ</value></data>
+  <data name="ClassicMissionText_Rival_Briefing" xml:space="preserve"><value>Kumpy सोना जमा कर रहे हैं। राजा Rolph के पास ज़्यादा शूरवीर हैं और वह आपका निर्माण सामान छीनना चाहते हैं। सोना चौकियों में भेजकर शूरवीरों की ताकत बढ़ाइए। दोनों मुख्य किले जीतिए।</value></data>
+  <data name="MissionText_Rival_Briefing" xml:space="preserve"><value>Rolph तख्तों की हर गाड़ी के बदले सोना माँगते हैं। Kumpy एक सिक्का नहीं देंगे। झील के मछुआरों ने आरा मिल वालों को सौदा सुझाया है। जो सड़े हुए घाट ठीक करेगा, उसे आधी मछलियाँ मिलेंगी। माल «झील बाज़ार» के गोदाम में रखिए।</value></data>
+  <data name="ClassicMissionText_Rival_Epilogue" xml:space="preserve"><value>Kumpy ने अपनी संदूकची खोली। «इतना सारा सोना तुमने पहरेदारों को दे दिया?»</value></data>
+  <data name="MissionText_Rival_Epilogue" xml:space="preserve"><value>झील बाज़ार में दो बहीखाते हैं। एक से चीड़ की महक आती है और दूसरे से मछली की।</value></data>
+  <data name="ClassicMissionText_Savage_Subtitle" xml:space="preserve"><value>खदान के लिए रोटी</value></data>
+  <data name="MissionText_Savage_Subtitle" xml:space="preserve"><value>दामन में बीज</value></data>
+  <data name="ClassicMissionText_Savage_Briefing" xml:space="preserve"><value>Rasparuk महीनों का सामान भर रहे हैं। Kallina की सेना बड़ी है और उनकी नज़र खेतों पर है। खाना न मिला तो खदानों में काम रुक जाएगा। दोनों मुख्य किले जीतने से पहले राशन की राह सुरक्षित कीजिए।</value></data>
+  <data name="MissionText_Savage_Briefing" xml:space="preserve"><value>अनाज पर Rasparuk का कब्ज़ा है और खेतों के रास्तों पर Kallina के पहरेदार हैं। एक मालिन दामन की सिलाई में मुट्ठी भर गेहूँ छिपाकर लाई है। उसे «भोर का शाही बाग» लगाने के लिए खेत दीजिए और मीनारों से फ़सल की रखवाली कीजिए।</value></data>
+  <data name="ClassicMissionText_Savage_Epilogue" xml:space="preserve"><value>पाली बदली तो मुखिया ने पूछा कि खाने में क्या है। इस बार वह चुन सकते थे।</value></data>
+  <data name="MissionText_Savage_Epilogue" xml:space="preserve"><value>आखिरी टाँका खोलते ही गेहूँ का एक और दाना निकला। मालिन ने उसे बेटी के लिए छोड़ दिया। वही बोएगी।</value></data>
+  <data name="ClassicMissionText_Xaver_Subtitle" xml:space="preserve"><value>पहली तुरही से पहले</value></data>
+  <data name="MissionText_Xaver_Subtitle" xml:space="preserve"><value>चक्की की चौखट तक पानी</value></data>
+  <data name="ClassicMissionText_Xaver_Briefing" xml:space="preserve"><value>Balduin की दीवारें पूरी होने तक Homen अपनी बड़ी सेना लेकर आपके फाटक पर आ सकते हैं। अपने मुख्य किले में शूरवीर रखिए। जीतने के लिए दोनों पड़ोसियों के मुख्य किले गिरने चाहिए।</value></data>
+  <data name="MissionText_Xaver_Briefing" xml:space="preserve"><value>ज्वार में पानी «ज्वार चौकी» के दरवाज़े तक आता है। Balduin ने नावें सूखी ज़मीन पर खींच ली हैं। घाट पर Homen का पहरा है। चक्की फिर से बनाइए और फँसे यात्रियों के लिए कुछ दिन की रोटी और मछली जुटाइए।</value></data>
+  <data name="ClassicMissionText_Xaver_Epilogue" xml:space="preserve"><value>Balduin ने Homen की तुरही फाटक के पास टाँग दी। अब पहरा बदलते समय उसे बजाया जाएगा।</value></data>
+  <data name="MissionText_Xaver_Epilogue" xml:space="preserve"><value>पानी उतर गया। गीली रेत में चक्की से गाँव तक दर्जनों लोगों के पैरों के निशान हैं।</value></data>
+  <data name="ClassicMissionText_Blade_Subtitle" xml:space="preserve"><value>दर्रे का अयस्क</value></data>
+  <data name="MissionText_Blade_Subtitle" xml:space="preserve"><value>गाती हुई तलवारें</value></data>
+  <data name="ClassicMissionText_Blade_Briefing" xml:space="preserve"><value>Amalie शुरुआती झड़पों से दूर रहेंगी। Sollok के पास ज़्यादा शूरवीर हैं और वह खदान की राह रोकना चाहते हैं। दर्रा खुला है तो पहाड़ों में भूवैज्ञानिक भेजिए। दोनों मुख्य किले जीतिए।</value></data>
+  <data name="MissionText_Blade_Briefing" xml:space="preserve"><value>Amalie ने नाखून से पुरानी तलवार को हल्के से ठोका तो वह घंटी की तरह बज उठी। Sollok जानते हैं कि उसका लोहा किस खदान का है। उनसे पहले पहुँचिए और «गर्जना» हथियारशाला में तलवारें बनवाइए।</value></data>
+  <data name="ClassicMissionText_Blade_Epilogue" xml:space="preserve"><value>दर्रे पर नया तख्ता लगा है। सबसे अच्छी खदान ठीक Sollok की नाक के नीचे थी।</value></data>
+  <data name="MissionText_Blade_Epilogue" xml:space="preserve"><value>Amalie ने एक-एक तलवार बजाकर देखी। एक का सुर ठीक करने के लिए उसे लुहार को लौटा दिया।</value></data>
+  <data name="ClassicMissionText_Beacon_Subtitle" xml:space="preserve"><value>मैदान तक दो रास्ते</value></data>
+  <data name="MissionText_Beacon_Subtitle" xml:space="preserve"><value>मीरा की सीटी</value></data>
+  <data name="ClassicMissionText_Beacon_Briefing" xml:space="preserve"><value>Kallina खेतों पर धावा बोलती हैं और राजा Rolph बड़ी सेना लेकर आरा मिलों की ओर बढ़ते हैं। कार्यशालाएँ अलग-अलग जगह रखिए ताकि एक हमले में सारे रास्ते बंद न हों। दोनों मुख्य किले जीतिए।</value></data>
+  <data name="MissionText_Beacon_Briefing" xml:space="preserve"><value>मीरा का घोड़ा अकेला लौटा है। वह «अजगर की मीनार» के लिए गेहूँ और कोयला ले जा रही थी जब Kallina ने खेतों पर धावा बोला। अब Rolph की नज़र लकड़ी पर है। मीनार ठीक कराइए। मीरा पहरेदारों का इशारा पहचानती है।</value></data>
+  <data name="ClassicMissionText_Beacon_Epilogue" xml:space="preserve"><value>किसानों ने फाटक खोल दिए। मैदान के दूसरे छोर से लकड़ी की गाड़ियाँ आने लगीं।</value></data>
+  <data name="MissionText_Beacon_Epilogue" xml:space="preserve"><value>जंगल से दो छोटी और एक लंबी सीटी सुनाई दी। मीरा के घोड़े के कान खड़े हो गए।</value></data>
+  <data name="ClassicMissionText_Pasture_Subtitle" xml:space="preserve"><value>पहाड़ी गोदाम</value></data>
+  <data name="MissionText_Pasture_Subtitle" xml:space="preserve"><value>घंटियों में भूसा</value></data>
+  <data name="ClassicMissionText_Pasture_Briefing" xml:space="preserve"><value>Aldaba और Homen दोनों आपका राशन लूटना चाहते हैं। Homen के पास ज़्यादा शूरवीर हैं। गोदामों को सीमा से जितना दूर हो सके रखिए और दोनों मुख्य किलों पर कब्ज़ा कीजिए।</value></data>
+  <data name="MissionText_Pasture_Briefing" xml:space="preserve"><value>चरवाहों ने गायों की घंटियों में भूसा भर दिया है ताकि दर्रे पर Aldaba और Homen को झुंड की भनक न लगे। «घंटियों का महल» फ़ार्म पर व्यापारी बीयर का पहला पीपा खुलने की राह देख रहे हैं। पहरेदार भेजिए।</value></data>
+  <data name="ClassicMissionText_Pasture_Epilogue" xml:space="preserve"><value>गोदाम के रखवाले ने तीसरी बार गिना। एक बोरी भी कम नहीं थी।</value></data>
+  <data name="MissionText_Pasture_Epilogue" xml:space="preserve"><value>पशु मेले में पहुँचकर ही चरवाहों ने भूसा निकाला। अब दर्रे तक सबको पता है कि मेला कहाँ लगा है।</value></data>
+  <data name="ClassicMissionText_Omnus_Subtitle" xml:space="preserve"><value>चार बस्तियाँ एक घाटी</value></data>
+  <data name="MissionText_Omnus_Subtitle" xml:space="preserve"><value>गायब गाँव</value></data>
+  <data name="ClassicMissionText_Omnus_Briefing" xml:space="preserve"><value>तीन पड़ोसी यहाँ बसने आए हैं। Frollin सबसे ताकतवर हैं। Amalie और Balduin आपस में उलझें तो आप अपनी ज़मीन बढ़ाइए। आख़िर में सिर्फ़ आपका मुख्य किला बचना चाहिए।</value></data>
+  <data name="MissionText_Omnus_Briefing" xml:space="preserve"><value>Frollin ने नक्शे से हमारा गाँव खुरच दिया। Amalie के पास एक नकल है और Balduin के पास सीमा के पुराने कागज़। दस्तावेज़ सँभालने के लिए «शाही अभिलेखागार» गोदाम बनाइए। अलमारियों के लिए तख्ते और दरवाज़े के लिए इस्पात की सिटकनी चाहिए।</value></data>
+  <data name="ClassicMissionText_Omnus_Epilogue" xml:space="preserve"><value>चारों राज्यों की सीमा का पत्थर वहीं रहने दिया। बैठने के लिए घाटी में उससे अच्छी जगह नहीं है।</value></data>
+  <data name="MissionText_Omnus_Epilogue" xml:space="preserve"><value>मुंशी ने पूछा, «गाँव का नाम कैसे लिखते हैं?» पूरा गाँव एक साथ बोल पड़ा।</value></data>
+  <data name="ClassicMissionText_Tribute_Subtitle" xml:space="preserve"><value>झील के उस पार</value></data>
+  <data name="MissionText_Tribute_Subtitle" xml:space="preserve"><value>मल्लाहों की फ़िरौती</value></data>
+  <data name="ClassicMissionText_Tribute_Briefing" xml:space="preserve"><value>किनारों पर Kallina, Rasparuk और Kumpy का कब्ज़ा है। सबसे ज़्यादा शूरवीर Kumpy के हैं। हमला करने से पहले देख लीजिए कि झीलों का चक्कर कितना लंबा है। तीनों मुख्य किले गिरने चाहिए।</value></data>
+  <data name="MissionText_Tribute_Briefing" xml:space="preserve"><value>Kumpy ने मल्लाहों को बंदी बना लिया है। नावों पर Kallina और Rasparuk का पहरा है। फ़िरौती में «हंस टकसाल» की भट्ठी में ढली सोने की सिल्लियाँ देनी हैं। मज़दूरों को मछली भेजिए ताकि खदान से सोना निकलता रहे।</value></data>
+  <data name="ClassicMissionText_Tribute_Epilogue" xml:space="preserve"><value>एक मछुआरा थके शूरवीरों को नाव से घर ले आया। पानी से हर जगह कितनी पास दिखती थी।</value></data>
+  <data name="MissionText_Tribute_Epilogue" xml:space="preserve"><value>Kumpy ने आखिरी सिल्ली फिर से तौली। तब तक मल्लाह दूर निकल चुके थे।</value></data>
+  <data name="ClassicMissionText_Fountain_Subtitle" xml:space="preserve"><value>ढलान पर आरा मिल</value></data>
+  <data name="MissionText_Fountain_Subtitle" xml:space="preserve"><value>झरने के किनारे एक रात</value></data>
+  <data name="ClassicMissionText_Fountain_Briefing" xml:space="preserve"><value>पहाड़ियों के बीच Amalie, राजा Rolph और Balduin बसे हैं। Balduin सबसे ताकतवर हैं मगर आपकी आरा मिल को सबसे ज़्यादा ख़तरा Rolph से है। उसका रास्ता सुरक्षित करके तीनों मुख्य किलों पर चढ़ाई कीजिए।</value></data>
+  <data name="MissionText_Fountain_Briefing" xml:space="preserve"><value>झरने का पानी किसे मिलेगा? Amalie, Rolph और Balduin की बहस जारी है और तीर्थयात्री मछुआरों की नावों में सो रहे हैं। «अमृतकुंड मदिराशाला» में पीपों की जगह है। मेहमानों के लिए तीन सराय और ढेर सारी रोटियाँ चाहिए।</value></data>
+  <data name="ClassicMissionText_Fountain_Epilogue" xml:space="preserve"><value>आरा मिल फिर चलने लगी। चक्कीवाला अब अपना पहिया ले जा सकता है। कब से बनवा रखा था।</value></data>
+  <data name="MissionText_Fountain_Epilogue" xml:space="preserve"><value>आज रात नावें खाली हैं। कई हफ़्तों में पहली बार मछुआरे किसी को जगाए बिना निकल सके।</value></data>
+  <data name="ClassicMissionText_Chude_Subtitle" xml:space="preserve"><value>पहरे की दूसरी कतार</value></data>
+  <data name="MissionText_Chude_Subtitle" xml:space="preserve"><value>पश्चिम में पहरा किसका है?</value></data>
+  <data name="ClassicMissionText_Chude_Briefing" xml:space="preserve"><value>Frollin, Kallina और Homen तीनों हमला करेंगे। सबसे बड़ी सेना Homen की है। पहली चौकी गिर गई तो खेत कौन बचाएगा? पीछे चौकियों की दूसरी कतार बनाइए और तीनों मुख्य किले जीतिए।</value></data>
+  <data name="MissionText_Chude_Briefing" xml:space="preserve"><value>पूर्वी फाटक पर तुरही बजी तो सारे शूरवीर उधर भागे। Frollin पश्चिम से आ गए। अब Kallina और Homen भी बढ़ रहे हैं। «शपथ का अखाड़ा» में शूरवीरों को प्रशिक्षित कीजिए और छहों मीनारों पर पहरा रखिए।</value></data>
+  <data name="ClassicMissionText_Chude_Epilogue" xml:space="preserve"><value>पीछे की चौकियों के पहरेदार अब सीमा पर जा रहे हैं। आज उनके साथियों की छुट्टी है।</value></data>
+  <data name="MissionText_Chude_Epilogue" xml:space="preserve"><value>पूर्वी फाटक पर तुरही फिर बजी। पश्चिम का सबसे कम उम्र का शूरवीर अपनी जगह डटा रहा।</value></data>
+  <data name="ClassicMissionText_Trailer_Subtitle" xml:space="preserve"><value>भरे गोदामों के पीछे</value></data>
+  <data name="MissionText_Trailer_Subtitle" xml:space="preserve"><value>गाड़ीवानों का कमरा</value></data>
+  <data name="ClassicMissionText_Trailer_Briefing" xml:space="preserve"><value>Rasparuk, Kumpy और Aldaba राशन भर रहे हैं। Aldaba सबसे ताकतवर हैं। मुख्य किले के गोदाम में मौजूद शूरवीर भी उसकी रक्षा कर सकते हैं। तीनों किलों को जीतने के लिए और सैनिक तैयार रखिए।</value></data>
+  <data name="MissionText_Trailer_Briefing" xml:space="preserve"><value>Rasparuk ने सारी सरायें घेर रखी हैं। Kumpy पुआल पर रात बिताने के लिए भी सोने का सिक्का माँगते हैं। Aldaba के डर से गाड़ीवान खुले में नहीं सोना चाहते। «चाँद दरवाज़ा सराय» खोलिए। हर बिस्तर के लिए तीन लोग कतार में हैं।</value></data>
+  <data name="ClassicMissionText_Trailer_Epilogue" xml:space="preserve"><value>आखिरी पीपे पर खड़िया से लिखा था «घेराबंदी के लिए»। पीपा बनाने वाले ने उसे मिटा दिया।</value></data>
+  <data name="MissionText_Trailer_Epilogue" xml:space="preserve"><value>सुबह सरायवाले को सारे मेहमान अस्तबल में मिले। «हम तो बस ज़रा घोड़ों को देखने आए थे।»</value></data>
+  <data name="ClassicMissionText_Canyon_Subtitle" xml:space="preserve"><value>घाटी में पाँच झंडे</value></data>
+  <data name="MissionText_Canyon_Subtitle" xml:space="preserve"><value>सुरंग से तीन चोटें</value></data>
+  <data name="ClassicMissionText_Canyon_Briefing" xml:space="preserve"><value>राजा Rolph, Frollin, Sollok और Balduin घाटी पर हक़ जता रहे हैं। सबसे ज़्यादा शूरवीर Balduin के हैं। दर्रे पर निर्माण की अच्छी जगहें पहले घेर लीजिए। इस बार चार मुख्य किले जीतने हैं।</value></data>
+  <data name="MissionText_Canyon_Briefing" xml:space="preserve"><value>Rolph, Frollin, Sollok और Balduin खदान के हक़ पर मोलभाव कर रहे हैं। एक पत्थरतराश सबको चुप कराता है। मलबे के नीचे कोई पत्थर ठोक रहा है! चट्टानें हटाइए और «गूँज का किला» बनाकर सुरंग का रास्ता सुरक्षित कीजिए।</value></data>
+  <data name="ClassicMissionText_Canyon_Epilogue" xml:space="preserve"><value>पाँचों खंभे अब भी खड़े हैं। दो के बीच पहरेदारों ने कपड़े सुखाने की रस्सी बाँध दी।</value></data>
+  <data name="MissionText_Canyon_Epilogue" xml:space="preserve"><value>आखिरी पत्थर हटा। मज़दूर ने धूप में आँखें मिचमिचाईं। «अरे, तुम सब इतनी गहरी नींद में थे क्या?»</value></data>
+  <data name="ClassicMissionText_Repress_Subtitle" xml:space="preserve"><value>बस्ती के अंदर तक</value></data>
+  <data name="MissionText_Repress_Subtitle" xml:space="preserve"><value>आधी रात का बाज़ार</value></data>
+  <data name="ClassicMissionText_Repress_Briefing" xml:space="preserve"><value>Homen और Aldaba की नज़र आपके गोदामों पर है। Amalie आराम से तैयारी कर रही हैं और Kumpy की सेना सबसे बड़ी है। सामान लाने के लिए अंदर का रास्ता खुला रखिए। चारों मुख्य किले जीतिए।</value></data>
+  <data name="MissionText_Repress_Briefing" xml:space="preserve"><value>Homen, Aldaba, Amalie और Kumpy ने सूरज ढलने के बाद खरीद-बिक्री रोक दी है। शाम की पाली वाले भूखे लौटते हैं। नानबाई रात को दुकान खोलना चाहते हैं। «गर्जता गुम्बद» की इस्पात भट्ठी में रात के बाज़ार का घंटा बनेगा।</value></data>
+  <data name="ClassicMissionText_Repress_Epilogue" xml:space="preserve"><value>आखिरी शूरवीर ने घर लौटते समय एक मज़दूर की बोरी अपने कंधे पर उठा ली।</value></data>
+  <data name="MissionText_Repress_Epilogue" xml:space="preserve"><value>आधी रात का घंटा बजा। Homen ने टोप माथे पर खींच लिया और बेकरी की कतार में लग गए।</value></data>
+  <data name="ClassicMissionText_Yoki_Subtitle" xml:space="preserve"><value>भंडार की क़ीमत</value></data>
+  <data name="MissionText_Yoki_Subtitle" xml:space="preserve"><value>चार टीन के मुकुट</value></data>
+  <data name="ClassicMissionText_Yoki_Briefing" xml:space="preserve"><value>Kallina खेतों पर और Sollok लकड़हारों पर दबाव डाल रहे हैं। Rasparuk गोदाम भर रहे हैं और राजा Rolph सबसे बड़ी सेना जुटा रहे हैं। राशन और निर्माण का सामान बचाइए। फिर चारों मुख्य किलों पर हमला कीजिए।</value></data>
+  <data name="MissionText_Yoki_Briefing" xml:space="preserve"><value>Kallina, Sollok, Rasparuk और Rolph चारों राजतिलक में टीन के मुकुट पहनकर आए। सुनार ने जाँच की ज़िद पकड़ ली है। «सूर्य सिंहासन» भट्ठी में असली मुकुट के लिए सोने की सिल्लियाँ ढलवाइए और अंगरक्षकों को तलवारें दीजिए।</value></data>
+  <data name="ClassicMissionText_Yoki_Epilogue" xml:space="preserve"><value>खाली टोकरियों के पीछे रखवाले को आखिरी रोटी मिली। आधी उसने पहरेदार को दे दी।</value></data>
+  <data name="MissionText_Yoki_Epilogue" xml:space="preserve"><value>महल के बाग का बिजूका अब Rolph का मुकुट पहने है। उसके ऊपर एक कौआ बैठा है।</value></data>
+  <data name="ClassicMissionText_Passive_Subtitle" xml:space="preserve"><value>झील के बीच ज़मीन</value></data>
+  <data name="MissionText_Passive_Subtitle" xml:space="preserve"><value>सबसे ऊँची कुर्सी</value></data>
+  <data name="ClassicMissionText_Passive_Briefing" xml:space="preserve"><value>Aldaba, Rolph, Homen और Kallina ने किनारे बाँट लिये हैं। Kallina के पास सबसे ज़्यादा शूरवीर हैं मगर उन्हें भी झीलों का चक्कर लगाना होगा। सँकरे रास्ते सँभालिए और चारों मुख्य किले जीतिए।</value></data>
+  <data name="MissionText_Passive_Briefing" xml:space="preserve"><value>«झीलों का शांति महल» में मेज़ के सिरे पर कौन बैठेगा? Aldaba, Rolph, Homen और Kallina सभी को वही जगह चाहिए। «लकड़ी कितनी है?» बढ़ई ने पूछा और हॉल के बीचोंबीच फ़र्श पर कील ठोक दी।</value></data>
+  <data name="ClassicMissionText_Passive_Epilogue" xml:space="preserve"><value>किनारे पर एक नाव लगी। उसमें पहाड़ों के आखिरी पड़ाव के नक्शे आए हैं।</value></data>
+  <data name="MissionText_Passive_Epilogue" xml:space="preserve"><value>बढ़ई ने कील से डोरी बाँधी और एक गोला खींचा। «अब बताइए, मेज़ का सिरा कहाँ है?»</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Subtitle" xml:space="preserve"><value>आखिरी चढ़ाई</value></data>
+  <data name="MissionText_Pyrdacor_Subtitle" xml:space="preserve"><value>सबके लिए जगह</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Briefing" xml:space="preserve"><value>आखिरी चार मुख्य किले Sollok, Homen, राजा Rolph और Aldaba के हाथ में हैं। सबसे ज़्यादा शूरवीर Aldaba के हैं। पहाड़ों में आपकी चौकियों के लिए सोना है। चढ़ाई से पहले शूरवीरों की ताकत बढ़ाइए।</value></data>
+  <data name="MissionText_Pyrdacor_Briefing" xml:space="preserve"><value>Sollok, Homen, Rolph और Aldaba गोल मेज़ का एक-एक चौथाई हिस्सा लेकर «झीलों का शांति महल» जा रहे हैं। पाँचों ऐतिहासिक इमारतें बनने तक मेज़ जोड़ने के लिए इस्पात की पट्टियाँ बनवाइए और दावत की बीयर तैयार कीजिए।</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Epilogue" xml:space="preserve"><value>Balduin ने तहखाने की चाबी भेज दी है। «अब खोल सकते हैं।»</value></data>
+  <data name="MissionText_Pyrdacor_Epilogue" xml:space="preserve"><value>एक कुर्सी कम है। Balduin थोड़ा खिसक गए। «एक और पड़ोसी की जगह हमेशा निकल आती है।»</value></data>
+  <data name="Notification_MissionReminder" xml:space="preserve"><value>मिशन के लक्ष्य देखें।</value></data>
+  <data name="Advisor_missionGoals" xml:space="preserve"><value>राज्य की रिपोर्ट में देखो कि जीतने के लिए कौन से लक्ष्य अभी बाकी हैं।</value></data>
+  <data name="MissionGoal_Conquest" xml:space="preserve"><value>जीतने के लिए शत्रुओं के सभी किले जीतें।</value></data>
+  <data name="MissionGoal_Monument5" xml:space="preserve"><value>गरुड़ का बसेरा</value></data>
+  <data name="MissionGoal_Monument6" xml:space="preserve"><value>पवन मुकुट</value></data>
+  <data name="MissionGoal_Monument7" xml:space="preserve"><value>सुनहरी सारंगी</value></data>
+  <data name="MissionGoal_Monument8" xml:space="preserve"><value>शाही भट्ठी</value></data>
+  <data name="MissionGoal_Monument9" xml:space="preserve"><value>तारों की लौ</value></data>
+  <data name="MissionGoal_Monument10" xml:space="preserve"><value>बगुलों का किला</value></data>
+  <data name="MissionGoal_Monument11" xml:space="preserve"><value>बादलों का पुल</value></data>
+  <data name="MissionGoal_Monument12" xml:space="preserve"><value>तीर्थद्वार</value></data>
+  <data name="MissionGoal_Monument13" xml:space="preserve"><value>सुनहरी बाली का मठ</value></data>
+  <data name="MissionGoal_Monument14" xml:space="preserve"><value>ढालों का अखाड़ा</value></data>
+  <data name="MissionGoal_Monument15" xml:space="preserve"><value>शपथ की निहाई</value></data>
+  <data name="MissionGoal_Monument16" xml:space="preserve"><value>झील बाज़ार</value></data>
+  <data name="MissionGoal_Monument17" xml:space="preserve"><value>भोर का शाही बाग</value></data>
+  <data name="MissionGoal_Monument18" xml:space="preserve"><value>ज्वार चौकी</value></data>
+  <data name="MissionGoal_Monument19" xml:space="preserve"><value>गर्जना</value></data>
+  <data name="MissionGoal_Monument20" xml:space="preserve"><value>अजगर की मीनार</value></data>
+  <data name="MissionGoal_Monument21" xml:space="preserve"><value>घंटियों का महल</value></data>
+  <data name="MissionGoal_Monument22" xml:space="preserve"><value>शाही अभिलेखागार</value></data>
+  <data name="MissionGoal_Monument23" xml:space="preserve"><value>हंस टकसाल</value></data>
+  <data name="MissionGoal_Monument24" xml:space="preserve"><value>अमृतकुंड मदिराशाला</value></data>
+  <data name="MissionGoal_Monument25" xml:space="preserve"><value>शपथ का अखाड़ा</value></data>
+  <data name="MissionGoal_Monument26" xml:space="preserve"><value>चाँद दरवाज़ा सराय</value></data>
+  <data name="MissionGoal_Monument27" xml:space="preserve"><value>गूँज का किला</value></data>
+  <data name="MissionGoal_Monument28" xml:space="preserve"><value>गर्जता गुम्बद</value></data>
+  <data name="MissionGoal_ProjectRule" xml:space="preserve"><value>सभी विशेष इमारतें बनाएँ और सैन्य इमारतों में पहरा लगाएँ। बाकी लक्ष्य पूरे करें या विरोधियों के सभी किले जीतें।</value></data>
+  <data name="MissionGoal_Monument29" xml:space="preserve"><value>सूर्य सिंहासन</value></data>
+  <data name="MissionGoal_Monument30" xml:space="preserve"><value>झीलों का शांति महल</value></data>
+  <data name="MissionGoal_RiverBridge" xml:space="preserve"><value>गोदाम से जुड़ा नदी का पुल</value></data>
+  <data name="MissionGoal_RiverGuard" xml:space="preserve"><value>नदी के पास पहरे वाली चौकी</value></data>
+  <data name="RiverMissionText_Record_Briefing" xml:space="preserve"><value>Aldaba का साज़िंदा सारंगी लिये दूसरे किनारे खड़ा है। «सुनहरी सारंगी» सराय में लोग नाचने को तैयार हैं। उसके लिए नदी पर पुल बनाइए। गेहूँ बेकरी और बीयर बनाने वालों में बाँटिए।</value></data>
+  <data name="RiverMissionText_Record_Epilogue" xml:space="preserve"><value>पहला सुर छिड़ते ही पुल बनाने वाले नए तख्तों पर नाचने लगे।</value></data>
+  <data name="RiverMissionText_Piece_Briefing" xml:space="preserve"><value>संधि में नदी को सरहद माना गया था। Aldaba ने संधि फाड़कर लौटा दी और Frollin नदी पार करने लगे हैं। «शपथ की निहाई» में ढालें बनवाइए। नदी से ज़्यादा से ज़्यादा तीन खानों की दूरी पर एक चौकी में शूरवीर तैनात कीजिए।</value></data>
+  <data name="RiverMissionText_Piece_Epilogue" xml:space="preserve"><value>नई संधि दूसरे किनारे पहुँची तो उस पर एक बूँद भी नहीं थी। पहरेदारों ने दूत को नाव दे दी थी।</value></data>
+  <data name="Notification_TradeArrival" xml:space="preserve"><value>व्यापारी आ गया।</value></data>
+  <data name="Notification_TradeLost" xml:space="preserve"><value>तीरंदाज़ों ने आपके व्यापारी को मार दिया। इस रास्ते से सावधान।</value></data>
+  <data name="MissionGoal_Captured" xml:space="preserve"><value>जीती गई शत्रु चौकियाँ</value></data>
+  <data name="MissionGoal_CastleTaken" xml:space="preserve"><value>जीता गया शत्रु किला</value></data>
+  <data name="MissionGoal_Castles" xml:space="preserve"><value>गिरे हुए शत्रु किले</value></data>
+  <data name="MissionGoal_Strongholds" xml:space="preserve"><value>जीती गई शत्रु सैन्य इमारतें</value></data>
+  <data name="MissionGoal_WarRule" xml:space="preserve"><value>सभी लक्ष्य पूरे करें। शत्रुओं के सभी किले गिरने चाहिए और किसी शत्रु सैन्य इमारत में पहरा नहीं रहना चाहिए।</value></data>
+  <data name="Notification_MissionLesson" xml:space="preserve"><value>इस मिशन में नया</value></data>
+  <data name="Notification_RivalLetter" xml:space="preserve"><value>प्रतिद्वंद्वी का पत्र</value></data>
+  <data name="RivalLetter_LadyAmalie_A" xml:space="preserve"><value>वह मेरी ज़मीन थी। हम अब भी दोस्त हैं?</value></data>
+  <data name="RivalLetter_LadyAmalie_B" xml:space="preserve"><value>मेरे गेहूँ के लिए भी जगह छोड़िए।</value></data>
+  <data name="RivalLetter_KumpyOnefinger_A" xml:space="preserve"><value>मेरी चौकी! कितने में लौटाएँगे?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_B" xml:space="preserve"><value>चौकी आपकी हुई। मेरा सोना कहाँ है?</value></data>
+  <data name="RivalLetter_Balduin_A" xml:space="preserve"><value>आपने मेरी सीमा खिसका दी!</value></data>
+  <data name="RivalLetter_Balduin_B" xml:space="preserve"><value>आपकी चौकी बहुत पास है।</value></data>
+  <data name="RivalLetter_Frollin_A" xml:space="preserve"><value>अरे! अब आपकी चौकी मेरी है।</value></data>
+  <data name="RivalLetter_Frollin_B" xml:space="preserve"><value>चौकी का शुक्रिया। अब यहीं रहूँगा!</value></data>
+  <data name="RivalLetter_Kallina_A" xml:space="preserve"><value>चौकी आपकी हुई। मछली कौन लाएगा?</value></data>
+  <data name="RivalLetter_Kallina_B" xml:space="preserve"><value>मेरी चौकी गई। राशन लाए हैं?</value></data>
+  <data name="RivalLetter_Rasparuk_A" xml:space="preserve"><value>मेरी चौकी! क्या मुझे और मीनारें चाहिए?</value></data>
+  <data name="RivalLetter_Rasparuk_B" xml:space="preserve"><value>मेरी चौकी! अब राशन कौन सँभालेगा?</value></data>
+  <data name="RivalLetter_CountAldaba_A" xml:space="preserve"><value>चौकी मेरी है। आपके गोदाम भी लूँ?</value></data>
+  <data name="RivalLetter_CountAldaba_B" xml:space="preserve"><value>चौकी गई। अब अपना राशन बचाइए!</value></data>
+  <data name="RivalLetter_KingRolph_A" xml:space="preserve"><value>चौकी मेरी है। लकड़ी सँभालिए।</value></data>
+  <data name="RivalLetter_KingRolph_B" xml:space="preserve"><value>चौकी गई। आरा मिल कैसी है?</value></data>
+  <data name="RivalLetter_HomenDoublehorn_A" xml:space="preserve"><value>मेरी हुई! मेरा बिगुल सुना?</value></data>
+  <data name="RivalLetter_HomenDoublehorn_B" xml:space="preserve"><value>हा! हमने आपकी चौकी जीत ली।</value></data>
+  <data name="RivalLetter_Sollok_A" xml:space="preserve"><value>मैं अपनी चौकी वापस लेने आ रहा हूँ!</value></data>
+  <data name="RivalLetter_Sollok_B" xml:space="preserve"><value>आराम से हैं? मेरे योद्धा लौट रहे हैं।</value></data>
+  <data name="RivalLetter_LadyAmalie_C" xml:space="preserve"><value>नमस्ते! दोस्त बनें?</value></data>
+  <data name="RivalLetter_LadyAmalie_D" xml:space="preserve"><value>स्वागत है! मुझे शांति पसंद है।</value></data>
+  <data name="RivalLetter_LadyAmalie_E" xml:space="preserve"><value>मेरे पहरेदारों का सलाम।</value></data>
+  <data name="RivalLetter_LadyAmalie_F" xml:space="preserve"><value>मेरी चौकी शांति बनाए रखे।</value></data>
+  <data name="RivalLetter_KumpyOnefinger_C" xml:space="preserve"><value>नमस्ते! कहीं सोना देखा?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_D" xml:space="preserve"><value>स्वागत है! सोना लाए हो?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_E" xml:space="preserve"><value>मेरे पहरेदार सोने के सपने देखते हैं।</value></data>
+  <data name="RivalLetter_KumpyOnefinger_F" xml:space="preserve"><value>मेरी चौकी को थोड़ा और सोना चाहिए।</value></data>
+  <data name="RivalLetter_Balduin_C" xml:space="preserve"><value>नमस्ते! तुम्हारी ज़मीन कहाँ तक है?</value></data>
+  <data name="RivalLetter_Balduin_D" xml:space="preserve"><value>स्वागत है! सीमा का ध्यान रखना।</value></data>
+  <data name="RivalLetter_Balduin_E" xml:space="preserve"><value>मेरी चौकी सीमा पर नज़र रखती है।</value></data>
+  <data name="RivalLetter_Balduin_F" xml:space="preserve"><value>मेरे पहरेदार सीमा का हर पत्थर पहचानते हैं।</value></data>
+  <data name="RivalLetter_Frollin_C" xml:space="preserve"><value>नमस्ते! कुछ जगह बची है?</value></data>
+  <data name="RivalLetter_Frollin_D" xml:space="preserve"><value>नमस्ते! मुझे बनाने के लिए ज़मीन चाहिए।</value></data>
+  <data name="RivalLetter_Frollin_E" xml:space="preserve"><value>चौकी तैयार है। अब कहाँ बनाऊँ?</value></data>
+  <data name="RivalLetter_Frollin_F" xml:space="preserve"><value>मेरी चौकी बन गई। आगे बढ़ें!</value></data>
+  <data name="RivalLetter_Kallina_C" xml:space="preserve"><value>नमस्ते! मछलियाँ फँस रही हैं?</value></data>
+  <data name="RivalLetter_Kallina_D" xml:space="preserve"><value>स्वागत है! तुम भी मछली पकड़ते हो?</value></data>
+  <data name="RivalLetter_Kallina_E" xml:space="preserve"><value>मेरे पहरेदार मछली माँग रहे हैं।</value></data>
+  <data name="RivalLetter_Kallina_F" xml:space="preserve"><value>चौकी पर भी मुझे मछलियों की याद आती है।</value></data>
+  <data name="RivalLetter_Rasparuk_C" xml:space="preserve"><value>नमस्ते! तुम भी मीनार बनाते हो?</value></data>
+  <data name="RivalLetter_Rasparuk_D" xml:space="preserve"><value>स्वागत है! मुझे ऊँची इमारतें पसंद हैं।</value></data>
+  <data name="RivalLetter_Rasparuk_E" xml:space="preserve"><value>चौकी तैयार है। इतनी ऊँचाई काफ़ी है?</value></data>
+  <data name="RivalLetter_Rasparuk_F" xml:space="preserve"><value>मेरे पहरेदार और ऊपर जाना चाहते हैं।</value></data>
+  <data name="RivalLetter_CountAldaba_C" xml:space="preserve"><value>नमस्ते! क्या जमा कर रहे हो?</value></data>
+  <data name="RivalLetter_CountAldaba_D" xml:space="preserve"><value>स्वागत है! तुम्हारे संदूक भरे हैं?</value></data>
+  <data name="RivalLetter_CountAldaba_E" xml:space="preserve"><value>मेरे पहरेदार गाड़ियों पर नज़र रखते हैं।</value></data>
+  <data name="RivalLetter_CountAldaba_F" xml:space="preserve"><value>मेरी चौकी तैयार है। तुम्हारा भंडार कहाँ है?</value></data>
+  <data name="RivalLetter_KingRolph_C" xml:space="preserve"><value>नमस्ते! तख्ते का क्या दाम है?</value></data>
+  <data name="RivalLetter_KingRolph_D" xml:space="preserve"><value>स्वागत है! अच्छी लकड़ी है?</value></data>
+  <data name="RivalLetter_KingRolph_E" xml:space="preserve"><value>मेरे पहरेदार तख्ते माँग रहे हैं।</value></data>
+  <data name="RivalLetter_KingRolph_F" xml:space="preserve"><value>चौकी तैयार है। लकड़ी कीमती है!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_C" xml:space="preserve"><value>मेरा बिगुल सुना? सलाम!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_D" xml:space="preserve"><value>आखिर एक प्रतिद्वंद्वी मिला! स्वागत है!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_E" xml:space="preserve"><value>मेरे पहरेदार लड़ने को बेताब हैं।</value></data>
+  <data name="RivalLetter_HomenDoublehorn_F" xml:space="preserve"><value>चौकी तैयार है। कौन पास आएगा?</value></data>
+  <data name="RivalLetter_Sollok_C" xml:space="preserve"><value>नमस्ते! मैं कुछ नहीं भूलता।</value></data>
+  <data name="RivalLetter_Sollok_D" xml:space="preserve"><value>स्वागत है! मुझे हर झगड़ा याद है।</value></data>
+  <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>मुझे अपनी चौकी प्यारी है।</value></data>
+  <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>मेरे पहरेदार दुश्मन को कभी नहीं भूलते।</value></data>
+  <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>पहला वार</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>नदी के उस पार Frollin हँस रहा है। सेना के मेनू से गुलेल चुनें, उसे सड़क के अंत में बनाएँ और उसकी किसी इमारत पर निशाना लगाएँ।</value></data>
+  <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>दूसरे किनारे पर सन्नाटा छा गया। Frollin ने सफ़ेद झंडे के साथ एक दूत भेजा।</value></data>
+  <data name="MissionGoal_TribockHit" xml:space="preserve"><value>गुलेल से लगी चोटों की संख्या</value></data>
+  <data name="Advisor_tribockTrapped" xml:space="preserve"><value>तुम्हारी गुलेल यहाँ से मोर्चे तक नहीं पहुँच पाएगी। निर्माण रोक दो और ऐसी जगह चुनो जहाँ से रास्ता खुला हो।</value></data>
+  <data name="Advisor_tribockTip" xml:space="preserve"><value>दो शूरवीरों की मदद से गुलेल लगाओ। पत्थर के गोले पर टैप करो, फिर किसी चिह्नित लक्ष्य पर। हर वार में एक पत्थर लगता है।</value></data>
+  <data name="Advisor_depotTip" xml:space="preserve"><value>इस झंडे पर सड़क बनाने का मेन्यू खोलो और पत्थरों के ढेर पर टैप करो। ढोने वाले यहाँ गुलेल के लिए पत्थर जमा करेंगे।</value></data>
+  <data name="Trait_LadyAmalie" xml:space="preserve"><value>शांतिप्रिय</value></data>
+  <data name="Trait_LadyAmalie_Hint" xml:space="preserve"><value>कम ही हमला करता है।</value></data>
+  <data name="Trait_KumpyOnefinger" xml:space="preserve"><value>सोने का लोभी</value></data>
+  <data name="Trait_KumpyOnefinger_Hint" xml:space="preserve"><value>थोड़ा सा स्वर्ण अयस्क भी गला लेता है।</value></data>
+  <data name="Trait_Balduin" xml:space="preserve"><value>रक्षात्मक</value></data>
+  <data name="Trait_Balduin_Hint" xml:space="preserve"><value>दुश्मन की चौकी से ज़मीन छिनने पर पलटवार करता है।</value></data>
+  <data name="Trait_Frollin" xml:space="preserve"><value>विस्तारवादी</value></data>
+  <data name="Trait_Frollin_Hint" xml:space="preserve"><value>पहरेदारों की झोपड़ियाँ बनाकर राज्य बढ़ाता है।</value></data>
+  <data name="Trait_Kallina" xml:space="preserve"><value>मछली प्रेमी</value></data>
+  <data name="Trait_Kallina_Hint" xml:space="preserve"><value>मछली पकड़ने पर ज़ोर देता है और खेतों व बेकरियों के पास की चौकियों पर हमला करता है।</value></data>
+  <data name="Trait_Rasparuk" xml:space="preserve"><value>सतर्क</value></data>
+  <data name="Trait_Rasparuk_Hint" xml:space="preserve"><value>पहरे की मीनारें बनाना पसंद करता है।</value></data>
+  <data name="Trait_CountAldaba" xml:space="preserve"><value>लुटेरा</value></data>
+  <data name="Trait_CountAldaba_Hint" xml:space="preserve"><value>घरों और गोदामों के पास की चौकियों को निशाना बनाता है।</value></data>
+  <data name="Trait_KingRolph" xml:space="preserve"><value>विनाशकारी</value></data>
+  <data name="Trait_KingRolph_Hint" xml:space="preserve"><value>आरा मिलों और पत्थर तराशने वालों के पास की चौकियों को निशाना बनाता है।</value></data>
+  <data name="Trait_HomenDoublehorn" xml:space="preserve"><value>आक्रामक</value></data>
+  <data name="Trait_HomenDoublehorn_Hint" xml:space="preserve"><value>अक्सर हमला करता है।</value></data>
+  <data name="Trait_Sollok" xml:space="preserve"><value>प्रतिशोधी</value></data>
+  <data name="Trait_Sollok_Hint" xml:space="preserve"><value>खोई हुई चौकियों पर जल्द दोबारा कब्ज़ा करने की कोशिश करता है।</value></data>
+  <data name="Notification_TribockUnderAttack" xml:space="preserve"><value>आपकी गुलेल पर हमला हो रहा है!</value></data>
+  <data name="Mission_StoneRing" xml:space="preserve"><value>पत्थरों का घेरा</value></data>
+  <data name="MissionText_StoneRing_Subtitle" xml:space="preserve"><value>पत्थरों का घेरा</value></data>
+  <data name="MissionText_StoneRing_Briefing" xml:space="preserve"><value>फ़्रोलिन ने आपके पहले वार के बाद का सफ़ेद कपड़ा सँभाल रखा था। अब वह पत्थरों की गाड़ी पर लहरा रहा है। गुलेलों का घेरा पूरा होने से पहले रसद रोकें।</value></data>
+  <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>आखिरी चौकी पर सफ़ेद कपड़ा लहरा रहा है। इस बार फ़्रोलिन ने खुद उसे फहराया है।</value></data>
+  <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>फ़्रोलिन का मुख्य किला गिराएँ और उसकी सभी तैनात सैनिकों वाली चौकियाँ जीतें।</value></data>
+  <data name="Trait_TribockFan" xml:space="preserve"><value>गुलेल प्रेमी</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>गोदाम बनाकर कई गुलेलों तक पत्थर पहुँचाता है।</value></data>
+  <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>चौकी मेरी है। पत्थरों की अगली गाड़ी यहीं रुकेगी।</value></data>
+  <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>अब सड़क तुम्हारी दीवारों तक आ गई है।</value></data>
+  <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>दूसरे सोना जमा करते हैं। मैं पत्थर जमा करता हूँ।</value></data>
+  <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>पहियों की आवाज़ सुनी? मेरा पत्थरतराश खूब कमा रहा है।</value></data>
+  <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>नई चौकी से अगली इमारत की जगह दिख रही है।</value></data>
+  <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>अच्छा मोर्चा पत्थर की खदान के पास होता है।</value></data>
+</root>

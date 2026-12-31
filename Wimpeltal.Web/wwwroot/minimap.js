@@ -1,0 +1,279 @@
+import { drawMapSite, siteLayer, territoryOpacity } from "./map-site.js";
+
+const panel = document.getElementById("minimap");
+const [canvas, overlay] = panel.querySelectorAll("canvas");
+const toggle = document.querySelector('[data-hud="map"]');
+let world, camera;
+let siege = [];
+const terrain = [[17,76,119],[20,99,149],[31,133,169],[62,164,177],[140,180,91],[127,169,69],
+    [110,152,66],[164,177,100],[202,180,119],[224,191,121],[219,177,115],[155,145,126],
+    [135,139,131],[149,154,155],[203,216,221],[241,245,237]];
+
+export function installOverview(t, invoke) {
+    function updateTitle() {
+        canvas.title = t("Zum Ort springen · M zum Ausblenden", "Jump to location · M to hide");
+        canvas.setAttribute("aria-label", canvas.title);
+    }
+    updateTitle();
+    document.addEventListener("wimpeltal-language", updateTitle);
+    let home = null;  // Where a press hit the castle, until it becomes a drag.
+    function navigate(event) {
+        if (!world) return;
+        // A finger never rests exactly. Its tremble must not leave the castle again.
+        if (event.type === "pointermove" && home &&
+            Math.hypot(event.clientX-home.x, event.clientY-home.y) <= 5) return;
+        home = null;
+        document.getElementById("game").focus({preventScroll:true});
+        const box = canvas.getBoundingClientRect();
+        const v = Math.max(0, Math.min(1, (event.clientY-box.top)/box.height));
+        const u = Math.max(0, Math.min(1, (event.clientX-box.left)/box.width));
+        // A tap on the castle glyph should still hit home on a large map
+        // where one CSS pixel spans several tiles. Dragging stays continuous.
+        if (event.type === "pointerdown" && world.home &&
+            Math.hypot((u-.5)*box.width, (v-.5)*box.height) <= 5) {
+            home = {x:event.clientX, y:event.clientY};
+            invoke("VisitMapTile", world.w/2, world.h/2);
+            return;
+        }
+        const row = Math.round(v * world.h);
+        // Crossing the vertical seam shifts the staggered map by half its height.
+        const col = Math.round(u * world.w + (row & 1) / 2);
+        invoke("VisitMapTile", (col + (row === world.h ? world.h / 2 : 0)) % world.w, row % world.h);
+    }
+    canvas.style.touchAction = "none";
+    canvas.addEventListener("click", () => document.getElementById("game").focus({preventScroll:true}));
+    canvas.addEventListener("pointerdown", event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        event.preventDefault();
+        canvas.setPointerCapture(event.pointerId);
+        navigate(event);
+    });
+    canvas.addEventListener("pointermove", event => {
+        if (event.isPrimary && canvas.hasPointerCapture(event.pointerId)) navigate(event);
+    });
+    new ResizeObserver(draw).observe(canvas);
+}
+
+export function mapOverview(w, h, bytes) {
+    const data = bytes.slice();
+    if (world && w === world.w && h === world.h && data.every((v,i) => v === world.data[i])) return;
+    const paletteBytes = data.length - 4*w*h;
+    const teams = Array.from({length: paletteBytes/3}, (_, i) => Array.from(data.subarray(i * 3, i * 3 + 3)));
+    const colors = teams.map(rgb => "rgb(" + rgb.join(",") + ")");
+    const centre = paletteBytes + 4*((h/2)*w + w/2);
+    world = {w, h, data, paletteBytes, teams, colors, home: data[centre + 3] === 24};
+    draw();
+}
+
+// A ring at the place a new letter comes from, five pulses long. With the map
+// closed it waits half a minute, so opening the map still shows the place.
+export function mapBlink(u, v, alarm, once = false) {
+    // Outside the map: another game begins, forget the old marks.
+    if (u < 0) return panel.querySelectorAll("i").forEach(i => i.remove());
+    const same = [...panel.querySelectorAll("i:not(.guide)")].filter(i => i.dataset.at === u + "/" + v);
+    same.forEach(i => i.remove());
+    addRing(u, v, alarm, once);
+}
+
+// Jost and urgent letters can point to the same place. Keep both lifetimes
+// independent, and move an existing pulse along with a carrier without restarting it.
+export function mapAdvice(u, v, follow, secondary = false) {
+    if (!follow && !secondary) panel.querySelector("i.destination")?.remove();
+    guideRing(secondary ? "destination" : "advice", u, v);
+}
+
+export function mapTutorial(u, v) {
+    guideRing("tutorial", u, v);
+}
+
+function guideRing(kind, u, v) {
+    const ring = panel.querySelector("i." + kind);
+    if (!(u >= 0 && v >= 0)) return ring?.remove();
+    if (!ring) addRing(u, v, false, false, kind);
+    else if (ring.dataset.at !== u + "/" + v) positionRing(ring, u, v);
+}
+
+function positionRing(ring, u, v) {
+    ring.dataset.at = u + "/" + v;
+    ring.style.left = 100 * u + "%";
+    ring.style.top = 100 * v + "%";
+}
+
+function addRing(u, v, alarm, once, kind) {
+    const ring = document.createElement("i");
+    ring.classList.toggle("alarm", alarm);
+    ring.classList.toggle("once", once);
+    ring.setAttribute("aria-hidden", "true");
+    positionRing(ring, u, v);
+    if (kind) ring.classList.add("guide", kind);
+    else {
+        ring.addEventListener("animationend", () => ring.remove());
+        setTimeout(() => ring.remove(), 30000);
+    }
+    panel.append(ring);
+    return ring;
+}
+
+export function mapCamera(visible, x, y, width, height) {
+    const opening = panel.hidden && visible;
+    panel.hidden = !visible;
+    toggle.setAttribute("aria-pressed", String(visible));
+    camera = visible ? {x, y, width, height} : null;
+    if (opening) draw();
+    else if (visible) drawCamera();
+}
+
+export function mapSiege(bytes) {
+    siege = new Float32Array(bytes.slice().buffer);
+    if (!panel.hidden) drawCamera();
+}
+
+function drawCamera() {
+    if (!world || !camera || !canvas.clientWidth) return;
+    const ctx = overlay.getContext("2d");
+    const tw = overlay.width / world.w, th = overlay.height / world.h;
+    const density = overlay.width / canvas.clientWidth;
+    ctx.clearRect(0, 0, overlay.width, overlay.height);
+    for (let row = -1; row <= 1; ++row) {
+        const x = camera.x - row * world.h / 2;
+        const y = camera.y + row * world.h;
+        for (let col = -1; col <= 1; ++col) {
+            const left = (x + col * world.w - camera.width / 2) * tw;
+            const top = (y - camera.height / 2) * th;
+            ctx.lineWidth = 2.6 * density;
+            ctx.strokeStyle = "#11281dca";
+            ctx.strokeRect(left, top, camera.width * tw, camera.height * th);
+            ctx.lineWidth = 1.2 * density;
+            ctx.strokeStyle = "#fff5cf";
+            ctx.strokeRect(left, top, camera.width * tw, camera.height * th);
+        }
+    }
+    // A marker may straddle either seam. Wrap the slanted lattice exactly
+    // like the viewfinder, even while a wagon is between map vertices.
+    const radius = 4.8 * density, margin = 2 * radius;
+    for (let i = 0; i < siege.length; i += 3) {
+        const color = world.colors[siege[i+2]];
+        if (!color) continue;
+        for (let row = -1; row <= 1; ++row) {
+            const y = (siege[i+1] + row * world.h) * th;
+            if (y < -margin || y > overlay.height + margin) continue;
+            const column = siege[i] - row * world.h / 2;
+            const wrapped = (column % world.w + world.w) % world.w;
+            for (let col = -1; col <= 1; ++col) {
+                const x = (wrapped + col * world.w) * tw;
+                if (x >= -margin && x <= overlay.width + margin)
+                    drawMapSite(ctx, x, y, 240, color, radius, density);
+            }
+        }
+    }
+}
+
+function draw() {
+    if (!world || panel.hidden || !canvas.clientWidth) return;
+    const {w, h, data, paletteBytes, teams} = world;
+    const density = Math.min(3, Math.max(1.5, devicePixelRatio));
+    canvas.width = Math.round(canvas.clientWidth * density);
+    canvas.height = Math.round(canvas.clientHeight * density);
+    const ctx = canvas.getContext("2d");
+    const cw = canvas.width, ch = canvas.height;
+    const tw = cw / w, th = ch / h;
+    const offsetX = (cw - w * tw) / 2, offsetY = (ch - h * th) / 2;
+
+    // Centre each terrain sample at the corresponding staggered map vertex.
+    // A second, half-step horizontal sample keeps sloped roads aligned.
+    const ground = document.createElement("canvas");
+    ground.width = w * 2 + 2;
+    ground.height = h + 1;
+    const geo = ground.getContext("2d");
+    const field = geo.createImageData(ground.width, ground.height);
+    const px = field.data;
+    const roads = new Path2D(), sites = [[],[],[],[]];
+    const forest = new Path2D(), needles = new Path2D(), peaks = new Path2D();
+    const ownerAt = i => data[paletteBytes + 4*i + 1];
+    const relief = tw > 3.6 * density, size = Math.min(tw * .32, 7 * density);
+    for (let row = 0; row < h; row++) {
+        for (let col = 0; col < w; col++) {
+            const p = paletteBytes + (row * w + col) * 4;
+            const elevation = data[p], team = teams[data[p+1] - 1], path = data[p+2], type = data[p+3];
+            const color = terrain[elevation & 15];
+            const tint = team ? territoryOpacity(ownerAt, data[p+1], col, row, w, h, true) : 0;
+            const shade = ((elevation >> 4) - 8) * 7;
+            const pos = (row * ground.width + 2 * col + 1 - (row & 1)) * 4;
+            for (let channel = 0; channel < 3; channel++) {
+                let value = color[channel] + shade;
+                if (type === 254) value = value * .48 + (channel === 1 ? 25 : 0);
+                if (team) value += (team[channel] - value) * tint;
+                px[pos + channel] = px[pos + channel + 4] = value;
+            }
+            px[pos + 3] = px[pos + 7] = 255;
+            const x = offsetX + (col - (row & 1) * .5) * tw, y = offsetY + row * th;
+            if (x < -tw || y < -th || x > cw + tw || y > ch + th) continue;
+            if (relief) {
+                const seed = (row * 1987 + col * 1297 + row * col * 11) % 23;
+                const r = size * (.7 + seed / 46);
+                if (type === 254) {
+                    forest.moveTo(x, y - r * 1.65);
+                    forest.lineTo(x - r, y + r * .45);
+                    forest.quadraticCurveTo(x, y + r, x + r, y + r * .45);
+                    forest.closePath();
+                    needles.moveTo(x, y - r * 1.65);
+                    needles.lineTo(x - r * .8, y);
+                    needles.lineTo(x, y - r * .25);
+                    needles.closePath();
+                } else if ((elevation & 15) >= 11 && seed < 7) {
+                    peaks.moveTo(x - r * 1.3, y + r * .4);
+                    peaks.lineTo(x, y - r * 1.6);
+                    peaks.lineTo(x + r * 1.3, y + r * .4);
+                    peaks.lineTo(x, y - r * .5);
+                    peaks.closePath();
+                }
+            }
+            if (path) {
+                if (path & 1) { roads.moveTo(x, y); roads.lineTo(x + tw, y); }
+                if (path & 2) { roads.moveTo(x, y); roads.lineTo(x + .5 * tw, y + th); }
+                if (path & 4) { roads.moveTo(x, y); roads.lineTo(x - .5 * tw, y + th); }
+            }
+            if (type && type !== 254 && type !== 255)
+                sites[siteLayer(type)].push({x, y, color: world.colors[data[p+1] - 1] ?? "#efddbc", type});
+        }
+        const start = row * ground.width * 4, end = start + ground.width * 4;
+        if (row & 1) px.copyWithin(end - 8, start, start + 8);
+        else {
+            // Wrap both half-samples for bilinear filtering at the seam.
+            px.copyWithin(start, end - 8, end - 4);
+            px.copyWithin(end - 4, start + 4, start + 8);
+        }
+    }
+    px.copyWithin(h * ground.width * 4, (h - 1) * ground.width * 4, h * ground.width * 4);
+    geo.putImageData(field, 0, 0);
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(ground, offsetX - tw, offsetY - th / 2, ground.width * tw / 2, ground.height * th);
+    if (relief) {
+        ctx.lineJoin = "round";
+        ctx.fillStyle = "#275d37cc";
+        ctx.fill(forest);
+        ctx.strokeStyle = "#123e2b88";
+        ctx.lineWidth = density * .5;
+        ctx.stroke(forest);
+        ctx.fillStyle = "#8fbe55";
+        ctx.fill(needles);
+        ctx.fillStyle = "#fff5dd";
+        ctx.strokeStyle = "#52606499";
+        ctx.fill(peaks);
+        ctx.stroke(peaks);
+    }
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#392817";
+    ctx.lineWidth = 1.7 * density;
+    ctx.stroke(roads);
+    ctx.strokeStyle = "#f3c47c";
+    ctx.lineWidth = .85 * density;
+    ctx.stroke(roads);
+    const radii = [Math.max(1, Math.min(2.2, 120 / w)), 3.8, 3.6, 5.2];
+    for (const [layer, group] of sites.entries())
+        for (const {x,y,type,color} of group)
+            drawMapSite(ctx, x, y, type, color, radii[layer] * density, density);
+    overlay.width = canvas.width;
+    overlay.height = canvas.height;
+    drawCamera();
+}

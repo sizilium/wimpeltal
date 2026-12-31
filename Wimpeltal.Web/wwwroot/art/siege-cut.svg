@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 68">
+  <defs>
+    <linearGradient id="needles" x2=".45" y2="1">
+      <stop stop-color="#e3f890"/><stop offset=".4" stop-color="#89c34a"/>
+      <stop offset=".74" stop-color="#488a37"/><stop offset="1" stop-color="#195537"/>
+    </linearGradient>
+    <linearGradient id="bark">
+      <stop stop-color="#6b3420"/><stop offset=".36" stop-color="#eca858"/>
+      <stop offset=".61" stop-color="#ad5a26"/><stop offset="1" stop-color="#572619"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff4a5"/><stop offset=".43" stop-color="#ffc14f"/><stop offset="1" stop-color="#b45113"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#351a0e" stroke-width="2.5" stroke-linejoin="round">
+    <path fill="url(#bark)" d="M36 30 48 28 47 52Q48 59 56 62L42 61 36 65 36 61 28 63Q35 56 35 51L42 47 35 46Z"/>
+    <path fill="url(#needles)" d="M42 3Q47 13 55 19L50 20Q53 25 59 29L53 30 62 40Q52 42 43 38L44 42 33 38 23 40 31 30 25 30 35 19 30 19Z"/>
+    <path stroke="none" fill="#dafa82" d="M42 7 34 18 42 15 37 23 31 27 40 25 35 33 29 36 42 33Z"/>
+    <path stroke="none" fill="#21532e" d="M43 18 49 20 54 27 45 24 50 33 43 30 45 37 58 38 50 29 56 28Z"/>
+    <path fill="#a1bbce" d="M43 48 30 44 10 22 16 16 39 37Z"/>
+    <path fill="#fffde5" stroke="none" d="M17 19 38 38 41 46 14 21Z"/>
+    <path fill="#af5527" d="M4 11 9 6 20 17 14 22Z"/>
+    <path fill="url(#gold)" d="M6 26 23 10 27 15 10 31Z"/>
+    <circle cx="7" cy="9" r="4.5" fill="url(#gold)"/>
+    <path stroke-width="1.3" fill="#ffdc73" d="M31 49 22 55 24 49Z M30 53 28 61 25 59Z M49 47 58 44 56 49Z"/>
+  </g>
+  <path fill="#fff6a1" d="m39 40 3 5 8-1-6 4 1 7-5-5-7 1 5-4Z"/>
+</svg>

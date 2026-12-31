@@ -1,0 +1,415 @@
+/* The world keeps its 960 × 640 projection. On phones its central crop
+   fills the play area while all dialogs use the actual safe viewport. */
+#touch-setup { display:none; }
+:root { --top:0px; --bottom:0px; --right:0px; --left:0px; }
+#touch-setup nav canvas { max-width:100%; object-fit:contain; }
+#touch-setup nav button { min-width:0; }
+#menu-clock { font-variant-numeric:tabular-nums; color:#ffdb96; margin-left:auto; margin-right:.5rem; }
+#stage.setup-dialog:not(.showing-front):not(.dialog-open) #touch-setup:not([hidden]) {
+    display:grid;
+}
+    #touch-setup {
+        gap:.65rem; position:absolute; box-sizing:border-box; padding:clamp(8px,3vw,16px);
+        inset:calc(8px + var(--top)) var(--right) calc(8px + var(--bottom)) var(--left);
+        margin:auto; height:30rem; max-height:calc(100% - 16px - var(--top) - var(--bottom));
+        width:min(94%,calc(98% - var(--left) - var(--right)),27rem);
+        grid-template: auto minmax(0,1fr) auto / minmax(0,1fr); border-radius:1.15rem;
+        background:linear-gradient(#28463af7,#122a22fc); border:1px solid #dbb778;
+        box-shadow:0 10px 38px #04181080; touch-action:pan-y; user-select:none;
+    }
+    #touch-setup.custom-setup { height:calc(450px + clamp(44px,9dvh,68px) + 3.3rem); }
+    .setup-choice, .setup-character { display:flex; align-items:center; gap:.3rem; font-size:.94rem; }
+    .setup-rivers { margin-bottom:.3rem; }
+    .setup-rules { display:flex; align-items:stretch; gap:.7rem; padding-bottom:.65rem; margin-bottom:.65rem; border-bottom:1px solid #d0c4964a; }
+    .setup-choice > span { flex:0 1 24%; overflow-wrap:anywhere; }
+    :is(#touch-setup,#mp-panel) .setup-choice button { flex:1 1 0; align-self:stretch; min-width:44px; min-height:44px; padding:2px;
+        font-size:clamp(.78rem,3.3vw,.92rem); font-weight:600; overflow-wrap:anywhere; text-wrap:balance; }
+    .setup-rules .setup-victory { display:contents }
+    :is(#touch-setup,#mp-panel) .setup-rules { gap:.3rem; align-items:center }
+    :is(#touch-setup,#mp-panel) .setup-choice canvas { width:100%; height:36px; object-fit:contain; display:block; pointer-events:none }
+    :is(#touch-setup,#mp-panel) button.setup-tribock { display:grid; place-items:center; position:relative; flex:0 0 16%; min-width:44px; min-height:44px; padding:2px; margin-inline-start:.45rem }
+    .setup-tribock i { width:38px; height:38px }
+    .setup-tribock[aria-pressed=false] i { opacity:.78; filter:grayscale(.68) }
+    .setup-tribock[aria-pressed=false]::after { content:"";position:absolute;width:39px;height:3px;border:1px solid #53220e;
+        border-radius:6px; background:#f46a45;transform:rotate(-42deg);box-shadow:0 1px 1px #1d0e09aa }
+    :is(#touch-setup,#mp-panel) .setup-tribock[aria-pressed=true] { background:linear-gradient(#ffdf9c,#edb45e) }
+    :is(#touch-setup,#mp-panel) .setup-choice button[aria-pressed=true] { color:#42270a; background:linear-gradient(#ffdf9c,#edb45e); }
+    :is(#touch-setup,#mp-panel) .setup-character label { display:block; max-width:42%; font:inherit; overflow-wrap:anywhere; }
+    #touch-setup .setup-character { padding-top:.3rem; }
+    #touch-setup.custom-setup:has(.character-description:not([hidden])) {
+        height:calc(450px + clamp(44px,9dvh,68px) + 6.8rem);
+    }
+    #touch-setup .setup-character select { flex:1; width:0; min-width:0; min-height:44px; font:inherit; font-size:1rem;
+        color:#fff2ce; background:#112820; border:1px solid #c9b37a91; border-radius:.5rem; padding-inline:.4rem; }
+    :is(#touch-setup,#mp-panel) .character-description { padding:.4rem 0; color:#efe5cc; font-size:.88rem; line-height:1.3; }
+    #touch-setup.custom-setup header { box-sizing:border-box; min-height:calc(45px + .35rem); }
+    .setup-heading { display:flex; gap:.5rem; align-items:center; }
+    .setup-size { flex:auto; display:flex; align-items:center; justify-content:space-between;
+        gap:.25rem; padding:.25rem; background:#142d25ec; border-radius:.75rem; }
+    #touch-setup #setup-close { flex:none; width:44px; font-size:1.55rem; line-height:1; }
+    #touch-setup output { font-weight:650; text-align:center; white-space:nowrap; }
+    #touch-setup button { min-width:44px; min-height:44px; font-size:1.3rem; }
+    #touch-setup button:disabled { opacity:.4; }
+    /* Only the roster scrolls. Keep the map selector and start button anchored. */
+    #touch-setup section { min-width:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-y; }
+    .player-settings { min-height:100%; display:flex; flex-direction:column; }
+    .player-settings > * { flex:none; }
+    /* A choice changes at once. A fading colour showed the panel through for a moment. */
+    :is(#touch-setup,#mp-panel) button { transition:none; }
+    #touch-setup article {
+        display:grid; grid-template-columns:clamp(48px,14vw,72px) repeat(2,minmax(0,1fr));
+        align-items:center; gap:.3rem; padding:.55rem .15rem;
+    }
+    #touch-setup article + article { border-top:1px solid #d0c4964a; }
+    #touch-setup article canvas { grid-row:span 2; border-bottom:3px solid var(--team); border-radius:40%; }
+    #touch-setup article strong { grid-column:2/-1; padding-left:.2rem; }
+    #touch-setup article span:only-of-type { grid-column:2/-1; }
+    #touch-setup article span { text-align:center; color:#efe5cc; font-size:clamp(.75rem,3.55vw,.92rem); overflow-wrap:anywhere; }
+    #touch-setup article b {
+        display:block; padding-bottom:4px; font-size:1rem; color:white;
+        background:linear-gradient(90deg,#efbb69 var(--value),#09231d var(--value)) bottom/100% 4px no-repeat;
+    }
+    #touch-setup nav,#touch-setup header { display:flex; gap:.4rem; align-items:center; margin-bottom:.45rem; }
+    #touch-setup nav button { flex:1; align-self:stretch; border-bottom:3px solid var(--team,#cdaa6f); padding:2px; }
+    #touch-setup nav button:not([aria-pressed]) { flex:0 0 44px; border:1px dashed #d5bb84; background:#142d25; color:#ffe39b; }
+    #touch-setup nav canvas { display:block; margin:auto; height:clamp(44px,9vh,68px); height:clamp(44px,9dvh,68px); }
+    #touch-setup nav [aria-pressed=true] { background:#58744d; box-shadow:inset 0 0 0 2px #ffe39b; }
+    #touch-setup header { min-height:44px; margin-bottom:0; border-bottom:1px solid #d0c4964a; padding-bottom:.35rem; }
+    #touch-setup header strong { flex:1; min-width:0; overflow-wrap:anywhere; border-left:4px solid var(--team); padding-left:.6rem; }
+    #touch-setup header button { width:44px; }
+    #touch-setup label { display:grid; align-items:center; grid-template-columns:minmax(max-content,34%) minmax(0,1fr) 4ch; gap:.5rem; font-size:.94rem; overflow-wrap:anywhere; }
+    #touch-setup .setup-realm > label:first-of-type { margin-top:.3rem; }
+    .game-profile .avatar-picker canvas { max-width:100%; object-fit:contain; }
+    .avatar-picker { margin-block:auto; padding-block:.25rem; }
+    .avatar-picker strong { display:block; margin-bottom:.35rem; font-size:.94rem; color:#ffdfa0; }
+    .avatar-picker [role=group] { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(2px,calc(3vw - 7px),8px); }
+    .game-profile .avatar-picker button {
+        position:relative; padding:2px; min-width:0; height:clamp(44px,7.5vh,60px);
+        border:1px solid #91ad9770; border-radius:50% 50% .65rem .65rem;
+        background:linear-gradient(#41614f,#122d27);
+    }
+    .avatar-picker canvas { height:100%; }
+    .game-profile .avatar-picker [aria-pressed=true] {
+        border-color:#ffe5a2; box-shadow:inset 0 0 0 1px #ffcf70;
+        background:linear-gradient(#957443,#3b4936);
+    }
+    .avatar-picker [aria-pressed=true]::after {
+        content:""; position:absolute; bottom:0; right:0; width:1rem; height:1rem;
+        background:#ffdb86 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3.5 3.5L15 6.5' fill='none' stroke='%2316332b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover;
+        border:1px solid #253e31; border-radius:50%;
+    }
+    .avatar-picker button:focus-visible { outline:2px solid #84f7eb; outline-offset:1px; }
+    #touch-setup label b { text-align:end; white-space:nowrap; color:#ffe39b; font-variant-numeric:tabular-nums; }
+    #touch-setup input { min-width:0; margin:0; height:44px; accent-color:#ffd488; }
+    #touch-setup #touch-start {
+        font-size:1rem; min-height:48px; padding:.6rem 1.6rem;
+        color:#42270a; background:linear-gradient(#ffecae,#edb34e); font-weight:700;
+        box-shadow:0 3px 12px #101c1470; white-space:normal; overflow-wrap:anywhere;
+    }
+
+@media (min-width:701px) and (min-height:541px) {
+    #touch-setup { width:min(92%,34rem); inset:1rem; max-height:calc(100% - 2rem); }
+    /* Size to this mission or player. Only the roster scrolls at the viewport limit. */
+    #touch-setup:not(.custom-setup) { width:min(92%,35rem); height:fit-content; }
+    #touch-setup article { gap:.25rem .75rem; }
+    #touch-setup article:has(small) canvas { grid-row:span 3; }
+    #touch-setup section article small { grid-column:2/-1; }
+    .game-menu.game-options, .game-menu.save-slots, .site-menu[data-hub=directions],
+    .game-menu.defenders { height:auto; }
+    /* Keep shared controls anchored across construction tabs. */
+    .game-menu.construction:not(:has(:is(.build-tabs,.menu-tabs) button:nth-child(2))) { height:auto; }
+    #touch-setup nav button { min-width:0; }
+    #touch-setup label { grid-template-columns:30% minmax(0,1fr) 4ch; }
+}
+
+@media (min-width:1000px) and (min-height:650px) {
+    /* Long campaigns share the available width between opponent portraits. */
+    #touch-setup:not(.custom-setup):has(article:nth-of-type(4)) { width:min(92%,54rem); }
+    #touch-setup section:has(article:nth-of-type(4)) {
+        display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1rem; align-content:start;
+    }
+    #touch-setup section:has(article:nth-of-type(4)) .mission-card,
+    #touch-setup section:has(article:nth-of-type(5)) article:first-of-type { grid-column:1/-1; }
+    #touch-setup section:has(article:nth-of-type(4)) article { grid-template-columns:60px repeat(2,minmax(0,1fr)); }
+    #touch-setup section article { padding:.25rem .15rem; gap:.15rem .7rem; }
+    #touch-setup section article > span { display:flex; align-items:center; gap:.45rem; }
+    #touch-setup section article b { flex:1; }
+    #touch-setup section article canvas { max-width:60px; }
+}
+
+@media (max-width:490px), (max-height:540px) and (pointer:coarse) {
+    #touch-setup.custom-setup output span { display:none; }
+    #touch-setup.custom-setup output::before { content:none; }
+}
+@media (max-width:410px), (max-height:540px) and (pointer:coarse) {
+    #touch-setup output span { display:none; }
+    #touch-setup output::before { content:attr(data-short); }
+    .setup-size { gap:0; }
+}
+
+@media (max-width: 700px), (max-height: 540px) and (pointer:coarse) {
+    body {
+        --top: env(safe-area-inset-top,0px);
+        --bottom: env(safe-area-inset-bottom,0px);
+        --left: env(safe-area-inset-left,0px);
+        --right: env(safe-area-inset-right,0px);
+        display:block; overflow:hidden; overscroll-behavior:none;
+    }
+    main { width:100%; height:100vh; height:100dvh; }
+    #stage, #stage.showing-front { width:100%; height:100%; border-radius:0; }
+    #game { position:absolute; inset:0; height:100%; aspect-ratio:auto; }
+    #game:not(.main-menu) { object-fit:cover; }
+    #stage {
+        --menu-shade:linear-gradient(180deg,#10221b0a,#0c1c1844 50%,#081b1896);
+    }
+    .front-content {
+        padding:calc(.75rem + var(--top)) calc(1rem + var(--right)) .75rem calc(1rem + var(--left));
+        justify-content:center;
+    }
+    .game-credits { padding:0 calc(.75rem + var(--right)) var(--bottom) calc(.75rem + var(--left)); }
+    .menu-panel { max-width:23rem; text-align:center; }
+    .menu-panel h1 { font-size:min(16vw,4.3rem); font-size:min(16vw,19cqw); }
+    .menu-panel button { font-size:1.05rem; min-height:3.3rem; }
+    @media (max-height:650px) {
+        .menu-panel button { min-height:44px; padding-block:.32rem; }
+        .menu-panel nav { gap:.37rem; }
+    }
+    #stage { --mail-margin:6px; }
+    #mail-dock { gap:4px; }
+    #mail-dock button { min-height:44px; }
+    #mail-dock [data-hud=game], #mail-dock [data-hud=return] { width:44px; height:44px; padding:6px; }
+    #mail-dock [data-hud=messages] span { display:none; }
+    #mail-dock [data-hud=messages] { gap:2px; padding:3px; }
+    #mail-dock [data-hud=messages] canvas { width:24px; height:24px; }
+    #survey-hint:not([hidden]) { width:max-content; max-width:84%; text-align:center; }
+    #game-hud {
+        left:0; right:0; width:max-content; margin-inline:auto; transform:none;
+        bottom:calc(var(--bottom) + 5px); padding:4px; border-radius:16px;
+        --slot:clamp(40px,11.9cqw,54px); --hud-icon:min(36px, var(--slot) - 6px); gap:3px; font-size:14px;
+        max-width:calc(100% - var(--left) - var(--right) - 6px);
+    }
+    #game-hud .hud-main { gap:2px; padding:0; border:0; }
+    #game-hud button { width:var(--slot); height:46px; padding:2px; }
+    #game-hud button span { display:none; }
+    #game-hud svg { width:32px; height:32px; }
+    #game-hud .hud-time {
+        position:fixed; top:calc(6px + var(--top)); left:calc(6px + var(--left));
+    }
+    html.multiplayer #game-hud .hud-time { top:calc(58px + var(--top)); }
+    /* The notes of the match stand below the speed buttons. */
+    html.multiplayer #mp-chat-toggle { margin-bottom:52px; }
+    #game-hud .hud-playback { gap:4px; }
+    #game-hud .hud-playback button {
+        width:44px; height:44px; border-radius:50%; border-color:#efbf70;
+        box-shadow:0 .2em .65em #071a1788;
+    }
+    #game-hud .hud-playback button:not([aria-pressed=true]) {
+        background:linear-gradient(150deg,#355743,#142922); color:#ffdc96;
+    }
+    #game-hud .hud-playback button[aria-pressed=true]:hover:not(:disabled) {
+        background:linear-gradient(#ffdf95,#e9ac52); color:#342618;
+    }
+    #game-hud .hud-playback svg { height:20px; width:20px; }
+    #game-hud .hud-playback button.lesson-target::before {
+        bottom:-4px; transform:rotate(180deg); animation:none;
+        width:15px; height:16px; margin-left:-7.5px;
+    }
+    #game-hud .hud-clock { display:none; }
+    #game-hud #hud-help { display:none; }
+    #minimap { bottom:calc(var(--bottom) + 68px); right:calc(6px + var(--right)); width:min(50vw,45vh,15rem); width:min(50vw,45dvh,15rem); }
+    #game-menus {
+        padding:calc(5px + var(--top)) calc(5px + var(--right)) calc(5px + var(--bottom)) calc(5px + var(--left));
+    }
+    .game-menu { font-size:.93rem; padding:.8rem; overscroll-behavior:contain; scrollbar-gutter:stable; }
+    .game-menu header { margin-bottom:.45rem; }
+    .game-menu h2 { font-size:clamp(1.25rem,5.5vw,1.65rem); overflow-wrap:anywhere; }
+    .game-menu button { min-height:44px; overflow-wrap:normal; text-wrap:balance; }
+    .game-menu button.hub-close { min-width:44px; }
+    .game-menu footer { gap:.4rem; padding-top:.5rem; margin-top:.6rem; }
+    .game-menu footer button { min-height:44px; padding:.35rem .55rem; flex:1 1 auto; }
+    .hub-cards { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.32rem; }
+    .hub-cards button { min-height:5.65rem; font-size:.8rem; padding:.35rem .2rem; }
+    .hub-cards i { width:2.4rem; height:2.4rem; flex-basis:2.4rem; }
+    :is(.build-tabs,.menu-tabs) { margin:.1rem 0 .45rem; gap:.3rem; }
+    :is(.build-tabs,.menu-tabs) button { min-width:0; font-size:.85rem; }
+    .construction .build-grid {
+        grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr));
+        padding:.18rem; gap:.35rem; scrollbar-gutter:auto;
+    }
+    .construction .build-grid button { overflow-wrap:normal; }
+    .construction .build-grid canvas { max-height:3.9rem; }
+    .construction .build-info { font-size:.82rem; }
+    .save-slots input { font-size:16px; }
+    #game,button { -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+    button { touch-action:manipulation; }
+    #tutorial-guide { max-height:35vh; max-height:35dvh; top:calc(var(--top) + 56px); left:calc(var(--left) + 5px); }
+    @media (orientation:landscape) {
+        /* Leave a usable map beside the controls even with a display cutout.
+           Keep the buttons still when the map is toggled. */
+        #stage {
+            --hud-side:calc((100% - var(--hud-width, 0px)) / 2);
+            --hud-shift:clamp(0px, 128px + var(--right) - var(--hud-side), var(--hud-side) - var(--left) - 6px);
+        }
+        #game-hud { right:calc(2 * var(--hud-shift)); }
+        #minimap {
+            bottom:calc(var(--bottom) + 5px);
+            box-sizing:border-box;
+            max-width:calc(var(--hud-side) + var(--hud-shift) - var(--right) - 16px);
+        }
+        #tutorial-guide {
+            width:min(25em,calc(47% - var(--left) - 8px));
+            max-height:calc(100% - var(--top) - var(--bottom) - 130px);
+        }
+    }
+    #letter { bottom:calc(72px + var(--bottom)); }
+    #letter.above-event { top:calc(60px + var(--top)); }
+}
+@media (max-width: 550px) {
+    #game-hud { --slot:clamp(39px,12.5cqw,54px); }
+    .game-menu.construction { height:min(100%,37rem); }
+    /* Labels share the full row on narrow phones. A second column is
+       worthwhile only if both an icon and the entire label fit. */
+    #game-menus [data-hub=game] .hub-cards {
+        grid-template-columns:1fr;
+    }
+    .hub-cards button { min-height:3.15rem; justify-content:start; gap:.8rem; padding-inline:.8rem; font-size:.94rem; }
+    .hub-cards i { width:2rem; height:2rem; flex-basis:2rem; }
+    .workforce,.army-orders { grid-template-columns:1fr; }
+    .army-orders button { flex-direction:row; gap:.45rem; }
+    .priority-order { padding-inline:0; scrollbar-gutter:auto; }
+    .priority-order li { grid-template-columns:44px 2ch 1.5rem minmax(0,1fr) 44px 44px; gap:.2rem; padding-inline:0; }
+    .priority-order li > span { font-size:.86rem; overflow-wrap:normal; }
+    .game-menu h2 { text-wrap:balance; overflow-wrap:normal; }
+    .construction .build-grid button { padding:.35rem .12rem; }
+    #mission-legend { font-size:clamp(9px,2.4vw,14px); }
+}
+@media (max-height: 540px) and (pointer:coarse) {
+    .front-content {
+        justify-content:flex-end;
+        padding-block:calc(.4rem + var(--top)) .4rem;
+    }
+    .menu-panel { max-width:27rem; }
+    .menu-panel nav:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .menu-panel nav:not([hidden]) [data-menu=resume] { grid-column:1/-1; }
+    .menu-panel button { min-height:44px; font-size:.94rem; padding:.5rem; gap:.45rem; }
+    .menu-panel h1 { font-size:min(2.65rem,8vw); font-size:min(2.65rem,19cqw); }
+    /* The profile portrait is hidden while the app is waiting to close. */
+    #front-menu .front-content:has(#quit-note:not([hidden]) #quit-app:not([hidden])) {
+        padding-top:calc(.4rem + var(--top));
+    }
+    #quit-app { margin:0 0 .7rem; text-wrap:balance; }
+    @media (min-width:510px) {
+    #stage #touch-setup { width:min(96% - var(--left) - var(--right),46rem); padding:7px; gap:.35rem;
+        /* Map on the left with the start button below, realms on the right, close in the corner. */
+        grid-template:auto minmax(0,1fr) auto / minmax(0,1fr) minmax(0,1.6fr) 44px; column-gap:.7rem; }
+    #stage #touch-setup.custom-setup { height:min(100% - 16px - var(--top) - var(--bottom),23rem); }
+    .setup-heading, #touch-setup.custom-setup section, .custom-setup .player-settings { display:contents; }
+    .setup-size { grid-area:1/1; }
+    #setup-close { grid-area:1/3; }
+    #touch-setup.custom-setup output::before { content:attr(data-short); }
+    .setup-world { grid-area:2/1; min-height:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-y; }
+    .setup-realm { grid-area:1/2/4/3; min-height:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-y; }
+    #touch-setup .setup-world .setup-choice { flex-wrap:wrap; margin-bottom:.3rem; }
+    #touch-setup .setup-world .setup-choice > span { flex:0 0 100%; font-size:.82rem; color:#d2decc; }
+    #touch-setup .setup-world .setup-rules { flex-wrap:wrap; margin:0; padding:0; border:0; }
+    #touch-setup .setup-world .setup-victory { display:flex; flex:0 0 100%; margin:0; }
+    #touch-setup .setup-world .setup-tribock { flex:0 0 100%; margin:.15rem 0 0; padding:0 .6rem; grid-template-columns:minmax(0,1fr) 38px;
+        text-align:start; font-size:.88rem; }
+    #touch-setup .setup-tribock::before { content:attr(data-tip); justify-self:start; }
+    #touch-setup .setup-tribock[aria-pressed=false]::after { inset-inline-end:.6rem; }
+    #touch-setup .setup-tribock[aria-pressed=true] { color:#42270a; }
+    @media (max-width:760px) { #touch-setup.custom-setup output::before { content:none; } }
+    /* The pictures speak for themselves where every line counts. The names stay for screen readers. */
+    @media (max-height:345px) {
+        #touch-setup .setup-world .setup-choice > span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+        #touch-setup .setup-world { padding-top:.15rem; }
+    }
+    #touch-setup output { font-size:.85rem; }
+    #touch-setup:not(.custom-setup) section { grid-area:1/2/4/3; }
+    #touch-setup article { padding:.25rem 0; grid-template-columns:48px repeat(2,minmax(0,1fr)); }
+    #touch-setup article span { font-size:.8rem; }
+    #stage #touch-start { grid-area:3/1; padding:.35rem .65rem; }
+    }
+    .game-menu { padding:.4rem .7rem; }
+    .game-menu header { margin-bottom:.18rem; }
+    .construction .build-grid button { padding:.22rem; font-size:.78rem; }
+    .construction .build-grid canvas { height:clamp(36px,11dvh,52px); }
+    .construction .build-info { min-height:1.5em; height:1.5em; margin:0; }
+    .construction .build-info:empty { display:none; }
+    .game-menu footer { margin-top:.2rem; padding-top:.25rem; }
+    .hub-cards button { min-height:4.1rem; flex-direction:row; }
+    .hub-cards i { width:2rem; height:2rem; flex-basis:2rem; }
+    #game-menus .hub-cards button { min-height:3.5rem; }
+}
+
+@media (pointer:coarse) {
+    .game-options label select { min-height:44px; }
+    .game-options .mouse-only, #hud-help, #world-tip { display:none; }
+    #minimap, #game { touch-action:none; }
+    .game-menu :is(.post-zones,.build-tabs,.menu-tabs,.build-grid) { touch-action:pan-y; }
+    #mail-dock button { min-height:44px; min-width:44px; }
+    #stage #game-hud button { min-height:44px; }
+    #stage #game-hud .hud-playback button { min-width:44px; }
+    #stage #game-hud button span { display:none; }
+    #stage #game-hud .hud-clock { display:none; }
+}
+@media (max-width: 420px) {
+    #touch-setup article { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #touch-setup article canvas { grid-column:1; grid-row:1; width:44px; }
+    #touch-setup article strong { grid-column:1/-1; grid-row:1; padding-left:51px; }
+    #touch-setup article span:only-of-type { grid-column:1/-1; }
+    #touch-setup header strong { font-size:.9rem; }
+    #touch-setup article strong { font-size:.88rem; }
+}
+@media (max-width: 360px) {
+    .game-menu { padding-inline:.55rem; }
+    .game-menu h2 { font-size:1.1rem; }
+    .priority-order li { grid-template-columns:44px 1.4rem minmax(0,1fr) 44px 44px; }
+    .priority-order small { display:none; }
+    #game-hud .hud-main { gap:1px; }
+    #game-hud { --slot:clamp(39px,12.5cqw,44px); }
+}
+@supports not (width: 1cqw) {
+    #game-hud { --slot:clamp(39px,12vw,54px); }
+}
+
+/* A1, A2, A7: finger-sized controls follow the input device, not the width.
+   html.touch-ui is set by touch-ui.js for a coarse pointer and for every
+   phone or tablet (also an iPad mini at 744 px or with a trackpad). A PC
+   with a mouse keeps the compact layout. The ids keep these rules above the
+   width-based ones in wimpeltal.css. */
+.touch-ui #stage :is(#game-menus, #letter, #tutorial-guide, #production-guide, #setup, #front-menu)
+    :is(button, select, summary):not(:disabled) { min-height:44px; }
+.touch-ui #stage :is(#game-menus, #letter, #tutorial-guide, #production-guide)
+    :is(.hub-close, .rotation-help, .slot-delete, .info-mark, header > button:only-of-type) { min-width:44px; min-height:44px; }
+.touch-ui #game-menus .game-menu footer button { min-height:44px; }
+.touch-ui #stage #letter button { min-width:44px; min-height:44px; }
+.touch-ui #game-menus .game-menu input[type=range] { height:44px; touch-action:none; }
+/* The tracer of the realm report answers on the whole chart. */
+.touch-ui #game-menus .game-menu .report-grid input[type=range] { height:100%; touch-action:pan-y; }
+.touch-ui #game-menus .game-options label input[type=checkbox] { min-width:24px; min-height:24px; }
+/* A6: texts that show a hint on a tap carry a dotted underline on touch;
+   building buttons show theirs on a long press, without the system callout. */
+.touch-ui .army-gold[data-tip] > span, .touch-ui .post-heading [data-tip] { text-decoration:underline dotted rgb(255 219 150 / .7); text-underline-offset:.25em; cursor:help; }
+.touch-ui .construction [data-build] { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+.construction .build-touch-note { margin:.2rem 0 0; font-size:.78rem; color:#cfd9c7; text-align:center; }
+/* The hint and the description share one footer of the same height, so no
+   building moves under the finger while it is held. */
+.touch-ui .construction .build-info:empty,
+.touch-ui .construction .build-info:not(:empty) + .build-touch-note { display:none; }
+.touch-ui .construction :is(.build-info, .build-touch-note) {
+    flex:none; display:grid; place-items:center; box-sizing:border-box;
+    height:2.6rem; min-height:0; margin:.2rem 0 0;
+}
+@media (min-width:701px) and (min-height:541px) {
+    /* Reserve the caption's actual height first. Only the art shrinks for
+       the third row of production buildings and translated two-line names. */
+    .construction .build-grid:not(.mines) { grid-auto-rows:minmax(5.25rem,1fr); }
+    .construction .build-grid:not(.mines,.military) button {
+        grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto;
+        padding-block:.3rem; gap:.2rem;
+    }
+    .construction .build-grid:not(.mines,.military) canvas {
+        min-height:0; height:100%; max-height:6rem;
+    }
+}

@@ -1,0 +1,68 @@
+# Beispiel: Wimpeltal-Webpaket hinter Caddy 2 (nicht mit einem echten Caddy geprüft).
+# Annahme: das Paket (Inhalt von publish/web bzw. der Zip-Datei) liegt unter
+# /var/www/wimpeltal und wird unter /demos/wimpeltal/ ausgeliefert. Pfade anpassen.
+#
+# Ziele:
+# - vorkomprimierte .br/.gz-Dateien des Pakets ausliefern, mit dem MIME-Typ der
+#   Originaldatei (file_server precompressed erledigt beides),
+# - application/wasm für .wasm (Caddy kennt den Typ; hier zur Sicherheit gesetzt),
+# - langer Cache nur für Dateien mit Inhaltshash im Namen (_framework/*.<hash>.wasm|js|dat)
+#   und für Anfragen mit Inhaltshash-Parameter (?v=…),
+# - kurzer Cache (immer neu prüfen) für index.html, game-config.json, blazor.boot.json, blazor.webassembly.js,
+#   dotnet.js und alles ohne Hash,
+# - Byte-Bereiche (Range) für die Musik: file_server beantwortet Range-Anfragen selbst;
+#   mp3 wird nicht vorkomprimiert, daher gibt es dort keinen Konflikt.
+
+example.org {
+	# handle_path /demos/wimpeltal/* passt nicht auf die Adresse ohne Schrägstrich.
+	# Die Seite lädt alles relativ, braucht also den Schrägstrich: umleiten.
+	redir /demos/wimpeltal /demos/wimpeltal/ 308
+
+	# Optionaler Profildienst. Entfernen, wenn nur statisch gehostet wird.
+	handle /demos/wimpeltal/save-sync {
+		request_body {
+			max_size 45088768
+		}
+		reverse_proxy 127.0.0.1:8765 {
+			header_up X-Wimpeltal-Peer {remote_host}
+		}
+	}
+
+	handle_path /demos/wimpeltal/* {
+		root * /var/www/wimpeltal
+
+		# Optionaler Fehlerbericht-Empfänger (siehe README.md), sonst weglassen.
+		# handle /crash-report.php {
+		#	reverse_proxy 127.0.0.1:8791
+		# }
+
+		@hashed path_regexp \.[a-z0-9]{10}\.(wasm|js|dat|pdb)$
+		# ?v=… und ?art=<16 Hex-Zeichen> tragen einen Inhaltshash (Publish-Web.ps1, ?art= für
+		# die Bildbögen seit 2.3.77). Eine kurze Zahl wie ?art=25 (Entwickler-Build ohne
+		# Publish-Skript) ändert sich nicht mit dem Bildinhalt: kurzer Standard.
+		@versioned query v=*
+		@arthashed expression {query.art}.matches("^[0-9A-F]{16}$")
+		@revalidate path / /index.html /game-config.json /build.json /diagnose.html */blazor.boot.json */blazor.webassembly.js */dotnet.js /wimpeltal.webmanifest
+
+		# In route { } gilt die Reihenfolge der Datei (ausserhalb sortiert Caddy
+		# gleichnamige Direktiven selbst). Die kurze Regel steht nach den langen und gewinnt.
+		route {
+			header @hashed Cache-Control "public, max-age=31536000, immutable"
+			header @versioned Cache-Control "public, max-age=31536000, immutable"
+			header @arthashed Cache-Control "public, max-age=31536000, immutable"
+			header @revalidate Cache-Control "no-cache"
+			# Standard für alles Übrige ohne eigene Regel (? = nur setzen, wenn noch nicht gesetzt).
+			header ?Cache-Control "public, max-age=300"
+		}
+
+		@wasm path *.wasm
+		header @wasm Content-Type application/wasm
+
+		# Das statische Paket braucht keine Schreibrechte.
+		header X-Content-Type-Options nosniff
+
+		file_server {
+			precompressed br gzip
+		}
+	}
+}

@@ -1,0 +1,895 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Character_Balduin_Description" xml:space="preserve"><value>Bir düşman karakolu yüzünden toprak kaybederse fırsat bulur bulmaz oraya karşı saldırı düzenler.</value></data>
+  <data name="Character_Balduin_Name" xml:space="preserve"><value>Balduin, eski bir keşiş</value></data>
+  <data name="Character_CountAldaba_Description" xml:space="preserve"><value>Evlerin ve depoların yakınındaki karakolları hedef alır.</value></data>
+  <data name="Character_CountAldaba_Name" xml:space="preserve"><value>Kont Aldaba</value></data>
+  <data name="Character_Enemy_Description" xml:space="preserve"><value>Son düşman.</value></data>
+  <data name="Character_Enemy_Name" xml:space="preserve"><value>Düşman</value></data>
+  <data name="Character_Friend_Description" xml:space="preserve"><value>Ortağın.</value></data>
+  <data name="Character_Friend_Name" xml:space="preserve"><value>Arkadaş</value></data>
+  <data name="Character_Frollin_Description" xml:space="preserve"><value>Sınırlarını nöbet kulübeleriyle çizmeyi sever.</value></data>
+  <data name="Character_Frollin_Name" xml:space="preserve"><value>Frollin</value></data>
+  <data name="Character_HomenDoublehorn_Description" xml:space="preserve"><value>Saldırmayı sever ve sık sık saldırır.</value></data>
+  <data name="Character_HomenDoublehorn_Name" xml:space="preserve"><value>Çift Boynuzlu Homen</value></data>
+  <data name="Character_Kallina_Description" xml:space="preserve"><value>Balıkçılara güvenir ve çiftliklerle fırınların yakınındaki karakollara saldırmayı sever.</value></data>
+  <data name="Character_Kallina_Name" xml:space="preserve"><value>Kallina</value></data>
+  <data name="Character_KingRolph_Description" xml:space="preserve"><value>Özellikle kereste fabrikaları ve taş ustalarının yakınındaki karakolları hedef alır.</value></data>
+  <data name="Character_KingRolph_Name" xml:space="preserve"><value>Kral Rolph VII</value></data>
+  <data name="Character_KumpyOnefinger_Description" xml:space="preserve"><value>Altına bayılır. Biraz cevher bile onu ocağın başına çeker.</value></data>
+  <data name="Character_KumpyOnefinger_Name" xml:space="preserve"><value>Tek Parmak Kumpy</value></data>
+  <data name="Character_LadyAmalie_Description" xml:space="preserve"><value>Barıştan yana olduğu için çoğu kez saldırı fırsatını geri çevirir.</value></data>
+  <data name="Character_LadyAmalie_Name" xml:space="preserve"><value>Leydi Amalie</value></data>
+  <data name="Character_None_Description" xml:space="preserve"><value>ERROR</value></data>
+  <data name="Character_None_Name" xml:space="preserve"><value>ERROR</value></data>
+  <data name="Character_Rasparuk_Description" xml:space="preserve"><value>En çok kuleden nöbet tutmayı sever.</value></data>
+  <data name="Character_Rasparuk_Name" xml:space="preserve"><value>Druid Rasparuk</value></data>
+  <data name="Character_Sollok_Description" xml:space="preserve"><value>Bir karakolu kaybedince ilk fırsatta şövalyelerini geri gönderir.</value></data>
+  <data name="Character_Sollok_Name" xml:space="preserve"><value>Soytarı Sollok</value></data>
+  <data name="Character_You_Description" xml:space="preserve"><value>Sen.</value></data>
+  <data name="Character_You_Name" xml:space="preserve"><value>Sen</value></data>
+  <data name="CommandLine_ArgumentDataPath" xml:space="preserve"><value>DATA-PATH</value></data>
+  <data name="CommandLine_ArgumentFile" xml:space="preserve"><value>Dosya</value></data>
+  <data name="CommandLine_ArgumentLogType" xml:space="preserve"><value>LOG-TYPE</value></data>
+  <data name="CommandLine_ArgumentMode" xml:space="preserve"><value>MODE</value></data>
+  <data name="CommandLine_ArgumentNumber" xml:space="preserve"><value>NUM</value></data>
+  <data name="CommandLine_ArgumentPosition" xml:space="preserve"><value>POS</value></data>
+  <data name="CommandLine_ArgumentResolution" xml:space="preserve"><value>RES</value></data>
+  <data name="CommandLine_Console" xml:space="preserve"><value>Konsol penceresine giriş yap.</value></data>
+  <data name="CommandLine_DataDirectory" xml:space="preserve"><value>Belirtilen veri dizini kullan.</value></data>
+  <data name="CommandLine_Debug" xml:space="preserve"><value>Hata ayıklama çıkış seviyesini ayarla</value></data>
+  <data name="CommandLine_ExcludeLogType" xml:space="preserve">
+    <value>Sadece verilen türden olmayan iletileri kaydet.&#xA;-o seçeneği ile kullanılamaz.</value>
+  </data>
+  <data name="CommandLine_Fullscreen" xml:space="preserve"><value>Tam ekran modunda çalıştır.</value></data>
+  <data name="CommandLine_Help" xml:space="preserve"><value>Bu yardım metnini göster.</value></data>
+  <data name="CommandLine_IncludeLogType" xml:space="preserve">
+    <value>Sadece verilen türdeki iletileri kaydet.&#xA;-x seçeneği ile kullanılamaz.</value>
+  </data>
+  <data name="CommandLine_InvalidDebugLevel" xml:space="preserve">
+    <value>Geçersiz hata ayıklama çıkış seviyesi {0}. Possbile değerleri {1} ~ {2}'tür.</value>
+    <comment>{0}: supplied level; {1}: minimum level; {2}: maximum level.</comment>
+  </data>
+  <data name="CommandLine_InvalidLogType" xml:space="preserve">
+    <value>Geçersiz günlük tipi {0}. Olası değerler şunlardır: {1}.</value>
+    <comment>{0}: supplied type; {1}: valid type tokens.</comment>
+  </data>
+  <data name="CommandLine_InvalidMultiplayerMode" xml:space="preserve">
+    <value>Geçersiz çok oyunculu test modu {0}.</value>
+    <comment>{0}: supplied mode.</comment>
+  </data>
+  <data name="CommandLine_Load" xml:space="preserve"><value>Kaydedilen oyunu yükle.</value></data>
+  <data name="CommandLine_MultiplayerModes" xml:space="preserve">
+    <value>host:CLIENTS[:AI] | Katılmak:ADDRESS</value>
+    <comment>Keep the accepted command tokens "host" and "join" unchanged.</comment>
+  </data>
+  <data name="CommandLine_MultiplayerTest" xml:space="preserve">
+    <value>Otomatik çok oyunculu oyun testini çalıştır.&#xA;host:CLIENTS[:AI] sunucu oluşturur, join:ADDRESS sunucuya bağlanır.</value>
+  </data>
+  <data name="CommandLine_Position" xml:space="preserve"><value>Pencere konumunu ayarla (örneğin 0,0).</value></data>
+  <data name="CommandLine_Resolution" xml:space="preserve"><value>Ekran çözünürlüğünü ayarla (örneğin 800x600).</value></data>
+  <data name="CommandLine_UnknownParameter" xml:space="preserve">
+    <value>Bilinmeyen komut satırı parametresi: " {0}"</value>
+    <comment>{0}: supplied argument.</comment>
+  </data>
+  <data name="CommandLine_Usage" xml:space="preserve">
+    <value>Kullanım: {0}</value>
+    <comment>{0}: executable path.</comment>
+  </data>
+  <data name="Mission_Acorn" xml:space="preserve"><value>ACORN</value></data>
+  <data name="Mission_Beacon" xml:space="preserve"><value>BEACON</value></data>
+  <data name="Mission_Blade" xml:space="preserve"><value>BLADE</value></data>
+  <data name="Mission_Canyon" xml:space="preserve"><value>CANYON</value></data>
+  <data name="Mission_Chopper" xml:space="preserve"><value>CHOPPER</value></data>
+  <data name="Mission_Chude" xml:space="preserve"><value>CHUDE</value></data>
+  <data name="Mission_Export" xml:space="preserve"><value>EXPORT</value></data>
+  <data name="Mission_Fountain" xml:space="preserve"><value>FOUNTAIN</value></data>
+  <data name="Mission_Gate" xml:space="preserve"><value>GATE</value></data>
+  <data name="Mission_Intro" xml:space="preserve"><value>INTRO</value></data>
+  <data name="Mission_Island" xml:space="preserve"><value>ISLAND</value></data>
+  <data name="Mission_Legion" xml:space="preserve"><value>LEGION</value></data>
+  <data name="Mission_Omnus" xml:space="preserve"><value>OMNUS</value></data>
+  <data name="Mission_Option" xml:space="preserve"><value>OPTION</value></data>
+  <data name="Mission_Passive" xml:space="preserve"><value>PASSIVE</value></data>
+  <data name="Mission_Pasture" xml:space="preserve"><value>PASTURE</value></data>
+  <data name="Mission_Piece" xml:space="preserve"><value>PIECE</value></data>
+  <data name="Mission_Pyrdacor" xml:space="preserve"><value>PYRDACOR</value></data>
+  <data name="Mission_Record" xml:space="preserve"><value>RECORD</value></data>
+  <data name="Mission_Repress" xml:space="preserve"><value>REPRESS</value></data>
+  <data name="Mission_Rival" xml:space="preserve"><value>RIVAL</value></data>
+  <data name="Mission_Savage" xml:space="preserve"><value>SAVAGE</value></data>
+  <data name="Mission_Scale" xml:space="preserve"><value>SCALE</value></data>
+  <data name="Mission_Sign" xml:space="preserve"><value>SIGN</value></data>
+  <data name="Mission_Start" xml:space="preserve"><value>START</value></data>
+  <data name="Mission_Station" xml:space="preserve"><value>STATION</value></data>
+  <data name="Mission_Trailer" xml:space="preserve"><value>TRAILER</value></data>
+  <data name="Mission_Tribute" xml:space="preserve"><value>TRIBUTE</value></data>
+  <data name="Mission_Tutorial1" xml:space="preserve"><value>Öğretici 1</value></data>
+  <data name="Mission_Tutorial2" xml:space="preserve"><value>Öğretici 2</value></data>
+  <data name="Mission_Tutorial3" xml:space="preserve"><value>Öğretici 3</value></data>
+  <data name="Mission_Tutorial4" xml:space="preserve"><value>Öğretici 4</value></data>
+  <data name="Mission_Tutorial5" xml:space="preserve"><value>Öğretici 5</value></data>
+  <data name="Mission_Tutorial6" xml:space="preserve"><value>Öğretici 6</value></data>
+  <data name="Mission_Unity" xml:space="preserve"><value>UNITY</value></data>
+  <data name="Mission_Wave" xml:space="preserve"><value>WAVE</value></data>
+  <data name="Mission_Xaver" xml:space="preserve"><value>XAVER</value></data>
+  <data name="Mission_Yoki" xml:space="preserve"><value>YOKI</value></data>
+  <data name="Notification_CallToMenu" xml:space="preserve">
+    <value>Seni bu menüye çağırmamı istemiştin.</value>
+  </data>
+  <data name="Notification_CallToStock" xml:space="preserve">
+    <value>Seni bu hisseye çağırmamı istedin.</value>
+    <comment>Stock means a warehouse building.</comment>
+  </data>
+  <data name="Emergency_Priority" xml:space="preserve"><value>Bir oduncu, kereste fabrikası ve taş kesici inşa edin ve bağlayın. Sadece malzeme alırlar.</value></data>
+  <data name="Emergency_Recovery" xml:space="preserve"><value>kereste fabrikasına kütüklerle tedarik et. Kalandan daha fazla tahtaya ihtiyaç duyan bir site, kereste fabrikasından yenilerini bekler. Değirmen tamamlandıktan ve malzemeler bir oyun dakikası boyunca bekletildikten sonra, diğer siteler otomatik olarak devam eder.</value></data>
+  <data name="Notification_EmergencyActive" xml:space="preserve">
+    <value>Acil durum planı devrede. Kalas veya taş yetersiz.</value>
+  </data>
+  <data name="Notification_EmergencyNeutral" xml:space="preserve">
+    <value>Tüm şantiyeler yeniden malzeme alabilir.</value>
+  </data>
+  <data name="Notification_FoundCoal" xml:space="preserve">
+    <value>Bir jeolog kömür buldu</value>
+  </data>
+  <data name="Notification_FoundGold" xml:space="preserve">
+    <value>Bir jeolog altın buldu</value>
+  </data>
+  <data name="Notification_FoundIron" xml:space="preserve">
+    <value>Bir jeolog demir buldu</value>
+  </data>
+  <data name="Notification_FoundStone" xml:space="preserve">
+    <value>Bir jeolog taş buldu</value>
+  </data>
+  <data name="Notification_KnightOccupied" xml:space="preserve">
+    <value>Bir şövalye bu yeni binayı işgal etti.</value>
+  </data>
+  <data name="Notification_LoseFight" xml:space="preserve">
+    <value>Şövalyelerin savaşı kaybetti.</value>
+  </data>
+  <data name="Notification_LostLand" xml:space="preserve">
+    <value>Bu düşman yapısı yüzünden bir miktar toprak kaybettin.</value>
+  </data>
+  <data name="Notification_LostLandWithFire" xml:space="preserve">
+    <value>Toprak kaybettin. Binan yanıyor.</value>
+  </data>
+  <data name="Notification_MineEmpty" xml:space="preserve">
+    <value>Bu madendeki kaynak tükendi.</value>
+  </data>
+  <data name="Notification_NewStock" xml:space="preserve">
+    <value>Yeni bir depo inşa edildi.</value>
+    <comment>Stock means a warehouse building.</comment>
+  </data>
+  <data name="Notification_OneHourSinceSave" xml:space="preserve">
+    <value>Son kaydın üzerinden bir saat geçti.</value>
+  </data>
+  <data name="Notification_PlayerLeft" xml:space="preserve">
+    <value>Bu oyuncu oyunu bıraktı</value>
+  </data>
+  <data name="Notification_PlayerRejoined" xml:space="preserve">
+    <value>Bu oyuncu oyuna tekrar katıldı</value>
+  </data>
+  <data name="Notification_ThirtyMinutesSinceSave" xml:space="preserve">
+    <value>Son kaydın üzerinden 30 dakika geçti.</value>
+  </data>
+  <data name="Notification_UnderAttack" xml:space="preserve">
+    <value>Yerleşimin saldırı altında!</value>
+  </data>
+  <data name="Notification_UnderSiege" xml:space="preserve">
+    <value>Kuşatma altındasınız</value>
+  </data>
+  <data name="Notification_WinFight" xml:space="preserve">
+    <value>Şövalyeleriniz düşman karakolunu ele geçirdi!</value>
+  </data>
+  <data name="Popup_BlueVictory" xml:space="preserve">
+    <value>Maviler üstünlük sağladı.</value>
+  </data>
+  <data name="Popup_BuildingStock" xml:space="preserve">
+    <value>Binadaki stok</value>
+  </data>
+  <data name="Popup_SendPatrol" xml:space="preserve"><value>Devriye gönderin</value></data>
+  <data name="Popup_Defenders" xml:space="preserve">
+    <value>Savunucuları:</value>
+  </data>
+  <data name="Popup_Demolish" xml:space="preserve">
+    <value>Yıkım&#xA;Onaylamak&#xA;için buraya&#xA;tıkla.</value>
+  </data>
+  <data name="Popup_FastBuilding" xml:space="preserve">
+    <value>Hızlı Bina</value>
+  </data>
+  <data name="Popup_FastMapclick" xml:space="preserve">
+    <value>Hızlı harita tıklaması</value>
+  </data>
+  <data name="Popup_Fullscreen" xml:space="preserve">
+    <value>Tam ekran</value>
+  </data>
+  <data name="Popup_GreenVictory" xml:space="preserve">
+    <value>Yeşiller üstünlük sağladı.</value>
+  </data>
+  <data name="Popup_GroundAnalysis" xml:space="preserve">
+    <value>Zemin analizi</value>
+  </data>
+  <data name="Popup_HideMouseWhileScrolling" xml:space="preserve">
+    <value>Kaydırırken imleci gizle</value>
+  </data>
+  <data name="Popup_InvertScrolling" xml:space="preserve">
+    <value>Kaydırmayı Tersine Çevir</value>
+  </data>
+  <data name="Popup_KnightLevelError" xml:space="preserve">
+    <value>ERROR</value>
+  </data>
+  <data name="Popup_KnightLevelFull" xml:space="preserve">
+    <value>Dolu</value>
+  </data>
+  <data name="Popup_KnightLevelGood" xml:space="preserve">
+    <value>İyi</value>
+  </data>
+  <data name="Popup_KnightLevelMedium" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="Popup_KnightLevelMinimum" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="Popup_KnightLevelWeak" xml:space="preserve">
+    <value>Zayıf</value>
+  </data>
+  <data name="Popup_Language" xml:space="preserve"><value>Dil</value></data>
+  <data name="Popup_LanguageEnglish" xml:space="preserve"><value>İngilizce</value></data>
+  <data name="Popup_LanguageGerman" xml:space="preserve"><value>Almanca</value></data>
+  <data name="Popup_LanguageSystem" xml:space="preserve"><value>Sistem</value></data>
+  <data name="Popup_LoadFail" xml:space="preserve">
+    <value>Oyun&#xA;yüklenemedi.</value>
+  </data>
+  <data name="Popup_LoadSuccess" xml:space="preserve">
+    <value>Oyun&#xA;yüklendi.</value>
+  </data>
+  <data name="Popup_Messages" xml:space="preserve">
+    <value>Mesajlar</value>
+  </data>
+  <data name="Popup_MessagesAll" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="Popup_MessagesFew" xml:space="preserve">
+    <value>Çok az</value>
+  </data>
+  <data name="Popup_MessagesMost" xml:space="preserve">
+    <value>Çoğu</value>
+  </data>
+  <data name="Popup_MessagesNone" xml:space="preserve">
+    <value>Hiçbiri</value>
+  </data>
+  <data name="Popup_MiningOutput" xml:space="preserve">
+    <value>Maden üretimi</value>
+  </data>
+  <data name="Popup_MissionLost" xml:space="preserve">
+    <value>Görevi kaybettin. Rakibin üstünlük sağladı.</value>
+  </data>
+  <data name="Popup_MissionWon" xml:space="preserve">
+    <value>Tebrikler! Görevi kazandın.</value>
+  </data>
+  <data name="Popup_Music" xml:space="preserve">
+    <value>Müzik</value>
+  </data>
+  <data name="Popup_Prioritize" xml:space="preserve"><value>Öncelik ver</value></data>
+  <data name="Popup_OrderedBuilding" xml:space="preserve">
+    <value>Sipariş edilen bina</value>
+  </data>
+  <data name="Popup_PathwayScrolling" xml:space="preserve">
+    <value>Yol boyunca kaydırma</value>
+  </data>
+  <data name="Popup_Percentage" xml:space="preserve">
+    <value>{0}%</value>
+    <comment>{0}: integer mining output or knight morale percentage; no space before the percent sign.</comment>
+  </data>
+  <data name="Popup_QuitNo" xml:space="preserve"><value>Kal</value></data>
+  <data name="Popup_QuitQuestion" xml:space="preserve">
+    <value>Oyundan çıkmak istiyor musun?</value>
+  </data>
+  <data name="Popup_QuitSave" xml:space="preserve"><value>Kaydet</value><comment>Short label for saving and quitting in a three-choice row.</comment></data>
+  <data name="Popup_QuitYes" xml:space="preserve"><value>Çık</value></data>
+  <data name="Popup_RedVictory" xml:space="preserve">
+    <value>Kırmızılar üstünlük sağladı.</value>
+  </data>
+  <data name="Popup_ResetMouseAfterScrolling" xml:space="preserve">
+    <value>Kaydırma sonrası imleci geri getir</value>
+  </data>
+  <data name="Popup_ResourceAmountAboveAverage" xml:space="preserve">
+    <value>Ortalamanın üzerinde</value>
+  </data>
+  <data name="Popup_ResourceAmountAverage" xml:space="preserve">
+    <value>Ortalama</value>
+  </data>
+  <data name="Popup_ResourceAmountBelowAverage" xml:space="preserve">
+    <value>Ortalamanın altında</value>
+  </data>
+  <data name="Popup_ResourceAmountFew" xml:space="preserve">
+    <value>Çok az</value>
+  </data>
+  <data name="Popup_ResourceAmountMinimum" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="Popup_ResourceAmountMuch" xml:space="preserve">
+    <value>Çok</value>
+  </data>
+  <data name="Popup_ResourceAmountNotPresent" xml:space="preserve">
+    <value>Mevcut Değil</value>
+  </data>
+  <data name="Popup_ResourceAmountPerfect" xml:space="preserve">
+    <value>Mükemmel</value>
+  </data>
+  <data name="Popup_ResourceAmountVeryFew" xml:space="preserve">
+    <value>Çok az</value>
+  </data>
+  <data name="Popup_ResourceAmountVeryMuch" xml:space="preserve">
+    <value>Çok</value>
+  </data>
+  <data name="Popup_SaveFail" xml:space="preserve">
+    <value>Oyun&#xA;kaydedilemedi.</value>
+  </data>
+  <data name="Popup_SaveGame" xml:space="preserve">
+    <value>Oyunu Kaydet</value>
+  </data>
+  <data name="Popup_SaveSuccess" xml:space="preserve">
+    <value>Oyun&#xA;kaydedildi.</value>
+  </data>
+  <data name="Popup_SoundEffects" xml:space="preserve">
+    <value>Ses efektleri</value>
+  </data>
+  <data name="Popup_State" xml:space="preserve">
+    <value>Durum:</value>
+    <comment>Military building threat level.</comment>
+  </data>
+  <data name="Popup_TransportInfo" xml:space="preserve">
+    <value>Ulaşım Bilgisi:</value>
+  </data>
+  <data name="Popup_TutorialCompleted" xml:space="preserve">
+    <value>Tebrikler! Eğitimi tamamladın.</value>
+  </data>
+  <data name="Popup_TutorialOrder1" xml:space="preserve">
+    <value>Bir karakol, bir gözetleme kulesi ve bir hisar inşa et.</value>
+  </data>
+  <data name="Popup_TutorialOrder2" xml:space="preserve">
+    <value>Beş kalas ve beş taş üret.</value>
+  </data>
+  <data name="Popup_TutorialOrder3" xml:space="preserve">
+    <value>Beş balık tut, beş parça et hazırla ve beş ekmek pişir.</value>
+  </data>
+  <data name="Popup_TutorialOrder4" xml:space="preserve">
+    <value>Beş çelik çubuk ve beş altın külçesi dök.</value>
+  </data>
+  <data name="Popup_TutorialOrder5" xml:space="preserve">
+    <value>Beş kılıç ve beş kalkan döv.</value>
+  </data>
+  <data name="Popup_TutorialOrder6" xml:space="preserve">
+    <value>Düşmanın tüm topraklarını fethet.</value>
+  </data>
+  <data name="Popup_TutorialOrders" xml:space="preserve">
+    <value>Hedefler</value>
+  </data>
+  <data name="Popup_TutorialTitle" xml:space="preserve">
+    <value>Eğitim {0}</value>
+    <comment>{0}: tutorial level, 1 through 6.</comment>
+  </data>
+  <data name="Popup_UnsavedQuitQuestion" xml:space="preserve">
+    <value>Oyun son zamanlarda kaydedilmedi. Emin misiniz?</value>
+  </data>
+  <data name="Popup_VioletVictory" xml:space="preserve">
+    <value>Morlar üstünlük sağladı.</value>
+  </data>
+  <data name="Popup_Volume" xml:space="preserve">
+    <value>Ses düzeyi</value>
+  </data>
+  <data name="Popup_YellowVictory" xml:space="preserve">
+    <value>Sarılar üstünlük sağladı.</value>
+  </data>
+  <data name="Server_NotFound" xml:space="preserve">
+    <value>{0} | bulunamadı</value>
+    <comment>{0}: saved server address.</comment>
+  </data>
+  <data name="Server_Online" xml:space="preserve">
+    <value>{0} | {1} | {2}/{3}</value>
+    <comment>{0}: server name; {1}: host address; {2}: current players; {3}: player limit.</comment>
+  </data>
+  <data name="Server_Running" xml:space="preserve">
+    <value>{0} | {1} | {2}/{3} | çalıştırıyor</value>
+    <comment>{0}: server name; {1}: host address; {2}: current players; {3}: player limit.</comment>
+  </data>
+  <data name="Server_Saved" xml:space="preserve">
+    <value>{0} | {1} | {2}/{3} | kaydedildi</value>
+    <comment>{0}: server name; {1}: host address; {2}: current players; {3}: player limit.</comment>
+  </data>
+  <data name="Setup_AddressLabel" xml:space="preserve"><value>IP:</value></data>
+  <data name="Setup_DefaultServerName" xml:space="preserve"><value>Wimpeltal Sunucu</value></data>
+  <data name="Setup_Demo" xml:space="preserve"><value>Demo</value></data>
+  <data name="Setup_HostGame" xml:space="preserve"><value>Oyun kur</value></data>
+  <data name="Setup_IdenticalValues" xml:space="preserve"><value>Tanımsal Değerler</value></data>
+  <data name="Setup_LoadGame" xml:space="preserve"><value>Oyunu yükle</value></data>
+  <data name="Setup_MapSmall" xml:space="preserve"><value>Küçük</value></data>
+  <data name="Setup_MapMedium" xml:space="preserve"><value>Orta</value></data>
+  <data name="Setup_MapLarge" xml:space="preserve"><value>Büyük</value></data>
+  <data name="Setup_MapVeryLarge" xml:space="preserve"><value>Çok büyük</value></data>
+  <data name="Setup_MapHuge" xml:space="preserve"><value>Dev</value></data>
+  <data name="Setup_MapEnormous" xml:space="preserve"><value>Devasa</value></data>
+  <data name="Setup_MapGigantic" xml:space="preserve"><value>Muazzam</value></data>
+  <data name="Setup_MapMaximum" xml:space="preserve"><value>En fazla</value></data>
+  <data name="Setup_MapSizeLabel" xml:space="preserve"><value>Harita:</value></data>
+  <data name="Setup_MissionLabel" xml:space="preserve"><value>Görev</value></data>
+  <data name="Setup_Multiplayer" xml:space="preserve"><value>Çok oyunculu</value></data>
+  <data name="Setup_MultiplayerJoin" xml:space="preserve"><value>Oyuna katıl</value></data>
+  <data name="Setup_NameLabel" xml:space="preserve"><value>İsim:</value></data>
+  <data name="Setup_NewGame" xml:space="preserve"><value>Yeni oyun</value></data>
+  <data name="Setup_ServerAddress" xml:space="preserve">
+    <value>IP: {0}</value>
+    <comment>{0}: server IP address.</comment>
+  </data>
+  <data name="Setup_ServerValues" xml:space="preserve"><value>Sunucu Değerleri</value></data>
+  <data name="Setup_StartMission" xml:space="preserve"><value>Göreve başla</value></data>
+  <data name="Setup_StartTutorial" xml:space="preserve"><value>Eğitimi başlat</value></data>
+  <data name="Setup_StartingGame" xml:space="preserve"><value>Oyun başlıyor</value></data>
+  <data name="Setup_TutorialLabel" xml:space="preserve"><value>Eğitim</value></data>
+  <data name="Vote_Answer_No" xml:space="preserve">
+    <value>Hayır</value>
+  </data>
+  <data name="Vote_Answer_Yes" xml:space="preserve">
+    <value>Evet</value>
+  </data>
+  <data name="Vote_OwnRequest_GameSpeed" xml:space="preserve">
+    <value>Oyun hızını {0} olarak ayarlamak istiyorsunuz.</value>
+    <comment>{0}: requested game speed.</comment>
+  </data>
+  <data name="Vote_OwnRequest_Pause" xml:space="preserve">
+    <value>Oyunu duraklatmak istiyorsun.</value>
+  </data>
+  <data name="Vote_OwnRequest_Resume" xml:space="preserve">
+    <value>Oyuna devam etmek istiyorsun.</value>
+  </data>
+  <data name="Vote_OwnRequest_Save" xml:space="preserve">
+    <value>Oyunu kaydetmek istiyorsun.</value>
+  </data>
+  <data name="Vote_OwnRequest_Unknown" xml:space="preserve">
+    <value>Bir şey istiyorsun.</value>
+  </data>
+  <data name="Vote_PlayerName" xml:space="preserve">
+    <value>Oyuncu {0}</value>
+    <comment>{0}: one-based player number.</comment>
+  </data>
+  <data name="Vote_Question_GameSpeed" xml:space="preserve">
+    <value>{0}, oyun hızını {1} olarak ayarlamak istiyor.</value>
+    <comment>{0}: player label; {1}: requested game speed.</comment>
+  </data>
+  <data name="Vote_Question_Pause" xml:space="preserve">
+    <value>{0} oyunu durdurmak istiyor.</value>
+    <comment>{0}: player label.</comment>
+  </data>
+  <data name="Vote_Question_Resume" xml:space="preserve">
+    <value>{0} oyuna devam etmek istiyor.</value>
+    <comment>{0}: player label.</comment>
+  </data>
+  <data name="Vote_Question_Save" xml:space="preserve">
+    <value>{0} oyunu kaydetmek istiyor.</value>
+    <comment>{0}: player label.</comment>
+  </data>
+  <data name="Vote_Question_Unknown" xml:space="preserve">
+    <value>{0} bir şey istiyor.</value>
+    <comment>{0}: player label.</comment>
+  </data>
+  <data name="Vote_Result_Accepted" xml:space="preserve">
+    <value>Kabul edildi.</value>
+  </data>
+  <data name="Vote_Result_Refused" xml:space="preserve">
+    <value>Şimdi mümkün değil.</value>
+  </data>
+  <data name="Vote_Result_Rejected" xml:space="preserve">
+    <value>Reddedildi.</value>
+  </data>
+  <data name="Vote_Status_SecondsLeft" xml:space="preserve">
+    <value>{0} saniye kaldı</value>
+    <comment>{0}: whole seconds remaining.</comment>
+  </data>
+  <data name="Vote_Status_Waiting" xml:space="preserve">
+    <value>Bekliyorum...</value>
+  </data>
+  <data name="Popup_Brewery" xml:space="preserve"><value>Bira fabrikası</value></data>
+  <data name="Popup_Tavern" xml:space="preserve"><value>Han</value></data>
+  <data name="Popup_TrainingArena" xml:space="preserve"><value>Eğitim alanı</value></data>
+  <data name="Popup_ArenaWaiting" xml:space="preserve"><value>Uygun iki şövalye bekleniyor</value></data>
+  <data name="Popup_ArenaTravelling" xml:space="preserve"><value>Şövalyeler yolda</value></data>
+  <data name="Popup_ArenaDuel" xml:space="preserve"><value>Düello devam ediyor</value></data>
+  <data name="Popup_ResidenceTitle" xml:space="preserve"><value>Konut</value></data>
+  <data name="Popup_ResidenceAdvancedCount" xml:space="preserve"><value>Deneyimli taşıyıcılar</value></data>
+  <data name="Popup_CarrierTitle" xml:space="preserve"><value>Taşıyıcı</value></data>
+  <data name="Popup_CarrierSpeed" xml:space="preserve"><value>Antrenmandan sonra yürüyerek %60 daha hızlı.</value></data>
+  <data name="Popup_CarrierAdvanced" xml:space="preserve"><value>Çizmeli deneyimli taşıyıcı.</value></data>
+  <data name="Popup_CarrierTraining" xml:space="preserve"><value>Eğitim yeri ayrılmıştır.</value></data>
+  <data name="Popup_PromoteCarrier" xml:space="preserve"><value>Terfi ettir</value></data>
+  <data name="Popup_CarrierNoResidence" xml:space="preserve"><value>Yolla ulaşılabilen boş konut yok.</value></data>
+  <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>Yer dolu</value></data>
+  <data name="Popup_ResidenceFree" xml:space="preserve"><value>Boş yer</value></data>
+  <data name="Popup_RealmDefeated" xml:space="preserve"><value>Kalen düştü. Krallığın elendi.</value></data>
+  <data name="Notification_HintNoRoad" xml:space="preserve"><value>Bir binanın kalenize giden yolu yoktur. Bayrağı bağlayın.</value></data>
+  <data name="Notification_HintMineFood" xml:space="preserve"><value>Madencilerin yiyeceği kalmadı. Çalışmaya devam etmeleri için balık, et veya ekmek gönder.</value></data>
+  <data name="Notification_HintUnreachableMilitary" xml:space="preserve"><value>Şövalyeler bir askerî binaya ulaşamıyor. Binanın bayrağına yol bağla.</value></data>
+  <data name="Notification_HintNoForester" xml:space="preserve"><value>Oduncunun çevresindeki ağaçlar tükeniyor. Bir ormancı yenilerini diker.</value></data>
+  <data name="MissionGoal_Rule" xml:space="preserve"><value>Tüm hedeflere aynı anda ulaş veya düşman kalesini ele geçir.</value></data>
+  <data name="MissionGoal_Plank" xml:space="preserve"><value>Kalas</value></data>
+  <data name="MissionGoal_Stone" xml:space="preserve"><value>Taş</value></data>
+  <data name="MissionGoal_Fish" xml:space="preserve"><value>Balık</value></data>
+  <data name="MissionGoal_Wheat" xml:space="preserve"><value>Tahıl</value></data>
+  <data name="MissionGoal_Bread" xml:space="preserve"><value>Ekmek</value></data>
+  <data name="MissionGoal_Coal" xml:space="preserve"><value>Kömür</value></data>
+  <data name="MissionGoal_IronOre" xml:space="preserve"><value>Demir cevheri</value></data>
+  <data name="MissionGoal_Beer" xml:space="preserve"><value>Bira</value></data>
+  <data name="MissionGoal_Steel" xml:space="preserve"><value>Çelik</value></data>
+  <data name="MissionGoal_Sword" xml:space="preserve"><value>Kılıçlar</value></data>
+  <data name="MissionGoal_Shield" xml:space="preserve"><value>Kalkanlar</value></data>
+  <data name="MissionGoal_GoldBar" xml:space="preserve"><value>Altın külçeleri</value></data>
+  <data name="MissionGoal_Food" xml:space="preserve"><value>Balık, ekmek ve et bir arada</value></data>
+  <data name="MissionGoal_Meat" xml:space="preserve"><value>Et</value></data>
+  <data name="MissionGoal_Posts" xml:space="preserve"><value>Asker bulunan karakollar</value></data>
+  <data name="MissionGoal_Towers" xml:space="preserve"><value>Asker bulunan kuleler veya hisarlar</value></data>
+  <data name="MissionGoal_Tavern" xml:space="preserve"><value>Tamamlanan hanlar</value></data>
+  <data name="MissionGoal_Forester" xml:space="preserve"><value>Tamamlanan ormancı evleri</value></data>
+  <data name="MissionGoal_Residence" xml:space="preserve"><value>Tamamlanmış konutlar</value></data>
+  <data name="ClassicMissionText_Start_Subtitle" xml:space="preserve"><value>Sessiz komşu</value></data>
+  <data name="MissionText_Start_Subtitle" xml:space="preserve"><value>Köprü için kereste</value></data>
+  <data name="ClassicMissionText_Start_Briefing" xml:space="preserve"><value>Dikkatli bir eski keşiş olan Balduin vadinin karşısında yaşar. Asla saldırmaz ve en fazla altı askeri binayı elinde tutar. Barış içinde birleşin, sonra kazanmak için kalesini alın.</value></data>
+  <data name="MissionText_Start_Briefing" xml:space="preserve"><value>Sel manastır köprüsünü yıktı. Balduin savaşmaktansa sur örmeyi tercih ediyor. Barış sürerken kereste ve taş topla, yol boyunca nöbetçiler yerleştir.</value></data>
+  <data name="ClassicMissionText_Start_Epilogue" xml:space="preserve"><value>Balduin'in kalesi senindir, vadinin aşağısında göl kenarında Leydi Amalie inşa ediyor.</value></data>
+  <data name="MissionText_Start_Epilogue" xml:space="preserve"><value>Balduin çanı çalıyor. Gölden bir balıkçının borusu karşılık veriyor.</value></data>
+  <data name="ClassicMissionText_Station_Subtitle" xml:space="preserve"><value>Göller arasında</value></data>
+  <data name="MissionText_Station_Subtitle" xml:space="preserve"><value>Amalie'nin ağı</value></data>
+  <data name="ClassicMissionText_Station_Briefing" xml:space="preserve"><value>Lady Amalie sessizce çalışır, asla saldırmaz ve en fazla on askeri binayı tutar. Kazanmak için kalesini ele geçir. Büyük göller yolunuzu zorlar: balıkçılığı erken inşa edin, balıklar madencileri de besler.</value></data>
+  <data name="MissionText_Station_Briefing" xml:space="preserve"><value>Amalie göl kıyısındaki köylere ekmek pişiriyor. “Peki balığı kim getirecek?” Farklı kıyılara balıkçı kulübeleri kur. Amalie asla saldırmaz.</value></data>
+  <data name="ClassicMissionText_Station_Epilogue" xml:space="preserve"><value>Amalie anahtarlarını teslim etti. Dağlarda Kumpy altın aramaya başladı bile.</value></data>
+  <data name="MissionText_Station_Epilogue" xml:space="preserve"><value>Amalie akşam yemeğinde Kumpy'nin garip bahsini anlatır.</value></data>
+  <data name="ClassicMissionText_Unity_Subtitle" xml:space="preserve"><value>Kumpy'nin altınları</value></data>
+  <data name="MissionText_Unity_Subtitle" xml:space="preserve"><value>Fırıncıların bahsi</value></data>
+  <data name="ClassicMissionText_Unity_Briefing" xml:space="preserve"><value>Tek Parmak Kumpy altını sever ve asla saldırmaz. Kazanmak için kalesini ele geçir. Jeologları dağlara erken gönderin: bekçi kulübelerinde, kulelerde ve kalelerde altın şövalyelerinizi güçlendirir.</value></data>
+  <data name="MissionText_Unity_Briefing" xml:space="preserve"><value>Kumpy altının karın doyurduğunu söylüyor. O altın çıkarırken sen tahıl, un ve ekmek üret. Lonca fırınlarında ekmek üçte bir daha kısa sürede pişer. Yer varsa her iki taraf da bir değirmenle başlar.</value></data>
+  <data name="ClassicMissionText_Unity_Epilogue" xml:space="preserve"><value>Kumpy'nin altınları şimdi kulelerinde parlıyor ama çayırların ötesinde, Frollin senin toprağına bakıyor.</value></data>
+  <data name="MissionText_Unity_Epilogue" xml:space="preserve"><value>Kumpy en büyük altın külçesini sıcacık bir somun ekmekle takas ediyor.</value></data>
+  <data name="ClassicMissionText_Wave_Subtitle" xml:space="preserve"><value>Frollin'in kara açlığı</value></data>
+  <data name="MissionText_Wave_Subtitle" xml:space="preserve"><value>Taşıyıcılar için bir çatı</value></data>
+  <data name="ClassicMissionText_Wave_Briefing" xml:space="preserve"><value>Şu andan itibaren rakipler saldırıyor. Frollin korumasız kalan her araziyi ele geçirir. Kazanmak için kalesini ele geçir. Şövalyeleri sınır binalarında tutun ki boşluk bulmasın.</value></data>
+  <data name="MissionText_Wave_Briefing" xml:space="preserve"><value>Frollin karakollar kurarak çayırları bir bir ele geçiriyor. Artık saldırı bekle. Ormancılara yer ayır ve taşıyıcılarına bir ev yap. Yer varsa iki taraf da bir ormancı eviyle başlar.</value></data>
+  <data name="ClassicMissionText_Wave_Epilogue" xml:space="preserve"><value>Frollin'in tutacak bir şeyi kalmadı. Tepelerde Kallina planlarını yapıyor.</value></data>
+  <data name="MissionText_Wave_Epilogue" xml:space="preserve"><value>Taşıyıcılar yeni çatılarının altında uyur. Dağlarda ateşler parlar.</value></data>
+  <data name="ClassicMissionText_Export_Subtitle" xml:space="preserve"><value>Yemek için mücadele</value></data>
+  <data name="PreviousMissionText_Export_Subtitle" xml:space="preserve"><value>Aç madenler</value></data>
+  <data name="MissionText_Export_Subtitle" xml:space="preserve"><value>Boş Ekmek Sepetleri</value></data>
+  <data name="ClassicMissionText_Export_Briefing" xml:space="preserve"><value>Kallina, düşmanlarının yiyecek tedarikinin peşine düşen yetenekli bir savaşçıdır. Kazanmak için kalesini ele geçir. Sınırdan uzakta çiftlikler, değirmenler ve balıkçılık yapın ve onları iyi koruyun.</value></data>
+  <data name="PreviousMissionText_Export_Briefing" xml:space="preserve"><value>Kallina aç madencilerin çalışmayı bıraktığını biliyor. Yiyecek tedarikini hedef alıyor. Çiftliklerinizi koruyun ve jeologları demir ve kömür bulmaya gönderin.</value></data>
+  <data name="MissionText_Export_Briefing" xml:space="preserve"><value>Ekmek sepetleri geçitten boş dönüyor. Kallina madencilerin erzak yolunu kesmek istiyor. Kartal Yuvası deposunu kur, karakollara asker yerleştir, ekmek pişir ve kömür çıkar.</value></data>
+  <data name="ClassicMissionText_Export_Epilogue" xml:space="preserve"><value>Torunların güvende. Tepelerin ve göllerin karşısında, Druid Rasparuk mağazalarını dolduruyor.</value></data>
+  <data name="PreviousMissionText_Export_Epilogue" xml:space="preserve"><value>Dağlardan gelen bir elçi sizi Rasparuk'un kuleleri konusunda uyarır.</value></data>
+  <data name="MissionText_Export_Epilogue" xml:space="preserve"><value>Sepetler yine boş dönüyor. Bu kez diplerinde kırıntılar var.</value></data>
+  <data name="ClassicMissionText_Option_Subtitle" xml:space="preserve"><value>Druid'in dükkanları</value></data>
+  <data name="PreviousMissionText_Option_Subtitle" xml:space="preserve"><value>Druid'in hükümleri</value></data>
+  <data name="MissionText_Option_Subtitle" xml:space="preserve"><value>Son Somun</value></data>
+  <data name="ClassicMissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk hammadde stoklar ve zayıf insanlı karakollara saldırmayı sever. Kazanmak için kalesini ele geçir. Göller ve tepeler burada değişir: sınırdaki bekçi kulübelerine iyi bakın.</value></data>
+  <data name="PreviousMissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk kuleleri ve nöbetçi kulübelerini tercih eder. Kendinize ait güçlü mesajlar oluşturun. Kasaptan alınan et de toplam erzak için sayılır.</value></data>
+  <data name="MissionText_Option_Briefing" xml:space="preserve"><value>Rasparuk ambarlarını kilitli tutuyor. Göl kıyısında kayıkçı kadın son somunu paylaştırıyor. Rüzgârların Tacı adlı ambarlı yel değirmenini kur. Buğday biç, ekmek pişir ve karakollara asker yerleştir.</value></data>
+  <data name="ClassicMissionText_Option_Epilogue" xml:space="preserve"><value>Rasparuk'un dolu mağazaları şimdi yerleşiminizi besliyor.</value></data>
+  <data name="PreviousMissionText_Option_Epilogue" xml:space="preserve"><value>Rasparuk barış istiyor, Kont Aldaba davet gönderiyor.</value></data>
+  <data name="MissionText_Option_Epilogue" xml:space="preserve"><value>Kayıkçı kadın kıyıdan ayrılıyor. Bu kez bütün tekne taze ekmek kokuyor.</value></data>
+  <data name="ClassicMissionText_Record_Subtitle" xml:space="preserve"><value>Kont'un baskınını</value></data>
+  <data name="PreviousMissionText_Record_Subtitle" xml:space="preserve"><value>Kont için bir namlu</value></data>
+  <data name="MissionText_Record_Subtitle" xml:space="preserve"><value>Sahte Kemancı</value></data>
+  <data name="ClassicMissionText_Record_Briefing" xml:space="preserve"><value>Kont Aldaba çok sert saldırıyor ve depoları hedefliyor. Kazanmak için kalesini ele geçir. Arazinizin derinliklerinde yeni depolar inşa edin, asla sınırda değil.</value></data>
+  <data name="PreviousMissionText_Record_Briefing" xml:space="preserve"><value>Kont Aldaba depolarınızı keşfederken sizi bir ziyafete davet ediyor. Onları sınırdan uzak tutun. Fırıncılar ve bira üreticilerinin her ikisinin de tahıla ihtiyacı vardır.</value></data>
+  <data name="MissionText_Record_Briefing" xml:space="preserve"><value>Kont Aldaba’nın kemancısı ziyafet davetiyesinin arkasına depolarının yerini işaretliyor. Sınır karakollarına asker yerleştir ve Altın Keman hanını kur. Tahılı ekmek ve bira arasında paylaştır.</value></data>
+  <data name="ClassicMissionText_Record_Epilogue" xml:space="preserve"><value>Aldaba geri çekildi. Şimdi Kral Rolph'un kendisi haber gönderiyor: seni bekliyor.</value></data>
+  <data name="PreviousMissionText_Record_Epilogue" xml:space="preserve"><value>Aldaba bir kupa kaldırır. Kral demircileri çoktan çağırmıştır.</value></data>
+  <data name="MissionText_Record_Epilogue" xml:space="preserve"><value>Kemancı haritasını yırtıyor. Bütün vadi sabaha kadar onun melodisiyle dans ediyor.</value></data>
+  <data name="ClassicMissionText_Scale_Subtitle" xml:space="preserve"><value>Kralın ölçüsü</value></data>
+  <data name="PreviousMissionText_Scale_Subtitle" xml:space="preserve"><value>Kralın ateşi</value></data>
+  <data name="MissionText_Scale_Subtitle" xml:space="preserve"><value>Kırık Kapı</value></data>
+  <data name="ClassicMissionText_Scale_Briefing" xml:space="preserve"><value>Kral VII. Rolph, zayıf noktaları olmayan ihtiyatlı bir hükümdardır. İnşaat malzemelerini kesmeye çalışıyor. Kazanmak için kalesini ele geçir. Yakınlardaki askeri binalarla oduncuları, kereste fabrikalarını ve taş kesicileri koruyun.</value></data>
+  <data name="PreviousMissionText_Scale_Briefing" xml:space="preserve"><value>Kral Rolph bina malzemelerini kesmek istiyor. Değirmeni koru ve silahçıya tedarik et. Kraliyet çelik işçiliğin fırın zamanını üçte bir oranında azalttı.</value></data>
+  <data name="MissionText_Scale_Briefing" xml:space="preserve"><value>Kuzey kapısı eğri duruyor. Rolph kereste yolunu kapatmak istiyor. Karakollara asker yerleştir ve kapı için kalas biç. Menteşelere gereken çeliği daha hızlı eritmek için Kor Tacı adlı kraliyet çelikhanesini kur.</value></data>
+  <data name="ClassicMissionText_Scale_Epilogue" xml:space="preserve"><value>Kral size boyun eğer, ama Çift Boynuzlu Homen zaferinizi duydu ve bundan hoşlanmıyor.</value></data>
+  <data name="PreviousMissionText_Scale_Epilogue" xml:space="preserve"><value>Rolph bir bıçak ve baş sallaması test eder.</value></data>
+  <data name="MissionText_Scale_Epilogue" xml:space="preserve"><value>Kuzey kapısı sessizce açılıyor. İlk kereste arabası geçiyor.</value></data>
+  <data name="ClassicMissionText_Sign_Subtitle" xml:space="preserve"><value>Doublehorn meydan okuması</value></data>
+  <data name="PreviousMissionText_Sign_Subtitle" xml:space="preserve"><value>Sınır muhafızı için altın</value></data>
+  <data name="MissionText_Sign_Subtitle" xml:space="preserve"><value>Sahte İşaretler</value></data>
+  <data name="ClassicMissionText_Sign_Briefing" xml:space="preserve"><value>Çift Boynuzlu Homen saldırıyor ve depolara gidiyor. Kazanmak için kalesini ele geçir. Başlangıçtan itibaren sınırınızda güçlü bir koruma tutun: kuleler kulübelerden daha fazla şövalye tutar.</value></data>
+  <data name="PreviousMissionText_Sign_Briefing" xml:space="preserve"><value>Çift Boynuzlu Homen hızla ilerler ve kuleler inşa eder. Şövalyeleri gelmeden sınırı koruyun. Unutmayın ki altın eritme makinelerinin de kömüre ihtiyacı vardır.</value></data>
+  <data name="MissionText_Sign_Briefing" xml:space="preserve"><value>Homen balıkçı teknelerini kayalıklara çekmek için siste boru çalıyor. Yıldız Ateşi gözetleme kulesini kur. Kulelere asker yerleştir, nöbetçiler için kalkan döv ve balık tut.</value></data>
+  <data name="ClassicMissionText_Sign_Epilogue" xml:space="preserve"><value>Homen'un boynuzları sessizdir. Sadece Soytarı Sollok hala göllerin orada gülüyor.</value></data>
+  <data name="PreviousMissionText_Sign_Epilogue" xml:space="preserve"><value>Boynuzlar sessizleşir. Mühürlü bir mektup Sollok'un işaretini taşır.</value></data>
+  <data name="MissionText_Sign_Epilogue" xml:space="preserve"><value>Son tekne yanaşıyor. Homen’in borusu kıç taraftaki ağa takılmış.</value></data>
+  <data name="ClassicMissionText_Acorn_Subtitle" xml:space="preserve"><value>Soytarının Hilesi</value></data>
+  <data name="PreviousMissionText_Acorn_Subtitle" xml:space="preserve"><value>Soytarının Oyunu</value></data>
+  <data name="MissionText_Acorn_Subtitle" xml:space="preserve"><value>Boş Sepet</value></data>
+  <data name="ClassicMissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok daha en baştan hammadde tedarikini kesmeye çalışır. Kazanmak için kalesini ele geçir. Genişlemeden önce kalenin yakınında odun ve taş kaynaklarını güvenceye al.</value></data>
+  <data name="PreviousMissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok, bina malzemelerine ve silahlarına erken saldırıyor. Muhafızların toprak talep ederken demirciye giden yolları kısa ve yiyecek bol tutun.</value></data>
+  <data name="MissionText_Acorn_Briefing" xml:space="preserve"><value>Sollok sana boş bir balık sepeti gönderiyor. Göl kıyısındaki yolu kesmek istiyor. Balık tut, kalas biç ve nöbetçiler için kalkan döv. Balıkçıl Hisarı’nı inşa et.</value></data>
+  <data name="ClassicMissionText_Acorn_Epilogue" xml:space="preserve"><value>Sollok'un şakası bitti, bundan sonra iki krallıkla birden karşı karşıya geleceksin.</value></data>
+  <data name="PreviousMissionText_Acorn_Epilogue" xml:space="preserve"><value>Sollok elini gösterir. Göllerin ötesinde, iki rakip sizi ilk kez bir kerede bekliyor.</value></data>
+  <data name="MissionText_Acorn_Epilogue" xml:space="preserve"><value>Sepet dolu dönüyor. Balıkçıllar yine göllerin üzerinde dönüp duruyor.</value></data>
+  <data name="ClassicMissionText_Chopper_Subtitle" xml:space="preserve"><value>İki komşu</value></data>
+  <data name="MissionText_Chopper_Subtitle" xml:space="preserve"><value>Son Halat Sepeti</value></data>
+  <data name="ClassicMissionText_Chopper_Briefing" xml:space="preserve"><value>Amalie ve Balduin dağları seninle paylaşıyor. Balduin’in ordusu daha büyük. Kazanmak için tüm düşman kalelerini ele geçir. Amalie önce diğer krallıklara saldırır. Bırak birbirlerini yıpratsınlar.</value></data>
+  <data name="MissionText_Chopper_Briefing" xml:space="preserve"><value>Amalie ve Balduin mektup bekliyor. Heyelan yüzünden posta sepeti uçurumun üstünde asılı kaldı. Bulut Viyadüğü kerestehanesini kur. Kalas biç, köprü ayakları için taş çıkar ve dağdaki ormanı yenilemek için ormancı evleri yap.</value></data>
+  <data name="ClassicMissionText_Chopper_Epilogue" xml:space="preserve"><value>Dağlar yine sessiz. Göller ve tepeler arasında Kumpy ve Frollin bekliyorlar.</value></data>
+  <data name="MissionText_Chopper_Epilogue" xml:space="preserve"><value>İlk posta arabası tahta köprüden geçiyor. Eski sepete doğanlar yuva yapmış.</value></data>
+  <data name="ClassicMissionText_Gate_Subtitle" xml:space="preserve"><value>Dar geçitler</value></data>
+  <data name="MissionText_Gate_Subtitle" xml:space="preserve"><value>Göl Geçiş Ücreti</value></data>
+  <data name="ClassicMissionText_Gate_Briefing" xml:space="preserve"><value>Kumpy ve Frollin göllerle tepeler arasında yaşıyor. Frollin’in ordusu daha büyük. Kazanmak için tüm düşman kalelerini ele geçir. Tepeler ve göller yolu uzatır. Geçitleri kulelerle koru.</value></data>
+  <data name="MissionText_Gate_Briefing" xml:space="preserve"><value>Frollin sığ geçidi tutuyor. Kumpy göl kıyısındaki her hacıdan altın istiyor. Hacılar Kapısı adlı hisarı inşa et. Yolcular için ekmek pişir, hanlar aç ve nöbetçiler için kalkan döv.</value></data>
+  <data name="ClassicMissionText_Gate_Epilogue" xml:space="preserve"><value>Geçitler senindir, onların ötesinde Balduin ve Rasparuk kazmışlardır.</value></data>
+  <data name="MissionText_Gate_Epilogue" xml:space="preserve"><value>Hacılar Kapısı’nda geçiş ücreti bir şarkı. Kumpy bile eşlik ediyor.</value></data>
+  <data name="ClassicMissionText_Island_Subtitle" xml:space="preserve"><value>Keşiş ve druid</value></data>
+  <data name="MissionText_Island_Subtitle" xml:space="preserve"><value>Verilen Söz</value></data>
+  <data name="ClassicMissionText_Island_Briefing" xml:space="preserve"><value>Balduin dikkatlice inşa eder, Rasparuk daha büyük orduyla başlar. Kazanmak için tüm düşman kalelerini ele geçir. Rasparuk zayıf karakollara saldırır: saldırmadan önce sınır kulübelerinizi arayın.</value></data>
+  <data name="MissionText_Island_Briefing" xml:space="preserve"><value>Rasparuk fıçıları sayıyor. Balduin her hacıya ekmek ve bira sözü verdi. Şimdi fıçılar boş. Altın Demet Manastırı adlı bira imalathanesini kur, hanlar aç ve tahılı fırınla bira kazanı arasında paylaştır.</value></data>
+  <data name="ClassicMissionText_Island_Epilogue" xml:space="preserve"><value>Keşiş ve Druid yenildi. Kallina ve Lady Amalie bekliyorlar.</value></data>
+  <data name="MissionText_Island_Epilogue" xml:space="preserve"><value>Akşam duasında Balduin ilk somunu bölüp yarısını sana uzatıyor.</value></data>
+  <data name="ClassicMissionText_Legion_Subtitle" xml:space="preserve"><value>İki bayan.</value></data>
+  <data name="MissionText_Legion_Subtitle" xml:space="preserve"><value>Lejyon Oyunları</value></data>
+  <data name="ClassicMissionText_Legion_Briefing" xml:space="preserve"><value>Kallina dikkatlice planlar, Lady Amalie daha büyük orduyu getirir. Kazanmak için tüm düşman kalelerini ele geçir. Kallina yiyecek için gider: çiftlikleri, değirmenleri ve fırınları arazinizin ortasında tutun.</value></data>
+  <data name="MissionText_Legion_Briefing" xml:space="preserve"><value>Amalie ödül olarak defne çelengi sunuyor. Kallina Lejyon Oyunları’na giden erzağı kesmek istiyor. Karakolların korumasında ekmek pişir ve düellolar için kalkan döv. Kalkanlar Kolezyumu adlı eğitim arenasını kur.</value></data>
+  <data name="ClassicMissionText_Legion_Epilogue" xml:space="preserve"><value>Frollin ve Kont Aldaba tepelerde yayılıyor.</value></data>
+  <data name="MissionText_Legion_Epilogue" xml:space="preserve"><value>Son düelloda bütün vadi kalkanlara vurarak tempo tutuyor. Defne çelengini fırıncılar kazanıyor.</value></data>
+  <data name="ClassicMissionText_Piece_Subtitle" xml:space="preserve"><value>Arazi ve depolar</value></data>
+  <data name="MissionText_Piece_Subtitle" xml:space="preserve"><value>Yırtılan Antlaşma</value></data>
+  <data name="ClassicMissionText_Piece_Briefing" xml:space="preserve"><value>Frollin korumasız toprakları ele geçirir, Kont Aldaba daha büyük orduya sahip olur ve depolara gider. Kazanmak için tüm düşman kalelerini ele geçir. Sınırınızı iyi yönetin ve depoları uzak tutun.</value></data>
+  <data name="MissionText_Piece_Briefing" xml:space="preserve"><value>Frollin’in bayrağı Barış Tepesi’nde dalgalanıyor. Kont Aldaba antlaşmayı parçalayıp geri gönderdi. Yemin Örsü silah atölyesini kur, kalkan döv ve sınır karakollarına asker yerleştir.</value></data>
+  <data name="ClassicMissionText_Piece_Epilogue" xml:space="preserve"><value>Kumpy geri döndü ve bu sefer Kral Rolph de orada.</value></data>
+  <data name="MissionText_Piece_Epilogue" xml:space="preserve"><value>Barış Tepesi’nde yeni bir antlaşma var. Bu kez her kalkan onun mührünü taşıyor.</value></data>
+  <data name="ClassicMissionText_Rival_Subtitle" xml:space="preserve"><value>Kumpy ve kral</value></data>
+  <data name="MissionText_Rival_Subtitle" xml:space="preserve"><value>Kalasa Karşılık Balık</value></data>
+  <data name="ClassicMissionText_Rival_Briefing" xml:space="preserve"><value>Kumpy altın biriktirir, Kral Rolph daha büyük orduya sahiptir ve yapı malzemelerine saldırır. Kazanmak için tüm düşman kalelerini ele geçir. Altın, şövalyeleri sadece bekçi kulübelerinde, kulelerde ve kalelerde güçlendirir.</value></data>
+  <data name="MissionText_Rival_Briefing" xml:space="preserve"><value>Rolph geçiş ücreti alıyor. Kumpy altın biriktiriyor. Balıkçılar çürük iskeleleri onarmak için kalas karşılığında balık öneriyor. Göl Pazarı deposunu kur, balık tut, kalas biç ve karakollara asker yerleştir.</value></data>
+  <data name="ClassicMissionText_Rival_Epilogue" xml:space="preserve"><value>Kumpy ve kral pes etti. Rasparuk ve Kallina ordularını topluyorlar.</value></data>
+  <data name="MissionText_Rival_Epilogue" xml:space="preserve"><value>Yeni iskelelerde sepet sesleri yankılanıyor. Kumpy altınını kendine saklayabilir.</value></data>
+  <data name="ClassicMissionText_Savage_Subtitle" xml:space="preserve"><value>İki stratejist</value></data>
+  <data name="MissionText_Savage_Subtitle" xml:space="preserve"><value>Son Tohumlar</value></data>
+  <data name="ClassicMissionText_Savage_Briefing" xml:space="preserve"><value>Rasparuk malzeme biriktirir, Kallina daha büyük orduya sahiptir ve yiyecek almaya gider. Kazanmak için tüm düşman kalelerini ele geçir. Önce besin zincirinizi koruyun: Yiyecek olmadan madenleriniz durur.</value></data>
+  <data name="MissionText_Savage_Briefing" xml:space="preserve"><value>Bahçıvan son tohumları eteğinin kıvrımına sakladı. Rasparuk erzak biriktiriyor, Kallina ekmek yollarını tehdit ediyor. Şafak Kraliyet Bahçeleri adlı çiftliği kur, kulelere asker yerleştir, tahıl biç ve ekmek pişir.</value></data>
+  <data name="ClassicMissionText_Savage_Epilogue" xml:space="preserve"><value>Planları başarısız oldu. Göller kenarında Balduin ve Çift Boynuzlu Homen bekliyorlar.</value></data>
+  <data name="MissionText_Savage_Epilogue" xml:space="preserve"><value>Bahçıvan ilk somunu kale kapısına taşır. Bu sefer herkese yetecek kadar var.</value></data>
+  <data name="ClassicMissionText_Xaver_Subtitle" xml:space="preserve"><value>Keşiş ve boynuz</value></data>
+  <data name="MissionText_Xaver_Subtitle" xml:space="preserve"><value>Sular Altındaki Geçit</value></data>
+  <data name="ClassicMissionText_Xaver_Briefing" xml:space="preserve"><value>Balduin, Çift Boynuzlu Homen'un sık sık saldırdığını ve daha büyük orduya sahip olduğunu savunur. Kazanmak için tüm düşman kalelerini ele geçir. Homen'u erken bekleyin ve şövalyeleri kalenizde rezervde tutun.</value></data>
+  <data name="MissionText_Xaver_Briefing" xml:space="preserve"><value>Yükselen sular geçidi yuttu. Balduin mevzisini güçlendirirken Homen kıyıda pusu kuruyor. Gelgit Gözlemevi adlı değirmeni kur, karakollara asker yerleştir ve yolda kalan yolculara ekmekle balık ver.</value></data>
+  <data name="ClassicMissionText_Xaver_Epilogue" xml:space="preserve"><value>Homen bir kez daha dövülüyor, dağlarda yükseklerde Lady Amalie ve Sollok bekliyor.</value></data>
+  <data name="MissionText_Xaver_Epilogue" xml:space="preserve"><value>Değirmenci çanı çalıyor. Sular çekilince herkes dolu bir sepetle evine dönüyor.</value></data>
+  <data name="ClassicMissionText_Blade_Subtitle" xml:space="preserve"><value>Dağ geçidi</value></data>
+  <data name="MissionText_Blade_Subtitle" xml:space="preserve"><value>Kılıçların Şarkısı</value></data>
+  <data name="ClassicMissionText_Blade_Briefing" xml:space="preserve"><value>Lady Amalie sakin kalır, Sollok daha büyük orduya sahiptir ve hammaddeleri keser. Kazanmak için tüm düşman kalelerini ele geçir. Yüksek alanlar cevher bakımından zengindir: jeologları erken gönderin ve madencileri besleyin.</value></data>
+  <data name="MissionText_Blade_Briefing" xml:space="preserve"><value>Sollok maden yolunu kapatırken “Çelik şarkı söyleyemez” diye alay ediyor. Amalie geçidin eski türküsünü hatırlıyor. Gök Gürültüsü Salonu adlı efsanevi silah atölyesini kur, demir cevheri çıkar ve kılıç döv.</value></data>
+  <data name="ClassicMissionText_Blade_Epilogue" xml:space="preserve"><value>Geçit açık, ovada Kallina ve Kral Rolph bekliyor.</value></data>
+  <data name="MissionText_Blade_Epilogue" xml:space="preserve"><value>Amalie ilk kıtayı söylüyor. Geçidin doruğunda kılıçların ona eşlik ediyor.</value></data>
+  <data name="ClassicMissionText_Beacon_Subtitle" xml:space="preserve"><value>Ovada ateşler</value></data>
+  <data name="MissionText_Beacon_Subtitle" xml:space="preserve"><value>Mira nerede?</value></data>
+  <data name="ClassicMissionText_Beacon_Briefing" xml:space="preserve"><value>Kallina gıdayı hedefler, Kral Rolph daha büyük orduya sahiptir ve yapı malzemelerini hedefler. Kazanmak için tüm düşman kalelerini ele geçir. Üretimini yay ve askeri binalarla koru.</value></data>
+  <data name="MissionText_Beacon_Briefing" xml:space="preserve"><value>İşaret ateşleri söndü. Haberci Mira kayıp. Kallina çiftlikleri, Kral Rolph kerestehaneleri tehdit ediyor. Ejder Nöbeti gözetleme kulesini kur. Tahıl biç, kalas biç ve kömür çıkar.</value></data>
+  <data name="ClassicMissionText_Beacon_Epilogue" xml:space="preserve"><value>Ateşler söndü. Son bir çift dağlarda bekliyor: Kont Aldaba ve Homen.</value></data>
+  <data name="MissionText_Beacon_Epilogue" xml:space="preserve"><value>Ateşler yine yanıyor. Kapının dışında biri ıslık çalıyor. Kısa, kısa, uzun. Mira’nın işareti!</value></data>
+  <data name="ClassicMissionText_Pasture_Subtitle" xml:space="preserve"><value>İki savaş lordu</value></data>
+  <data name="MissionText_Pasture_Subtitle" xml:space="preserve"><value>Sessiz Hayvan Pazarı</value></data>
+  <data name="ClassicMissionText_Pasture_Briefing" xml:space="preserve"><value>Kont Aldaba ve Çift Boynuzlu Homen hem sert saldırıyor hem de depoları hedef alıyor; Homen daha büyük orduya sahip. Kazanmak için tüm düşman kalelerini ele geçir. Depoları arazinizin derinliklerinde tutun.</value></data>
+  <data name="MissionText_Pasture_Briefing" xml:space="preserve"><value>Aldaba ve Homen geçitte pusu kurdu. Çobanlar ineklerin çanlarına saman tıkıyor. Çanlar Sarayı adlı çiftliği kur, karakollara asker yerleştir ve hayvan pazarına bira hazırlamak için tahıl biç.</value></data>
+  <data name="ClassicMissionText_Pasture_Epilogue" xml:space="preserve"><value>Bundan sonra üç krallık vadiyi seninle paylaşacak.</value></data>
+  <data name="MissionText_Pasture_Epilogue" xml:space="preserve"><value>Çobanlar samanı çıkarıyor. İlk el sıkışmada çan sesleri vadiye yayılıyor.</value></data>
+  <data name="ClassicMissionText_Omnus_Subtitle" xml:space="preserve"><value>Aynı anda üç</value></data>
+  <data name="MissionText_Omnus_Subtitle" xml:space="preserve"><value>Silinmiş Köy</value></data>
+  <data name="ClassicMissionText_Omnus_Briefing" xml:space="preserve"><value>Balduin, Lady Amalie ve Frollin toprakları paylaşır; Frollin en güçlü olanıdır. Kazanmak için tüm düşman kalelerini ele geçir. Amalie önce diğer krallıklarla savaşır: büyümek için zamanı kullanın.</value></data>
+  <data name="MissionText_Omnus_Briefing" xml:space="preserve"><value>Frollin köyümüzü haritadan sildi. Balduin ve Amalie eski kopyaları koruyor. Kraliyet Arşivi deposunu kur, raflar için kalas biç, kilitler için çelik erit ve kulelere asker yerleştir.</value></data>
+  <data name="ClassicMissionText_Omnus_Epilogue" xml:space="preserve"><value>Göllerin yanında Kallina, Rasparuk ve Kumpy sizi bekliyor.</value></data>
+  <data name="MissionText_Omnus_Epilogue" xml:space="preserve"><value>Köyümüz yeniden haritada. Kuyuyu bizzat Frollin çiziyor.</value></data>
+  <data name="ClassicMissionText_Tribute_Subtitle" xml:space="preserve"><value>Göllerin övgüsü</value></data>
+  <data name="MissionText_Tribute_Subtitle" xml:space="preserve"><value>Siste Fidye</value></data>
+  <data name="ClassicMissionText_Tribute_Briefing" xml:space="preserve"><value>Kallina, Rasparuk ve Kumpy büyük göllerin etrafında yaşarlar; Kumpy en güçlü olanıdır. Kazanmak için tüm düşman kalelerini ele geçir. Göller her ordu için uzun yol anlamına gelir, sizinki de: saldırı rotalarınızı planlayın.</value></data>
+  <data name="MissionText_Tribute_Briefing" xml:space="preserve"><value>Kumpy kayıkçıları esir aldı. Kallina ve Rasparuk kıyıda pusuda. Kuğu Darphanesi adlı altın dökümhanesini kur. Madenciler için balık tut ve fidye için altın külçeleri dök.</value></data>
+  <data name="ClassicMissionText_Tribute_Epilogue" xml:space="preserve"><value>Göl ülkesi size saygı gösteriyor. Leydi Amalie, Kral Rolph ve Balduin tepelerde bekliyorlar.</value></data>
+  <data name="MissionText_Tribute_Epilogue" xml:space="preserve"><value>Sisin içinden bir ıslık duyuluyor. Kürekler yeniden suya vuruyor.</value></data>
+  <data name="ClassicMissionText_Fountain_Subtitle" xml:space="preserve"><value>Tepeler ve çeşmeler</value></data>
+  <data name="MissionText_Fountain_Subtitle" xml:space="preserve"><value>Hacılar Gölü</value></data>
+  <data name="ClassicMissionText_Fountain_Briefing" xml:space="preserve"><value>Lady Amalie, Kral Rolph ve Balduin gölleri ve tepeleri tutarlar; en güçlüsü Balduin'dir. Kazanmak için tüm düşman kalelerini ele geçir. Rolph inşaat malzemeleri için gider: testere değirmenini koru.</value></data>
+  <data name="MissionText_Fountain_Briefing" xml:space="preserve"><value>Amalie, Rolph ve Balduin şifalı pınar için çekişiyor. Hacılar balıkçı teknelerinde uyumaya başladı. Şifa Pınarı Birahanesi’ni kur ve hanlar aç. Ekmek pişir ve bira mayala.</value></data>
+  <data name="ClassicMissionText_Fountain_Epilogue" xml:space="preserve"><value>Fıskiyeler senindir. Frollin,Kallina ve Homen savaşa hazırlanıyorlar.</value></data>
+  <data name="MissionText_Fountain_Epilogue" xml:space="preserve"><value>Hacılar ocak başında şarkı söylüyor. Şafakta balıkçı tekneleri yine açılıyor.</value></data>
+  <data name="ClassicMissionText_Chude_Subtitle" xml:space="preserve"><value>Üç saldırgan</value></data>
+  <data name="MissionText_Chude_Subtitle" xml:space="preserve"><value>Doğu Kapısının Çağrısı</value></data>
+  <data name="ClassicMissionText_Chude_Briefing" xml:space="preserve"><value>Frollin, Kallina ve Çift Boynuzlu Homen'un hepsi saldırı; Homen en güçlü. Kazanmak için tüm düşman kalelerini ele geçir. İkinci sıra askeri binalarla sınırınızı derinlemesine inşa edin.</value></data>
+  <data name="MissionText_Chude_Briefing" xml:space="preserve"><value>Doğu kapısında boru çalınca batı sessizliğe gömüldü. Frollin, Kallina ve Homen yaklaşıyor. Yeminli Kardeşler Halkası adlı eğitim arenasını kur, kılıç döv ve gözetleme kulelerine asker yerleştir.</value></data>
+  <data name="ClassicMissionText_Chude_Epilogue" xml:space="preserve"><value>Saldırganlar yenilir Rasparuk, Kumpy ve Kont Aldaba tepelerde bekliyor.</value></data>
+  <data name="MissionText_Chude_Epilogue" xml:space="preserve"><value>Doğu kapısında yine boru çalıyor. Bu kez batıdaki her kuleden karşılık geliyor.</value></data>
+  <data name="ClassicMissionText_Trailer_Subtitle" xml:space="preserve"><value>İstifçiler</value></data>
+  <data name="MissionText_Trailer_Subtitle" xml:space="preserve"><value>Sessiz Kervan</value></data>
+  <data name="ClassicMissionText_Trailer_Briefing" xml:space="preserve"><value>Rasparuk, Kumpy ve Kont Aldaba depolarını dolduruyor. Aldaba en güçlü rakibin. Kazanmak için tüm düşman kalelerini ele geçir. Kaledeki bütün şövalyeler savunmaya katılır. Art arda saldırarak onları yıprat.</value></data>
+  <data name="MissionText_Trailer_Briefing" xml:space="preserve"><value>Rasparuk, Kumpy ve Kont Aldaba’dan korkan arabacılar çanları beze sarıyor. Ay Kapısı Kervansarayı adlı hanı kur. Karakollara asker yerleştir, yiyecek hazırla ve bira mayala.</value></data>
+  <data name="ClassicMissionText_Trailer_Epilogue" xml:space="preserve"><value>Yığınlar senindir. Şimdi ülke büyüyor, dört krallık seni bekliyor.</value></data>
+  <data name="MissionText_Trailer_Epilogue" xml:space="preserve"><value>Ay Kapısı’nda bir çocuk ilk düğümü çözüyor. Çok geçmeden bütün vadi çan sesleriyle doluyor.</value></data>
+  <data name="ClassicMissionText_Canyon_Subtitle" xml:space="preserve"><value>Kanyonda dört</value></data>
+  <data name="MissionText_Canyon_Subtitle" xml:space="preserve"><value>Kayadaki Tıkırtı</value></data>
+  <data name="ClassicMissionText_Canyon_Briefing" xml:space="preserve"><value>Kral Rolph, Frollin, Sollok ve Balduin büyük bir araziyi paylaşıyor; Balduin en büyük orduya sahip. Kazanmak için tüm düşman kalelerini ele geçir. Harita daha büyük: iyi inşaat alanlarını almak için hızla genişle.</value></data>
+  <data name="MissionText_Canyon_Briefing" xml:space="preserve"><value>Rolph, Frollin, Sollok ve Balduin kanyon için savaşıyor. Çöken madenden tıkırtılar geliyor. Taş çıkar, nöbetçiler için kalkan döv ve Yankı Nöbeti adlı hisarı inşa et.</value></data>
+  <data name="ClassicMissionText_Canyon_Epilogue" xml:space="preserve"><value>Sırada Homen, Kont Aldaba, Lady Amalie ve Kumpy var.</value></data>
+  <data name="MissionText_Canyon_Epilogue" xml:space="preserve"><value>Madenciler güneşte gözlerini kısıyor. Surlardaki şövalyeler kalkanlarına vurarak aynı ritmi tutuyor.</value></data>
+  <data name="ClassicMissionText_Repress_Subtitle" xml:space="preserve"><value>Baskı büyüyor</value></data>
+  <data name="MissionText_Repress_Subtitle" xml:space="preserve"><value>Özgürlük Çanları</value></data>
+  <data name="ClassicMissionText_Repress_Briefing" xml:space="preserve"><value>Çift Boynuzlu Homen, Kont Aldaba, Lady Amalie ve Kumpy bekliyor; Kumpy en büyük orduya sahip. Kazanmak için tüm düşman kalelerini ele geçir. Homen ve Aldaba depolara gider: onları derinlere inşa edin.</value></data>
+  <data name="MissionText_Repress_Briefing" xml:space="preserve"><value>Homen, Aldaba, Amalie ve Kumpy hava karardıktan sonra ticareti yasakladı. Gök Gürültüsü Katedrali adlı çelikhaneyi kur. Özgürlük çanları için çelik erit ve gece pazarı için ekmek pişir.</value></data>
+  <data name="ClassicMissionText_Repress_Epilogue" xml:space="preserve"><value>Kallina, Sollok, Rasparuk ve Kral Rolph bekliyor.</value></data>
+  <data name="MissionText_Repress_Epilogue" xml:space="preserve"><value>Çanlar gece yarısını vuruyor. Homen miğferini çıkarıp fırıncının tezgâhında sıraya giriyor.</value></data>
+  <data name="ClassicMissionText_Yoki_Subtitle" xml:space="preserve"><value>Malzemeler için mücadele</value></data>
+  <data name="MissionText_Yoki_Subtitle" xml:space="preserve"><value>Teneke Taçlar</value></data>
+  <data name="ClassicMissionText_Yoki_Briefing" xml:space="preserve"><value>Kallina, Sollok, Rasparuk ve Kral Rolph erzak için savaşırlar; Rolph en büyük orduya sahiptir. Kazanmak için tüm düşman kalelerini ele geçir. Gıda ve malzemelere saldırırlar: üretim zincirlerini korurlar.</value></data>
+  <data name="MissionText_Yoki_Briefing" xml:space="preserve"><value>Kallina, Sollok, Rasparuk ve Rolph taç giyme törenine teneke taçlarla geliyor. Güneş Tahtı adlı altın dökümhanesini kur. Taç ve asa için altın külçeleri dök, kraliyet muhafızları için kılıç döv.</value></data>
+  <data name="ClassicMissionText_Yoki_Epilogue" xml:space="preserve"><value>Kont Aldaba, Rolph, Homen ve Kallina göllerin yanında sizi bekliyor.</value></data>
+  <data name="MissionText_Yoki_Epilogue" xml:space="preserve"><value>Muhafızlar kılıçlarını kaldırıyor. Rolph’un teneke tacı artık kale bahçesindeki korkuluğun başında.</value></data>
+  <data name="ClassicMissionText_Passive_Subtitle" xml:space="preserve"><value>Fırtınadan önce sakin ol</value></data>
+  <data name="MissionText_Passive_Subtitle" xml:space="preserve"><value>Onur Koltuğu</value></data>
+  <data name="ClassicMissionText_Passive_Briefing" xml:space="preserve"><value>Kont Aldaba, Kral Rolph, Homen ve Kallina göllerin etrafında yaşar; Kallina en büyük orduya sahiptir. Kazanmak için tüm düşman kalelerini ele geçir. Suyu koruma olarak kullanın: Saldırganlar etrafında dolaşmalıdır.</value></data>
+  <data name="MissionText_Passive_Briefing" xml:space="preserve"><value>Aldaba, Rolph, Homen ve Kallina’nın her biri masanın başına oturmak istiyor. Göl Kıyısındaki Barış Sarayı adlı depoyu kur. Yuvarlak masa için kalas biç, ekmek pişir ve kraliyet mühürleri için altın erit.</value></data>
+  <data name="ClassicMissionText_Passive_Epilogue" xml:space="preserve"><value>Tek bir meydan okuma kaldı: Dağlarda dört hükümdar.</value></data>
+  <data name="MissionText_Passive_Epilogue" xml:space="preserve"><value>Homen yuvarlak masanın karşısına ekmek uzatıyor. Kallina alıyor. Krallıklar yeniden birleşti.</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Subtitle" xml:space="preserve"><value>Son krallık</value></data>
+  <data name="MissionText_Pyrdacor_Subtitle" xml:space="preserve"><value>Beş Anıt</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Briefing" xml:space="preserve"><value>Sollok, Homen, Kral Rolph ve Kont Aldaba son alemi yönetirler; en büyük orduya sahip olan Aldaba'dır. Kazanmak için tüm düşman kalelerini ele geçir. Dağlar altın tutar: Şövalyelerinizi daha güçlü yapar.</value></data>
+  <data name="MissionText_Pyrdacor_Briefing" xml:space="preserve"><value>Sollok, Homen, Rolph ve Aldaba kırık yuvarlak masanın birer parçasını koruyor. Göl Kıyısındaki Barış Sarayı (depo), eğitim arenası, gözetleme kulesi, çiftlik ve çelikhaneyi yeniden kur. Kelepçeler için çelik erit ve bira mayala.</value></data>
+  <data name="ClassicMissionText_Pyrdacor_Epilogue" xml:space="preserve"><value>Vadideki her kale senin flamanı uçurur. Wimpeltal birleşmiştir.</value></data>
+  <data name="MissionText_Pyrdacor_Epilogue" xml:space="preserve"><value>Masa sağlam. Sollok kupasını kaldırıyor. “Wimpeltal şerefine!” Dağlar bile ona eşlik ediyor.</value></data>
+  <data name="Notification_MissionReminder" xml:space="preserve"><value>Görev hedeflerini kontrol et.</value></data>
+  <data name="Advisor_missionGoals" xml:space="preserve"><value>Kazanmak için hangi hedeflerin kaldığını ülke raporundan görebilirsin.</value></data>
+  <data name="MissionGoal_Conquest" xml:space="preserve"><value>Kazanmak için düşman kalelerini ele geçir.</value></data>
+  <data name="MissionGoal_Monument5" xml:space="preserve"><value>Kartal Yuvası</value></data>
+  <data name="MissionGoal_Monument6" xml:space="preserve"><value>Rüzgârların Tacı</value></data>
+  <data name="MissionGoal_Monument7" xml:space="preserve"><value>Altın Keman</value></data>
+  <data name="MissionGoal_Monument8" xml:space="preserve"><value>Kor Tacı</value></data>
+  <data name="MissionGoal_Monument9" xml:space="preserve"><value>Yıldız Ateşi</value></data>
+  <data name="MissionGoal_Monument10" xml:space="preserve"><value>Balıkçıl Hisarı</value></data>
+  <data name="MissionGoal_Monument11" xml:space="preserve"><value>Bulut Viyadüğü</value></data>
+  <data name="MissionGoal_Monument12" xml:space="preserve"><value>Hacılar Kapısı</value></data>
+  <data name="MissionGoal_Monument13" xml:space="preserve"><value>Altın Demet Manastırı</value></data>
+  <data name="MissionGoal_Monument14" xml:space="preserve"><value>Kalkanlar Kolezyumu</value></data>
+  <data name="MissionGoal_Monument15" xml:space="preserve"><value>Yemin Örsü</value></data>
+  <data name="MissionGoal_Monument16" xml:space="preserve"><value>Göl Pazarı</value></data>
+  <data name="MissionGoal_Monument17" xml:space="preserve"><value>Şafak Kraliyet Bahçeleri</value></data>
+  <data name="MissionGoal_Monument18" xml:space="preserve"><value>Gelgit Gözlemevi</value></data>
+  <data name="MissionGoal_Monument19" xml:space="preserve"><value>Gök Gürültüsü Salonu</value></data>
+  <data name="MissionGoal_Monument20" xml:space="preserve"><value>Ejder Nöbeti</value></data>
+  <data name="MissionGoal_Monument21" xml:space="preserve"><value>Çanlar Sarayı</value></data>
+  <data name="MissionGoal_Monument22" xml:space="preserve"><value>Kraliyet Arşivi</value></data>
+  <data name="MissionGoal_Monument23" xml:space="preserve"><value>Kuğu Darphanesi</value></data>
+  <data name="MissionGoal_Monument24" xml:space="preserve"><value>Şifa Pınarı Birahanesi</value></data>
+  <data name="MissionGoal_Monument25" xml:space="preserve"><value>Yeminli Kardeşler Halkası</value></data>
+  <data name="MissionGoal_Monument26" xml:space="preserve"><value>Ay Kapısı Kervansarayı</value></data>
+  <data name="MissionGoal_Monument27" xml:space="preserve"><value>Yankı Nöbeti</value></data>
+  <data name="MissionGoal_Monument28" xml:space="preserve"><value>Gök Gürültüsü Katedrali</value></data>
+  <data name="MissionGoal_ProjectRule" xml:space="preserve"><value>Tüm anıtları tamamla ve askeri olanlara asker yerleştir. Diğer hedefleri tamamla veya tüm düşman kalelerini ele geçir.</value></data>
+  <data name="MissionGoal_Monument29" xml:space="preserve"><value>Güneş Tahtı</value></data>
+  <data name="MissionGoal_Monument30" xml:space="preserve"><value>Göl Kıyısındaki Barış Sarayı</value></data>
+  <data name="MissionGoal_RiverBridge" xml:space="preserve"><value>Depoya bağlı nehir köprüsü</value></data>
+  <data name="MissionGoal_RiverGuard" xml:space="preserve"><value>Nehir kıyısında nöbet tutulan karakol</value></data>
+  <data name="RiverMissionText_Record_Briefing" xml:space="preserve"><value>Kont Aldaba’nın kemancısı karşı kıyıda kaldı. Onun için bir köprü kur. Şenlik için hâlâ ekmek ve bira gerekiyor.</value></data>
+  <data name="RiverMissionText_Record_Epilogue" xml:space="preserve"><value>Kemancı karşıya geçti. Şafak söktüğünde marangozlar bile ezgiyi biliyordu.</value></data>
+  <data name="RiverMissionText_Piece_Briefing" xml:space="preserve"><value>Frollin nehri geçti. Kont Aldaba antlaşmayı yırttı. Altı karakolundan birini nehre en fazla üç kare uzaklıkta kur, oraya bir şövalye gönder ve kalkanları döv.</value></data>
+  <data name="RiverMissionText_Piece_Epilogue" xml:space="preserve"><value>Şafakta nöbetçi beyaz bir bayrak gördü. İki taraf kıyıda buluştu.</value></data>
+  <data name="Notification_TradeArrival" xml:space="preserve"><value>Tüccar geldi.</value></data>
+  <data name="Notification_TradeLost" xml:space="preserve"><value>Okçular tüccarını öldürdü. Bu yola dikkat et.</value></data>
+  <data name="MissionGoal_Captured" xml:space="preserve"><value>Ele geçirilen düşman karakolları</value></data>
+  <data name="MissionGoal_CastleTaken" xml:space="preserve"><value>Ele geçirilen düşman kalesi</value></data>
+  <data name="MissionGoal_Castles" xml:space="preserve"><value>Düşen düşman kaleleri</value></data>
+  <data name="MissionGoal_Strongholds" xml:space="preserve"><value>Ele geçirilen düşman askeri binaları</value></data>
+  <data name="MissionGoal_WarRule" xml:space="preserve"><value>Tüm hedefleri tamamla. Bütün düşman kaleleri düşmeli ve hiçbir düşman askeri binasında asker kalmamalı.</value></data>
+  <data name="Notification_MissionLesson" xml:space="preserve"><value>Bu görevde yeni</value></data>
+  <data name="Notification_RivalLetter" xml:space="preserve"><value>Rakipten mektup</value></data>
+  <data name="RivalLetter_LadyAmalie_A" xml:space="preserve"><value>Orası benimdi. Hâlâ dost muyuz?</value></data>
+  <data name="RivalLetter_LadyAmalie_B" xml:space="preserve"><value>Buğdayıma da yer bırakın.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_A" xml:space="preserve"><value>Karakolum! Kaça geri verirsiniz?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_B" xml:space="preserve"><value>Karakolu aldınız. Altınım nerede?</value></data>
+  <data name="RivalLetter_Balduin_A" xml:space="preserve"><value>Sınırımı kaydırdınız!</value></data>
+  <data name="RivalLetter_Balduin_B" xml:space="preserve"><value>Karakolunuz bana fazla yakın.</value></data>
+  <data name="RivalLetter_Frollin_A" xml:space="preserve"><value>Aaa! Karakolunuz artık benim.</value></data>
+  <data name="RivalLetter_Frollin_B" xml:space="preserve"><value>Karakol için sağ olun. Kalıyorum!</value></data>
+  <data name="RivalLetter_Kallina_A" xml:space="preserve"><value>Karakol sizin. Balığı kim getirecek?</value></data>
+  <data name="RivalLetter_Kallina_B" xml:space="preserve"><value>Karakolum gitti. Erzağınız var mı?</value></data>
+  <data name="RivalLetter_Rasparuk_A" xml:space="preserve"><value>Karakolum! Daha çok kule mi gerek?</value></data>
+  <data name="RivalLetter_Rasparuk_B" xml:space="preserve"><value>Karakolum! Erzağı kim koruyacak?</value></data>
+  <data name="RivalLetter_CountAldaba_A" xml:space="preserve"><value>Karakol benim. Ya depolarınız?</value></data>
+  <data name="RivalLetter_CountAldaba_B" xml:space="preserve"><value>Karakol düştü. Erzağı koruyun!</value></data>
+  <data name="RivalLetter_KingRolph_A" xml:space="preserve"><value>Karakol benim. Keresteyi kollayın.</value></data>
+  <data name="RivalLetter_KingRolph_B" xml:space="preserve"><value>Karakol düştü. Hızar ne âlemde?</value></data>
+  <data name="RivalLetter_HomenDoublehorn_A" xml:space="preserve"><value>Benim oldu! Borumu duydunuz mu?</value></data>
+  <data name="RivalLetter_HomenDoublehorn_B" xml:space="preserve"><value>Ha! Karakolu baskınla aldık.</value></data>
+  <data name="RivalLetter_Sollok_A" xml:space="preserve"><value>Karakolumu geri almaya geliyorum!</value></data>
+  <data name="RivalLetter_Sollok_B" xml:space="preserve"><value>Rahat mısınız? Şövalyelerim dönüyor.</value></data>
+  <data name="RivalLetter_LadyAmalie_C" xml:space="preserve"><value>Selam! Dost olalım mı?</value></data>
+  <data name="RivalLetter_LadyAmalie_D" xml:space="preserve"><value>Hoş geldin! Barışı severim.</value></data>
+  <data name="RivalLetter_LadyAmalie_E" xml:space="preserve"><value>Nöbetçilerim selam söylüyor.</value></data>
+  <data name="RivalLetter_LadyAmalie_F" xml:space="preserve"><value>Karakolum barışı korusun.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_C" xml:space="preserve"><value>Selam! Altın gördün mü?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_D" xml:space="preserve"><value>Hoş geldin! Altın getirdin mi?</value></data>
+  <data name="RivalLetter_KumpyOnefinger_E" xml:space="preserve"><value>Nöbetçilerim altın düşlüyor.</value></data>
+  <data name="RivalLetter_KumpyOnefinger_F" xml:space="preserve"><value>Karakoluma biraz daha altın gerek.</value></data>
+  <data name="RivalLetter_Balduin_C" xml:space="preserve"><value>Selam! Toprağın nerede bitiyor?</value></data>
+  <data name="RivalLetter_Balduin_D" xml:space="preserve"><value>Hoş geldin! Sınıra dikkat.</value></data>
+  <data name="RivalLetter_Balduin_E" xml:space="preserve"><value>Karakolum sınırı gözetiyor.</value></data>
+  <data name="RivalLetter_Balduin_F" xml:space="preserve"><value>Nöbetçilerim her sınır taşını tanır.</value></data>
+  <data name="RivalLetter_Frollin_C" xml:space="preserve"><value>Merhaba! Biraz daha yer var mı?</value></data>
+  <data name="RivalLetter_Frollin_D" xml:space="preserve"><value>Selam! İnşaat için yer arıyorum.</value></data>
+  <data name="RivalLetter_Frollin_E" xml:space="preserve"><value>Karakol hazır. Sırada neresi var?</value></data>
+  <data name="RivalLetter_Frollin_F" xml:space="preserve"><value>Karakolum hazır. Yola devam!</value></data>
+  <data name="RivalLetter_Kallina_C" xml:space="preserve"><value>Selam! Balıklar yeme geliyor mu?</value></data>
+  <data name="RivalLetter_Kallina_D" xml:space="preserve"><value>Hoş geldin! Sen de balık tutar mısın?</value></data>
+  <data name="RivalLetter_Kallina_E" xml:space="preserve"><value>Nöbetçilerim balık istiyor.</value></data>
+  <data name="RivalLetter_Kallina_F" xml:space="preserve"><value>Karakolumda bol balık düşlüyorum.</value></data>
+  <data name="RivalLetter_Rasparuk_C" xml:space="preserve"><value>Selam! Sen de kule yapar mısın?</value></data>
+  <data name="RivalLetter_Rasparuk_D" xml:space="preserve"><value>Hoş geldin! Yüksek yapıları severim.</value></data>
+  <data name="RivalLetter_Rasparuk_E" xml:space="preserve"><value>Karakol hazır. Yeterince yüksek mi?</value></data>
+  <data name="RivalLetter_Rasparuk_F" xml:space="preserve"><value>Nöbetçilerim daha yükseğe çıkmak istiyor.</value></data>
+  <data name="RivalLetter_CountAldaba_C" xml:space="preserve"><value>Selam! Neler biriktiriyorsun?</value></data>
+  <data name="RivalLetter_CountAldaba_D" xml:space="preserve"><value>Hoş geldin! Sandıkların dolu mu?</value></data>
+  <data name="RivalLetter_CountAldaba_E" xml:space="preserve"><value>Nöbetçilerim arabaları kolluyor.</value></data>
+  <data name="RivalLetter_CountAldaba_F" xml:space="preserve"><value>Karakol hazır. Erzağın nerede?</value></data>
+  <data name="RivalLetter_KingRolph_C" xml:space="preserve"><value>Selam! Bir tahta kaç para?</value></data>
+  <data name="RivalLetter_KingRolph_D" xml:space="preserve"><value>Hoş geldin! İyi keresten var mı?</value></data>
+  <data name="RivalLetter_KingRolph_E" xml:space="preserve"><value>Nöbetçilerim tahta istiyor.</value></data>
+  <data name="RivalLetter_KingRolph_F" xml:space="preserve"><value>Karakol hazır. Kereste kıymetlidir!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_C" xml:space="preserve"><value>Borumu duydun mu? Selam!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_D" xml:space="preserve"><value>Sonunda bir rakip! Hoş geldin!</value></data>
+  <data name="RivalLetter_HomenDoublehorn_E" xml:space="preserve"><value>Nöbetçilerim savaşmak için sabırsız.</value></data>
+  <data name="RivalLetter_HomenDoublehorn_F" xml:space="preserve"><value>Karakol hazır. Kim yaklaşacak?</value></data>
+  <data name="RivalLetter_Sollok_C" xml:space="preserve"><value>Selam! Hiçbir şeyi unutmam.</value></data>
+  <data name="RivalLetter_Sollok_D" xml:space="preserve"><value>Hoş geldin! Her kavgayı hatırlarım.</value></data>
+  <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>Karakolum benim için değerlidir.</value></data>
+  <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>Nöbetçilerim düşmanı unutmaz.</value></data>
+  <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>İlk atış</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin karşı kıyıdan gülüyor. Askerî menüden mancınığı seçip yolun sonuna kurun ve binalarından birini vurun.</value></data>
+  <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>Karşı kıyı sessizliğe büründü. Frollin beyaz bayraklı bir elçi gönderdi.</value></data>
+  <data name="MissionGoal_TribockHit" xml:space="preserve"><value>Mancınıkla vurulan binalar</value></data>
+  <data name="Advisor_tribockTrapped" xml:space="preserve"><value>Mancınığın buradan cepheye ulaşamaz. İnşaatı iptal et ve yolu açık bir yer seç.</value></data>
+  <data name="Advisor_tribockTip" xml:space="preserve"><value>İki şövalyeyle mancınığı kur. Taş gülleye, sonra işaretli bir hedefe dokun. Her atış bir taş harcar.</value></data>
+  <data name="Advisor_depotTip" xml:space="preserve"><value>Bu bayrakta yol yapımını aç ve taş yığınına dokun. Taşıyıcılar mancınığın için buraya taş getirecek.</value></data>
+  <data name="Trait_LadyAmalie" xml:space="preserve"><value>Barışçıl</value></data>
+  <data name="Trait_LadyAmalie_Hint" xml:space="preserve"><value>Daha seyrek saldırır.</value></data>
+  <data name="Trait_KumpyOnefinger" xml:space="preserve"><value>Altın düşkünü</value></data>
+  <data name="Trait_KumpyOnefinger_Hint" xml:space="preserve"><value>Az miktarda altın cevherini bile eritir.</value></data>
+  <data name="Trait_Balduin" xml:space="preserve"><value>Savunmacı</value></data>
+  <data name="Trait_Balduin_Hint" xml:space="preserve"><value>Bir düşman karakolu yüzünden toprak kaybederse karşı saldırıya geçer.</value></data>
+  <data name="Trait_Frollin" xml:space="preserve"><value>Yayılmacı</value></data>
+  <data name="Trait_Frollin_Hint" xml:space="preserve"><value>Nöbetçi kulübeleriyle ülkesini genişletir.</value></data>
+  <data name="Trait_Kallina" xml:space="preserve"><value>Balık sever</value></data>
+  <data name="Trait_Kallina_Hint" xml:space="preserve"><value>Balıkçılığa önem verir ve çiftliklerle fırınların yakınındaki karakollara saldırır.</value></data>
+  <data name="Trait_Rasparuk" xml:space="preserve"><value>Tetikte</value></data>
+  <data name="Trait_Rasparuk_Hint" xml:space="preserve"><value>Gözetleme kuleleri kurmayı tercih eder.</value></data>
+  <data name="Trait_CountAldaba" xml:space="preserve"><value>Yağmacı</value></data>
+  <data name="Trait_CountAldaba_Hint" xml:space="preserve"><value>Evlerin ve depoların yakınındaki karakollara saldırır.</value></data>
+  <data name="Trait_KingRolph" xml:space="preserve"><value>Yıkıcı</value></data>
+  <data name="Trait_KingRolph_Hint" xml:space="preserve"><value>Hızarların ve taş ustalarının yakınındaki karakollara saldırır.</value></data>
+  <data name="Trait_HomenDoublehorn" xml:space="preserve"><value>Saldırgan</value></data>
+  <data name="Trait_HomenDoublehorn_Hint" xml:space="preserve"><value>Çok sık saldırır.</value></data>
+  <data name="Trait_Sollok" xml:space="preserve"><value>Kindar</value></data>
+  <data name="Trait_Sollok_Hint" xml:space="preserve"><value>Kaybettiği karakolları hızla geri almaya çalışır.</value></data>
+  <data name="Notification_TribockUnderAttack" xml:space="preserve"><value>Mancınığın saldırı altında</value></data>
+  <data name="Mission_StoneRing" xml:space="preserve"><value>TAŞ ÇEMBER</value></data>
+  <data name="MissionText_StoneRing_Subtitle" xml:space="preserve"><value>Taş çember</value></data>
+  <data name="MissionText_StoneRing_Briefing" xml:space="preserve"><value>Frollin ilk atışındaki beyaz bezi saklamış. Şimdi bir taş arabasında dalgalanıyor. Mancınıklar çemberi kapatmadan ikmali kes.</value></data>
+  <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>Son karakolda beyaz bez dalgalanıyor. Bu kez bizzat Frollin çekti.</value></data>
+  <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>Frollin’in ana kalesini yık ve asker bulunan tüm karakollarını ele geçir.</value></data>
+  <data name="Trait_TribockFan" xml:space="preserve"><value>Mancınık tutkunu</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Depolar kurar ve birden çok mancınığa taş sağlar.</value></data>
+  <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>Karakol benim. Sıradaki taş arabası burada duracak.</value></data>
+  <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>Artık yol surlarına kadar geliyor.</value></data>
+  <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>Başkaları altın toplar. Ben taş toplarım.</value></data>
+  <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>Tekerlekleri duyuyor musun? Taşçımın işleri iyi.</value></data>
+  <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>Yeni karakolumdan bir sonraki inşaat yerini görüyorum.</value></data>
+  <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>İyi bir mevzi taş ocağına yakındır.</value></data>
+</root>

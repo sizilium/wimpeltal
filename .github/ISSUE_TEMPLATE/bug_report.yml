@@ -1,0 +1,27 @@
+name: Bug report · Fehler melden
+description: Something is wrong in the valley. Any language is welcome.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out personal data, device codes and recovery codes.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? · Was ist passiert?
+      description: What did you do, and what did you expect? A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser · Gerät und Browser
+      placeholder: iPad Air, Safari
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown in the corner of the main menu.
+      placeholder: v2.4.5

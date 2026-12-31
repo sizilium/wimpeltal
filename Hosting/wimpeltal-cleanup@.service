@@ -1,0 +1,17 @@
+[Unit]
+Description=Wimpeltal inactive profiles (%i)
+
+[Service]
+Type=oneshot
+User=wimpeltal
+Group=wimpeltal
+WorkingDirectory=/opt/wimpeltal/sync
+EnvironmentFile=/etc/wimpeltal/%i.env
+StateDirectory=wimpeltal
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/wimpeltal/venv/bin/python save_sync.py --cleanup
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes

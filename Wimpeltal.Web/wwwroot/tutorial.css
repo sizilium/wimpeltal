@@ -1,0 +1,118 @@
+#tutorial-guide {
+    position:absolute; inset:calc(var(--top) + clamp(.3rem,1cqw,.9rem)) auto auto calc(var(--left) + clamp(.3rem,1cqw,.9rem));
+    background:linear-gradient(145deg,#314e40,#132820 85%); color:#fff4d8;
+    width:min(25em,calc(100% - 1.3rem)); max-height:calc(100% - 8.5em); overflow:auto;
+    font-size:clamp(12px,1.46cqw,16px);
+    border-radius:1em; border:1px solid #d4aa6b; box-shadow:0 .4em 1.4em #07170fc4;
+    box-sizing:border-box; overscroll-behavior:contain;
+}
+#tutorial-guide button {
+    display:flex; justify-content:space-between; align-items:center; width:100%;
+    font:650 .96em/1.25 system-ui,sans-serif; padding:.6em 1em;
+    border:0; color:#ffda8f; background:#192f26; min-height:44px;
+    position:sticky; top:0;
+}
+#tutorial-guide button:hover { background:#15231d; }
+#stage.dialog-open #tutorial-guide { display:none; }
+#tutorial-guide button:focus-visible { outline-offset:-3px; }
+#tutorial-guide button b { font-size:1.32em; }
+#tutorial-guide strong:empty { display:none; }
+#tutorial-guide button:has(.tutorial-jost) {
+    display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.1em .7em;
+    text-align:start; padding:.32em .85em .32em .45em;
+    background:radial-gradient(ellipse at 14% 20%,#3b5741,#142d25 85%);
+}
+.tutorial-jost {
+    display:block; width:4.2em; aspect-ratio:1; box-sizing:border-box;
+    background:radial-gradient(#a67937,#191e15); border:2px solid #ecc27b;
+    border-radius:50%; box-shadow:0 2px 6px #0008;
+}
+#tutorial-guide .tutorial-jost { grid-area:1/1/3/2; }
+#tutorial-guide strong { grid-area:1/2; align-self:end; font:bold 1.28em/1.1 Georgia,serif; }
+#tutorial-guide button:has(img) span { grid-area:2/2; align-self:start; color:#fff1d2; overflow-wrap:anywhere; }
+#tutorial-guide button:has(img) b { grid-area:1/3/3/4; }
+#chain-tip:has(.tutorial-jost) {
+    display:flex; align-items:center; gap:.7em; align-self:center;
+    max-width:42em; text-align:start; text-wrap:pretty;
+}
+#chain-tip .tutorial-jost { flex:none; width:3.4em; }
+@media (max-height:460px), (max-width:570px) {
+    #tutorial-guide .tutorial-jost { width:3.55em; }
+    #chain-tip .tutorial-jost { width:2.9em; }
+}
+#tutorial-guide section { padding:.6em 1em .95em; }
+#tutorial-guide h3 { display:flex; gap:.58em; align-items:center; margin:0; font-size:1.18em; }
+#stage #tutorial-guide canvas { width:2.45em; height:2.45em; background:none; flex:none; }
+#tutorial-guide p { margin:.45em 0 .7em; line-height:1.42; }
+#tutorial-guide footer { display:flex; flex-wrap:wrap; gap:.36em; }
+#tutorial-guide footer span {
+    color:#f2dcc0; background:#102019; border:1px solid #e7c89235; border-radius:.5em;
+    padding:.28em .52em; font-size:.84em; font-weight:600;
+}
+#tutorial-guide footer .met { color:#d2ffc3; background:#295a36; }
+#tutorial-guide footer:empty { display:none; }
+#game-hud[data-castle=false] button[data-action-code=BuildCastle]:enabled,
+#game-hud button.lesson-target, #game-menus button.lesson-target {
+    outline:2px solid #ffdb6d; outline-offset:1px; box-shadow:0 0 .85rem #efb941ab;
+}
+@container (max-width:570px) {
+    #tutorial-guide { max-height:calc(100% - 102px); width:min(21em,90%); }
+    #tutorial-guide section { padding:.5em .8em; }
+    #stage #tutorial-guide canvas { width:1.5em; height:1.5em; }
+}
+
+@media (max-height:460px) {
+    #tutorial-guide { font-size:13px; width:min(27em,93%); }
+    #tutorial-guide section { padding:.12em .8em .5em; }
+    #tutorial-guide h3 { font-size:1.03em; }
+    #stage #tutorial-guide canvas { width:1.45em; height:1.45em; }
+    #tutorial-guide p { margin:.25em 0; line-height:1.3; }
+}
+
+/* One dark silhouette and a bright bevel, also readable on ripe grain. */
+:root {
+    --guide-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 36' preserveAspectRatio='none'%3E%3ClinearGradient id='gold'%3E%3Cstop stop-color='%23ed850f'/%3E%3Cstop offset='.46' stop-color='%23fff580'/%3E%3Cstop offset='.62' stop-color='%23ffda32'/%3E%3Cstop offset='1' stop-color='%23ef8d10'/%3E%3C/linearGradient%3E%3Cpath d='M8 2H20V16H26L14 34 2 16H8Z' fill='url(%23gold)' stroke='%23352419' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M10.5 5H17M10.5 6V18.5H7L14 29' fill='none' stroke='%23fff9bc' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+#game-menus button.lesson-target { position:relative; }
+#game-hud button.lesson-target::before, #game-menus button.lesson-target::before {
+    content:""; position:absolute; z-index:3; left:50%; bottom:100%;
+    width:22px; height:26px; margin-left:-11px; pointer-events:none;
+    background:var(--guide-arrow) center / 100% 100% no-repeat;
+}
+#game-menus button.lesson-target::before { bottom:auto; top:0; }
+/* Leave room for the full bounce, even after the target moves into the grid. */
+.construction:has(.lesson-target:not(.jost-target)) .build-tabs { margin-block-start:16px; }
+#game-menus .build-tabs button.lesson-target::before {
+    top:-13px; width:16px; height:18px; margin-left:-8px;
+}
+@keyframes guide-arrow { 50% { transform:translateY(-5px); } }
+@media (prefers-reduced-motion:no-preference) {
+    #game-hud button.lesson-target::before, #game-menus button.lesson-target::before {
+        animation:guide-arrow .9s ease-in-out infinite;
+    }
+}
+@keyframes lesson-pulse {
+    0%,100% { outline-color:#ffda66; box-shadow:0 0 0 1px #ffcd5955, inset 0 0 .5rem #ffdd6322; }
+    50% { outline-color:#fff5bb; box-shadow:0 0 .9rem .16rem #ffc343ce, inset 0 0 1.1rem #ffcd555e; }
+}
+@media (prefers-reduced-motion:no-preference) {
+    .speaking .tutorial-jost { animation:lesson-pulse 1.7s ease-in-out infinite; }
+    #game-hud[data-castle=false] button[data-action-code=BuildCastle]:enabled,
+    #game-hud button.lesson-target, #game-menus button.lesson-target {
+        animation:lesson-pulse 1.55s ease-in-out infinite;
+    }
+}
+
+/* During the geology lesson, keep feedback beside the guide, or below
+   its scrollable area when the screen is too narrow for two columns. */
+#stage:has(#tutorial-guide:not([hidden])) #survey-hint:not([hidden]) {
+    left:auto; right:calc(var(--right) + 8px); transform:none;
+    box-sizing:border-box; max-width:calc(47% - var(--right)); text-align:center;
+}
+@media (max-width:700px) and (orientation:portrait) {
+    #stage:has(#tutorial-guide:not([hidden])) #survey-hint:not([hidden]) {
+        top:calc(var(--top) + 64px + 35vh);
+        top:calc(var(--top) + 64px + 35dvh);
+        left:50%; right:auto; transform:translateX(-50%); max-width:90%;
+    }
+}

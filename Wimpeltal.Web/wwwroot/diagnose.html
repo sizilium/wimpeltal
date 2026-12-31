@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wimpeltal · Startprotokoll</title>
+<style>
+body { color:#f9ebcc; background:#10281f; font:16px/1.45 system-ui,sans-serif; margin:auto; max-width:50rem; padding:1rem }
+h1 { font: bold 1.7rem Georgia,serif; margin:.5rem 0 }
+nav { display:flex; flex-wrap:wrap; gap:.5rem }
+button { min-height:44px; border:1px solid #ad9560; border-radius:.65rem; color:inherit; background:#254738; padding:.4rem .8rem; font:inherit }
+button:first-child { background:#ffd887; color:#241e14 }
+pre { padding:1rem; border-radius:.7rem; background:#071a15; white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px; user-select:text; -webkit-user-select:text }
+</style>
+</head>
+<body>
+<h1>Wimpeltal · Startprotokoll</h1>
+<nav><button id="copy">Kopieren</button><button id="refresh">Aktualisieren</button><button id="clear">Löschen</button></nav>
+<p role="status"></p>
+<pre></pre>
+<script>
+(function () {
+    var key = "wimpeltal.trace:" + new URL(".", document.baseURI).pathname;
+    var log = document.querySelector("pre"), message = document.querySelector("[role=status]");
+    var labels = {
+        de:["Startprotokoll","Kopieren","Aktualisieren","Löschen","Kein aktuelles Protokoll. Das Spiel mit ?diagnose=1 öffnen.","Kopiert","Zum Kopieren den Text markieren."],
+        en:["Startup log","Copy","Refresh","Delete","No recent log. Start the game with ?diagnose=1.","Copied","Select the text to copy it."],
+        fr:["Journal de démarrage","Copier","Actualiser","Supprimer","Aucun journal récent. Lancez le jeu avec ?diagnose=1.","Copié","Sélectionnez le texte à copier."],
+        it:["Registro di avvio","Copia","Aggiorna","Elimina","Nessun registro recente. Avvia il gioco con ?diagnose=1.","Copiato","Seleziona il testo da copiare."],
+        es:["Registro de inicio","Copiar","Actualizar","Eliminar","Sin registro reciente. Inicia el juego con ?diagnose=1.","Copiado","Selecciona el texto para copiarlo."],
+        pt:["Registro de inicialização","Copiar","Atualizar","Excluir","Nenhum registro recente. Abra o jogo com ?diagnose=1.","Copiado","Selecione o texto para copiá-lo."],
+        pl:["Dziennik uruchamiania","Kopiuj","Odśwież","Usuń","Brak bieżącego dziennika. Uruchom grę z parametrem ?diagnose=1.","Skopiowano","Zaznacz tekst, aby go skopiować."],
+        tr:["Başlangıç günlüğü","Kopyala","Yenile","Sil","Güncel kayıt yok. Oyunu ?diagnose=1 ile başlatın.","Kopyalandı","Kopyalamak için metni seçin."],
+        sv:["Startlogg","Kopiera","Uppdatera","Radera","Ingen aktuell logg. Starta spelet med ?diagnose=1.","Kopierad","Markera texten för att kopiera den."],
+        zh:["启动日志","复制","刷新","删除","没有近期日志。请使用 ?diagnose=1 启动游戏。","已复制","选中文字即可复制。"],
+        hi:["स्टार्टअप लॉग","कॉपी करें","रीफ़्रेश करें","हटाएँ","हाल का लॉग नहीं मिला। गेम ?diagnose=1 के साथ खोलें।","कॉपी हो गया","कॉपी करने के लिए टेक्स्ट चुनें।"],
+        ar:["سجل بدء التشغيل","نسخ","تحديث","حذف","لا يوجد سجل حديث. شغّل اللعبة باستخدام ‎?diagnose=1‎.","تم النسخ","حدّد النص لنسخه."],
+        nl:["Opstartlogboek","Kopiëren","Vernieuwen","Wissen","Geen recent logboek. Start het spel met ?diagnose=1.","Gekopieerd","Selecteer de tekst om te kopiëren."]
+    };
+    var lang = location.hash.slice(1) || navigator.language.split("-")[0];
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.documentElement.lang = Object.hasOwn(labels,lang) ? lang : "en";
+    var ui = labels[document.documentElement.lang];
+    document.title = document.querySelector("h1").textContent = "Wimpeltal · " + ui[0];
+    var buttons = document.querySelectorAll("button");
+    buttons.forEach(function(button,i) { button.textContent = ui[i+1]; });
+    function read() {
+        var records = [];
+        try {
+            records = JSON.parse(localStorage.getItem(key) || "[]").filter(function (r) {
+                return r && r.start > Date.now() - 7200000 && typeof r.text === "string";
+            });
+            if (!records.length) localStorage.removeItem(key);
+        } catch (_) {}
+        log.textContent = records.map(function (r) { return r.text; }).join("\n\n");
+        message.textContent = log.textContent ? "" : ui[4];
+        buttons[0].disabled = !log.textContent;
+    }
+    buttons[0].onclick = function () {
+        function select() {
+            var range = document.createRange();
+            range.selectNodeContents(log);
+            var selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            message.textContent = ui[6];
+        }
+        if (!navigator.clipboard) return select();
+        navigator.clipboard.writeText(log.textContent).then(function () { message.textContent = ui[5]; }, select);
+    };
+    buttons[1].onclick = read;
+    buttons[2].onclick = function () { try { localStorage.removeItem(key); } catch (_) {} read(); };
+    read();
+})();
+</script>
+</body>
+</html>

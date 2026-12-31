@@ -1,0 +1,136 @@
+.siege-art {
+    display:inline-block; width:100%; height:100%; aspect-ratio:1;
+    background:url("art/siege-ui.webp") 0 0/200% 200% no-repeat;
+    pointer-events:none; flex:none;
+}
+.siege-pair { display:flex; gap:.55rem; min-width:0; }
+.construction .build-grid .siege-pair button { flex:1 1 0; }
+.construction .build-grid .siege-pair button:nth-child(1) { flex-grow:2.1; }
+.construction .build-grid .siege-pair button:nth-child(2) { grid-template-columns:minmax(0,1fr); font-size:.78rem; }
+.siege-pair [data-build=StoneFlag] .siege-art { height:clamp(26px,5vh,48px) }
+button.flag-depot { display:inline-flex; align-items:center; justify-content:center; gap:.4em }
+button.flag-depot[hidden] { display:none }
+.game-menu.decision .decision-siege { width:7em; height:6em; margin:0 auto .4rem }
+.flag-depot .siege-art { width:1.9em; height:1.9em }
+.siege-art-1 { background-position:100% 0 }
+.siege-art-2 { background-position:0 100%; clip-path:inset(6% 0 0); }
+.siege-volley { position:relative; width:100%; height:100%; display:block; pointer-events:none }
+.siege-volley .siege-art { position:absolute; width:74%; height:74%; top:-4%; right:0 }
+.siege-volley .siege-art + .siege-art { top:32%; right:29% }
+.siege-orders > :is(.siege-volley,.siege-art) { width:42px;height:42px }
+.siege-art-3 { background-position:100% 100% }
+.build-grid button .siege-art { width:auto; height:clamp(34px,7vh,78px); max-height:100% }
+#stage { --siege-bottom:calc(env(safe-area-inset-bottom) + clamp(79px, 100 * var(--ui-unit), 120px)) }
+#stage:has(.siege-orders:not([hidden])) #letter:not([hidden]) {
+    --orders-space:calc(var(--siege-bottom) + var(--orders-height,64px) + 10px);
+    max-height:min(60%,calc(100% - var(--orders-space) - var(--below-mail,64px)));
+    overflow:auto; overscroll-behavior:contain; align-items:flex-start;
+}
+#stage:has(.siege-orders:not([hidden])) #letter:not([hidden],.above-event) {
+    bottom:var(--orders-space);
+}
+#stage:has(.siege-orders:not([hidden])) #letter > button:last-child {
+    position:sticky; top:0; flex:none;
+}
+.siege-orders {
+    position:absolute; bottom:var(--siege-bottom);
+    left:50%; transform:translateX(-50%); z-index:12;
+    display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+    gap:5px; padding:7px; width:max-content; max-width:96%; box-sizing:border-box;
+    border:1px solid #b59c60; border-radius:14px; color:#ffe9b2;
+    background:linear-gradient(155deg,#36513f,#112720 78%); box-shadow:0 6px 15px #0006;
+    font-size:18px; touch-action:manipulation; direction:ltr;
+}
+.siege-orders button {
+    display:grid; place-items:center; width:clamp(38px,6vw,52px); height:clamp(40px,6vw,52px);
+    background:linear-gradient(#375749,#233e34); border:1px solid #887c53;
+    padding:3px; border-radius:9px; font-size:24px; color:#ffe9b2;
+}
+.siege-orders button.yes,.siege-orders button.fire:enabled {background:linear-gradient(#ffe4a4,#eab056);color:#331905}
+.siege-orders button.danger { background:linear-gradient(#814634,#45271f); border-color:#bb7955; color:#ffdab4 }
+.siege-orders svg { width:26px; height:26px; fill:currentColor; fill-rule:evenodd; pointer-events:none }
+.siege-orders .danger:has(svg) { margin-inline-start:4px }
+.siege-orders .siege-crew:not(:last-child) { padding-inline-end:14px; margin-inline-end:9px; border-inline-end:1px solid #d6be8055 }
+.siege-orders > .siege-stock:last-child { margin-inline:6px }
+.siege-orders button:disabled { opacity:.42 }
+.siege-attack {
+    width:39px; height:42px; margin-inline-start:5px;
+    background:center / contain no-repeat url("art/siege-attack.svg");
+    filter:drop-shadow(0 2px 2px #160c08aa);
+}
+.siege-orders:has(.siege-attack) { border-color:#ed9561 }
+.siege-orders:has(.siege-attack) button:disabled { filter:grayscale(1); opacity:.56 }
+@media (prefers-reduced-motion:no-preference) {
+    .siege-attack { animation:siege-alert 1.65s ease-in-out infinite }
+    @keyframes siege-alert {
+        50% { filter:drop-shadow(0 0 5px #ff622f); transform:scale(1.07) }
+    }
+}
+.siege-road-depot {
+    position:absolute; z-index:12; left:50%; transform:translateX(-50%);
+    bottom:calc(env(safe-area-inset-bottom) + clamp(79px, 100 * var(--ui-unit), 120px));
+    width:54px; height:54px; padding:3px; border:1px solid #b59c60; border-radius:10px;
+    background:linear-gradient(#375749,#233e34); box-shadow:0 3px 9px #0006;
+}
+.siege-road-depot:is(:hover,:focus-visible) { outline:2px solid #ffdc86 }
+.siege-orders button:enabled:hover,.siege-orders button:focus-visible { outline:2px solid #ffdc86 }
+.siege-orders > canvas,.siege-orders button canvas {width:32px;height:32px;object-fit:contain}
+.siege-orders button canvas.siege-move,
+.siege-orders button canvas.packed-cart { width:100%;height:100%;min-width:0;pointer-events:none }
+.site-plan .siege-art { height:auto; align-self:center }
+.siege-crew,.siege-orders strong { display:flex; align-items:center; gap:4px }
+.siege-orders strong canvas,.siege-orders > .siege-art { width:36px; height:36px; object-fit:contain }
+.siege-stock { display:grid; grid-template-columns:repeat(3,21px); gap:1px; margin-inline:4px }
+/* Same line and distance as between the knights and the orders. */
+.siege-orders:not(.siege-repair) > button + .siege-stock { padding-inline-start:14px; margin-inline-start:9px; border-inline-start:1px solid #d6be8055 }
+.siege-stock canvas { width:21px; height:21px; object-fit:contain }
+.siege-repair .siege-stock {
+    display:flex; gap:2px; margin-inline:2px;
+}
+.siege-repair .siege-stock canvas { width:clamp(29px,8vw,38px); height:clamp(29px,8vw,38px) }
+.siege-orders.siege-repair button {
+    display:flex; align-items:center; justify-content:center; gap:.4em;
+    width:auto; min-height:44px; padding-inline:.65em; margin-inline-start:4px;
+    font-size:clamp(14px,3.6vw,17px); font-weight:700; white-space:nowrap;
+}
+.siege-repair button .siege-art { width:1.85em; height:1.85em }
+.siege-note { flex-basis:100%; text-align:center; font-size:14px; unicode-bidi:plaintext }
+.siege-note:empty { display:none }
+.siege-stock .absent { opacity:.23; filter:grayscale(1) }
+.siege-pin { position:absolute; left:0; top:0; pointer-events:none; border-radius:50%; z-index:4 }
+.pin-p,.pin-t,.pin-a { width:7px;height:7px; background:#ffe69a; border:1px solid #60391c; box-shadow:0 0 4px #0009 }
+.pin-t,.pin-a { width:26px; height:26px; background:transparent; border:3px solid #ffdf8d; outline:2px solid #72341c }
+.siege-cut { display:block; width:38px; height:38px; background:center / contain no-repeat url("art/siege-cut.svg"); pointer-events:none }
+.siege-orders .stop-cut { position:relative }
+.siege-orders .stop-cut::after { content:""; position:absolute; right:2px; bottom:2px; width:13px; height:13px;
+    border-radius:3px; border:2px solid #fff4cf; background:#c13020; box-shadow:0 0 2px 1px #301300 }
+.pin-f,.pin-q,.pin-k { width:22px; height:22px; box-sizing:border-box;
+    border:2px solid #ffedab; box-shadow:0 0 0 1.5px #392509,inset 0 0 0 1px #361e0b,0 2px 4px #0009 }
+.pin-f { border-style:dashed; background:#172a2466 }
+.pin-q,.pin-k { border-color:#ffcc50; background:#173529 }
+.pin-q::before,.pin-k::before { content:""; position:absolute; inset:4px; border-radius:50%; background:#ffe89b }
+.pin-k { width:26px; height:11px; border-color:#9bffb5; margin-top:10px; background:none }
+.pin-k::before { display:none }
+.pin-v { width:21px; height:21px; border:2px dashed #ffe4a3;
+    box-shadow:0 0 0 1px #54250fbb,inset 0 0 0 1px #54250fbb }
+.pin-a { border-color:#ff7147; outline-color:#521b10 }
+/* A stone at the tip of the route and the matching ring under its supply flag. */
+.pin-l { z-index:5; width:26px; height:26px; margin:-18px 0 0 18px;
+    display:grid; place-items:center; background:radial-gradient(#52704a,#122d23);
+    border:2px solid #a6f49a; box-shadow:0 0 0 1.5px #193725,0 2px 5px #0009 }
+.pin-l canvas { width:22px; height:22px }
+.pin-s { width:45px; height:19px; border:2px solid #a6f49a;
+    box-shadow:0 0 0 1px #153523,0 0 7px #93fb62,inset 0 0 6px #93fb62 }
+.pin-a:before { content:"";position:absolute; inset:9px; border-radius:50%; background:#ffcf74;box-shadow:0 0 0 2px #6d261e }
+/* What the wagon could hit from the place the player points at. */
+.pin-d { width:13px; height:13px; background:radial-gradient(circle at 38% 32%,#ff8d74,#e0241a 58%,#b3130e);
+    border:2px solid #fff0cf; box-shadow:0 0 0 1.5px #4a120c,0 1px 5px #000a }
+@media(max-width:590px) {
+    #stage { --siege-bottom:calc(76px + env(safe-area-inset-bottom)) }
+}
+@media(max-width:590px) and (min-height:431px), (max-width:465px) {
+    .siege-orders { max-width:min(310px,96%) }
+    .siege-orders .siege-crew { width:100%; justify-content:center }
+    .siege-orders .siege-crew:not(:last-child) { margin:0 0 5px; padding-inline-end:0; border-inline-end:none }
+    .siege-orders button { width:42px; height:42px }
+}

@@ -1,0 +1,103 @@
+/* Result page at the end of a game (result.js). */
+#game-menus .game-menu.decision.result-page { width:min(100%,40rem); text-align:center; }
+.result-page .result-lead { margin:.7rem 0 .2rem; font-size:1.08em; color:#fff0cf; }
+.result-page .result-sub { margin:.2rem 0; font-size:.9em; color:#d2decc; }
+.result-page .result-epilogue { margin:.6rem auto; max-width:32rem; font-style:italic; color:#f3e2ba; }
+.result-record {
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.35rem .8rem;
+    margin:.7rem auto .2rem; font-variant-numeric:tabular-nums;
+}
+.result-record:empty { display:none; }
+.result-record small { flex-basis:100%; color:#d2decc; }
+.result-pennants { display:inline-flex; gap:.3rem; }
+.result-pennants i {
+    width:1.05rem; height:1.5rem; background:#ffffff26;
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);
+}
+.result-pennants i.won { background:linear-gradient(#ffe39a,#d99a35); }
+.result-unlock { margin:.3rem 0; color:#ffe2a0; font-weight:600; }
+.result-unlock:empty { display:none; }
+.result-unlock button { min-height:44px; margin-left:.4rem; }
+.result-complete {
+    margin:.7rem auto; padding:.6rem .9rem; max-width:30rem; border-radius:.7rem;
+    background:linear-gradient(160deg,#6b4c1c,#3b2a12); box-shadow:inset 0 0 0 1px #ffd38a80;
+}
+.result-complete strong { margin:0 0 .2rem !important; font:600 1.3em Georgia,serif; }
+.result-complete p { margin:0; }
+.result-facts {
+    width:100%; margin:.8rem 0 .2rem; border-collapse:collapse; font-variant-numeric:tabular-nums;
+    font-size:.92em;
+}
+.result-facts th, .result-facts td { padding:.35rem .45rem; border-bottom:1px solid #bc9b6633; text-align:right; }
+.result-facts thead th { font-weight:600; color:#d2decc; font-size:.88em; }
+.result-facts tbody th { text-align:left; font-weight:600; border-left:4px solid var(--team); overflow-wrap:anywhere; }
+.result-facts tbody th small { display:block; font-weight:400; color:#d2decc; }
+.result-facts tr.you th span::after { content:" ★"; color:#ffd38a; }
+.result-facts thead th:first-child { text-align:left; }
+.result-fold { margin:.5rem 0 0; text-align:left; border-top:1px solid #bc9b6633; }
+.result-fold summary {
+    display:flex; align-items:center; min-height:44px; cursor:pointer; font-weight:600; color:#fff0cf;
+    list-style:none;
+}
+.result-fold summary::-webkit-details-marker { display:none; }
+.result-fold summary::before { content:"▸"; width:1.3em; color:#ffd38a; }
+.result-fold[open] summary::before { content:"▾"; }
+.result-fold .report-chart { margin-bottom:.4rem; }
+.result-page footer button { min-height:44px; }
+.result-page footer.result-many { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+.result-page footer.result-many button:last-child:nth-child(odd) { grid-column:1 / -1; }
+.result-page footer button[hidden] { display:none; }
+@media (max-width:650px) {
+    .result-facts { font-size:.82em; }
+    .result-facts th, .result-facts td { padding:.3rem .25rem; }
+}
+@media (max-height:500px) {
+    /* Short landscape screens: the choices stay in reach while the facts scroll. */
+    .result-page > footer { position:sticky; bottom:0; z-index:1; padding-bottom:.4rem;
+        background:#1a2c25; }
+    .game-menu.decision.result-page > canvas { width:3em; height:3em; margin-bottom:.1rem; }
+    .result-page .result-lead { margin-top:.3rem; }
+}
+/* The chart and the chronicle keep their own sizes inside the centred decision dialog. */
+.game-menu.decision.result-page .result-fold { text-align:left; }
+.game-menu.decision.result-page .result-fold canvas { margin:0; }
+.game-menu.decision.result-page .report-metrics canvas { width:2rem; height:2rem; }
+.game-menu.decision.result-page .report-teams canvas { width:2.1rem; height:2.1rem; }
+.game-menu.decision.result-page .chronicle canvas { width:2rem; height:2rem; }
+.game-menu.decision.result-page .report-teams strong { display:inline; margin:0 0 0 auto; color:var(--team); }
+@media (max-width:650px) {
+    .game-menu.decision.result-page .report-metrics canvas { width:1.45rem; height:1.45rem; }
+}
+
+/* Two seamless, pre-painted layers. Only composited transforms animate,
+   and closing the result removes both layers, including while spectating. */
+#game-menus:has(> .result-page:is([data-result=defeat],[data-result=watch]):not([hidden])) {
+    overflow:clip;
+    background:linear-gradient(#10192544,#13232c50 60%,#0b121d88);
+}
+#game-menus:has(> .result-page:is([data-result=defeat],[data-result=watch]):not([hidden]))::before,
+#game-menus:has(> .result-page:is([data-result=defeat],[data-result=watch]):not([hidden]))::after {
+    content:""; position:absolute; inset:0 auto auto 0; width:clamp(200%,240dvh,360%); height:94%;
+    pointer-events:none; background:url("result-storm.webp") repeat-x 0 0/50% 100%;
+    animation:storm-drift 42s linear infinite, storm-rise 1.8s ease-out both;
+}
+#game-menus:has(> .result-page:is([data-result=defeat],[data-result=watch]):not([hidden]))::after {
+    top:auto; bottom:0; height:67%; scale:1 -1; opacity:.64;
+    animation-duration:26s,2.4s; animation-delay:-9s,0s;
+}
+.result-page:is([data-result=defeat],[data-result=watch]) { position:relative; z-index:1; }
+@keyframes storm-drift { to {transform:translateX(-50%)} }
+@keyframes storm-rise { from {opacity:0} }
+@media (prefers-reduced-motion:reduce) {
+    #stage #game-menus::before, #stage #game-menus::after { animation:none }
+}
+.victory-sky { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.result-page[data-result=victory] { position:relative; border-color:#f2c36b; }
+.result-page[data-result=victory] h2 { color:#ffde91; text-shadow:0 2px 6px #633315; }
+.realm-replay { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.25rem .7rem; }
+.game-menu .realm-replay canvas { width:auto; height:auto; justify-self:center; grid-column:1/-1; display:block; max-width:100%; max-height:35dvh; border:1px solid #c9a458; border-radius:8px; box-sizing:border-box; }
+.game-menu .realm-replay button { display:grid; place-items:center; min-width:44px; min-height:44px; padding:0; }
+.realm-replay button svg { width:1.35rem; height:1.35rem; fill:currentColor; }
+.realm-replay button:disabled { opacity:.5; }
+.realm-replay input { width:100%; min-width:0; min-height:44px; accent-color:#ffcc75; }
+.realm-replay output { font-variant-numeric:tabular-nums; color:#ffdf96; }

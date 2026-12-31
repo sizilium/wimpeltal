@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wimpeltal · back to the roots</title>
+<meta name="description" content="Build a medieval valley, one road at a time. A free settlement game for the browser.">
+<meta property="og:title" content="Wimpeltal · back to the roots">
+<meta property="og:description" content="Build a medieval valley, one road at a time. A free settlement game for the browser.">
+<meta property="og:image" content="https://sizilium.github.io/wimpeltal/img/preview.jpg">
+<meta name="theme-color" content="#10271f">
+<link rel="icon" href="img/icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10271f;color:#f7f2de;font:1.08rem/1.65 system-ui,"Noto Sans",sans-serif}
+h1,h2{font-family:Georgia,"Noto Serif",serif;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:.7rem 0 0;max-width:36rem;text-wrap:pretty}
+:focus-visible{outline:3px solid #ffdb94;outline-offset:3px;border-radius:.4rem}
+.wrap{width:min(100% - 2.4rem,72rem);margin-inline:auto}
+header{position:relative;min-height:min(100svh,54rem);display:grid;align-items:end;isolation:isolate;overflow:hidden}
+header>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:25% 50%;z-index:-2}
+header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#10271f00 20%,#10271fd9 62%,#10271f)}
+header .wrap{padding:6rem 0 3rem}
+h1{font-size:clamp(3rem,11vw,6.4rem);color:#ffe3a3;text-shadow:0 .06em .2em #0a1a14}
+.sub{font:italic 1.15rem Georgia,serif;margin:.2rem 0 0}
+.lead{font:clamp(1.35rem,3.4vw,2rem)/1.3 Georgia,"Noto Serif",serif;margin-top:1.4rem;max-width:34rem}
+.go{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:.55rem 1.4rem;border-radius:.6rem;border:1px solid #d5b16b;background:#203c31;color:#ffe9bd;text-decoration:none;font-weight:600}
+.btn.main{background:linear-gradient(#ffdf97,#dba44c);color:#2a1c08}
+.btn:hover{filter:brightness(1.1)}
+.lang{position:absolute;top:1rem;inset-inline-end:1.2rem}
+select{min-height:44px;font:inherit;font-size:1rem;padding:.3rem .8rem;border-radius:.6rem;border:1px solid #d5b16b;background:#203c31;color:#f7f2de}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.row{display:grid;gap:1.4rem 3rem;align-items:center;margin-block:clamp(3rem,8vw,6rem)}
+.row img{width:100%;height:auto;border-radius:.8rem;border:1px solid #d5b16b66;box-shadow:0 1rem 2.4rem #06100c99;display:block}
+.row h2,.end h2{font-size:clamp(1.6rem,3.6vw,2.4rem);color:#ffdb94}
+.row .phone{max-width:19rem;margin-inline:auto}
+figure{margin:0}
+.facts{list-style:none;padding:1.8rem 0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.4rem;border-block:1px solid #d5b16b66}
+.facts b{display:block;font:2.6rem/1.1 Georgia,serif;color:#ffdb94}
+.end{display:grid;gap:3rem;margin-block:clamp(3rem,7vw,5rem)}
+@media(min-width:52rem){
+.row,.end{grid-template-columns:3fr 2fr}
+.row:nth-of-type(even){grid-template-columns:2fr 3fr}
+.row:nth-of-type(even) figure{order:2}
+}
+footer{border-top:1px solid #d5b16b66;padding:1.4rem 0 2.4rem;font-size:.95rem}
+footer p{margin:0;max-width:none}
+</style>
+</head>
+<body>
+<header>
+<img src="img/valley.webp" width="1920" height="1080" data-a="a0" alt="">
+<label class="lang"><span class="hide">Language</span><select id="lang"></select></label>
+<div class="wrap">
+<h1 dir="ltr" translate="no" style="width:fit-content">Wimpeltal</h1>
+<p class="sub" lang="en" dir="ltr" translate="no" style="width:fit-content">back to the roots</p>
+<p class="lead" data-t="lead"></p>
+<p data-t="intro"></p>
+<div class="go"><a class="btn main" href="https://github.com/sizilium/wimpeltal" data-t="get"></a><a class="btn" href="https://github.com/sizilium/wimpeltal/issues/new/choose" data-t="bug"></a></div>
+</div>
+</header>
+<main class="wrap">
+<section class="row"><figure><img src="img/village.webp" width="1200" height="800" loading="lazy" data-a="a1" alt=""></figure><div><h2 data-t="h1"></h2><p data-t="p1"></p></div></section>
+<section class="row"><figure><img src="img/forest.webp" width="1200" height="800" loading="lazy" data-a="a2" alt=""></figure><div><h2 data-t="h2"></h2><p data-t="p2"></p></div></section>
+<section class="row"><figure><img src="img/mountains.webp" width="1200" height="800" loading="lazy" data-a="a3" alt=""></figure><div><h2 data-t="h3"></h2><p data-t="p3"></p></div></section>
+<section class="row"><figure><img src="img/jost.webp" width="1200" height="800" loading="lazy" data-a="a4" alt=""></figure><div><h2 data-t="h4"></h2><p data-t="p4"></p></div></section>
+<section class="row"><figure><img src="img/military.webp" width="1200" height="800" loading="lazy" data-a="a5" alt=""></figure><div><h2 data-t="h5"></h2><p data-t="p5"></p></div></section>
+<section class="row"><figure><img class="phone" src="img/phone.webp" width="640" height="1242" loading="lazy" data-a="a6" alt=""></figure><div><h2 data-t="h6"></h2><p data-t="p6"></p></div></section>
+<ul class="facts">
+<li><b>31</b><span data-t="f1"></span></li>
+<li><b>4</b><span data-t="f2"></span></li>
+<li><b>13</b><span data-t="f3"></span></li>
+<li><b>0</b><span data-t="f4"></span></li>
+</ul>
+<div class="end">
+<div><h2 data-t="how"></h2><p data-t="howp"></p><div class="go"><a class="btn main" href="https://github.com/sizilium/wimpeltal#build-and-play" data-t="get"></a></div></div>
+<div><h2 data-t="help"></h2><p data-t="helpp"></p><div class="go"><a class="btn" href="https://github.com/sizilium/wimpeltal/issues/new/choose" data-t="bug"></a></div></div>
+</div>
+</main>
+<footer><div class="wrap"><p data-t="credit"></p></div></footer>
+<script src="texts.js"></script>
+<script>
+(() => {
+  const all = window.WIMPELTAL_TEXTS, pick = document.getElementById("lang");
+  for (const code in all) pick.add(new Option(all[code].name, code));
+  const known = tag => { const code = (tag || "").toLowerCase().split("-")[0]; return all[code] ? code : null; };
+  function show(code) {
+    const t = all[code], root = document.documentElement;
+    root.lang = code === "zh" ? "zh-Hans" : code;
+    root.dir = code === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-t]").forEach(e => e.textContent = t[e.dataset.t]);
+    document.querySelectorAll("[data-a]").forEach(e => e.alt = t[e.dataset.a]);
+    pick.value = code;
+  }
+  pick.onchange = () => { show(pick.value); history.replaceState(null, "", "?lang=" + pick.value); };
+  show(known(new URLSearchParams(location.search).get("lang")) || (navigator.languages || []).map(known).find(Boolean) || "en");
+})();
+</script>
+</body>
+</html>

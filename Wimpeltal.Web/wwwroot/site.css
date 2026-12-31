@@ -1,0 +1,103 @@
+.game-menu.site-menu { width:min(100%,38rem); }
+.site-menu .site-content { background:#0b211c70; padding:.8em 1em; border-radius:.8em; }
+.site-menu h3,.site-menu p { margin:.25rem 0 .6rem; }
+.site-menu h3,.site-menu legend { color:#f3cd88; font-weight:650; font-size:1.05em; }
+.site-menu p { color:#eddfc4; }
+.site-menu canvas { display:block; width:2.45em; height:auto; aspect-ratio:1; background:transparent; filter:drop-shadow(0 .12rem .13rem #080f0875); }
+.site-menu footer[hidden],.site-menu [hidden] { display:none; }
+.site-menu button:disabled { opacity:.48; }
+.site-menu fieldset { border:0; padding:0; margin:0; min-width:0; }
+.site-menu fieldset + fieldset { margin-top:.8em; }
+.site-menu fieldset div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; margin:.35em 0; }
+.site-menu fieldset button { min-height:2.6em; background:#284438; border-radius:.5rem; font-size:inherit; overflow-wrap:anywhere; }
+.site-menu fieldset button[aria-pressed=true] { color:#3e2912; background:linear-gradient(#ffe0a1,#ebb661); font-weight:650; }
+.site-plan { display:grid; grid-template-columns:30% 1fr; gap:1em; align-items:center; }
+.site-plan canvas,.site-plan input { width:100%; }
+@media (max-height: 400px) and (orientation: landscape) {
+    .site-menu[data-hub=attack] .site-content { padding-block:.35em; }
+    .site-plan { grid-template-columns:min(26%,30vh) minmax(0,1fr); gap:.65em; }
+    .site-plan > div { display:grid; grid-template-columns:1fr auto; align-items:center; }
+    .site-plan h3 { grid-column:1/-1; margin:0; }
+    .site-plan input, .site-plan p { grid-column:1/-1; }
+    .site-plan #attack-count { margin:0; }
+    .site-plan output { font-size:1.25em; }
+}
+.site-plan input { accent-color:#efc070; margin:.8em 0 0; box-sizing:border-box; }
+.site-plan output { display:block; direction:ltr; font-size:1.6em; color:#ffdc97; font-variant-numeric:tabular-nums; }
+[dir=rtl] .site-plan output { text-align:right; }
+.site-ore b { display:flex; align-items:center; }
+.site-ore { display:grid; align-items:center; padding:.3em 0; }
+.site-ore span { text-align:right; }
+.site-ore > div { background:#101f19; box-shadow:inset 0 0 0 1px #e8ce872c; }
+.site-ore div { height:.6em; border-radius:1rem; }
+.site-ore div div { background:linear-gradient(90deg,#70c4aa,#f1cd7f); }
+.site-goods > span { display:flex; align-items:center; gap:.45em; padding:.35em .55em; border-radius:.5em; background:#ffffff0d; }
+.site-goods { display:flex; gap:.45em; flex-wrap:wrap; margin:.5em 0; align-content:start; }
+.site-menu[data-hub=flag] { height:auto; width:min(100%,32rem); }
+.site-menu[data-hub=flag] .site-goods { min-height:7em; }
+.site-menu[data-hub=directions] { height:min(100%,29rem); }
+.site-goods strong { color:#ffd88c; }
+@media(max-width:550px) {
+    .site-menu .site-content { padding:.7em; }
+    .site-road-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .site-menu fieldset div { grid-template-columns:1fr; }
+}
+
+#founding-deposits {
+    position:absolute; right:1%; top:max(var(--below-mail,70px),min(10%,104px)); pointer-events:none;
+    background:linear-gradient(145deg,#294937f5,#11261fef); color:#fff4d8;
+    padding:.7em .9em; border:1px solid #d4aa6b; border-radius:.9em;
+    box-shadow:0 .3em 1em #07170f80; font:14px/1.25 system-ui,sans-serif;
+}
+#stage.dialog-open #founding-deposits, #founding-deposits[hidden] { display:none; }
+#founding-deposits > strong { display:block; text-align:center; color:#ffda8f; padding-bottom:.35em; }
+#founding-deposits .site-ore { grid-template-columns:4.5em 1fr auto; gap:.15em .4em; }
+#founding-deposits b { grid-row:1/3; }
+#founding-deposits canvas { width:2.2em; height:auto; background:transparent; }
+#founding-deposits span { grid-area:1/3; }
+#founding-deposits .site-ore > div { grid-area:2/2/3/4; }
+.site-ore small { display:none; }
+@media (max-width:760px), (max-height:540px), (pointer:coarse) {
+    #founding-deposits {
+        font-size:12px; padding:.3em .5em; top:var(--below-mail,calc(58px + var(--top,0px)));
+        right:calc(6px + var(--right,0px));
+    }
+    #founding-deposits > strong { padding-bottom:.1em; }
+    #founding-deposits .mine-sign, #founding-deposits .site-ore strong { display:none; }
+    #founding-deposits .site-ore small { display:block; font-size:inherit; font-weight:bold; }
+    #founding-deposits canvas { width:1.65em; }
+    #founding-deposits .site-ore { grid-template-columns:1.65em 1fr auto; gap:.08em .3em; padding:.1em 0; }
+    #founding-deposits .site-ore div { height:.32em; }
+}
+@media (max-width:700px) and (orientation:portrait) {
+    #founding-deposits {
+        top:auto; bottom:calc(68px + var(--bottom,0px)); right:2%; left:2%; margin:auto;
+        display:grid; grid-template-columns:repeat(4,1fr); max-width:34em; font-size:11px;
+    }
+    #founding-deposits.guided { bottom:calc(96px + var(--bottom,0px)); }
+    #founding-deposits > strong { grid-column:1/-1; }
+    #founding-deposits .site-ore { grid-template-columns:auto minmax(0,1fr); min-width:0; margin-inline:.25em; overflow-wrap:anywhere; }
+    #founding-deposits .site-ore small { grid-area:1/2; }
+    #founding-deposits span { grid-area:2/1/3/3; text-align:center; }
+    #founding-deposits .site-ore > div { grid-area:3/1/4/3; }
+    #founding-deposits b { grid-row:1; }
+    #founding-deposits canvas { width:1.45em; }
+}
+.attack-support:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:.5em; color:#ffdc97; }
+.attack-support > span { display:inline-flex; align-items:center; gap:.25em; }
+.attack-support canvas { width:2.4em; height:2.4em; }
+.attack-support button {
+    display:inline-flex; align-items:center; gap:.3em; position:relative; min-height:44px;
+    padding:.15em .45em; white-space:nowrap; color:inherit; touch-action:manipulation;
+}
+.attack-support button[aria-pressed=false] { background:#142922; }
+.attack-support button[aria-pressed=false] > * { opacity:.55; }
+.attack-support button[aria-pressed=true] { border-color:#8ab387; }
+.attack-support button[aria-pressed=true]::after {
+    content:"\2713"; position:absolute; inset-inline-start:.1em; bottom:.1em;
+    border-radius:50%; font-size:.8em; font-weight:bold; width:1.25em; line-height:1.25;
+    color:#173121; background:#a2e4a0;
+}
+@media(max-width:520px) {
+    .attack-support > strong { flex-basis:100%; }
+}

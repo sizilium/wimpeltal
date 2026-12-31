@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Wimpeltal.Core\Wimpeltal.Core.csproj" />
+    <InternalsVisibleTo Include="Wimpeltal.Test" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,89 @@
+.game-hint {
+    position: fixed; z-index: 100; pointer-events: none;
+    max-width: min(22rem, 85vw); padding: .45rem .7rem;
+    font: 600 .93rem/1.4 "Segoe UI", system-ui, sans-serif;
+    color: #fff1cc; background: #112820fa; border: 1px solid #cbaa6f;
+    border-radius: .5rem; box-shadow: 0 .35rem 1rem #001d1570;
+}
+/* All sections occupy the same frame. Scrolling only changes the cards. */
+.game-menu.construction {
+    width: min(100%, 52rem); height: min(100%, 32rem);
+    display: flex; flex-direction: column; overflow: hidden;
+}
+.construction :is(header, :is(.build-tabs,.menu-tabs), .build-info) { flex: none; }
+.construction .build-grid {
+    flex: 1 1 auto; min-height: 0; grid-auto-rows: minmax(min-content, 1fr);
+    overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable both-edges;
+    padding: .25rem;
+}
+.construction .build-grid.military { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.construction .build-grid button { min-width: 0; overflow-wrap:anywhere; align-content:center; }
+.construction .build-grid.military button { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.construction .build-info { height: 2.9em; overflow:auto; }
+@media (max-width: 590px) {
+    .construction .build-grid.military button { grid-template-columns: minmax(0,1fr); }
+}
+:is(.build-tabs,.menu-tabs) { display: flex; gap: .5rem; margin-block: .75rem; }
+:is(.build-tabs,.menu-tabs) button { flex: 1 1 auto; padding: .5rem .3rem; font-weight: 600; }
+:is(.build-tabs,.menu-tabs) [aria-pressed=true] { background: #f5c670; color: #392614; }
+.build-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%),1fr)); gap: .55rem; }
+.build-grid button {
+    position: relative; display: grid; place-items: center; font-weight: 600;
+    padding: .55rem .15rem; gap: .3rem; background: linear-gradient(155deg,#425a44,#213b30);
+    font-size: clamp(.8rem,1.6vw,.98rem);
+}
+.build-grid canvas { width: min(100%, 6rem); height: clamp(3rem, 12vh, 6rem); object-fit: contain; background: transparent; filter: drop-shadow(0 3px 3px #0d241e80); }
+.game-menu.construction .build-grid.mines {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-rows: repeat(2,minmax(min-content,1fr)) auto;
+}
+.mines .mine-preview {
+    display:flex; align-items:flex-end; justify-content:center;
+    width:100%; min-width:0; gap:3%; pointer-events:none;
+}
+.build-grid .mine-preview canvas { width:min(60%,6rem); }
+.build-grid .mine-preview .mine-sign { width:min(30%,3rem); height:clamp(2rem,6vh,3rem); }
+.build-grid.mines [data-build=Flag] { grid-column:1/-1; display:flex; justify-content:center; min-height:44px; }
+.build-grid.mines [data-build=Flag] canvas { width:2rem; height:2rem; }
+.build-grid.mines .survey-match {
+    background:linear-gradient(155deg,#576940,#294637); border-color:#ffe09a;
+    box-shadow:inset 0 0 0 2px #ffcf73;
+}
+.build-grid.mines .survey-match::after {
+    content:""; position:absolute; right:.6rem; top:.55rem;
+    width:.7rem; height:.36rem; border:solid #ffe298; border-width:0 0 3px 3px;
+    transform:rotate(-45deg);
+}
+@media (max-height:480px) and (min-width:480px) {
+    .construction .build-grid.mines .mine-preview canvas:first-child { height:clamp(40px,20vh,70px); max-height:none; }
+    .game-menu.construction .build-grid.mines { grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:1fr auto; }
+}
+.build-grid .guard { background: linear-gradient(155deg,#3e6370,#213944); border-color:#9fc3bb; }
+.build-grid .guard::after {
+    position: absolute; left:.45rem; top:.5rem; content:""; width:.95rem; height:1.15rem;
+    background: linear-gradient(90deg,#ffdc89 50%,#c28b44 50%); clip-path:polygon(0 12%,50% 0,100% 12%,92% 70%,50% 100%,8% 70%);
+}
+.build-grid button[aria-disabled=true] { cursor: help; background:#22322b; border-color:#78827880; }
+.build-grid [aria-disabled=true] canvas { opacity:.55; filter: grayscale(1); }
+.build-grid button:hover, .build-grid button:focus-visible { border-color:#ffdc8c; box-shadow:inset 0 0 0 1px #ffdc8c; }
+.build-info { display: grid; place-items:center; min-height: 2.9em; margin: .35rem 0 0; color:#ffe0a4; text-align:center; }
+.build-info .inline-hint { position: static; max-width:100%; padding:0; border:0; background:none; color:inherit; box-shadow:none; font-size:inherit; }
+.build-cost, .build-cost > span { display:inline-flex; align-items:center; white-space:nowrap; }
+.build-cost { gap:.55em; margin-left:.45em; color:#fff1cc; vertical-align:bottom; }
+.build-cost canvas { width:1.4em; height:1.4em; margin-left:.12em; background:transparent; }
+.workforce { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.35rem; }
+.workforce > div { display:flex; min-width:0; align-items:center; gap:.4em; padding:.3em; border-radius:.5rem; background:#ffffff0c; font-size:.88rem; }
+.workforce .empty { background:transparent; color:#c8d3c9; }
+.workforce .empty canvas { filter:grayscale(.65); opacity:.65; }
+.workforce .empty strong { color:#c8d3c9; }
+.workforce canvas { flex:none; width:2.8em; height:2.8em; aspect-ratio:1; background:transparent; }
+.workforce span { hyphens:auto; overflow-wrap:anywhere; }
+.workforce strong { margin-left:auto; color:#ffe0a4; padding-right:.2em; }
+.game-menu:has(.workforce) {width:min(100%,56rem);}
+@media(max-width:850px){.workforce{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+    .workforce{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .build-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+    .build-grid button {font-size:.78rem;overflow-wrap:anywhere;}
+}
+@media(max-width:420px){.workforce{grid-template-columns:minmax(0,1fr)}}

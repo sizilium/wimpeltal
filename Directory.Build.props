@@ -1,0 +1,15 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <WimpeltalVersionMajor>2</WimpeltalVersionMajor>
+    <WimpeltalVersionMinor>4</WimpeltalVersionMinor>
+    <WimpeltalVersionPatch>5</WimpeltalVersionPatch>
+
+    <Version>$(WimpeltalVersionMajor).$(WimpeltalVersionMinor).$(WimpeltalVersionPatch)</Version>
+    <AssemblyVersion>$(Version).0</AssemblyVersion>
+    <FileVersion>$(Version).0</FileVersion>
+  </PropertyGroup>
+
+</Project>
