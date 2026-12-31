@@ -2,6 +2,25 @@ import { bowFace, workerFace, leatherBoot, steelCap, pauldron } from "./bow-port
 import { brushes } from "./merchant.js";
 import { scaffoldTimber } from "./scaffolds.js";
 
+// Gilt bow and arrow on blue enamel. Draw at atlas density so the narrow rim,
+// nock and string stay separate even on the small emblems above the gate.
+function galleryShield(c,x,y,width,height) {
+    c.save();
+    c.translate(x,y);
+    c.scale(width/6,height/7);
+    const {shape,stroke}=brushes(c);
+    const brass=c.createLinearGradient(-2,-3,1,3.5);
+    brass.addColorStop(0,"#ffeba0"); brass.addColorStop(.22,"#dfa038");
+    brass.addColorStop(.45,"#fff2a0"); brass.addColorStop(.76,"#b96a18"); brass.addColorStop(1,"#ffc663");
+    shape("M-3-2.8L0-3.5L3-2.8L2.85-.35Q2.65 1.95 0 3.5Q-2.65 1.95-2.85-.35Z",brass,.5);
+    shape("M-2.45-2.37L0-2.9L2.45-2.37L2.3-.44Q2.14 1.44 0 2.84Q-2.14 1.44-2.3-.44Z","#122949",.23);
+    shape("M-2.25-2.2L0-2.65L-.2 2.4Q-2 .9-2.25-.3Z","#194477",0);
+    stroke("M-1.38-1.72L1.49 1.23","#faf4cf",.18);
+    stroke("M-1.55-1.86Q1.6-1.9 1.59 1.38M-1.25 1.36L1.28-1.3","#ffc74d",.44);
+    shape("M.37-1.09L1.72-1.8L1.16-.28Z","#fff2b0",.12);
+    c.restore();
+}
+
 // Local coordinates are relative to the deck, shared with the builder.
 function gallery(c,kind,layer,sheets) {
     // Each bay follows the front or return of the actual lookout. Uprights
@@ -86,20 +105,130 @@ function gallery(c,kind,layer,sheets) {
         }
         if(layer===2) scaffold([[-16,0],[-6.2,0],[13,0],[22,-4.2]],16,5.6);
         else lookout(-21.7,-30,41.5,31.5,"M278 265H484V370H278Z");
+        if(layer===1) galleryShield(c,-.93,-3.1,5.85,6.9);
         c.restore();
     }
     function belfry() {
         if(layer===2) return scaffold([[-15,-3.5],[-7,0],[8,0],[16,-3.5]],16,-6);
         lookout(-23,-29,47,32,"M272 281H487V371H272Z");
+        if(layer===1) galleryShield(c,.55,-1.3,6.1,6.9);
     }
     function bastion() {
         if(layer===2) return scaffold([[-9,-2],[-5,0],[5,0],[9,-2]],11,0);
         lookout(-12.4,-16,24.8,28,"M215 66H563V172H541L532 199H439V245H348V199H253L245 172H215Z");
+        if(layer===1) galleryShield(c,0,1.45,3.65,6.15);
     }
-    function oriel(east) {
+    function merlon(x,y,width,height) {
+        const keep=sheets[16], [sx,sy,sw,sh]=keep.cells[0];
+        const {shape,stroke}=brushes(c);
+        c.save();
+        c.translate(x,y); c.scale(width/4,height/5);
+        // The dressed block above the main gate, including its top bevel.
+        const block="M-2 5V.77L-1.25 0L2 .12V4.3L1.4 5Z";
+        shape(block,"#d1a169",.42);
+        c.clip(new Path2D(block));
+        c.drawImage(keep.image,sx+.237*sw,sy+.573*sh,.054*sw,.046*sh,-2,0,4,5);
+        shape("M1.25 .8L2 .1V4.3L1.25 5Z","#75412775",.13);
+        stroke("M-1.85 .77L1.24 .85L1.9 .18M-1.84 .95V4.4","#fff5ce",.22);
+        stroke("M-1.8 2.77H1.2L2 2.13","#65341499",.15);
+        c.restore();
+    }
+    function oriel(east,rear) {
+        if(rear) {
+            // A shaft of the keep's own ashlar under each rear parapet.
+            // The west turret rises behind the conical roof of the front one.
+            if(!east) {
+                c.clip(new Path2D("M-13-13H13V23H1L-4.9 6Q-3.4 2-6.4 2Q-8.4 2-7 6L-13 20Z"));
+            }
+            if(layer===2) {
+                const {beam,post}=scaffoldTimber(c,east?1214:1213);
+                for(const x of [-6,5]) post(x,-2,22,x>0);
+                for(let y=0;y<20;y+=10) {
+                    beam(-6,y+10,5,y,1.25,true);
+                    beam(-6,y+10,5,y+10,1.4);
+                }
+            } else if(layer===0) {
+                const keep=sheets[16], [sx,sy,sw,sh]=keep.cells[0];
+                c.save();
+                c.clip(new Path2D("M-7 3H6.8L6.4 17L6.6 20L3.5 22H-6.6L-6 18Z"));
+                c.imageSmoothingQuality="high";
+                c.drawImage(keep.image,sx+(east?40.1:3.5)*sw/68,sy+67*sh/109,
+                    12*sw/68,18*sh/109,-7,3,14,19);
+                const shade=c.createLinearGradient(-7,0,6,0);
+                shade.addColorStop(0,"#512c1e88"); shade.addColorStop(.18,"#fff1b522");
+                shade.addColorStop(.55,"#854b260a"); shade.addColorStop(1,"#2b170ea3");
+                c.fillStyle=shade; c.fillRect(-7,3,14,19);
+                const shadow=c.createLinearGradient(0,7,0,12);
+                shadow.addColorStop(0,"#401d0fc9"); shadow.addColorStop(1,"#401d0f00");
+                c.fillStyle=shadow; c.fillRect(-7,7,14,5);
+                const {stroke,shape}=brushes(c);
+                stroke("M-6.8 6L-6.2 18L-6.6 22M6.5 6V18L6.7 21","#422010",.46);
+                stroke("M-6.4 18.6L3.4 18.9L6.8 17.3M-6.5 20.4L3.4 20.7L7 19","#55361d",.47);
+                stroke("M-6.3 19.1L3.4 19.4L6.6 17.9","#fff2bb",.42);
+                // Continue the courses around the shaded return. The jamb
+                // and the stone sill catch the light above the far wall.
+                stroke("M3.4 9V19M-6.4 11H-3.7M1.3 11H3.4L6.5 10M-6.3 14.1H-3.7M1.3 14.1H3.4L6.5 13M-6.4 17.2H3.4L6.5 16","#643b287e",.22);
+                const stone=c.createLinearGradient(-3.4,0,1.3,0);
+                stone.addColorStop(0,"#fff1c9");stone.addColorStop(.6,"#e4bc8a");stone.addColorStop(1,"#a66b42");
+                shape("M-3.55 16V12Q-3.55 9.8-1.25 9Q1.1 9.8 1.1 12V16Z",stone,.33);
+                shape("M-2.84 15.3V12Q-2.84 10.6-1.25 9.9Q.4 10.6 .4 12V15.3Z","#391e12",.21);
+                shape("M-2.38 15V12.2Q-2.38 11.1-1.1 10.72Q.04 11.1 .04 12.2V15Z","#ffbf49",.2);
+                stroke("M-2.3 12L0 14.4M-2.3 13.6L-1 15M-2.3 14.4L0 12M-1.22 15L0 13.65","#78350a",.17);
+                stroke("M-3.65 16.2H1.3M-6.3 17.5H3.4","#ffefc6",.28);
+                c.restore();
+                // Restore the actual crenellations in front of the shaft,
+                // rather than placing a flat bottom edge on top of them.
+                if(east) {
+                    c.save();
+                    c.clip(new Path2D("M-8 16L-5.7 16L-5.7 14H8V22.5H-8Z"));
+                    c.drawImage(keep.image,sx+51*sw/68,sy+46*sh/109,
+                        16*sw/68,8.5*sh/109,-8,14,16,8.5);
+                    c.restore();
+                }
+            }
+        }
         if(layer===2) return scaffold([[east?-9:-11,-2],[-5,0],[4,0],[east?8:9,-2]],10,-3);
-        const w=east?24:27;
-        lookout(-w/2-1,-12,w,22,"M309 45H454V173H430V186H327V173H309Z");
+        const w=rear?22:23;
+        c.scale(w/22,1);
+        if(layer===0) {
+            const {shape,stroke}=brushes(c);
+            const recess=c.createLinearGradient(0,-7,0,-1);
+            recess.addColorStop(0,"#ae7854");recess.addColorStop(.55,"#472418");recess.addColorStop(1,"#301708");
+            shape("M-8.25-5.3L-5.7-7.2H5.7L8.25-5.3V-.9L5 1H-5L-8.25-.9Z",recess,.29);
+            stroke("M-6-6.9H6","#eac999",.45);
+            stroke("M-5-5H5M-1.1-5V-6.6M1.3-5V-3","#42261a",.23);
+            shape("M-6-2L0-3.7L6-2V0H-6Z","#94572e",.25);
+            for(const x of [-5.7,5.7]) merlon(x,-10.2,3.3,4.9);
+        }
+        if(layer===1) {
+            const {stroke,shape}=brushes(c);
+            // Carry the arcaded frieze of the gate around the four towers.
+            // The corbels below it land directly on the old shaft.
+            const keep=sheets[16], [sx,sy,sw,sh]=keep.cells[0];
+            const collar="M-8.55-4.1L-5.4-2.7H5.4L8.55-4.1V.1L7.6 2V5L6 8H4.9V5H2.7L2 8H.9L.5 5H-2L-2.5 8H-3.6L-4.1 5H-5.2L-5.5 7H-6.1L-7.8 3Z";
+            shape(collar,"#623515",.35);
+            c.save();
+            c.clip(new Path2D(collar));
+            c.imageSmoothingQuality="high";
+            c.drawImage(keep.image,sx+.24*sw,sy+.607*sh,.332*sw,.101*sh,-8.6,-2.7,17.2,10.8);
+            const curve=c.createLinearGradient(-8.5,0,8.5,0);
+            curve.addColorStop(0,"#552c19b3");curve.addColorStop(.18,"#fff2ba22");
+            curve.addColorStop(.65,"#fff2ba00");curve.addColorStop(1,"#29160bec");
+            c.fillStyle=curve;c.fillRect(-9,-4,18,13);
+            c.restore();
+            for(const sign of [-1,1]) {
+                merlon(7.24*sign,-8.5,2.73,5.6);
+                merlon(3.96*sign,-7.95,2.89,5.4);
+            }
+            // Gilt edges on the string course follow the gatehouse stonework.
+            stroke("M-8.4-1L-6-.3H6L8.4-1","#573322",.37);
+            stroke("M-8.25-1.5L-6-.83H6L8.25-1.5","#ffecb5",.33);
+            for(const x of [-4.55,-.65,3.43]) {
+                stroke(`M${x-1.45} 4.7q0-3.3 1.45-3.42q1.45 .12 1.45 3.42`,"#462a16",.29);
+                stroke(`M${x-1.7} 4.65q0-3.5 1.7-3.62`,"#ffefbd",.22);
+            }
+            galleryShield(c,0,-.3,3.48,5.6);
+        }
     }
     // The galleries are painted at the size the hut and the fortress once had.
     const size=[.86,1,84/78,1][kind];
@@ -112,13 +241,12 @@ function gallery(c,kind,layer,sheets) {
         c.save();c.translate(41,6);bastion();c.restore();
     }
     if(kind===3) {
-        oriel(false);
-        c.save();c.translate(45,2);oriel(true);c.restore();
-        if(layer===1) {
-            // The third post uses the existing central parapet above the gate.
-            const keep=sheets[16], [sx,sy,sw,sh]=keep.cells[0];
-            c.drawImage(keep.image,sx+20*sw/68,sy+63.1*sh/109,
-                14*sw/68,7*sh/109,15,-1.9,14,7);
+        // Stack the two pairs in one 96 x 64 cell without growing the atlas.
+        for(const rear of [false,true]) for(const east of [false,true]) {
+            c.save();
+            c.translate(east?(rear?42:38):0,(rear?25:0)+(east?2:0));
+            oriel(east,rear);
+            c.restore();
         }
     }
     c.restore();
@@ -126,8 +254,27 @@ function gallery(c,kind,layer,sheets) {
 
 // Bake the 24 building steps once. Adjacent columns belonging to the same
 // course share a quad. No new texture or pixel readback for a building site.
+function castleSteps(step) {
+    const layers=[[],[],[]];
+    for(let bay=0;bay<4;bay++) {
+        const rear=bay<2, east=bay%2, work=Math.min(6,step-bay*6);
+        const x=east*48, base=rear?26:0, deck=(rear?39:14)+east*2, end=rear?64:26;
+        if(work<0) continue;
+        // Start with the work floor, then the shaft, the back wall and
+        // finally the sill. Dismantle each scaffold as its bay is finished.
+        for(let layer=0;layer<3;layer++) {
+            if(layer===2 && work>=6 || layer!==2 && work<=0) continue;
+            const top=layer===2 ? (work?base:deck-3) :
+                work===6 ? base : deck+(rear?22:10)-(rear?6:4)*work-(layer?0:4);
+            const row=Math.max(base,top);
+            if(row<end) layers[layer].push({x,w:48,row,h:end-row,rear});
+        }
+    }
+    return layers;
+}
 function buildingSteps(style) {
-    const cy=style===3?30:42;
+    if(style===3) return Array.from({length:24},(_,step)=>castleSteps(step));
+    const cy=42;
     return Array.from({length:24},(_,step)=>{
         const layers=[[],[],[]];
         function course(layer,left,width,top) {
@@ -457,7 +604,7 @@ function paint(texture,density,sheets) {
     const c=image.getContext("2d");
     const place=(x,y)=>c.setTransform(density,0,0,density,x*density,y*density);
     for(let kind=0;kind<4;kind++) for(let layer=0;layer<3;layer++) {
-        place(96*kind+25,244+layer*64+(kind===3?30:42));
+        place(96*kind+25,244+layer*64+(kind===3?14:42));
         gallery(c,kind,layer,sheets);
     }
     // Empty cells beside the last arm row. The bow leaves the hand on impact.
@@ -565,6 +712,21 @@ function paint(texture,density,sheets) {
             for(let j=k;j<k+3;j++) pixels[j]+=weight*(stone-pixels[j]);
         }
     }
+    // Recover mortar lines and tile edges lost to resampling the small
+    // gallery plate. Cache only the three luminance rows around the brush.
+    const row=image.width, detail=new Uint8Array(row*3);
+    for(let y=244*density;y<372*density;y++) {
+        const next=y%3*row, current=(y+2)%3*row, above=(y+1)%3*row;
+        for(let x=0,k=y*row*4;x<row;x++,k+=4)
+            detail[next+x]=(pixels[k]+2*pixels[k+1]+pixels[k+2])/4;
+        if(y<244*density+2) continue;
+        for(let x=1,k=((y-1)*row+1)*4;x<row-1;x++,k+=4) {
+            if(pixels[k+3]<240) continue;
+            const edge=detail[current+x]-(detail[current+x-1]+detail[current+x+1]+detail[above+x]+detail[next+x])*.25;
+            const light=Math.min(19,Math.max(-25,edge*(x<288*density?1.6:1.04)));
+            for(let j=k;j<k+3;j++) pixels[j]+=light;
+        }
+    }
     texture(atlasId,image.width,image.height,density,pixels);
     image.width=image.height=0;
 }
@@ -667,20 +829,27 @@ export function createArchery(texture,draw,sheets) {
                 if(pass===2) continue;
                 const style=data[i+16], elapsed=20-burn;
                 const tint=!burn?0xffffff:0x010101*Math.round(255-185*Math.min(1,elapsed/9));
-                const cy=style===3?30:42;
+                const cy=style===3?14:42;
+                const rearX=style===3?data[i+9]*scale:0, rearY=style===3?data[i+10]*scale:0;
                 // The second bastion of a landmark castle, relative to the painted pair.
                 const dx=style===2?data[i+9]*scale:0, dy=style===2?data[i+10]*scale:0;
                 if(kind<100) {
-                    const layers=siteSteps[style][Math.min(23,Math.round(kind*24/100))];
+                    const progress=kind*24/100;
+                    const layers=siteSteps[style][Math.min(23,style===3?Math.floor(progress):Math.round(progress))];
                     for(let layer=pass;layer<=(pass?2:0);layer++) {
                         const depth=z+(layer===2?.000025:pass*.00002);
-                        for(const {x:left,w,row} of layers[layer])
-                            part(x+(left>=48?dx:0),y+(left>=48?dy:0),depth,25-left,cy-row,96*style+left,244+64*layer+row,w,64-row);
+                        for(const {x:left,w,row,h=64-row,rear} of layers[layer])
+                            part(x+(rear?rearX:left>=48?dx:0),y+(rear?rearY:left>=48?dy:0),depth,
+                                25-left,(rear?39:cy)-row,96*style+left,244+64*layer+row,w,h);
                     }
                     continue;
                 }
                 const split=dx||dy;
-                part(x,y,z+pass*.00002,25,cy,96*style,244+pass*64,split?48:96,64,1,tint);
+                if(style===3) {
+                    part(x+rearX,y+rearY,z+pass*.00002,25,39-26,288,244+pass*64+26,96,38,1,tint);
+                    if(burn>0) batch[n-1]=Math.min(1,burn/5);
+                }
+                part(x,y,z+pass*.00002,25,cy,96*style,244+pass*64,split?48:96,style===3?26:64,1,tint);
                 if(burn>0) batch[n-1]=Math.min(1,burn/5);
                 if(split) {
                     part(x+dx,y+dy,z+pass*.00002,-23,cy,96*style+48,244+pass*64,48,64,1,tint);
@@ -690,7 +859,11 @@ export function createArchery(texture,draw,sheets) {
                     const w=[34,32,23,24][style],h=[36,46,30,36][style];
                     flame(x,y+(style===3?6:1)*scale,z+.00003,w,h,elapsed/20,elapsed,12);
                     if(style===2) flame(x+44*scale+dx,y+7*scale+dy,z+.00003,w,h,elapsed/20,elapsed,27);
-                    if(style===3) flame(x+45*scale,y+8*scale,z+.00003,21,h,elapsed/20,elapsed,8);
+                    if(style===3) {
+                        flame(x+38*scale,y+8*scale,z+.00003,21,h,elapsed/20,elapsed,8);
+                        flame(x+rearX,y+rearY+6*scale,z+.00003,20,h,elapsed/20,elapsed,3);
+                        flame(x+rearX+42*scale,y+rearY+8*scale,z+.00003,20,h,elapsed/20,elapsed,19);
+                    }
                 }
                 continue;
             }

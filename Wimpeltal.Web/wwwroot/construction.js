@@ -203,7 +203,7 @@ export function stockRow(sheets, good, label, units, missing = null, picture = g
 }
 
 // "2 planks, 1 stone" as numbers and pictures behind a building's description.
-import { siegeBuild } from "./siege-ui.js";
+import { siegeBuild, stoneFlagButton } from "./siege-ui.js";
 let costSheets;
 function buildCost(cost, t) {
     const line = element("span","","build-cost"), names = [];
@@ -281,7 +281,7 @@ export function prepareConstruction(menus, sheets, t, invoke) {
         const groups = mine ? [[t("Minen","Mines"),"StoneMine CoalMine IronMine GoldMine Flag"]] : [
             [t("Grundbau","Basics"),"Hut Stonecutter Lumberjack Forester Fisher Mill Residence Merchant Flag"],
             ...(large ? [[t("Produktion","Production"),"Stock Farm PigFarm Butcher Baker Brewery Tavern Sawmill SteelSmelter WeaponSmith GoldSmelter"]] : []),
-            [t("Militär","Military"),"Hut Tower Fortress TrainingArena Bowyer"]
+            [t("Militär","Military"),"Hut Tower TrainingArena Fortress Bowyer"]
         ];
         function open(active) {
             grid.replaceChildren();
@@ -324,6 +324,8 @@ export function prepareConstruction(menus, sheets, t, invoke) {
                     button.dataset.tip = project.name + " · " + name;
                     button.setAttribute("aria-label",button.dataset.tip);
                 }
+                if (key === "Fortress" && available.has("fortressSiege"))
+                    button.dataset.tip ||= name;
                 const sign = mine && mineSign(key);
                 if (sign) {
                     const preview = element("div","","mine-preview");
@@ -339,6 +341,7 @@ export function prepareConstruction(menus, sheets, t, invoke) {
                 } else button.append(icon);
                 button.append(element("span",project?.name ?? name));
                 grid.append(button);
+                if (mine && key === "Flag" && available.has("StoneFlag")) grid.append(stoneFlagButton());
             }
             if(grid.classList.contains("military"))siegeBuild(grid,available,invoke);
             info.textContent = [...notices].join(" · ");

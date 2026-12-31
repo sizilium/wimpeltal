@@ -114,6 +114,8 @@ internal readonly record struct FlagPickupPose(Vector2 Feet, Vector2 Facing, int
         return new(x, y - rise * 4);
     }
 
+    const float WaiterRadius = 9;
+
     internal static FlagPickupPose At(Direction approach, int rise, int slot, int counter, RoadCurve curve = default)
     {
         // The flag stands on the drawn road, not always in the middle of its tile.
@@ -123,7 +125,9 @@ internal readonly record struct FlagPickupPose(Vector2 Feet, Vector2 Facing, int
         // Stand just outside the pile, facing inwards. The standing serf stays
         // at the centre. A slot on the far side requires walking around them.
         int side = Math.Sign(good.X);
-        Vector2 stop = new(side * Math.Max(9, Math.Abs(good.X) + 4), good.Y + 4);
+        // Step in close enough to lift from the slot. Keep the same clearance
+        // as the detour around the occupant, including the two inner slots.
+        Vector2 stop = new(side * Math.Max(WaiterRadius, Math.Abs(good.X) + 2), good.Y + 2.5f);
         int walk = Math.Clamp(Math.Min(counter, Serf.FlagPickupDuration - counter), 0, Serf.PickupWalkTicks);
         float t = walk / (float)Serf.PickupWalkTicks;
         var (point, tangent, length) = AroundWaiter(start, stop, t);
@@ -139,7 +143,7 @@ internal readonly record struct FlagPickupPose(Vector2 Feet, Vector2 Facing, int
     // circular arc, parametrised by travelled distance for an even gait.
     static (Vector2 point, Vector2 tangent, float length) AroundWaiter(Vector2 start, Vector2 end, float t)
     {
-        float r = Math.Min(9, start.Length());
+        float r = Math.Min(WaiterRadius, start.Length());
         Vector2 delta = end - start;
         float nearest = Math.Clamp(-Vector2.Dot(start, delta) / Math.Max(.0001f, delta.LengthSquared()), 0, 1);
         if ((start + delta * nearest).LengthSquared() >= r * r)

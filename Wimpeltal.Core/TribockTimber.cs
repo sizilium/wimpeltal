@@ -77,6 +77,19 @@ internal sealed class TimberOrder(uint tree, uint wagon)
 
 internal sealed partial class Tribock
 {
+    // Rule 63 saves may have two guards in the field. Keep their logs and
+    // return routes, but let only one swing a sword at a time on resumption.
+    internal int CutterLimit => game.RulesV64 ? 1 : 2;
+    internal bool AnotherIsChopping(SiegeOrder order)
+    {
+        foreach (var other in party)
+            if (other.Timber != null && other.Knight.Index < order.Knight.Index &&
+                other.Knight.SerfState == Serf.State.Logging) return true;
+        return false;
+    }
+
+    // A returning guard still blocks travel, but has no cancellable work left.
+    internal bool CanStopCutting => TreeQueue.Count != 0 || party.Any(o => o.Knight.CanStopTreeWork);
     internal int ActiveCutters => party.Count(o => o.Timber != null);
     internal IEnumerable<uint> ActiveTrees => party.Where(o => o.Timber != null).Select(o => o.Timber.Tree);
 
@@ -94,7 +107,7 @@ internal sealed partial class Tribock
     internal bool CutTree(uint tile)
     {
         if (Phase is not (SiegePhase.Idle or SiegePhase.Ready) || Fighting || GuardTarget == 0 ||
-            ActiveCutters >= 2 || game.Map.HasSerf(Footprint) || !CanCutTree(tile) ||
+            ActiveCutters >= CutterLimit || game.Map.HasSerf(Footprint) || !CanCutTree(tile) ||
             party.LastOrDefault(o => o.Guard && o.Aboard && o.Knight.IsKnight) is not { } order ||
             game.Tribocks.Any(t => t.ActiveTrees.Contains(tile))) return false;
         order.Timber = new(tile, Footprint);
@@ -120,13 +133,15 @@ internal partial class Serf
         WalkSiegeRoute(order, order.Timber.Tree);
     }
 
+    internal bool CanStopTreeWork => SiegeTask?.Timber?.Stage == TimberStage.Fell &&
+        (SerfState != State.Logging || Animation <= 116);
+
     internal void StopTreeWork()
     {
+        if (!CanStopTreeWork) return;
         var job = SiegeTask.Timber;
-        if (job.Stage != TimberStage.Fell) return;
         if (SerfState == State.Logging)
         {
-            if (Animation > 116) return; // Already down. Finish trimming and carry it away.
             SetState(State.KnightFreeWalking);
             Counter = 0;
             Animation = 82;
@@ -138,7 +153,12 @@ internal partial class Serf
     {
         // The woodcutter changes the tree itself in five steps, then starts
         // walking home. Intercept only that last transition.
-        HandleSerfLoggingState();
+        if (Game.RulesV64 && order.Engine?.AnotherIsChopping(order) == true)
+        {
+            state.Tick = Game.Tick;
+            return;
+        }
+        HandleSerfLoggingState(sword: Game.RulesV64);
         if (SerfState == State.Logging) return;
         SetState(State.KnightFreeWalking);
         order.Timber.Stage = TimberStage.Carry;

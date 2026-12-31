@@ -9,9 +9,12 @@ internal sealed partial class Tribock
     internal const int TreeQueueLimit = 126;
     internal readonly List<uint> TreeQueue = new();
     internal bool CuttingTrees => TreeQueue.Count != 0 || ActiveCutters != 0;
-    internal bool CanOrderTrees => game.RulesV63 && !Fighting &&
+    // A guard drawn into the fight is temporarily unavailable. Keep the
+    // tool visible while the crew defends the wagon, but reject new orders.
+    internal bool ShowTreeOrders => game.RulesV63 &&
         Phase is SiegePhase.Idle or SiegePhase.Ready && !WaitingToFire &&
-        GuardTarget > 0 && (Guards > 0 || ActiveCutters > 0);
+        GuardTarget > 0 && (Guards > 0 || ActiveCutters > 0 || Fighting);
+    internal bool CanOrderTrees => !Fighting && ShowTreeOrders;
 
     // Called for each candidate while drawing the selection. Avoid temporary
     // enumerables for every tree and every frame.
@@ -49,7 +52,7 @@ internal sealed partial class Tribock
         if (TreeQueue.Count == 0) return;
         if (GuardTarget == 0) { TreeQueue.Clear(); return; }
         if (!CanOrderTrees) return;
-        while (TreeQueue.Count != 0 && ActiveCutters < 2 && ActiveCutters < GuardTarget && Guards > 0)
+        while (TreeQueue.Count != 0 && ActiveCutters < CutterLimit && ActiveCutters < GuardTarget && Guards > 0)
         {
             uint tree = TreeQueue[0];
             if (CanCutTree(tree) && !CutTree(tree)) break;

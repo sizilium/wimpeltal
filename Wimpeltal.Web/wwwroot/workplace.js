@@ -85,6 +85,7 @@ export function prepareWorkplace(menu, host, sheets, t, invoke) {
     panel.scrollTop = 0;
     const initial = invoke("DistributionValues",menu);
     if (initial[0] === 8) {
+        panel.classList.remove("with-stock");
         panel.dataset.page = "8";
         title.textContent = t(...types.Merchant.slice(2));
         const content = node("div","","trade");
@@ -407,6 +408,7 @@ export function prepareWorkplace(menu, host, sheets, t, invoke) {
                 store.append(stockRow(sheets,good === foodGroup ? 5 : good,label,stock[i+1],site ? stock[i+2] : null));
             }
         }
+        panel.classList.toggle("with-stock", !tavern && (page === 3 || store.childElementCount > 0));
         if (!action && document.activeElement === button) close.focus();
         footer.hidden = !action;
         button.disabled = !action;

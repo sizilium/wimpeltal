@@ -79,6 +79,7 @@ public class MatchSnapshotTests
     [DataRow(61)]
     [DataRow(62)]
     [DataRow(63)]
+    [DataRow(64)]
     public void GallerySupportFollowsTheOriginalRoom(int ruleset)
     {
         OnlineMatch Create(int seat) => OnlineMatch.Create(seat, "8667715887436237", null, null, ruleset: ruleset);
@@ -105,6 +106,7 @@ public class MatchSnapshotTests
         Assert.AreEqual(ruleset >= 58, guest.Game.RulesV58);
         Assert.AreEqual(ruleset >= 62, guest.Game.DirectGrading);
         Assert.AreEqual(ruleset >= 63, guest.Game.RulesV63);
+        Assert.AreEqual(ruleset >= 64, guest.Game.RulesV64);
         foreach (var match in new[] { host, guest })
         {
             Assert.IsTrue(match.Apply(0, [1, match.Sites[0]]));

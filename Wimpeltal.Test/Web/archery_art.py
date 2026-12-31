@@ -43,9 +43,9 @@ def run(browser, url):
         const upload=(id,w,h,d,bytes)=>{
             check(w<=2048 && h<=2048 && bytes.length===4*w*h, 'texture limits');
             if(h===502*d) {
-                for(const [style,seats] of [[0,[[0,0]]],[1,[[0,0]]],[2,[[0,0],[44,6]]],[3,[[0,0],[45,2]]]]) {
+                for(const [style,seats] of [[0,[[0,0]]],[1,[[0,0]]],[2,[[0,0],[44,6]]],[3,[[0,0],[38,2],[0,25],[42,27]]]]) {
                     for(const [x,y] of seats) {
-                        const alpha=(front,dy)=>bytes[4*((244+64*front+(style===3?30:42)+y+dy)*d*w+
+                        const alpha=(front,dy)=>bytes[4*((244+64*front+(style===3?14:42)+y+dy)*d*w+
                             (96*style+25+x)*d)+3];
                         check(alpha(1,-8)<10 && alpha(1,-1)>220,'open firing bay above solid sill '+style);
                         if(style<2) check(alpha(0,-8)>220 && alpha(1,-31)<10,'recess and low roof '+style);
@@ -77,15 +77,30 @@ def run(browser, url):
             for(let style=0;style<4;style++) for(let step=0;step<=24;step++) {
                 const stage=Math.floor(step*100/24);
                 parts=[];
-                draw(1,540,low,new Float32Array([stage,300,200,.05,0,0,0,0,900,0,0,0,0,0,0,0,style]));
+                draw(1,540,low,new Float32Array([stage,300,200,.05,0,0,0,0,900,style===3?8:0,style===3?-34:0,0,0,0,0,0,style]));
                 const frame=parts.filter(p=>p[5]>=372);
+                if(style===3) {
+                    if(step===24) {
+                        check(!frame.length && parts.length===4,'both pairs of castle turrets');
+                        for(const [x,y] of [[300,200],[338,202],[308,166],[350,168]]) {
+                            check(parts.filter(p=>x>=p[0] && x<p[0]+p[2] && y>=p[1] && y<p[1]+p[3]).length===2,
+                                'the archer stands between the two layers of a single turret');
+                        }
+                    } else {
+                        const bay=Math.floor(step/6);
+                        check(frame.length===1 && (frame[0][0]<300)===(bay%2===0) &&
+                            (frame[0][1]<180)===(bay<2),'the scaffold follows the builder');
+                        if(step<12)check(parts.every(p=>p[1]+p[3]<=191),'rear turrets first');
+                    }
+                    continue;
+                }
                 if(!step) {
                     check(parts.length===frame.length && new Set(frame.map(p=>p[5])).size>1,
                         'only a platform following the footprint before the first stroke');
                     continue;
                 }
                 if(step<4) check(frame.every(p=>p[5]>372),'partial scaffolding');
-                else if(step<24) check(frame.length===1 && frame[0][5]===372,'full scaffold');
+                else if(step<24) check(frame.length===(style===2?2:1) && frame[0][5]===372,'full scaffold');
                 else check(!frame.length && parts.length===2 && parts[1][5]===308,'finished lookout');
                 if(step===6) {
                     const walls=parts.filter(p=>p[5]<372);
@@ -199,10 +214,10 @@ def run(browser, url):
                 }
             }
             for(const burn of [20,12,3,1]) {
-                draw(1,540,low,new Float32Array([100,300,200,.05,0,0,0,0,900,0,0,0,0,0,0,burn,3]));
+                draw(1,540,low,new Float32Array([100,300,200,.05,0,0,0,0,900,8,-34,0,0,0,0,burn,3]));
                 const plume=parts.find(p=>p[11]===11);
                 check(plume && plume[2]===24 && plume[13]===20-burn &&
-                    parts.filter(p=>p[11]===11).length===2,'local fire on both wings');
+                    parts.filter(p=>p[11]===11).length===4,'local fire on four castle turrets');
                 check((parts[0][15]<1)===(burn<5),'collapse');
             }
         }

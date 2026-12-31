@@ -35,7 +35,7 @@ internal sealed class BrowserAudio : GameAudio
         public void VolumeDown() => SetVolume(Volume - 0.1f);
     }
 
-    public void Update(bool paused, bool fastForward, Map map)
+    public void Update(bool paused, bool fastForward, Map map, float rain)
     {
         if (sound.FastForwarding != fastForward)
         {
@@ -49,7 +49,7 @@ internal sealed class BrowserAudio : GameAudio
         sound.Paused = paused;
         sound.InGame = map != null;
         sound.UpdateBuildings(map != null);
-        sound.Ambience.Update(sound.Enabled && !paused ? map : null, ZoomGain);
+        sound.Ambience.Update(sound.Enabled && !paused ? map : null, ZoomGain, rain);
     }
 
     sealed class SoundPlayer : Player

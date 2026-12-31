@@ -199,18 +199,42 @@ internal sealed partial class Tribock
         return Pace * scale * Serf.WalkingDuration((int)map.GetHeight(to) - (int)map.GetHeight(from));
     }
 
-    internal List<uint> Path(uint end)
+    // Only a confirmed move asks for an explanation. Collect it at the edge
+    // of the actual reachable region, without a second search on hover.
+    internal sealed class Obstruction
     {
-        if (CuttingTrees || !CanStand(end)) return null;
+        internal uint Tile { get; private set; } = None;
+        int best = int.MaxValue;
+        internal void Consider(Map map, uint from, uint tile, uint end)
+        {
+            int distance = map.Distance(tile, end);
+            if (distance >= map.Distance(from, end)) return;
+            var obj = map.GetObject(tile);
+            bool clearable = Map.IsRock(obj) || obj is >= Map.Object.Tree0 and <= Map.Object.Pine7;
+            int score = 2 * distance + (clearable ? 0 : 3);
+            if (score >= best) return;
+            best = score;
+            Tile = tile;
+        }
+    }
+
+    internal List<uint> Path(uint end, Obstruction block = null)
+    {
+        if (CuttingTrees || end >= game.Map.TileCount) return null;
+        if (!CanStand(end))
+        {
+            block?.Consider(game.Map, Position, end, end);
+            return null;
+        }
         if (Phase == SiegePhase.Moving && To != None)
         {
             // Finish only the reserved edge. Do not reset wheel rotation, position
             // or the crew's movement when the player gives a new destination.
-            var rest = SearchRoute(end, 0, null, int.MaxValue, To);
+            var rest = SearchRoute(end, 0, null, int.MaxValue, To, None, false, out _, block);
             rest?.Insert(0, To);
             return rest;
         }
-        return end == Position ? null : SearchRoute(end, 0, null, int.MaxValue);
+        return end == Position ? null : SearchRoute(end, 0, null, int.MaxValue, Position, None, false, out _, block);
     }
 
     // Search all reachable firing positions together. A bounded search keeps
@@ -231,7 +255,7 @@ internal sealed partial class Tribock
         SearchRoute(end, radius, risk, budget, start, futureFlag, false, out _);
 
     List<uint> SearchRoute(uint end, int radius, Func<uint, int> risk, int budget, uint start, uint futureFlag,
-        bool ignoreWagons, out int score)
+        bool ignoreWagons, out int score, Obstruction block = null)
     {
         if (start == None) start = Position;
         var map = game.Map;
@@ -262,7 +286,11 @@ internal sealed partial class Tribock
                 if (next == futureFlag) continue;
                 bool seen = back.TryGetValue(next, out var earlier);
                 if (seen && earlier.cost <= step.cost + Pace * Serf.FlatStepTicks) continue;
-                if (!game.WagonStep(cur, next, direction, this, ignoreWagons)) continue;
+                if (!game.WagonStep(cur, next, direction, this, ignoreWagons))
+                {
+                    if (!seen) block?.Consider(map, cur, next, end);
+                    continue;
+                }
                 int cost = step.cost + StepTicks(cur, next, direction);
                 if (seen && earlier.cost <= cost) continue;
                 back[next] = (cur,cost);

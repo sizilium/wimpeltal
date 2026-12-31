@@ -187,6 +187,9 @@ public partial class MilitaryPatrolTests
             var scene = new Scenario();
             bool main = type == Building.Type.Castle;
             var post = main ? scene.Castle : scene.PlaceReady(34, 24, type);
+            Assert.AreEqual(main ? 14 : type == Building.Type.Fortress ? 4 : 2, post.BowPlanks);
+            Assert.AreEqual(main ? 10 : type == Building.Type.Fortress ? 2 : 1, post.BowStones);
+            scene.Game.RulesV64 = false;
             Assert.AreEqual(main ? 14 : type == Building.Type.Fortress ? 4 : 3, post.BowPlanks);
             Assert.AreEqual(main ? 10 : 2, post.BowStones);
             scene.Game.RulesV45 = false;
@@ -259,7 +262,7 @@ public partial class MilitaryPatrolTests
             scene.Advance(500);
             Assert.AreEqual(0, post.MissingBowStones);
             Assert.AreEqual(post.BowPlanks, post.MissingBowPlanks);
-            Assert.AreEqual(rules ? main ? 41 : 37 : 0, post.BowProgress, DescribeSite(game, post));
+            Assert.AreEqual(rules ? main ? 41 : 33 : 0, post.BowProgress, DescribeSite(game, post));
             Assert.AreEqual(0, post.BowCapacity);
             if (rules)
             {
@@ -287,21 +290,25 @@ public partial class MilitaryPatrolTests
             .Select(s => $"{s.Index} {s.SerfState} {s.Counter} {s.Position}"));
 
     [TestMethod, TestCategory("HeadlessSmoke")]
-    [DataRow((int)Building.Type.Hut)]
-    [DataRow((int)Building.Type.Tower)]
-    public void BowAnnexKeepsOldOrderUntilCancelled(int type)
+    [DataRow((int)Building.Type.Hut, 44)]
+    [DataRow((int)Building.Type.Tower, 44)]
+    [DataRow((int)Building.Type.Hut, 63)]
+    [DataRow((int)Building.Type.Tower, 63)]
+    public void BowAnnexKeepsOldOrderUntilCancelled(int type, int rule)
     {
         var scene = new Scenario();
-        scene.Game.RulesV45 = false;
+        scene.Game.RulesV64 = false;
+        scene.Game.RulesV45 = rule >= 45;
         var post = scene.AddTower(30, 24, 1, (Building.Type)type);
         Assert.IsTrue(post.TryBuildBowTower());
         var game = ReloadGame(scene.Game);
         var site = game.GetBuilding(post.Index);
-        Assert.IsTrue(game.RulesV45);
-        Assert.AreEqual((4, 4), (site.BowPlanks, site.MissingBowPlanks));
+        Assert.IsTrue(game.RulesV64);
+        int boards = rule < 45 ? 4 : 3;
+        Assert.AreEqual((boards, boards, 2, 2), (site.BowPlanks, site.MissingBowPlanks, site.BowStones, site.MissingBowStones));
         Assert.IsTrue(site.CancelBowTower());
         Assert.IsTrue(site.TryBuildBowTower());
-        Assert.AreEqual((3, 3), (site.BowPlanks, site.MissingBowPlanks));
+        Assert.AreEqual((2, 2, 1, 1), (site.BowPlanks, site.MissingBowPlanks, site.BowStones, site.MissingBowStones));
         game.Close();
         scene.Game.Close();
     }
@@ -326,7 +333,7 @@ public partial class MilitaryPatrolTests
         Assert.IsTrue(tower.TryBuildBowTower());
         Assert.IsFalse(tower.TryBuildBowTower());
         Assert.AreEqual(boards - 1, stock.GetCountOf(Resource.Type.Plank));
-        Assert.AreEqual(3,tower.MissingBowPlanks);
+        Assert.AreEqual(2,tower.MissingBowPlanks);
         Assert.AreEqual(0, tower.BowCapacity);
         Assert.IsFalse(tower.TryTrainBow());
         var capture = System.Environment.GetEnvironmentVariable("WIMPELTAL_ANNEX_SCENE");
@@ -382,7 +389,7 @@ public partial class MilitaryPatrolTests
         for (int i = 0; i < 10; ++i) stock.PushResource(Resource.Type.Stone);
         Assert.IsTrue(castle.TryBuildBowTower());
         scene.Advance(420, () => castle.BowCapacity > 0);
-        Assert.AreEqual(3, castle.BowCapacity, DescribeSite(scene.Game, castle));
+        Assert.AreEqual(4, castle.BowCapacity, DescribeSite(scene.Game, castle));
         stock.PushResource(Resource.Type.Steel);
         stock.PushResource(Resource.Type.Lumber);
         Assert.AreEqual(0u, stock.AvailableWorkerCount);
@@ -422,7 +429,7 @@ public partial class MilitaryPatrolTests
         while (stock.GetCountOf(Resource.Type.Plank) > 0) stock.PopResource(Resource.Type.Plank);
         stock.PushResource(Resource.Type.Stone);
         stock.PushResource(Resource.Type.Stone);
-        for (int i = 0; i < Player.SawmillPlankReserve + 2; ++i) stock.PushResource(Resource.Type.Plank);
+        for (int i = 0; i < Player.SawmillPlankReserve + 1; ++i) stock.PushResource(Resource.Type.Plank);
         Assert.IsTrue(tower.TryBuildBowTower());
         Assert.AreEqual(0, tower.BowProgress);
         scene.Advance(420, () => tower.MissingBowPlanks == 1 && tower.MissingBowStones == 0);
@@ -469,15 +476,15 @@ public partial class MilitaryPatrolTests
         Assert.AreEqual(1u, post.GetRequested(Resource.Type.Stone));
         scene.Advance(300);
         bool fortress = type == (int)Building.Type.Fortress;
-        Assert.AreEqual(fortress ? 3 : 2, post.MissingBowPlanks);
-        Assert.AreEqual(1, post.MissingBowStones);
-        // Two deliveries allow eight of 24 strokes at the fortress, nine at a small post.
-        Assert.AreEqual(fortress ? 33 : 37, post.BowProgress);
+        Assert.AreEqual(fortress ? 3 : 1, post.MissingBowPlanks);
+        Assert.AreEqual(fortress ? 1 : 0, post.MissingBowStones);
+        // Two deliveries allow eight of 24 strokes at the fortress, sixteen at a small post.
+        Assert.AreEqual(fortress ? 33 : 66, post.BowProgress);
         var game = ReloadGame(scene.Game);
         var site = game.GetBuilding(post.Index);
         var depot = game.GetBuilding(scene.Castle.Index).Inventory;
-        depot.SetCountOf(Resource.Type.Plank, Player.SawmillPlankReserve + (fortress ? 3u : 2u));
-        depot.SetCountOf(Resource.Type.Stone, 1);
+        depot.SetCountOf(Resource.Type.Plank, Player.SawmillPlankReserve + (uint)site.MissingBowPlanks);
+        depot.SetCountOf(Resource.Type.Stone, (uint)site.MissingBowStones);
         game.SetSpeed(10);
         var end = game.GameTime + 600;
         while (game.GameTime < end && site.BowCapacity == 0) game.Update();
@@ -517,8 +524,8 @@ public partial class MilitaryPatrolTests
         Assert.IsTrue(far.ConstructionPriority);
         Assert.AreEqual(recruiting, game.GetPlayer(far.Player).Recruiting);
         stock = game.GetBuilding(scene.Castle.Index).Inventory;
-        stock.SetCountOf(Resource.Type.Plank, Player.SawmillPlankReserve + 3);
-        stock.SetCountOf(Resource.Type.Stone, 2);
+        stock.SetCountOf(Resource.Type.Plank, Player.SawmillPlankReserve + 2);
+        stock.SetCountOf(Resource.Type.Stone, 1);
         game.SetSpeed(10);
         var end = game.GameTime + 800;
         while (game.GameTime < end && far.BowCapacity == 0)
@@ -526,8 +533,8 @@ public partial class MilitaryPatrolTests
         Assert.AreEqual(1, far.BowCapacity, DescribeSite(game, far) +
             $" far {far.MissingBowPlanks}/{far.MissingBowStones}, near {near.MissingBowPlanks}/{near.MissingBowStones}");
         Assert.IsFalse(far.ConstructionPriority);
-        Assert.AreEqual(3, near.MissingBowPlanks);
-        Assert.AreEqual(2, near.MissingBowStones);
+        Assert.AreEqual(2, near.MissingBowPlanks);
+        Assert.AreEqual(1, near.MissingBowStones);
         Assert.AreEqual(Player.SawmillPlankReserve, stock.GetCountOf(Resource.Type.Plank));
         Assert.AreEqual(0, near.IncomingBowPlanks + near.IncomingBowStones);
         game.Close();
@@ -549,7 +556,7 @@ public partial class MilitaryPatrolTests
         stock.SetCountOf(Resource.Type.Plank, Player.SawmillPlankReserve + (uint)castle.BowPlanks);
         stock.SetCountOf(Resource.Type.Stone, 10);
         scene.Advance(420, () => castle.BowCapacity > 0);
-        Assert.AreEqual(3, castle.BowCapacity, DescribeSite(scene.Game, castle));
+        Assert.AreEqual(4, castle.BowCapacity, DescribeSite(scene.Game, castle));
         Assert.AreEqual(Player.SawmillPlankReserve, stock.GetCountOf(Resource.Type.Plank));
         Assert.AreEqual(0u, stock.GetCountOf(Resource.Type.Stone));
         scene.Game.Close();
@@ -572,8 +579,9 @@ public partial class MilitaryPatrolTests
         var first = scene.Game.GetFlag(scene.Castle.FlagIndex);
         Assert.IsTrue(scene.Game.DemolishRoad(scene.Map.MoveRight(first.Position), scene.Defender));
         scene.Advance(100);
-        int arrived = 5 - post.MissingBowPlanks - post.MissingBowStones;
-        Assert.IsTrue(arrived < 5 && post.BowProgress <= 100 * arrived / 5);
+        int total = post.BowPlanks + post.BowStones;
+        int arrived = total - post.MissingBowPlanks - post.MissingBowStones;
+        Assert.IsTrue(arrived < total && post.BowProgress <= 100 * arrived / total);
         scene.LinkToCastle(post);
         scene.Advance(1000, () => post.BowCapacity > 0);
         Assert.AreEqual(1, post.BowCapacity, DescribeSite(scene.Game, post));
@@ -610,16 +618,16 @@ public partial class MilitaryPatrolTests
         var scene = new Scenario();
         var tower = scene.AddTower(30, 24, 1, guards: 1);
         var stock = scene.Castle.Inventory;
-        stock.SetCountOf(Resource.Type.Plank, Player.SawmillPlankReserve + 3);
-        stock.SetCountOf(Resource.Type.Stone, 2);
+        stock.SetCountOf(Resource.Type.Plank, Player.SawmillPlankReserve + 2);
+        stock.SetCountOf(Resource.Type.Stone, 1);
         Assert.IsTrue(tower.TryBuildBowTower());
         scene.Advance(12);
         Assert.AreEqual(0, tower.BowProgress);
-        Assert.AreEqual(3, tower.MissingBowPlanks);
-        Assert.AreEqual(2u, stock.GetCountOf(Resource.Type.Stone));
+        Assert.AreEqual(2, tower.MissingBowPlanks);
+        Assert.AreEqual(1u, stock.GetCountOf(Resource.Type.Stone));
         scene.LinkBuildings(scene.Castle, tower);
-        scene.Advance(20, () => stock.GetCountOf(Resource.Type.Stone) < 2);
-        Assert.IsTrue(stock.GetCountOf(Resource.Type.Stone) < 2);
+        scene.Advance(20, () => stock.GetCountOf(Resource.Type.Stone) < 1);
+        Assert.IsTrue(stock.GetCountOf(Resource.Type.Stone) < 1);
         var game = ReloadGame(scene.Game);
         try
         {
@@ -678,7 +686,7 @@ public partial class MilitaryPatrolTests
         Assert.IsFalse(shop.CanWorkBowyer);
         scene.LinkToCastle(shop);
         Assert.IsTrue(castle.TryBuildBowTower());
-        scene.Advance(900, () => shop.CanWorkBowyer && castle.BowCapacity == 3);
+        scene.Advance(900, () => shop.CanWorkBowyer && castle.BowCapacity == 4);
         Assert.IsTrue(shop.CanWorkBowyer, DescribeSite(game, shop));
         Assert.AreEqual(1u, scene.Defender.GetCompletedBuildingCount(Building.Type.Bowyer));
         scene.Advance(3,()=>castle.BowTrainingSeconds != 0);

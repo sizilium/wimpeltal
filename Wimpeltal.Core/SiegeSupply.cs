@@ -159,7 +159,7 @@ public partial class Game
             return false;
         foreach (var d in Depots)
             if (d.Enabled && d.Flag == destination && d.Position == flag.Position && d.Owner == owner &&
-                !flag.HasBuilding && d.Stones < Tribock.Capacity)
+                (RulesV64 || !flag.HasBuilding) && d.Stones < Tribock.Capacity)
                 // On the road they never overtake the boards of a yard that still needs them.
                 return !RulesV62 || OpenYard(owner, d.Position) == null;
         foreach (var t in Tribocks)
@@ -232,7 +232,7 @@ public partial class Game
         {
             if(!DepotAlly(t.Owner, d.Owner) || ownOnly && d.Owner != t.Owner ||
                 !d.Enabled || d.Stones==0 || Map.Distance(destination,d.Position)>=distance ||
-                GetFlagAtPosition(d.Position) is not {} bank || bank.Index!=d.Flag || bank.Player!=d.Owner || bank.HasBuilding)continue;
+                GetFlagAtPosition(d.Position) is not {} bank || bank.Index!=d.Flag || bank.Player!=d.Owner || !RulesV64 && bank.HasBuilding)continue;
             var path=StonePath(t.Owner,d.Position,destination,distance-1);
             if(path.distance==0 || !LandSupply(GetPlayer(d.Owner),bank))continue;
             nearest=bank;
@@ -277,7 +277,7 @@ public partial class Game
         {t.CancelLoading();return;}
         int dist=Map.Distance(t.Position,t.LoadFlag);
         var depot=Depots.Find(d=>d.Enabled && d.Flag==f.Index && d.Owner==f.Player);
-        if (depot != null && (depot.Position != f.Position || f.HasBuilding || dist > 6) ||
+        if (depot != null && (depot.Position != f.Position || !RulesV64 && f.HasBuilding || dist > 6) ||
             depot == null && (dist != 1 || f.Player != t.Owner))
         {t.CancelLoading();return;}
         if (depot == null && GameTime % 3 == 0 &&
@@ -351,9 +351,16 @@ public partial class Game
             if (Open(repair.Owner) && GetFlagAtPosition(repair.FlagPosition) is { } gate && gate.Player == repair.Owner)
                 repair.Request(this, gate);
         foreach (var d in Depots)
-            if (d.Enabled && d.Stones < Tribock.Capacity && Open(d.Owner) && !YardNeedsRoad(d) && GetFlagAtPosition(d.Position) is { HasBuilding: false } f &&
+            if (d.Enabled && d.Stones < Tribock.Capacity && Open(d.Owner) && !YardNeedsRoad(d) && GetFlagAtPosition(d.Position) is { } f && (RulesV64 || !f.HasBuilding) &&
                 f.Index == d.Flag && f.Player == d.Owner)
-                SendSiegeGood(f, Good.Stone, Tribock.Capacity - d.Stones, ammunition: true);
+                RestockDepot(d, f);
+    }
+    void RestockDepot(StoneDepot depot, Flag flag)
+    {
+        // A store at this very flag hands over its stone locally. Remote stones
+        // arrive through ReceiveSiege, after the building's own orders.
+        if (SendSiegeGood(flag, Good.Stone, Tribock.Capacity - depot.Stones, ammunition: true))
+            depot.Stones++;
     }
     void UpdateDepots()
     {
@@ -361,7 +368,7 @@ public partial class Game
         {
             var d=Depots[i];
             var f=GetFlagAtPosition(d.Position);
-            if(f?.Index!=d.Flag || f.Player!=d.Owner || f.HasBuilding || !d.Enabled)
+            if(f?.Index!=d.Flag || f.Player!=d.Owner || !RulesV64 && f.HasBuilding || !d.Enabled)
             {
                 // The pile belongs to the realm, even if its flag was pulled down.
                 if(f?.Player==d.Owner || RulesV60 && f==null && Map.HasOwner(d.Position) && Map.GetOwner(d.Position)==d.Owner)
@@ -370,7 +377,7 @@ public partial class Game
                 continue;
             }
             if(d.Stones<Tribock.Capacity && (GameTime+d.Flag)%3==0 && !YardNeedsRoad(d))
-                SendSiegeGood(f,Good.Stone,Tribock.Capacity-d.Stones,ammunition: true);
+                RestockDepot(d, f);
         }
     }
 }

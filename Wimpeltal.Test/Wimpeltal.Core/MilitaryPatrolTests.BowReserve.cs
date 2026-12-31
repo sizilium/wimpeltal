@@ -82,13 +82,13 @@ public partial class MilitaryPatrolTests
         var s = new Scenario();
         var p = s.Defender;
         s.AddCastleGarrison(3);
-        ArmCastle(s, 3);
-        Assert.AreEqual(5, p.BowReserveLimit);
+        ArmCastle(s, 4);
+        Assert.AreEqual(6, p.BowReserveLimit);
         EquipReserve(s, 3);
-        Assert.AreEqual(3, s.Castle.ArcherCount);
+        Assert.AreEqual(4, s.Castle.ArcherCount);
         int[] ranks = new int[3];
         s.Castle.CountArchersHere(ranks);
-        Assert.AreEqual(6, ranks[0]);
+        Assert.AreEqual(7, ranks[0]);
         if (Environment.GetEnvironmentVariable("WIMPELTAL_BOW_RESERVE") is { } path)
             Assert.IsTrue(GameStore.Instance.Save(path, s.Game));
         s.Castle.ReceiveFireArrow(0);

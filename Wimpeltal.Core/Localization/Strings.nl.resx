@@ -596,7 +596,7 @@
   <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>Mijn post is me dierbaar.</value></data>
   <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>Mijn wachters vergeten geen vijand.</value></data>
   <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>Het eerste schot</value></data>
-  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin lacht vanaf de overkant. Kies de blijde in het militaire menu, bouw hem aan het einde van de weg en raak een van zijn gebouwen.</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Per voltooide vesting kun je één blijde bouwen. Kies de blijde in het militaire menu, bouw hem aan het einde van de weg en raak een gebouw van Frollin aan de overkant.</value></data>
   <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>Aan de overkant wordt het stil. Frollin stuurt een bode met een witte vlag.</value></data>
   <data name="MissionGoal_TribockHit" xml:space="preserve"><value>Gebouwen geraakt met de blijde</value></data>
   <data name="Advisor_tribockTrapped" xml:space="preserve"><value>Je blijde kan van hieruit het front niet bereiken. Breek de bouw af en kies een plek met een vrije doorgang.</value></data>
@@ -629,7 +629,7 @@
   <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>Op de laatste post wappert het witte doek. Deze keer heeft Frollin het zelf gehesen.</value></data>
   <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>Vernietig Frollins hoofdburcht en neem al zijn bezette posten in.</value></data>
   <data name="Trait_TribockFan" xml:space="preserve"><value>Blijdefanaat</value></data>
-  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Bouwt pakhuizen en voorziet meerdere blijden van stenen.</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Bouwt vestingen en voorziet meerdere blijden van stenen.</value></data>
   <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>De post is van mij. Hier stopt de volgende steenwagen.</value></data>
   <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>De weg loopt nu tot aan je muren.</value></data>
   <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>Anderen verzamelen goud. Ik verzamel stenen.</value></data>

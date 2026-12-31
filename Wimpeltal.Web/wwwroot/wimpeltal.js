@@ -3800,8 +3800,9 @@ export function audioVolume(preference, value) {
     if (tavern) updateMusic();
 }
 
-export function landscapeSound(air, leaves, water, pan, sand = 0) {
-    updateLandscape(audio, volumeNode, air, leaves, water, pan, sand);
+export function landscapeSound(air, leaves, water, pan, sand = 0, rain = 0) {
+    updateLandscape(audio, volumeNode, air, leaves, water, pan, sand,
+        effectsEnabled && volume && !document.hidden && !menuVisible ? rain : 0);
 }
 
 export function registerFieldSound(id, rate, pcm) {

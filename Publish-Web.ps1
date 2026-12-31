@@ -1,7 +1,7 @@
 param(
-    [string]$Dotnet = 'dotnet',
+    [string]$Dotnet = $(if ($env:WIMPELTAL_DOTNET) { $env:WIMPELTAL_DOTNET } else { 'dotnet' }),
     # Name, path of esbuild(.exe) or a folder that contains it (e.g. node_modules\esbuild).
-    [string]$Esbuild = 'esbuild',
+    [string]$Esbuild = $(if ($env:WIMPELTAL_ESBUILD) { $env:WIMPELTAL_ESBUILD } else { 'esbuild' }),
     [switch]$Aot,
     # Build and test in a private folder. Never swap publish/web or write a release zip.
     [switch]$Prepare,
@@ -364,7 +364,7 @@ foreach ($root in $runtimeRoots) {
 }
 if ($outputStore -and !($reuseMain -and $reuseLite -and $reuseTablet)) {
     $after = Get-WebInputs
-    if ($inputs.source -ne $after.source) { throw 'Quellen während der Übersetzung geändert. Kein Cache geschrieben.' }
+    if ($inputs.main -ne $after.main) { throw 'Quellen während der Übersetzung geändert. Kein Cache geschrieben.' }
     if (!$reuseMain) { Save-WebOutput $outputStore 'main' $inputs.main $build }
     if (!$reuseLite) { Save-WebOutput $outputStore 'lite' $inputs.runtime (Join-Path $liteBuild 'wwwroot/_framework') }
     if (!$reuseTablet) { Save-WebOutput $outputStore 'tablet' $inputs.runtime (Join-Path $tabletBuild 'wwwroot/_framework') }
@@ -682,11 +682,17 @@ if ($runGate) {
     $steps['package'] = [math]::Round($clock.Elapsed.TotalSeconds)
     if (!$testSide -and !$csharpBefore) { $testSide = Start-Side 'csharp' $testArguments }
     $code = if ($testSide) { Wait-Side $testSide } else { 0 }
-    if ($code) { $gateFailed = "C#-Tests rot (Exitcode $code, Protokoll: $(Join-Path $artifacts 'csharp.log'))."; throw $gateFailed }
+    if ($code) {
+        $gateFailed = "C#-Tests rot (Exitcode $code, Protokoll: $(Join-Path $artifacts 'csharp.log'))."
+        $failure = @{ verdict = 'failed'; csharp = @{ inputs = $csharpInputs; failed = $true } }
+        [IO.File]::WriteAllText((Join-Path $stageParent "test-receipt-$version-csharp-failed.json"), ($failure | ConvertTo-Json))
+        throw $gateFailed
+    }
+    if ($usePreparation -and $inputs.source -ne (Get-WebInputs).source) { throw 'Quellen vor der Browserprüfung geändert.' }
     $receipt = Join-Path $artifacts 'web-gate'
-    $partialFolder = if ($Prepare) { $artifacts } else { $stageParent }
+    $partialFolder = if ($usePreparation -and !$Prepare) { $stageParent } else { $artifacts }
     $gateWatch = [Diagnostics.Stopwatch]::StartNew()
-    & (Join-Path $PSScriptRoot 'Test-Web.ps1') -Package $stage -Set gate -Out $receipt -Jobs $TestJobs -Dotnet $Dotnet -Complete:$AllTests -History $history -ReceiptDirectory $partialFolder
+    & (Join-Path $PSScriptRoot 'Test-Web.ps1') -Package $stage -Set gate -Out $receipt -Jobs $TestJobs -Dotnet $Dotnet -Complete:$AllTests -History $history -ReceiptDirectory $partialFolder -ExpectedPackageHash $contentHash
     $gateExit = $LASTEXITCODE
     $steps['gate'] = [math]::Round($gateWatch.Elapsed.TotalSeconds)
     $record = Get-Content -LiteralPath (Join-Path $receipt 'receipt.json') -Raw | ConvertFrom-Json -AsHashtable -DateKind String

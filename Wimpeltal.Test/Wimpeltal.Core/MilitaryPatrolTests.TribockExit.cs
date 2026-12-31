@@ -8,6 +8,7 @@ public partial class MilitaryPatrolTests
     static Tribock StartExitTestYard(Scenario s)
     {
         foreach (uint tile in s.Map.Geometry) s.Map.SetOwner(tile, s.Defender.Index);
+        s.PlaceReady(24, 30, Building.Type.Fortress);
         Assert.IsTrue(s.Game.SiegeOrder(s.Defender, 0, s.Map.Position(30, 25), 0));
         return s.Game.Tribocks.Single();
     }

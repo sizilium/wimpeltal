@@ -47,6 +47,17 @@ Ein einzelner .NET-Fehler in einem Aufruf, der nur liest (Liste `READ_ONLY_ENTRI
 
 `?diagnose=1` zeigt Version und Ladephase und sendet je Fehler zwei kurze Berichte (Aufbau in `Hosting/README.md`). [Lokales Startprotokoll](http://127.0.0.1:8080/diagnose.html)
 
+## Webpaket im Hintergrund vorbereiten
+
+    ./Start-WebPreparation.ps1
+    ./Publish-Web.ps1 -Aot
+
+Der erste Befehl startet den Bau und die Prüfungen in einem eigenen Prozess und gibt PID und Protokolldateien aus. Für einen synchronen Aufruf `-Wait` ergänzen. Das vorbereitete Paket bleibt lokal unter `%LOCALAPPDATA%\Wimpeltal-Build`. Die aktuelle Webversion und das ZIP bleiben unverändert. Beide Befehle unterstützen `-Dotnet`, `-Esbuild`, `WIMPELTAL_DOTNET` und `WIMPELTAL_ESBUILD`.
+
+Der zweite Befehl wartet auf eine laufende Vorbereitung und übernimmt ein passendes Paket samt Testbeleg nach Prüfung des Quellstands, der Werkzeuge und der Prüfsummen. Eine vergebene Versionsnummer bleibt geschützt. Bei abweichendem Stand wird neu gebaut. Mit `-CleanBuild` die Übersetzung erzwingen, mit `-AllTests` alle Freigabetests erneut ausführen. Der Schalter `-Prepare` an `Publish-Web.ps1` führt die Vorbereitung im selben Prozess aus.
+
+Die unveränderten SDK-Ausgaben für Hauptversion, Lite und Tablet werden getrennt geprüft und lokal wiederverwendet. Änderungen an statischen Dateien benötigen nur die Hauptausgabe. Die beiden anderen Varianten liefern ausschliesslich ihre Laufzeiten. Bei einer reinen Patchnummernänderung wird die Versionsnummer beim Paketbau eingesetzt.
+
 ## Browser prüfen
 
 Der Testlauf wählt automatisch bis zu acht Plätze nach Prozessorzahl und freiem Speicher. Mehrspielerpartien belegen mehrere Plätze, die Geschwindigkeitsmessung läuft allein. Für die Fehlersuche lässt sich die Zahl mit `Test-Web.ps1 -Jobs 1` oder `Publish-Web.ps1 -TestJobs 1` auf einen Platz begrenzen. Im Beleg stehen das gewählte Limit (`jobs`) und die Spitzenwerte für gleichzeitige Tests (`peakRows`) und belegte Plätze (`peakSlots`).
@@ -56,6 +67,8 @@ Benötigt PowerShell 7, Python (`py`) mit Playwright, Google Chrome sowie die Pl
     pwsh ./Test-Web.ps1 -Package publish/web            # Gate-Satz, wie beim Veröffentlichen
     pwsh ./Test-Web.ps1 -Package publish/web -Set full  # vollständige Matrix
     pwsh ./Test-Web.ps1 -Set source                     # Tests direkt gegen Wimpeltal.Web/wwwroot
+    pwsh ./Test-Web.ps1 -Set source -Browser node      # ohne Browserstart
+    pwsh ./Test-Web.ps1 -Package publish/web -Set full -Only multi_coop -Profile phones-3
     pwsh ./Test-Web.ps1 -List -Set full                 # Matrix nur anzeigen
     pwsh ./Test-Web.ps1 -Package publish/web -Only mobile_smoke -Browser firefox
     pwsh ./Test-Web.ps1 -Package publish/web -Set full -Only mobile_smoke -Browser chrome -Profile end-watch   # genau eine Zeile

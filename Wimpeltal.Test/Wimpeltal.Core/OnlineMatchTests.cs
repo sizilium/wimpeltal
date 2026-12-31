@@ -37,6 +37,52 @@ public class OnlineMatchTests
     }
 
     [TestMethod, TestCategory("HeadlessSmoke")]
+    [DataRow(63, false)]
+    [DataRow(63, true)]
+    [DataRow(64, false)]
+    [DataRow(64, true)]
+    public void TribockOrdersFollowTheOriginalRoomAfterRejoining(int rule, bool coop)
+    {
+        OnlineMatch Create(int seat) => OnlineMatch.Create(seat, "8667715887436237", null, null,
+            ai: coop ? 2 : 0, mapSize: 5, ruleset: rule, coop: coop, tribock: true);
+        var host = Create(0);
+        var guest = Create(1);
+        try
+        {
+            Assert.IsTrue(host.Apply(0, [1, host.Sites[0]]));
+            Assert.IsTrue(host.Apply(1, [1, host.Sites[1]]));
+            var game = host.Game;
+            var player = game.GetPlayer(0);
+            uint Site(Building.Type kind) => game.Map.Geometry.First(p => game.CanBuildBuilding(p, kind, player));
+            void Complete(Building.Type kind)
+            {
+                var building = game.PlaceBuilding(Site(kind), kind, player);
+                Assert.IsNotNull(building);
+                while (!building.IsDone) building.BuildProgress();
+            }
+            Assert.AreEqual(rule == 63, game.CanAddTribock(player));
+            Complete(Building.Type.Stock);
+            Assert.AreEqual(rule == 63, game.CanAddTribock(player));
+            Complete(Building.Type.Fortress);
+            uint yard = game.Map.Geometry.First(p => game.CanBuildTribock(player, p));
+            Assert.IsTrue(host.Apply(0, [39, 0, yard, 0]));
+            Assert.IsTrue(MatchSnapshot.Restore(guest, MatchSnapshot.Write(host)));
+            foreach (var match in new[] { host, guest })
+            {
+                var local = match.Game;
+                var owner = local.GetPlayer(0);
+                Assert.AreEqual(rule == 63, local.CanAddTribock(owner));
+                Assert.AreEqual(rule == 63, local.CanAddTribock(local.GetPlayer(1)));
+                Assert.IsTrue(match.Apply(0, [39, 8, local.Tribocks.Single().Index, 1]));
+                Assert.IsTrue(match.Apply(0, [39, 0, yard, 0]));
+                match.Advance(100);
+            }
+            Assert.AreEqual(host.Checksum(), guest.Checksum());
+        }
+        finally { host.Game.Close(); guest.Game.Close(); }
+    }
+
+    [TestMethod, TestCategory("HeadlessSmoke")]
     public void ReplayRulesPreserveStrategyBeerArenaAndDefense()
     {
         const string seed = "8667715887436237";
@@ -115,7 +161,9 @@ public class OnlineMatchTests
         Assert.IsTrue(OnlineMatch.Create(0, seed, null, null, ruleset: 62).Game.DirectGrading);
         Assert.IsFalse(OnlineMatch.Create(0, seed, null, null, ruleset: 62).Game.RulesV63);
         Assert.IsTrue(OnlineMatch.Create(0, seed, null, null, ruleset: 63).Game.RulesV63);
-        Assert.IsNull(OnlineMatch.Create(0, seed, null, null, ruleset: 64));
+        Assert.IsFalse(OnlineMatch.Create(0, seed, null, null, ruleset: 63).Game.RulesV64);
+        Assert.IsTrue(OnlineMatch.Create(0, seed, null, null, ruleset: 64).Game.RulesV64);
+        Assert.IsNull(OnlineMatch.Create(0, seed, null, null, ruleset: 65));
     }
 
     [TestMethod, TestCategory("HeadlessSmoke")]
@@ -192,11 +240,41 @@ public class OnlineMatchTests
     }
 
     [TestMethod, TestCategory("HeadlessSmoke")]
+    [DataRow(63, 3, 4)]
+    [DataRow(64, 4, 5)]
+    public void CastleGalleryKeepsItsWatchAndRangeOnRejoin(int rule, int seats, int range)
+    {
+        OnlineMatch Create(int seat) => OnlineMatch.Create(seat, "8667715887436237", null, null, ruleset: rule);
+        var host = Create(0);
+        var guest = Create(1);
+        try
+        {
+            for (int i = 0; i < 2; ++i) Assert.IsTrue(host.Apply(i, [1, host.Sites[i]]));
+            host.Advance(3600);
+            var castle = host.Game.GetBuildingAtPosition(host.Sites[0]);
+            Assert.IsTrue(host.Apply(0, [29, castle.Index, castle.Position, 0]));
+            host.Advance(9000);
+            for (int i = 0; i < seats; ++i) Assert.IsTrue(castle.AddArcher());
+            Assert.IsFalse(castle.AddArcher());
+            Assert.IsTrue(MatchSnapshot.Restore(guest, MatchSnapshot.Write(host)));
+            var restored = guest.Game.GetBuilding(castle.Index);
+            Assert.AreEqual((seats, seats, range), (restored.BowCapacity, restored.ArcherCount, restored.BowRange));
+            Assert.AreEqual(seats + 2, guest.Game.GetPlayer(0).BowReserveLimit);
+            host.Advance(100);
+            guest.Advance(100);
+            Assert.AreEqual(host.Checksum(), guest.Checksum());
+        }
+        finally { host.Game.Close(); guest.Game.Close(); }
+    }
+
+    [TestMethod, TestCategory("HeadlessSmoke")]
     [DataRow(24)]
     [DataRow(53)]
     [DataRow(54)]
     [DataRow(55)]
     [DataRow(56)]
+    [DataRow(63)]
+    [DataRow(64)]
     public void CoopBowAnnexCompletesFromNormalBuildingAndRoadCommands(int ruleset)
     {
         OnlineMatch Create(int seat) => OnlineMatch.Create(seat, "8667715887436237", null, null, 2, 2, 5,
@@ -240,6 +318,7 @@ public class OnlineMatchTests
             uint[] annex = [29, post.Index, post.Position, 0];
             Assert.IsFalse(match.Apply(1, annex));
             Assert.IsTrue(match.Apply(0, annex));
+            Assert.AreEqual(ruleset >= 64 ? (2, 1) : ruleset >= 45 ? (3, 2) : (4, 2), (post.BowPlanks, post.BowStones));
             Assert.IsFalse(match.Apply(0, annex));
             uint[] priority = [15, post.Index, post.Position, 1];
             Assert.IsFalse(match.Apply(1, priority));

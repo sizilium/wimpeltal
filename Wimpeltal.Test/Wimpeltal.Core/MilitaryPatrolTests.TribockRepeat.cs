@@ -18,6 +18,11 @@ public partial class MilitaryPatrolTests
             Assert.IsTrue(t.Attack(1, 1));
             s.Advance(90, () => t.Fighting);
             Assert.IsTrue(t.Fighting);
+            var tree = s.Map.MoveLeft(t.Position);
+            s.Map.SetObject(tree, Map.Object.Tree0, -1);
+            Assert.IsTrue(t.ShowTreeOrders && t.TreesInReach().Contains(tree));
+            Assert.IsFalse(t.CanOrderTrees);
+            Assert.IsFalse(s.Game.SiegeOrder(s.Defender, 17, t.Index, tree));
             Assert.IsFalse(t.Deploy());
             Assert.IsFalse(t.StartRoute(s.Map.Position(32,24)));
             Assert.IsTrue(s.Game.SiegeOrder(s.Defender, 5, t.Index, 3));

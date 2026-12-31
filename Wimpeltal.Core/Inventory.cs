@@ -708,6 +708,8 @@ namespace Wimpeltal
             arrowReserve = reader.HasValue("arrow.reserve") ? Math.Min(50000u, reader.Value("arrow.reserve").ReadUInt()) : 0;
             RestoreBlocked(reader.HasValue("blocked") ? reader.Value("blocked").ReadUInt() : 0);
             RestoreShared(reader.HasValue("shared_goods") ? reader.Value("shared_goods").ReadUInt() : 0);
+            if (reader.HasValue("gate_trip"))
+                RestoreGate(reader.Value("gate_trip").ReadUInt(), reader.Value("gate_porter").ReadUInt());
             state.QueueYielded = reader.HasValue("queue.yielded") && reader.Value("queue.yielded").ReadBool();
             state.Player = (byte)reader.Value("player").ReadUInt();
             state.ResourceDirection = (byte)reader.Value("res_dir").ReadUInt();
@@ -747,6 +749,11 @@ namespace Wimpeltal
             if (arrowReserve > 0) writer.Value("arrow.reserve").Write(arrowReserve);
             if (Blocked != 0) writer.Value("blocked").Write(Blocked);
             if (Shared != 0) writer.Value("shared_goods").Write(Shared);
+            if (GateTrip != 0)
+            {
+                writer.Value("gate_trip").Write(GateTrip);
+                writer.Value("gate_porter").Write(GatePorter);
+            }
             if (state.QueueYielded) writer.Value("queue.yielded").Write(true);
             writer.Value("res_dir").Write(state.ResourceDirection);
             writer.Value("flag").Write(state.Flag);

@@ -45,6 +45,19 @@ public partial class Game
         for (int i = 0; i < 4; ++i) road.Extend(Map, Direction.Right);
         if (!player.HasCastle || !GetPlayer(1).HasCastle || !BuildFlag(road.EndPosition, player) || !BuildRoad(road, player))
             throw new System.InvalidOperationException("Invalid starting positions for mission 12b.");
+
+        // Leave the river road free for the first shot. The second road
+        // supplies a real fortress, which can be lost like any other post.
+        uint site = Map.Position(23, 26);
+        var link = Pathfinder.FindShortestPath(Map, Map.MoveDownRight(player.CastlePosition),
+            Map.MoveDownRight(site), maxLength: 5, endThere: true, blockedPosition: site, landOnly: true);
+        if (!link.Valid || !BuildBuilding(site, Building.Type.Fortress, player) || !BuildRoad(link, player))
+            throw new System.InvalidOperationException("Invalid fortress for mission 12b.");
+        var fortress = GetBuildingAtPosition(site);
+        Map.SetHeight(site, fortress.Level);
+        foreach (var direction in DirectionCycleCW.CreateDefault())
+            Map.SetHeight(Map.Move(site, direction), fortress.Level);
+        while (!fortress.BuildProgress()) { }
     }
 }
 

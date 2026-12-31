@@ -7,7 +7,9 @@
 $webModules = @{
     news        = '^release-notes\.js$'
     reports     = '^(chronicle|report|rivals|result|victory)\.(js|css)$'
-    panels      = '^(distribution|garrison|knights|production-guide|site|workplace|siege-ui|siege|bow-post|trade)\.(css|js)$'
+    military    = '^(garrison|knights|bow-post)\.(css|js)$'
+    panels      = '^(distribution|production-guide|workplace|trade)\.(css|js)$'
+    options     = '^options\.(js|css)$'
     multiplayer = '^(multiplayer(-ui)?|friends(-ui)?|direct-chat)\.(js|css)$'
     advisor     = '^(advisor(-labels|-panel)?|advice-history)\.(js|css)$'
     tutorial    = '^tutorial\.(js|css)$'
@@ -23,23 +25,25 @@ $areaFiles = @{
     simulation  = 'Wimpeltal.Core/**', 'Wimpeltal.Network/**.cs', 'Wimpeltal.Network/*.csproj', 'Directory.Build.props#build',
                   'Wimpeltal.Web/WebSound.cs', 'Wimpeltal.Web/WebToolSounds.cs', 'Wimpeltal.Web/wwwroot/duel-craft.wav', 'Wimpeltal.Web/wwwroot/advisor.js'
     csharp      = 'Wimpeltal.Test/**.cs', 'Wimpeltal.Test/**.csproj', 'Wimpeltal.Test/Fixtures/**'
+    camera      = @('Wimpeltal.Core/Render/RenderMap.cs')
     drawing     = 'Wimpeltal.Core/Render/**.cs', 'Wimpeltal.Web/*.cs', 'Wimpeltal.Web/wwwroot/*.webp', 'Wimpeltal.Web/wwwroot/art/**', 'Wimpeltal.Web/prepare-*.mjs'
     ground      = 'Wimpeltal.Web/BrowserLayer*.cs', 'Wimpeltal.Web/BrowserView.cs', 'Wimpeltal.Web/BrowserTexture.cs',
                   'Wimpeltal.Web/WebAssets.World.cs', 'Wimpeltal.Web/WebAssets.cs', 'Wimpeltal.Core/Render/**.cs',
                   'Wimpeltal.Web/wwwroot/terrain-materials.webp', 'Wimpeltal.Web/wwwroot/meadow.js', 'Wimpeltal.Web/wwwroot/landscape.js',
-                  'Wimpeltal.Web/prepare-crops.mjs'
+                  'Wimpeltal.Web/prepare-crops.mjs', 'Wimpeltal.Web/wwwroot/splendour*.js'
+    offline     = @('Hosting/sw-kill.js')
     format1     = @('Wimpeltal.Test/Fixtures/Saves/format-1.save.gz')
     legacy      = @('Wimpeltal.Test/Fixtures/Saves/format-*.save.gz')
     coopSave    = @('Wimpeltal.Test/Fixtures/Saves/coop-*.json')
     lateGame    = @('Wimpeltal.Test/Fixtures/late-game.save.gz')
-    adviserData = 'Wimpeltal.Web/wwwroot/advisor-*.json', 'Wimpeltal.Web/wwwroot/audio/advisor/**.mp3', 'Wimpeltal.Web/wwwroot/advisor.webp',
+    advisorData = 'Wimpeltal.Web/wwwroot/advisor-*.json', 'Wimpeltal.Web/wwwroot/audio/advisor/**.mp3', 'Wimpeltal.Web/wwwroot/advisor.webp',
                   'Wimpeltal.Test/Wimpeltal.Core/Advisor*Tests.cs', 'Wimpeltal.Test/Wimpeltal.Test.csproj'
     intro       = @('Wimpeltal.Web/wwwroot/intro/*.mp4')
     audio       = 'Wimpeltal.Web/wwwroot/audio/*.mp3', 'Wimpeltal.Web/wwwroot/*.mp3', 'Wimpeltal.Web/wwwroot/*.wav'
     service     = @('Hosting/*.py')
-    start       = 'Wimpeltal.Web/tablet-*.aotprofile', 'Wimpeltal.Web/wwwroot/workers-directions.webp', 'Wimpeltal.Web/wwwroot/sheet-grid.js'
+    start       = 'Publish-Web.ps1', 'web-inputs.py', 'web-cache.ps1', 'Wimpeltal.Web/tablet-*.aotprofile', 'Wimpeltal.Web/wwwroot/workers-directions.webp', 'Wimpeltal.Web/prepare-captions.mjs'
     harness     = 'Wimpeltal.Test/Web/harness.py', 'serve_web.py', 'Test-Web.ps1'
-    shared      = 'Wimpeltal.Core/**.resx', 'Publish-Web.ps1#package', 'Wimpeltal.Web/wwwroot/game-config.json', 'Wimpeltal.Web/wwwroot/wimpeltal.webmanifest'
+    shared      = 'Wimpeltal.Core/**.resx', 'Publish-Web.ps1#package', 'Wimpeltal.Web/wwwroot/wimpeltal.webmanifest'
 }
 # Profile and browser are part of the receipt key. Do not share successful
 # results between the different player counts of a multiplayer scenario.
@@ -47,28 +51,28 @@ $matchAreas = 'multiplayer', 'service', 'saves'
 $testAreas = @{
     guard_selftest = @('harness')
     ground_masks = 'ground', 'format1', 'saves'
-    tutorial_ground = 'ground', 'tutorial', 'advisor', 'saves', 'start'
+    tutorial_ground = 'ground', 'tutorial', 'advisor', 'advisorData', 'saves', 'start', 'panels'
     offline_start = 'offline', 'saves', 'panels', 'start'
     legacy_saves = 'legacy', 'saves', 'start'
     chronicle_save = 'reports', 'saves', 'panels'
-    engine_fault = 'panels', 'saves', 'start'
+    engine_fault = 'panels', 'saves', 'start', 'military', 'reports'
     coop_load = $matchAreas + 'coopSave'
     coop_wait = $matchAreas
-    multi_coop = $matchAreas
-    multi_four = $matchAreas
+    multi_coop = $matchAreas + 'camera'
+    multi_four = $matchAreas + 'camera'
     early_multiplayer = $matchAreas + 'start'
     keyboard_viewport = $matchAreas
-    lobby_layout = $matchAreas
-    advisor = 'advisor', 'adviserData', 'saves', 'panels', 'reports', 'tutorial'
-    advisor_targets = 'advisor', 'adviserData', 'saves', 'panels', 'reports', 'tutorial'
-    intro_video = 'intro', 'start', 'advisor', 'saves', 'service'
-    touch_hints = 'panels', 'saves', 'reports', 'advisor'
+    lobby_layout = $matchAreas + 'options'
+    advisor = 'advisor', 'advisorData', 'saves', 'panels', 'reports', 'tutorial', 'military', 'options'
+    advisor_targets = 'advisor', 'advisorData', 'saves', 'panels', 'reports', 'tutorial', 'military', 'options'
+    intro_video = 'intro', 'start', 'advisor', 'saves', 'service', 'options'
+    touch_hints = 'panels', 'saves', 'reports', 'advisor', 'military'
     cursor_drag = 'panels', 'saves'
     play_comfort = 'panels', 'audio', 'saves'
     hud_figures = 'panels', 'drawing', 'saves'
     startup_stages = 'start', 'saves', 'panels', 'tutorial'
     tablet_speed = 'start', 'drawing', 'saves', 'lateGame'
-    tablet_start = 'start', 'panels', 'reports', 'saves', 'drawing'
+    tablet_start = 'start', 'panels', 'reports', 'saves', 'drawing', 'options'
     report_order = 'start', 'saves'
     'browser_smoke firefox' = @($webModules.Keys) + 'audio', 'service'
     'mobile_smoke firefox' = @($webModules.Keys) + 'audio', 'service', 'legacy'
@@ -86,15 +90,18 @@ function Get-SourceHash([string]$path) {
     }
     return $fileHashes[$path]
 }
+function Get-WebModuleArea([string]$name) {
+    foreach ($key in $webModules.Keys) {
+        if ($name -match $webModules[$key]) { return $key }
+    }
+    return 'shared'
+}
 function Initialize-WebAreas {
     $root = Join-Path $PSScriptRoot 'Wimpeltal.Web/wwwroot'
     foreach ($file in Get-ChildItem -LiteralPath $root -File -Recurse -ErrorAction Stop) {
         if ($file.Extension -notin '.js', '.mjs', '.css', '.html', '.json' -or $file.Name -match '^advisor-[a-z]{2}\.json$') { continue }
         $name = $file.FullName.Substring($root.Length + 1).Replace('\', '/')
-        $area = 'shared'
-        foreach ($key in $webModules.Keys) {
-            if ($name -match $webModules[$key]) { $area = $key; break }
-        }
+        $area = Get-WebModuleArea $name
         $webFiles[$area] += @("$name $(Get-SourceHash $file.FullName)")
     }
 }
@@ -173,7 +180,13 @@ function Get-PassedTests([string[]]$ReceiptRoot = @((Join-Path $PSScriptRoot 'pu
     }
     foreach ($old in $receipts | Sort-Object LastWriteTimeUtc, FullName | Select-Object -Last 20) {
         try { $receipt = Get-Content -LiteralPath $old.FullName -Raw | ConvertFrom-Json } catch { continue }
-        if ($receipt.package.buildJsonMatches -eq $false) { continue }
+        if ($receipt.csharp.failed) {
+            $passed.Remove("csharp|$($receipt.csharp.inputs)")
+            continue
+        }
+        if (!$receipt.package.buildJsonMatches -or !$receipt.package.contentSha256 -or
+            'aot' -notin $receipt.package.runtimes -or 'lite' -notin $receipt.package.runtimes -or
+            'tablet' -notin $receipt.package.runtimes -or ($receipt.verdict -eq 'partial' -and !$receipt.fromPublish)) { continue }
         foreach ($r in $receipt.results) {
             if (!$r.inputs) { continue }
             $key = "$($r.test)|$($r.browser)|$($r.profile)|$($r.inputs)"

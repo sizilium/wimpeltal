@@ -77,7 +77,10 @@ public class FlagPickupPoseTests
                 {
                     var reach = good - pose.Feet;
                     Assert.IsTrue(Math.Abs(reach.X) <= 5.01f && reach.X * pose.Facing.X > 0);
-                    Assert.AreEqual(-4f, reach.Y, .01f);
+                    Assert.AreEqual(-2.5f, reach.Y, .01f);
+                    var offset = RenderFlag.ResourceOffset(slot);
+                    var oldReach = new Vector2(Math.Max(4, 9 - Math.Abs(offset.X)), 4);
+                    Assert.IsTrue(reach.Length() < oldReach.Length() - .75f);
                     if (remaining == Serf.PickupContactCounter)
                     {
                         foreach (bool log in new[] { true, false })

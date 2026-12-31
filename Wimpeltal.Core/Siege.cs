@@ -80,17 +80,17 @@ public partial class Game
     internal bool RulesV61 { get; set; } = true;
     internal bool RulesV62 { get; set; } = true;
     internal bool RulesV63 { get; set; } = true;
+    internal bool RulesV64 { get; set; } = true;
     // A player may place the yard at any flag, like every other building site.
     // The AI keeps asking for a working supply line first.
     bool FreeYards(Player p) => RulesV61 && !p.IsAI;
     // The yard's flag becomes a stone depot, for the AI as well.
     bool DepotYards(Player p) => FreeYards(p) || RulesV61 && RulesV62;
-    // Check on ordering only. Losing a stock does not erase a wagon or its crew.
+    // Reserve a slot when ordering. Losing a fortress leaves existing yards and wagons intact.
     internal bool CanAddTribock(Player player)
     {
-        // The founding castle supplies the first crew from the start (mission 12b).
-        uint slots = player.GetCompletedBuildingCount(Building.Type.Stock);
-        if (StandingCastle(player) != null) ++slots;
+        uint slots = player.GetCompletedBuildingCount(SiegeBuilding);
+        if (!RulesV64 && StandingCastle(player) != null) ++slots;
         return Tribocks.Count(t => t.Owner == player.Index && !t.Burning) < slots;
     }
     internal readonly List<Tribock> Tribocks = [];
@@ -133,7 +133,7 @@ public partial class Game
     static bool WideFootprint(Building.Type type) => type is
         Building.Type.Castle or Building.Type.Fortress or Building.Type.TrainingArena;
 
-    bool ClearForWagon(uint tile, uint from)
+    internal uint WagonWall(uint tile, uint from)
     {
         for (uint i = 1; i <= 18; ++i)
         {
@@ -145,9 +145,9 @@ public partial class Game
             if (i > 6 && from < Map.TileCount && Map.Distance(at, from) == 1) continue;
             if (i <= 6 || obj == Map.Object.Castle ||
                 obj == Map.Object.LargeBuilding && GetBuildingAtPosition(at) is { } b &&
-                WideFootprint(b.BuildingType)) return false;
+                WideFootprint(b.BuildingType)) return at;
         }
-        return true;
+        return Global.INVALID_MAPPOS;
     }
 
     bool BlocksWagon(uint site, Building.Type type)
@@ -166,7 +166,7 @@ public partial class Game
         // Felling frames 0–3 are still occupied. The last frame already shows a stump.
         (RulesV63 || Map.GetObject(tile) is not (Map.Object.Stub or Map.Object.FelledPine4 or Map.Object.FelledTree4)) &&
         Map.MapSpaceFromObject[(int)Map.GetObject(tile)] == Map.Space.Open &&
-        (ignoreWagons || !OccupiedByTribock(tile,except)) && ClearForWagon(tile, from);
+        (ignoreWagons || !OccupiedByTribock(tile,except)) && WagonWall(tile, from) == Global.INVALID_MAPPOS;
 
     internal bool WagonStep(uint from,uint to, Direction d,Tribock t, bool ignoreWagons = false) =>
         !Map.BridgeEdges.ContainsKey((from,d)) && !Map.RoadSegmentInWater(from,d) &&
@@ -186,7 +186,7 @@ public partial class Game
     }
     internal bool CanDepot(Player p,uint pos) => TrebuchetUnlocked && RulesV58 && pos < Map.TileCount &&
         TakesOrders(p) && !Depots.Exists(d=>d.Position == pos) &&
-        GetFlagAtPosition(pos) is { } f && !f.HasBuilding && (FreeYards(p) ? f.Player == p.Index : LandSupply(p,f));
+        GetFlagAtPosition(pos) is { } f && (RulesV64 || !f.HasBuilding) && (FreeYards(p) ? f.Player == p.Index : LandSupply(p,f));
 
     internal bool CanSetStoneFlag(Player p, uint pos) => TrebuchetUnlocked && RulesV58 &&
         pos < Map.TileCount && CanBuildFlag(pos,p) && !Depots.Exists(d=>d.Position==pos);

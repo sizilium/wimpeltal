@@ -74,10 +74,10 @@ namespace Wimpeltal.AIStates
 
         MapPos Search()
         {
-            if (type == Building.Type.Stock && tries == 0 && game.PlanSiegeStock(player))
+            if (type == game.SiegeBuilding && tries == 0 && game.PlanSiegeBuilding(player))
             {
-                var depot = game.SiegeStockSite(ai, player);
-                if (depot != Global.INVALID_MAPPOS) return depot;
+                var site = game.SiegeBuildingSite(ai, player);
+                if (site != Global.INVALID_MAPPOS) return site;
             }
 
             if (type is Building.Type.Merchant or Building.Type.Bowyer)

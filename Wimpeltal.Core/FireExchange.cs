@@ -127,6 +127,7 @@ internal partial class Building
         // roll and the thresholds of existing online matches.
         int chance = BuildingType switch
         {
+            Type.Castle when Game.RulesV64 => fresh ? 4 : 1,
             Type.Castle => fresh ? 8 : 3,
             Type.Fortress => fresh ? 12 : 4,
             Type.Tower => fresh ? 24 : 8,

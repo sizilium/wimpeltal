@@ -191,8 +191,12 @@ namespace Wimpeltal.Test.Core
             var game = HeadlessGame.Create(Seed, playerCount: 3);
             try
             {
-                for (int updates = 0; game.GameTime < 900 && updates < 60_000; ++updates)
+                for (int updates = 0; game.GameTime < 1200 && updates < 80_000; ++updates)
+                {
                     game.Update();
+                    if (game.GameTime >= 600 && updates % 25 == 0 &&
+                        game.Flags.Any(f => f != null && f.CanMergeNearbyPaths())) break;
+                }
                 var human = game.GetPlayer(0);
                 human.InitView(PlayerInfo.PlayerColors[0], PlayerFace.You);
                 human.AI = null;

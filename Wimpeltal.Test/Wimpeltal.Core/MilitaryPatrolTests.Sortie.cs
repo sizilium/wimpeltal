@@ -109,6 +109,7 @@ public partial class MilitaryPatrolTests
                 foreach (var p in s.Map.Geometry) s.Map.SetOwner(p, 0);
                 foreach (var good in new[] { Resource.Type.Plank, Resource.Type.Steel, Resource.Type.Stone })
                     s.Castle.Inventory.SetCountOf(good, 40);
+                s.PlaceReady(24, 30, Building.Type.Fortress);
                 s.Defender.InitView(PlayerInfo.PlayerColors[0], PlayerFace.KumpyOnefinger);
                 Assert.IsTrue(s.Defender.IsAI);
                 uint foot = s.Map.Position(29, 25);

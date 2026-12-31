@@ -86,7 +86,7 @@ internal sealed partial class BrowserView
             !game.RulesV61 && parked && t.Stones<Tribock.Capacity && game.FindLoadingFlag(t)!=null ? 1 : 0;
         bool fighting=t.Fighting;
         bool cutting=t.CuttingTrees;
-        bool trees=t.CanOrderTrees && (cutting || t.TreesInReach().Any(tile=>!t.ReservedTree(tile)));
+        bool trees=t.ShowTreeOrders && (cutting || t.TreesInReach().Any(tile=>!t.ReservedTree(tile)));
         bool deploy=t.Phase==SiegePhase.Idle && !cutting && !fighting && t.HasOperators && t.CanStand(t.Position);
         bool fire=false, volley=false;
         bool canShoot=CanShoot(t);
@@ -100,7 +100,7 @@ internal sealed partial class BrowserView
                 if(CanJoin(game,t,target)){volley=true;break;}
             }
         var alert=fighting ? Localization.Strings.Notification_TribockUnderAttack : "";
-        return $"own,{id},{(int)t.Phase},{t.Stones},{t.Guards},{t.GuardTarget},{(volley&&!canShoot?1:0)},{(fighting?1:0)},{load},{(deploy?1:0)},{(fire?1:0)},{(t.CanStop?1:0)},{(volley&&canShoot?1:0)},{(trees?1:0)},{(cutting?1:0)},{alert}";
+        return $"own,{id},{(int)t.Phase},{t.Stones},{t.Guards},{t.GuardTarget},{(volley&&!canShoot?1:0)},{(fighting?1:0)},{load},{(deploy?1:0)},{(fire?1:0)},{(t.CanStop?1:0)},{(volley&&canShoot?1:0)},{(trees?1:0)},{(t.CanStopCutting ? 1 : cutting ? 2 : 0)},{alert}";
     }
 
     // Project with the same scroll rounding and world repeats as the machine artwork.
@@ -126,11 +126,16 @@ internal sealed partial class BrowserView
     }
 
     uint selectedSiege;
+    uint siegeBarrier = Global.INVALID_MAPPOS;
+    long barrierUntil;
     uint hoveredSiegeTile=Global.INVALID_MAPPOS;
 
     internal void SelectSiege(uint id)
     {
+        siegeTrail.Clear();
+        siegeAim=0;
         selectedSiege=id;
+        siegeBarrier=Global.INVALID_MAPPOS;
         selectingTrees=false;
         lastTargetCheck=0;
         hoveredSiegeTile=Global.INVALID_MAPPOS;
@@ -142,8 +147,6 @@ internal sealed partial class BrowserView
         if (letter.NotificationType != Notification.Type.TribockUnderAttack || ui.IsBuildingRoad) return;
         var wagon = letter.AttackedTribock(ui.Game, ui.Player.Index);
         var info = wagon == null ? "" : SiegeInfo("own", wagon.Index);
-        siegeTrail.Clear();
-        siegeAim = 0;
         SelectSiege(info.Length == 0 ? 0 : wagon.Index);
         BrowserInterop.OpenSiegeLetter(info);
     }
@@ -170,7 +173,7 @@ internal sealed partial class BrowserView
         }
         string pins="";
         if(ui?.Player!=null && ui.Game?.Map?.RenderMap!=null && ui.Game==RoadGame &&
-            (siegeTrail.Count!=0 || selectedSiege!=0 || RoadGame.Tribocks.Count!=0))
+            selectedSiege!=0)
         {
             var list=siegePins.Clear();
             void Pin(char c,uint pos,int offset)
@@ -178,11 +181,13 @@ internal sealed partial class BrowserView
                 var (x,y)=SiegePoint(pos);
                 if(x!=-10000)list.Append($"{c},{pos},{x},{y-(int)(offset*(1+Zoom*.5f))};");
             }
-            if(selectedSiege!=0 && RoadGame.Tribocks.Find(t=>t.Index==selectedSiege && t.Owner==ui.Player.Index &&
+            if(RoadGame.Tribocks.Find(t=>t.Index==selectedSiege && t.Owner==ui.Player.Index &&
                 t.Built && !t.Burning) is {} wagon)
             {
                 // While a route is being planned, mark what could be hit from its end.
                 bool plan=siegeTrail.Count!=0;
+                if (!plan && siegeBarrier < RoadGame.Map.TileCount && Environment.TickCount64 < barrierUntil)
+                    Pin('b',siegeBarrier,2);
                 uint from=plan ? siegeTrail[^1] : wagon.Position;
                 // Keep the radius independent of the map's short build-site spiral.
                 if(lastTargetCheck==0 || from!=targetsFrom || unchecked(RoadGame.ConstTick-lastTargetCheck)>=25)
@@ -216,16 +221,12 @@ internal sealed partial class BrowserView
                     foreach(var tree in wagon.ActiveTrees)
                         if(RoadGame.Map.GetObject(tree) is >=Map.Object.Tree0 and <=Map.Object.Pine7)Pin('k',tree,9);
                 }
+                // Stop showing the destination once the last leg begins.
+                if(!plan && wagon.Phase==SiegePhase.Moving && !wagon.StopRequested &&
+                    wagon.Destination<RoadGame.Map.TileCount && wagon.To!=wagon.Destination)
+                    Pin('t',wagon.Destination,0);
+                foreach(var at in siegeTrail)Pin(at==siegeTrail[^1]?'t':'p',at,0);
             }
-            // Confirming a move closes the toolbar. Keep only the destination
-            // from the live order, including after a reroute or a saved game.
-            // To is the next step, so the ring clears on entering the last leg.
-            foreach(var moving in RoadGame.Tribocks)
-                if(moving.Owner==ui.Player.Index && moving.Phase==SiegePhase.Moving &&
-                    !moving.StopRequested && moving.Destination<RoadGame.Map.TileCount &&
-                    moving.To!=moving.Destination)
-                    Pin('t',moving.Destination,0);
-            foreach(var at in siegeTrail)Pin(at==siegeTrail[^1]?'t':'p',at,0);
             pins=list.ToString();
         }
         if(!reset && ui?.IsBuildingRoad==true && ui.GetBuildingRoad().Length==0 && ui.PopupBox?.Displayed!=true && SiegeUI==ui)
@@ -268,6 +269,7 @@ internal sealed partial class BrowserView
     {
         bool hover=mode==15;
         if(!hover) {
+            siegeBarrier=Global.INVALID_MAPPOS;
             hoveredSiegeTile=Global.INVALID_MAPPOS;
             siegeTrail.Clear();
             if(siegeAim!=0 || selectingTrees)lastTargetCheck=0;
@@ -286,7 +288,23 @@ internal sealed partial class BrowserView
             if(hover)hoveredSiegeTile=tile;
             siegeTrail.Clear();
             var cart=game.Tribocks.Find(w=>w.Index==id && w.Owner==ui.Player.Index);
-            if(cart is not {Phase:SiegePhase.Idle or SiegePhase.Moving,Fighting:false} || cart.Path(tile) is not {} path)return "";
+            if(cart is not {Phase:SiegePhase.Idle or SiegePhase.Moving,Fighting:false})return "";
+            var block=hover ? null : new Tribock.Obstruction();
+            if(cart.Path(tile,block) is not {} path)
+            {
+                if(block!=null)
+                {
+                    siegeBarrier=block.Tile;
+                    if (block.Tile < game.Map.TileCount && game.Map.GetObject(block.Tile) == Map.Object.None)
+                    {
+                        var wall=game.WagonWall(block.Tile,Global.INVALID_MAPPOS);
+                        if(wall<game.Map.TileCount)siegeBarrier=wall;
+                    }
+                    barrierUntil=Environment.TickCount64+3200;
+                }
+                return "";
+            }
+            siegeBarrier=Global.INVALID_MAPPOS;
             siegeTrail.AddRange(path);
             return tile.ToString();
         }

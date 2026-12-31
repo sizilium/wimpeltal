@@ -28,9 +28,10 @@ internal sealed partial class WebAssets
             // open crenels directly above the shield until the fire is out.
             Building.Type.Fortress when lookout && slot < 2 => (30 + slot * 7, 29, Opening.Gallery),
             Building.Type.Fortress => (battlements[slot].X, battlements[slot].Y, Opening.Hut),
-            // The right-hand scaffold and central archer take two posts.
-            // The sentries use the two slits under the keep's eaves.
+            // Both side posts are behind the new turrets. The central
+            // crenel stays free for its usual lookout above the gate.
             Building.Type.Castle when lookout && slot is 2 or 3 => (slot == 2 ? 35 : 26, 28, Opening.FrontSlit),
+            Building.Type.Castle when lookout && slot == 4 => (24, 62, Opening.Gallery),
             Building.Type.Castle => (castlePosts[slot].X, castlePosts[slot].Y, Opening.Gallery),
             _ => towerWindows[slot]
         };

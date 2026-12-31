@@ -42,6 +42,30 @@
     .site-road-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .site-menu fieldset div { grid-template-columns:1fr; }
 }
+@media (min-width:480px) and (max-height:540px) and (orientation:landscape) {
+    .site-menu[data-hub=directions] { height:auto; }
+    .site-menu fieldset div { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .site-menu[data-hub=flag] {
+        width:min(100%,40rem); display:grid; grid-template-columns:minmax(0,1fr) auto;
+        gap:.35rem .5rem;
+    }
+    .site-menu[data-hub=flag] :is(header,.site-content) { grid-column:1 / -1; margin:0; }
+    .site-menu[data-hub=flag] .site-content { padding:.35rem; }
+    .site-menu[data-hub=flag] .site-goods {
+        display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.25rem;
+        margin:0; min-height:0;
+    }
+    .site-goods > span {
+        flex-wrap:wrap; justify-content:center; gap:0 .3rem; padding:.15rem;
+        overflow-wrap:anywhere; text-align:center; line-height:1.1;
+    }
+    .site-goods > span > span { width:100%; }
+    .site-goods canvas { width:2em; }
+    .site-menu[data-hub=flag] footer { margin:0; padding:0; border:0; }
+    .site-menu[data-hub=flag] button[data-action=RequestDemolition] {
+        grid-column:2; position:static; margin:0;
+    }
+}
 
 #founding-deposits {
     position:absolute; right:1%; top:max(var(--below-mail,70px),min(10%,104px)); pointer-events:none;

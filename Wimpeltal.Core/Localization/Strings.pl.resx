@@ -852,7 +852,7 @@
   <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>Mój posterunek jest mi drogi.</value></data>
   <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>Moja straż nie zapomina wrogów.</value></data>
   <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>Pierwszy strzał</value></data>
-  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin śmieje się z drugiego brzegu. Wybierz trebusz w menu wojskowym, zbuduj go na końcu drogi i traf w jeden z jego budynków.</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Każda ukończona twierdza pozwala zbudować jeden trebusz. Wybierz go w menu wojskowym, zbuduj na końcu drogi i traf w jeden z budynków Frollina na drugim brzegu.</value></data>
   <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>Na drugim brzegu zapada cisza. Frollin wysyła posłańca z białą flagą.</value></data>
   <data name="MissionGoal_TribockHit" xml:space="preserve"><value>Budynki trafione z trebusza</value></data>
   <data name="Advisor_tribockTrapped" xml:space="preserve"><value>Stąd twój trebusz nie dotrze na front. Przerwij budowę i wybierz miejsce z wolnym przejazdem.</value></data>
@@ -885,7 +885,7 @@
   <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>Nad ostatnim posterunkiem powiewa białe płótno. Tym razem podniósł je sam Frollin.</value></data>
   <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>Zniszcz główny zamek Frollina i zdobądź wszystkie jego obsadzone posterunki.</value></data>
   <data name="Trait_TribockFan" xml:space="preserve"><value>Miłośnik trebuszy</value></data>
-  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Buduje magazyny i dostarcza kamienie do kilku trebuszy.</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Buduje twierdze i dostarcza kamienie do kilku trebuszy.</value></data>
   <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>Posterunek jest mój. Tu zatrzyma się kolejny wóz z kamieniami.</value></data>
   <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>Teraz droga prowadzi pod twoje mury.</value></data>
   <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>Inni gromadzą złoto. Ja zbieram kamienie.</value></data>

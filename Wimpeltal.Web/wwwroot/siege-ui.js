@@ -1,19 +1,19 @@
 // The map owns all positions, paths and commands. Only a pending selection lives in the HUD.
 import { paintMachine, phase } from "./siege-machine.js";
 const captions = {
- de:"Tribock|An einer Fahne|Bewegen|Aufstellen|Angreifen|Anhalten|Schutzritter|Nachladen|Abbauen|Entfernen|Angreifen|Reparieren|Steinlager|Zurückrufen|Schliessen|Bestätigen|Zwei Ritter zum Spannen|Ziel nicht erreichbar|Gemeinsame Salve|Ein Tribock je Hauptburg und Lager|Bäume fällen|Fällaufträge stoppen",
- en:"Trebuchet|At a flag|Move|Deploy|Aim|Stop|Guards|Reload|Pack up|Remove|Attack|Repair|Stone depot|Recall|Close|Confirm|Two knights to wind|Target unreachable|Fire together|One trebuchet per main castle and per warehouse|Fell trees|Stop felling trees",
- fr:"Trébuchet|À un drapeau|Déplacer|Déployer|Viser|Arrêter|Gardes|Recharger|Replier|Retirer|Attaquer|Réparer|Dépôt de pierres|Rappeler|Fermer|Confirmer|Deux chevaliers pour armer|Cible inaccessible|Tir groupé|Un trébuchet par château principal et par entrepôt|Abattre des arbres|Arrêter la coupe",
- it:"Trabucco|A una bandiera|Sposta|Schiera|Mira|Ferma|Guardie|Ricarica|Ripiega|Rimuovi|Attacca|Ripara|Deposito di pietre|Richiama|Chiudi|Conferma|Due cavalieri per caricare|Bersaglio irraggiungibile|Salva congiunta|Un trabucco per castello principale e per magazzino|Abbatti alberi|Interrompi il taglio",
- es:"Trabuquete|Junto a una bandera|Mover|Desplegar|Apuntar|Parar|Guardias|Recargar|Recoger|Quitar|Atacar|Reparar|Depósito de piedra|Retirar|Cerrar|Confirmar|Dos caballeros para tensar|Objetivo inalcanzable|Disparo conjunto|Un trabuquete por castillo principal y por almacén|Talar árboles|Detener la tala",
- nl:"Blijde|Bij een vlag|Verplaatsen|Opstellen|Richten|Stoppen|Wachters|Herladen|Inklappen|Verwijderen|Aanvallen|Herstellen|Steenopslag|Terugroepen|Sluiten|Bevestigen|Twee ridders om te spannen|Doel onbereikbaar|Samen vuren|Eén blijde per hoofdburcht en per pakhuis|Bomen vellen|Stop met kappen",
- pt:"Trabuco|Numa bandeira|Mover|Montar|Mirar|Parar|Guardas|Recarregar|Desmontar|Remover|Atacar|Reparar|Depósito de pedra|Chamar de volta|Fechar|Confirmar|Dois cavaleiros para armar|Alvo inacessível|Disparo conjunto|Um trabuco por castelo principal e por armazém|Derrubar árvores|Parar o corte",
- pl:"Trebusz|Przy fladze|Przesuń|Rozstaw|Celuj|Zatrzymaj|Straż|Przeładuj|Złóż|Usuń|Atakuj|Napraw|Skład kamieni|Odwołaj|Zamknij|Potwierdź|Dwóch rycerzy do naciągu|Cel poza zasięgiem|Wspólna salwa|Jeden trebusz na zamek główny i na każdy magazyn|Ścinaj drzewa|Przerwij wycinkę",
- tr:"Mancınık|Bir bayrağın yanına|Taşı|Kur|Nişan al|Dur|Muhafızlar|Doldur|Topla|Kaldır|Saldır|Onar|Taş deposu|Geri çağır|Kapat|Onayla|Germek için iki şövalye|Hedefe ulaşılamıyor|Birlikte ateş et|Ana kale ve her depo için bir mancınık|Ağaç kes|Kesimi durdur",
- sv:"Blida|Vid en flagga|Flytta|Ställ upp|Sikta|Stanna|Vakter|Ladda om|Fäll ihop|Ta bort|Anfall|Reparera|Stenlager|Kalla tillbaka|Stäng|Bekräfta|Två riddare för att spänna|Målet kan inte nås|Gemensam salva|En blida per huvudborg och förråd|Fäll träd|Avbryt avverkningen",
- zh:"配重投石机|需在旗帜旁|移动|架设|瞄准|停止|护卫|装填|收起|移除|攻击|修复|石料仓|召回|关闭|确认|需要两名骑士上弦|无法到达目标|齐射|每座主堡和每座仓库各可建一台投石机|砍树|停止砍树",
- hi:"गुलेल|झंडे के पास|चलाएँ|तैनात करें|निशाना लगाएँ|रोकें|रक्षक|फिर भरें|समेटें|हटाएँ|हमला|मरम्मत|पत्थर भंडार|वापस बुलाएँ|बंद करें|पुष्टि करें|खींचने के लिए दो योद्धा चाहिए|लक्ष्य पहुँच से बाहर है|एक साथ हमला|मुख्य किले और हर गोदाम के लिए एक गुलेल|पेड़ काटें|कटाई रोकें",
- ar:"منجنيق|عند راية|تحريك|نصب|تصويب|توقف|الحرس|تلقيم|طي|إزالة|هجوم|إصلاح|مخزن حجارة|استدعاء|إغلاق|تأكيد|يلزم فارسان للشد|الهدف بعيد المنال|إطلاق جماعي|منجنيق واحد للقلعة الرئيسية وآخر لكل مخزن|قطع الأشجار|إيقاف قطع الأشجار"
+ de:"Tribock|An einer Fahne|Bewegen|Aufstellen|Angreifen|Anhalten|Schutzritter|Nachladen|Abbauen|Entfernen|Angreifen|Reparieren|Steinlager|Zurückrufen|Schliessen|Bestätigen|Zwei Ritter zum Spannen|Ziel nicht erreichbar|Gemeinsame Salve|Ein Tribock je Hauptburg und Lager|Bäume fällen|Fällaufträge stoppen|Ein Tribock je fertiger Burg",
+ en:"Trebuchet|At a flag|Move|Deploy|Aim|Stop|Guards|Reload|Pack up|Remove|Attack|Repair|Stone depot|Recall|Close|Confirm|Two knights to wind|Target unreachable|Fire together|One trebuchet per main castle and per warehouse|Fell trees|Stop felling trees|One trebuchet per completed fortress",
+ fr:"Trébuchet|À un drapeau|Déplacer|Déployer|Viser|Arrêter|Gardes|Recharger|Replier|Retirer|Attaquer|Réparer|Dépôt de pierres|Rappeler|Fermer|Confirmer|Deux chevaliers pour armer|Cible inaccessible|Tir groupé|Un trébuchet par château principal et par entrepôt|Abattre des arbres|Arrêter la coupe|Un trébuchet par forteresse achevée",
+ it:"Trabucco|A una bandiera|Sposta|Schiera|Mira|Ferma|Guardie|Ricarica|Ripiega|Rimuovi|Attacca|Ripara|Deposito di pietre|Richiama|Chiudi|Conferma|Due cavalieri per caricare|Bersaglio irraggiungibile|Salva congiunta|Un trabucco per castello principale e per magazzino|Abbatti alberi|Interrompi il taglio|Un trabucco per ogni fortezza completata",
+ es:"Trabuquete|Junto a una bandera|Mover|Desplegar|Apuntar|Parar|Guardias|Recargar|Recoger|Quitar|Atacar|Reparar|Depósito de piedra|Retirar|Cerrar|Confirmar|Dos caballeros para tensar|Objetivo inalcanzable|Disparo conjunto|Un trabuquete por castillo principal y por almacén|Talar árboles|Detener la tala|Un trabuquete por cada fortaleza terminada",
+ nl:"Blijde|Bij een vlag|Verplaatsen|Opstellen|Richten|Stoppen|Wachters|Herladen|Inklappen|Verwijderen|Aanvallen|Herstellen|Steenopslag|Terugroepen|Sluiten|Bevestigen|Twee ridders om te spannen|Doel onbereikbaar|Samen vuren|Eén blijde per hoofdburcht en per pakhuis|Bomen vellen|Stop met kappen|Eén blijde per voltooide vesting",
+ pt:"Trabuco|Numa bandeira|Mover|Montar|Mirar|Parar|Guardas|Recarregar|Desmontar|Remover|Atacar|Reparar|Depósito de pedra|Chamar de volta|Fechar|Confirmar|Dois cavaleiros para armar|Alvo inacessível|Disparo conjunto|Um trabuco por castelo principal e por armazém|Derrubar árvores|Parar o corte|Um trabuco por fortaleza concluída",
+ pl:"Trebusz|Przy fladze|Przesuń|Rozstaw|Celuj|Zatrzymaj|Straż|Przeładuj|Złóż|Usuń|Atakuj|Napraw|Skład kamieni|Odwołaj|Zamknij|Potwierdź|Dwóch rycerzy do naciągu|Cel poza zasięgiem|Wspólna salwa|Jeden trebusz na zamek główny i na każdy magazyn|Ścinaj drzewa|Przerwij wycinkę|Jeden trebusz na każdą ukończoną twierdzę",
+ tr:"Mancınık|Bir bayrağın yanına|Taşı|Kur|Nişan al|Dur|Muhafızlar|Doldur|Topla|Kaldır|Saldır|Onar|Taş deposu|Geri çağır|Kapat|Onayla|Germek için iki şövalye|Hedefe ulaşılamıyor|Birlikte ateş et|Ana kale ve her depo için bir mancınık|Ağaç kes|Kesimi durdur|Tamamlanan her hisar için bir mancınık",
+ sv:"Blida|Vid en flagga|Flytta|Ställ upp|Sikta|Stanna|Vakter|Ladda om|Fäll ihop|Ta bort|Anfall|Reparera|Stenlager|Kalla tillbaka|Stäng|Bekräfta|Två riddare för att spänna|Målet kan inte nås|Gemensam salva|En blida per huvudborg och förråd|Fäll träd|Avbryt avverkningen|En blida per färdig fästning",
+ zh:"配重投石机|需在旗帜旁|移动|架设|瞄准|停止|护卫|装填|收起|移除|攻击|修复|石料仓|召回|关闭|确认|需要两名骑士上弦|无法到达目标|齐射|每座主堡和每座仓库各可建一台投石机|砍树|停止砍树|每建成一座要塞，可建造一台配重投石机",
+ hi:"गुलेल|झंडे के पास|चलाएँ|तैनात करें|निशाना लगाएँ|रोकें|रक्षक|फिर भरें|समेटें|हटाएँ|हमला|मरम्मत|पत्थर भंडार|वापस बुलाएँ|बंद करें|पुष्टि करें|खींचने के लिए दो योद्धा चाहिए|लक्ष्य पहुँच से बाहर है|एक साथ हमला|मुख्य किले और हर गोदाम के लिए एक गुलेल|पेड़ काटें|कटाई रोकें|हर तैयार दुर्ग पर एक गुलेल",
+ ar:"منجنيق|عند راية|تحريك|نصب|تصويب|توقف|الحرس|تلقيم|طي|إزالة|هجوم|إصلاح|مخزن حجارة|استدعاء|إغلاق|تأكيد|يلزم فارسان للشد|الهدف بعيد المنال|إطلاق جماعي|منجنيق واحد للقلعة الرئيسية وآخر لكل مخزن|قطع الأشجار|إيقاف قطع الأشجار|منجنيق واحد لكل حصن مكتمل"
 };
 const label = n => (captions[document.documentElement.lang] || captions.en).split("|")[n];
 export const siegeName=()=>label(0), siegePicture=()=>art(0), depotName=()=>label(12), depotPicture=()=>art(1);
@@ -79,7 +79,7 @@ function button(n,icon,act) {
     b.onclick = e => { e.stopPropagation(); act(); };
     return b;
 }
-function stoneFlagButton() {
+export function stoneFlagButton() {
     const b=el("button");
     b.dataset.build="StoneFlag";
     b.dataset.action="Build:StoneFlag";
@@ -95,21 +95,34 @@ export function siegeBuild(grid,choices,invoke) {
     if (!token) return;
     const id=token.slice(6);
     const disabled=id==="locked" || id==="full";
-    const b=button(id==="full"?19:disabled?1:0,art(0),()=> {
+    const fortress=choices.has("fortressSiege");
+    const fort=grid.querySelector('[data-build="Fortress"]');
+    if(fortress && fort) {
+        const badge=el("i","fortress-bonus");
+        badge.setAttribute("aria-hidden","true");
+        badge.append(art(0));
+        fort.append(badge);
+        fort.dataset.tip += " · " + label(22);
+        fort.setAttribute("aria-label",fort.dataset.tip);
+    }
+    const price=fortress?22:19;
+    const b=button(id==="full"?price:disabled?1:0,art(0),()=> {
         if(!disabled) invoke("SiegeAction",0,+id,0);
     });
     b.dataset.build="Tribock";
     b.dataset.cost="6,0,2";
     b.className="guard";
     if(disabled) b.setAttribute("aria-disabled","true");
+    b.dataset.tip=label(0)+" · "+(id==="locked"?label(1)+" · ":"")+label(price);
+    b.setAttribute("aria-label",b.dataset.tip);
     const title=el("span");
     title.textContent=label(0);
     b.append(title);
-    // The stone depot supplies the engine. Keep it as a small button beside it.
-    const pair=el("div","siege-pair");
-    pair.append(b);
-    if(choices.has("StoneFlag"))pair.append(stoneFlagButton());
-    grid.append(pair);
+    if (choices.has("StoneFlag")) {
+        const pair=el("div","siege-pair");
+        pair.append(b,stoneFlagButton());
+        grid.append(pair);
+    } else grid.append(b);
 }
 let hoverFrame=0,hoverPoint=null;
 export function previewSiegeRoute(point) {
@@ -199,7 +212,7 @@ export function siegeTap(p,invoke) {
 // A place out of reach only drops that choice. The order stays open for the next tap.
 function missed(action) {
     if(mode){choice=null;draw(last);}
-    else clearAim();
+    else if(action!==1)clearAim();
     failure(action);
 }
 let noteTimer;
@@ -216,7 +229,11 @@ function failure(action=mode||1) {
 }
 function command(action,value=0,id=selected.id) {
     if(!send("SiegeAction",action,id,value)){failure(action);return;}
-    if(action===5 || action===6 || action===17 || action===18)refresh();
+    if(action===1 || action===18) {
+        mode=0; choice=null; clearAim();
+        draw(send("SiegeInfo",selected.kind,selected.id));
+    }
+    else if(action===5 || action===6 || action===17)refresh();
     else close();
 }
 function choose(action,value=null) {
@@ -228,7 +245,7 @@ function choose(action,value=null) {
 function draw(data) {
     const [kind,...raw]=data.split(",");
     const [id,a,b,c,d,blockedVolley,fighting,load,deploy,fire,stop,volley,trees,cutting]=raw.map(Number);
-    if(kind==="own" && mode && (mode===1 ? a!==1||fighting||!c||cutting : mode===17 ? !trees : mode===3 ? !fire : mode===16 ? !volley : a!==0||fighting)){mode=0;choice=null;clearAim();}
+    if(kind==="own" && mode && (mode===1 ? a!==1||fighting||!c||cutting : mode===17 ? !trees||fighting : mode===3 ? !fire : mode===16 ? !volley : a!==0||fighting)){mode=0;choice=null;clearAim();}
     const key=[kind,id,a,b,c,d,fighting,load,deploy,fire,stop,volley,mode,choice,blockedVolley,trees,cutting].join(",");
     last=data;
     if(key===dock.dataset.key && dock.children.length)return;
@@ -283,8 +300,8 @@ function draw(data) {
         dock.append(crew);
     }
     if(mode===17) {
-        if(!cutting)dock.append(el("i","siege-cut"));
-        if(cutting)add(21,el("i","siege-cut"),()=>command(18),false,"stop-cut");
+        if(cutting!==1)dock.append(el("i","siege-cut"));
+        if(cutting===1)add(21,el("i","siege-cut"),()=>command(18),false,"stop-cut");
         add(15,"✓",()=>choose(0),false,"yes");
         return;
     }
@@ -309,12 +326,12 @@ function draw(data) {
             if(a===phase.idle && (c || fighting || cutting))add(2,moveIcon(),()=>choose(1),!!fighting || !!cutting);
             if(deploy || a===phase.idle && fighting)add(3,art(0),()=>command(2),!deploy);
             if(a===phase.ready)add(8,packedCart(),()=>command(7),!!fighting || !!cutting);
-            if(trees)add(20,el("i","siege-cut"),()=>choose(17));
+            if(trees)add(20,el("i","siege-cut"),()=>choose(17),!!fighting);
             if(fire || a===phase.ready && fighting)add(10,art(2),()=>choose(3),!fire,"fire");
             if(volley || blockedVolley)add(18,salvo(),()=>choose(16),!volley,"fire");
             if(load===1)add(7,art(1),()=>command(6));
         } else if(stop)add(5,"■",()=>command(4));
-        if(cutting)add(21,el("i","siege-cut"),()=>command(18),false,"stop-cut");
+        if(cutting===1)add(21,el("i","siege-cut"),()=>command(18),false,"stop-cut");
         goods(9,b,6);
     }
     // Outside tap and Escape close the dock. Only a pending order needs a cancel button.

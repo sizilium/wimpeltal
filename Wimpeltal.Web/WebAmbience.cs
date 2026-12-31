@@ -11,7 +11,7 @@ internal static partial class BrowserInterop
         [JSMarshalAs<JSType.MemoryView>] Span<byte> samples);
 
     [JSImport("landscapeSound", Module)]
-    internal static partial void LandscapeSound(float wind, float leaves, float water, float pan, float sand);
+    internal static partial void LandscapeSound(float wind, float leaves, float water, float pan, float sand, float rain);
 }
 
 internal sealed class WebAmbience
@@ -28,11 +28,11 @@ internal sealed class WebAmbience
 
     // Sample the visible terrain, not the entire world. Edge tiles contribute
     // less than nearby ones, and water on one side gently shifts the stereo image.
-    public void Update(Map map, float gain)
+    public void Update(Map map, float gain, float rain = 0)
     {
         if (map?.RenderMap == null || gain <= 0)
         {
-            if (active) BrowserInterop.LandscapeSound(0, 0, 0, 0, 0);
+            if (active) BrowserInterop.LandscapeSound(0, 0, 0, 0, 0, 0);
             active = false;
             return;
         }
@@ -68,7 +68,7 @@ internal sealed class WebAmbience
         float shore = MathF.Min(1, 3.5f * water / sum);
         birdGain = (.5f + .5f * trees) * (1 - water / sum);
         BrowserInterop.LandscapeSound(gain * (.48f + .52f * exposed / sum), gain * trees,
-            gain * shore, water > 0 ? pan / water : 0, gain * MathF.Min(1, 2 * desert / sum));
+            gain * shore, water > 0 ? pan / water : 0, gain * MathF.Min(1, 2 * desert / sum), gain * rain);
     }
 
     public bool Play(Effect effect, float gain)

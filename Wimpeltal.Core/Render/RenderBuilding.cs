@@ -1444,6 +1444,15 @@ namespace Wimpeltal.Render
                         pennant.Resize(12, 13);
                         pennant.X = sprite.X + (x * sprite.Width + 31) / 62 - 1;
                         pennant.Y = sprite.Y + (y * sprite.Height + 44) / 88 - 13;
+                        // Transfer each side pennant to the tall scaffold
+                        // as its handrail goes up, then to the rear merlon.
+                        if (i > 0 && (building.BowProgress >= (i - 1) * 25 + 5 || building.BowBurnSeconds >= 5))
+                        {
+                            var (tx, ty) = RenderSerf.BowGallery(building, i + 1);
+                            pennant.X = sprite.X + 26 + tx - 8;
+                            bool onRail = building.BowProgress < i * 25 && building.BowBurnSeconds <= 0;
+                            pennant.Y = sprite.Y + 107 + ty - (onRail ? 23 : 22);
+                        }
                         pennant.BaseLineOffset = sprite.Y + sprite.Height + sprite.BaseLineOffset + 1 - pennant.Y - 13;
                         pennant.TextureAtlasOffset = textureAtlasObjects.OffsetFor(pennant.TextureAtlasOffset, 
                             motion.PennantFrame(building.Player, tick, building.Position, i));
@@ -1788,9 +1797,12 @@ namespace Wimpeltal.Render
                     var mast = painted.Attachment(building.BuildingType, sprite.Width, sprite.Height, second);
                     if (RaisedRoof)
                     {
-                        bool onScaffold = building.BowProgress is >= 16 and < 92;
-                        if (building.BuildingType == Building.Type.Hut) mast.Y -= onScaffold ? 5 : 12;
-                        if (building.BuildingType == Building.Type.Tower) mast = (mast.X - 2, mast.Y + (onScaffold ? 2 : -7));
+                        // Follow the last roof courses in archery.js. At
+                        // step 22 the ridge already covers the old mast.
+                        int step = building.BowBurnSeconds >= 5 ? 24 : (building.BowProgress * 24 + 50) / 100;
+                        int lift = Math.Clamp(step - 17, 0, 5);
+                        if (building.BuildingType == Building.Type.Hut) mast.Y -= 5 + (lift * 7 + 2) / 5;
+                        if (building.BuildingType == Building.Type.Tower) mast = (mast.X - 2, mast.Y + 2 - (lift * 9 + 2) / 5);
                     }
                     additionalSprites[index].X = sprite.X + mast.X - 1;
                     additionalSprites[index].Y = sprite.Y + mast.Y - info.Height;

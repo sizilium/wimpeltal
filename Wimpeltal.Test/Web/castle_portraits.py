@@ -13,7 +13,7 @@ import harness
 
 def check(browser, url, name, save, out):
     mixed = b"bow.reserve = 3,3,0" in save.read_bytes()
-    watch, reserve = (3, 3) if mixed else (2, 0)
+    watch, reserve = (4, 3) if mixed else (2, 0)
     page = browser.new_page(viewport=dict(width=390, height=844), has_touch=True, locale="de-CH")
     guard = harness.Guard(page)
     page.route("**/__castle", lambda route: route.fulfill(body=save.read_bytes()))
@@ -43,7 +43,7 @@ def check(browser, url, name, save, out):
     assert panel.locator(".castle-overview h3").all_text_contents() == ["Ritter vor Ort", "Bogenschützen in Reserve"]
     assert panel.locator(".castle-overview h3 :is(strong,small)").count() == 0
     assert archers.locator("strong").all_text_contents() == [str(reserve), "0", "0"]
-    assert panel.locator(".bow-post > strong").text_content() == f"Turmwache {watch} / 3"
+    assert panel.locator(".bow-post > strong").text_content() == f"Turmwache {watch} / 4"
     assert panel.locator(".bow-roster > div").count() == watch
     assert panel.locator(".stock-groups button[data-good] strong").first.inner_text().isdigit()
     present = panel.locator(".guard-present").inner_text()
@@ -80,6 +80,14 @@ def check(browser, url, name, save, out):
             }"""), (name, w, section)
         assert panel.locator(".guard-occupancy").evaluate_all(
             "counts => counts.length === 2 && counts.every(c => c.getClientRects().length === 1)")
+        assert panel.locator(".bow-roster b").evaluate_all("""labels => {
+            const ranges = labels.map(label => {
+                const range = document.createRange();
+                range.selectNodeContents(label);
+                return range.getBoundingClientRect();
+            });
+            return ranges.every((r,i) => !i || r.top >= ranges[i-1].bottom || r.left >= ranges[i-1].right+2);
+        }"""), (name, w, "arrow counts touch")
         assert panel.locator(".castle-overview section div").evaluate_all(
             "rows => rows.every(r => r.scrollWidth <= r.clientWidth + 1)")
         rows = panel.locator(".stock-groups section:first-child button").evaluate_all("""buttons =>

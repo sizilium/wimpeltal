@@ -60,7 +60,7 @@ public partial class MilitaryPatrolTests
             while (game.GameTime < 6400 && game.WinningPlayer < 0 &&
                 (!game.Depots.Any(d => d.Owner == 0) || game.Tribocks.Count(t => t.Owner == 0 && !t.Burning) < 2))
                 game.Update();
-            Assert.IsTrue(lord.GetCompletedBuildingCount(Building.Type.Stock) > 0);
+            Assert.IsTrue(lord.GetCompletedBuildingCount(Building.Type.Fortress) >= 2);
             Assert.IsTrue(game.Depots.Any(d => d.Owner == 0 && d.Enabled));
             Assert.IsTrue(game.Tribocks.Count(t => t.Owner == 0 && !t.Burning) >= 2);
         }

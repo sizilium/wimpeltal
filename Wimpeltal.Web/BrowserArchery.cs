@@ -251,6 +251,10 @@ internal sealed partial class BrowserView
                     var (bx, by) = RenderSerf.BowGallery(post.BuildingType, 1);
                     origin = Gallery(post, 1) - new Vector2(bx - ax, by - ay);
                 }
+                // The gallery entry has no projectile. Its origin locates the
+                // rear pair on the very same decks as the builder and archers.
+                else if (slot < 0 && post.BuildingType == Building.Type.Castle)
+                    origin = Gallery(post, 2);
                 if (age is >= 0 and <= Bowman.ShotEnd)
                 {
                     var release = releases.GetOrCreateValue(actor);

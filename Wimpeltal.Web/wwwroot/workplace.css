@@ -9,7 +9,7 @@
     background:radial-gradient(ellipse at center,#597550aa 5%,#385447 65%,#203d33 71%,transparent 72%);
 }
 .workplace-art canvas { display:block; width:100%; filter:drop-shadow(0 .18em .12em #0b1a1866); }
-.workplace-art canvas + canvas {
+.workplace-art > canvas:not(:first-child) {
     position:absolute; right:-.4em; bottom:-.3em; width:44%; background:#203c32;
     border:.1rem solid #cbad6e; border-radius:50%; padding:.09rem;
 }
@@ -102,6 +102,34 @@
 .workplace .site-priority, .bow-post .site-priority, .workplace .wood-fuel { display:flex; align-items:center; gap:.7em; min-height:44px; cursor:pointer; line-height:1.35; }
 .site-priority input, .wood-fuel input { flex:none; width:1.35em; height:1.35em; accent-color:#f6c273; }
 .game-menu.workplace[data-page="8"] button[data-action=RequestDemolition] { position:static; }
+/* Short screens: keep the stock and controls beside the building. */
+@media (min-width:480px) and (max-height:540px) and (orientation:landscape) {
+    .game-menu.workplace.with-stock {
+        display:grid; width:min(100%,39rem); gap:.45rem .8rem;
+        grid-template-columns:minmax(0,30%) minmax(0,1fr) auto; align-items:center;
+    }
+    .with-stock header { grid-column:1 / -1; margin-bottom:0; }
+    .with-stock .workplace-hero {
+        grid-column:1; grid-template-columns:minmax(0,1fr); gap:.55rem;
+        margin:0; text-align:center;
+    }
+    .with-stock .workplace-art { width:min(100%,32vh,8rem); margin:auto; }
+    .with-stock .workplace-store {
+        grid-column:2 / -1; margin:0; padding:.5em .7em;
+    }
+    /* Both wood fuels can occupy extra rows beside coal and ore. */
+    .with-stock[data-page="6"] .workplace-store > div { grid-template-columns:38% minmax(0,1fr); }
+    .with-stock .workplace-store:has(> div:nth-of-type(4)) .stock-units {
+        font-size:clamp(.72em,3.8vh,1em);
+    }
+    .game-menu.with-stock button[data-action=RequestDemolition] {
+        grid-column:3; margin:0; position:static;
+    }
+    .with-stock:is([data-page="3"],[data-page="4"],[data-page="5"]) .workplace-hero { grid-row:2 / 4; }
+    .with-stock .site-priority { grid-column:2; min-width:0; overflow-wrap:anywhere; }
+    .with-stock .wood-fuel, .with-stock .bow-output { grid-column:1 / 3; }
+    .with-stock .bow-output { grid-template-columns:repeat(2,minmax(0,1fr)); margin:0; }
+}
 .trade [hidden] { display:none; }
 .trade-need, .trade-targets, .trade-trip { display:flex; gap:.5rem; align-items:center; margin:.6rem 0; }
 .trade-need canvas { width:5rem; }

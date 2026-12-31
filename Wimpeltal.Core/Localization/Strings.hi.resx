@@ -596,7 +596,7 @@
   <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>मुझे अपनी चौकी प्यारी है।</value></data>
   <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>मेरे पहरेदार दुश्मन को कभी नहीं भूलते।</value></data>
   <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>पहला वार</value></data>
-  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>नदी के उस पार Frollin हँस रहा है। सेना के मेनू से गुलेल चुनें, उसे सड़क के अंत में बनाएँ और उसकी किसी इमारत पर निशाना लगाएँ।</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>हर तैयार दुर्ग के लिए आप एक गुलेल बना सकते हैं। सेना के मेनू से गुलेल चुनें, उसे सड़क के अंत में बनाएँ और नदी के उस पार Frollin की किसी इमारत पर निशाना लगाएँ।</value></data>
   <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>दूसरे किनारे पर सन्नाटा छा गया। Frollin ने सफ़ेद झंडे के साथ एक दूत भेजा।</value></data>
   <data name="MissionGoal_TribockHit" xml:space="preserve"><value>गुलेल से लगी चोटों की संख्या</value></data>
   <data name="Advisor_tribockTrapped" xml:space="preserve"><value>तुम्हारी गुलेल यहाँ से मोर्चे तक नहीं पहुँच पाएगी। निर्माण रोक दो और ऐसी जगह चुनो जहाँ से रास्ता खुला हो।</value></data>
@@ -629,7 +629,7 @@
   <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>आखिरी चौकी पर सफ़ेद कपड़ा लहरा रहा है। इस बार फ़्रोलिन ने खुद उसे फहराया है।</value></data>
   <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>फ़्रोलिन का मुख्य किला गिराएँ और उसकी सभी तैनात सैनिकों वाली चौकियाँ जीतें।</value></data>
   <data name="Trait_TribockFan" xml:space="preserve"><value>गुलेल प्रेमी</value></data>
-  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>गोदाम बनाकर कई गुलेलों तक पत्थर पहुँचाता है।</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>दुर्ग बनाकर कई गुलेलों तक पत्थर पहुँचाता है।</value></data>
   <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>चौकी मेरी है। पत्थरों की अगली गाड़ी यहीं रुकेगी।</value></data>
   <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>अब सड़क तुम्हारी दीवारों तक आ गई है।</value></data>
   <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>दूसरे सोना जमा करते हैं। मैं पत्थर जमा करता हूँ।</value></data>

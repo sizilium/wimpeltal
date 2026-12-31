@@ -41,11 +41,13 @@ internal sealed partial class BrowserView
     // Low graphics go without any of this.
     bool animalsActive;
     internal float VillageWind { get; private set; }
+    float villageRain;
     const float LifeRate = Global.TICKS_PER_SEC * GameState.DEFAULT_GAME_SPEED;
 
     void BeginVillage(bool reset, bool disabled, bool simple, float scale)
     {
         villageCount = 0;
+        villageRain = 0;
         cats.Clear();
         if (reset) rainbowWindow = uint.MaxValue;
         animalsActive = !disabled && RoadGame?.Map.RenderMap != null;
@@ -393,6 +395,7 @@ internal sealed partial class BrowserView
             }
         }
         var (rain, rainbow) = !VillageActive ? default : VillageWeather.At(villageTime, map.GetHeight(map.Position(0,0)));
+        villageRain = rain;
         if (villageCount == 0 && rain <= 0 && rainbow <= 0) return;
         float bowX = 0, bowY = 0;
         if (rainbow > 0)

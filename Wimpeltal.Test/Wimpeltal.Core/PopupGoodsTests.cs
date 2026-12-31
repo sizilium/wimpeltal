@@ -41,7 +41,7 @@ public partial class MilitaryPatrolTests
             scene.Castle.Inventory.SetCountOf(Resource.Type.Plank, 28);
             scene.Castle.Inventory.SetCountOf(Resource.Type.Stone, 16);
             Assert.IsTrue(tower.TryBuildBowTower());
-            Assert.AreEqual((3, 2), (tower.MissingBowPlanks, tower.MissingBowStones));
+            Assert.AreEqual((2, 1), (tower.MissingBowPlanks, tower.MissingBowStones));
             Assert.AreEqual((1, 1), (tower.IncomingBowPlanks, tower.IncomingBowStones));
             scene.Advance(420, () => tower.MissingBowPlanks + tower.MissingBowStones == 0);
             Assert.AreEqual((0, 0), (tower.MissingBowPlanks, tower.MissingBowStones));

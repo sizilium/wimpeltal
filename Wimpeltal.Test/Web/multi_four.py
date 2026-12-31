@@ -11,6 +11,7 @@ import re
 import sqlite3
 import sys
 import tempfile
+import time
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -160,7 +161,10 @@ def chat(pages, out, label):
     # A narrow screen shows as much around the place as it can.
     pages[1].evaluate(f"window.DotNet.invokeMethod('Wimpeltal.Web','ShowCameraView',{here},250,250)")
     widest = pages[1].evaluate(CAMERA)
-    assert near(seen[0], here) and (seen[1:] == widest[1:] or seen[1] >= shared[1] - 1 and seen[2] >= shared[2] - 1), (seen, shared, widest)
+    # Changing zoom and sharing a view again must not discard the sub-tile
+    # scroll remainder. On a slope that used to move the centre by two rows.
+    assert seen[0] == here == widest[0], (seen, shared, widest)
+    assert seen[1:] == widest[1:] or seen[1] >= shared[1] - 1 and seen[2] >= shared[2] - 1, (seen, shared, widest)
     pages[1].locator("#mp-chat-toggle").tap()
     print(label, "shared map view", shared, seen, flush=True)
     for seat, p in enumerate(pages):
@@ -455,6 +459,20 @@ def play(browser, label, url, db, humans, size, out, *, coop=False):
     print(label, "restored original seats, parameters, castles and matching hashes", flush=True)
 
 
+class MatchDirectory(tempfile.TemporaryDirectory):
+    def cleanup(self):
+        # The last tab can still be completing a save-sync request after the
+        # listener has closed. Only retry Windows' transient sharing violation.
+        deadline = time.monotonic() + 5
+        while True:
+            try:
+                return super().cleanup()
+            except PermissionError as error:
+                if getattr(error, "winerror", None) != 32 or time.monotonic() >= deadline:
+                    raise
+                time.sleep(0.1)
+
+
 def run_matches(sizes, *, coop=False):
     target, out = map(Path, sys.argv[1:3])
     selected = os.environ.get("WIMPELTAL_TEST_HUMANS")
@@ -467,7 +485,7 @@ def run_matches(sizes, *, coop=False):
         for name in harness.browsers(sys.argv[3:]):
             for humans, size in sizes.items():
                 label = f"{name}-coop-{humans}" if coop else f"{name}-{humans}p"
-                with tempfile.TemporaryDirectory() as tmp:
+                with MatchDirectory() as tmp:
                     db = Path(tmp) / "db"
                     with harness.serve(target, sync_db=db) as url, harness.browser(pw, name) as browser:
                         play(browser, label, url, db, humans, size, out, coop=coop)

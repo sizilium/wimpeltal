@@ -64,7 +64,55 @@ function createLandscape(audio, output) {
     // Keep the softer foam behind each crest, even during long sessions.
     const surf = band(.94, 480, .85, .16, .19, 1.4);
     const foam = band(1.21, 1680, 1, .042, .19, 2.2);
-    let sandWind;
+    // The diffuse wash uses the same stereo noise as the wind. Render the
+    // individual drops once, then stagger two differently paced readings.
+    // No timers or new audio nodes per drop, and no cost on dry maps.
+    function rainField() {
+        const field = audio.createGain();
+        field.gain.value = 0;
+        function layer(buffer, rate, level, frequency) {
+            const source = audio.createBufferSource();
+            source.buffer = buffer;
+            source.loop = true;
+            source.playbackRate.value = rate;
+            const weight = audio.createGain();
+            weight.gain.value = level;
+            if (frequency) {
+                const filter = audio.createBiquadFilter();
+                filter.type = "bandpass";
+                filter.frequency.value = frequency;
+                filter.Q.value = .6;
+                source.connect(filter).connect(weight);
+            } else source.connect(weight);
+            weight.connect(field);
+            source.start(0, Math.random() * buffer.duration);
+            sources.push(source);
+        }
+        layer(noise, .79, .058, 860);
+        layer(noise, 1.04, .023, 3250);
+        const rate = 20000;
+        const drops = audio.createBuffer(2, 72000, rate);
+        const left = drops.getChannelData(0), right = drops.getChannelData(1);
+        for (let n = 0; n < 94; n++) {
+            const start = Math.floor(Math.random() * (left.length - 1200));
+            const pan = .2 + .6 * Math.random();
+            const amplitude = .018 + .12 * Math.random() ** 3;
+            const pitch = (780 + 2200 * Math.random()) * 2 * Math.PI / rate;
+            const decay = 65 + 155 * Math.random();
+            let water = 0;
+            for (let i = 0; i < 1200; i++) {
+                water += .56 * (Math.random() * 2 - 1 - water);
+                const splash = water + .27 * Math.sin(pitch * i * (1 + .00042 * i));
+                const drop = amplitude * splash * Math.min(1, i / 12) * Math.exp(-i / decay);
+                left[start + i] += drop * (1 - pan);
+                right[start + i] += drop * pan;
+            }
+        }
+        layer(drops, .86, 1);
+        layer(drops, 1.13, .74);
+        return field;
+    }
+    let sandWind, shower;
     const stereo = audio.createStereoPanner();
     stereo.connect(mix);
     // A band nobody hears is unplugged once it has faded out. The browser
@@ -86,10 +134,12 @@ function createLandscape(audio, output) {
         band.gain.setTargetAtTime(value, now, time);
     }
     return {
-        set(air, leaves, water, pan, sand) {
+        set(air, leaves, water, pan, sand, rain = 0) {
             const now = audio.currentTime;
             // Sand adds a higher, slower gust over the low wind. Allocate
             // only on first approach and reuse the same stereo noise.
+            if (rain > 0) shower ??= rainField();
+            if (shower) level(shower, mix, rain, now, .14);
             if (sand > 0) sandWind ??= band(.93, 840, 2.1, .11, .091, 3.4);
             if (sandWind) level(sandWind, mix, sand, now, .65);
             level(wind, mix, air + sand * .84, now, .45);
@@ -107,12 +157,12 @@ function createLandscape(audio, output) {
     };
 }
 
-export function updateLandscape(audio, output, air, leaves, water, pan, sand) {
-    if (!air && !leaves && !water && !sand) {
+export function updateLandscape(audio, output, air, leaves, water, pan, sand, rain = 0) {
+    if (!air && !leaves && !water && !sand && !rain) {
         landscape?.stop();
         landscape = undefined;
     } else if (audio?.state === "running") {
         landscape ??= createLandscape(audio, output);
-        landscape.set(air, leaves, water, pan, sand);
+        landscape.set(air, leaves, water, pan, sand, rain);
     }
 }

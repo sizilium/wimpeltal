@@ -17,7 +17,7 @@ castle = castle.crop(castle.getchannel("A").point(lambda a: 255 if a >= 128 else
 
 
 def less_yellow(image, strength, centre=38, width=16):
-    """Take the yellow cast out : yellow and
+    """Take the yellow cast out: yellow and
     yellow-orange lose saturation and turn a little towards neutral stone; the red
     roofs, the greens and the blues stay as they are."""
     rgb = image.convert("RGB")

@@ -125,7 +125,7 @@ export function installMultiplayer({sheets,limitedDevice,invoke,version,enter,ex
             const response = await fetch("./save-sync",{
                 method:"POST", mode:"same-origin",credentials:"omit",cache:"no-store",redirect:"error",
                 headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},
-                body:JSON.stringify({op,action,version:build,...(op==="multi" ? {multiSeats:4,playerSettings:1,maxRuleset:63} : {}),...args}),signal:controller.signal
+                body:JSON.stringify({op,action,version:build,...(op==="multi" ? {multiSeats:4,playerSettings:1,maxRuleset:64} : {}),...args}),signal:controller.signal
             });
             if (key !== credential() || response.status === 401) throw Error("auth");
             if (response.status === 429) throw Error("limited");

@@ -2007,7 +2007,7 @@ namespace Wimpeltal
 
             // Its customer has gone or the merchant's order is off: do not carry it to the door first.
             bool bridge = Game.IsBridgeShipment(Player, state.Slots[slot].Type, state.Slots[slot].DestinationObjectIndex);
-            bool ordered = bridge || !Game.RulesV39 || destination?.Building is not { BuildingType: Building.Type.Merchant, IsDone: true } shop ||
+            bool ordered = bridge || !Game.RulesV39 || Game.RulesV64 && Game.IsAmmunition(Player, state.Slots[slot].Type, state.Slots[slot].DestinationObjectIndex) || destination?.Building is not { BuildingType: Building.Type.Merchant, IsDone: true } shop ||
                 shop.GetRequested(state.Slots[slot].Type) != 0;
             if (destination != null && destination != this && destination.Player == Player && ordered &&
                 (!destination.HasInventory() || destination.Accepts(state.Slots[slot].Type)))

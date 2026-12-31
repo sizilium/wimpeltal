@@ -705,8 +705,9 @@ namespace Wimpeltal.Render
 
         public MapPos GetCenteredPosition()
         {
-            //return GetMapPosFromScreenPosition(new Position((int)numColumns * TILE_WIDTH / 2, (int)numRows * TILE_HEIGHT / 2));
-            return CoordinateSpace.ViewSpaceToTileSpace((int)numColumns * TILE_WIDTH / 2, (int)numRows * TILE_HEIGHT / 2);
+            // Use the same sub-tile pan as picking. Otherwise sharing a view
+            // repeatedly moves its centre uphill by the discarded pixels.
+            return PickTile(viewportSize.Width / 2, viewportSize.Height / 2);
         }
 
         /// <summary>

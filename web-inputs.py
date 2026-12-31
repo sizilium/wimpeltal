@@ -36,7 +36,9 @@ def fingerprints(root):
         prefix = name.encode() + b"\0"
         entry = prefix + hashlib.sha256(data).digest()
         source.update(entry)
-        if "/" in name and not name.startswith(("Wimpeltal.Web/", "Wimpeltal.Core/")):
+        if not name.startswith(("Wimpeltal.Web/", "Wimpeltal.Core/")) and not (
+                "/" not in name and (file.suffix.lower() in {".props", ".targets", ".config"}
+                                     or name in {"global.json", "LICENSE", "web-inputs.py", "Publish-Web.ps1"})):
             continue
         if name == "Directory.Build.props":
             data = re.sub(rb"<WimpeltalVersionPatch>[0-9]+</WimpeltalVersionPatch>", b"", data)

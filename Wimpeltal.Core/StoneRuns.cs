@@ -36,7 +36,7 @@ internal sealed class StoneRun(Serf worker, uint flag, uint origin, uint engine,
         if (game.GetFlagAtPosition(Origin) is not { } bank || bank.Index != Flag ||
             bank.Player != Owner) return null;
         if (Destination(game)?.WaitingLoad is { } waiting && waiting.Owner == Owner && waiting.Flag == Flag) return waiting;
-        if (bank.HasBuilding) return null;
+        if (!game.RulesV64 && bank.HasBuilding) return null;
         foreach (var d in game.Depots)
             if (d.Enabled && d.Flag == Flag && d.Owner == Owner && d.Position == Origin) return d;
         return null;

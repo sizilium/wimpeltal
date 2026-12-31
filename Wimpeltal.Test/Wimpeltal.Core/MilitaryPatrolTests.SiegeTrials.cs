@@ -42,6 +42,8 @@ public partial class MilitaryPatrolTests
             game.SetSpeed(10);
             // Rule 61 keeps the early start, before any warehouse stands.
             game.RulesV62 = false;
+            game.RulesV63 = false;
+            game.RulesV64 = false;
             while (game.GameTime < 1800) game.Update();
             Assert.AreEqual(2, game.Tribocks.Count);
             foreach (var t in game.Tribocks)
@@ -96,7 +98,8 @@ public partial class MilitaryPatrolTests
             }
             Assert.IsTrue(game.BuildFlag(road.EndPosition, s.Defender));
             Assert.IsTrue(game.BuildRoad(road, s.Defender));
-            s.PlaceReady(24, 30, Building.Type.Stock);
+            s.PlaceReady(24, 30, Building.Type.Fortress);
+            s.PlaceReady(28, 30, Building.Type.Fortress);
             s.Advance(1799 - game.GameTime);
             s.Defender.InitView(PlayerInfo.PlayerColors[0], PlayerFace.KingRolph);
             s.Defender.SetAIIntelligence(40);

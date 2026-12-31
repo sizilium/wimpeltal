@@ -30,7 +30,7 @@ export function createAdvisor({stage,offerAdvice,adviceAvailable,invoke,placeMar
     closeButton.title = lines.close;
     closeButton.setAttribute("aria-label",lines.close);
     const deadline = seconds => Date.now() + seconds*1000;
-    const arrowSeconds = 8;
+    const arrowSeconds = 13;
     let coveredAt = null;
     let hint, expires, linger, nextLine, source, request, tracked, target, step, listener, entered, advance;
     const note = document.createElement("div");

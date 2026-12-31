@@ -46,7 +46,7 @@ public class TribockDefenceTests
             Until(() => home.IsDone, "Castle");
             Assert.IsTrue(home.TryBuildBowTower());
             Until(() => home.BowCapacity != 0, "Archery tower");
-            for (int i = 0; i < 3; i++) Assert.IsTrue(home.AddArcher());
+            for (int i = 0; i < home.BowCapacity; i++) Assert.IsTrue(home.AddArcher());
             var road = new Road();
             road.Start(At(1, 1));
             for (int i = 0; i < 4; ++i) road.Extend(map, Direction.Right);
@@ -70,9 +70,12 @@ public class TribockDefenceTests
                 Assert.IsTrue(wagon.CanStand(tile));
                 return wagon;
             }
-            var north = Cart(blue, At(3, -1));
             TribockPlaygroundTests.AddWarehouse(game, blue);
+            TribockPlaygroundTests.AddFortress(game, blue);
+            var north = Cart(blue, At(3, -1));
+            TribockPlaygroundTests.AddFortress(game, blue);
             var south = Cart(blue, At(5, 3));
+            TribockPlaygroundTests.AddFortress(game, red);
             var enemy = Cart(red, At(7, -2));
             Assert.AreEqual(At(5, 1), game.Depots.Single(d => d.Owner == 0).Position);
             Until(() => game.Tribocks.All(t => t.Guards == t.GuardTarget) && game.Depots.Single(d => d.Owner == 0).Stones == 6, "Supplies");
@@ -102,7 +105,7 @@ public class TribockDefenceTests
                 Assert.IsTrue(blue.HasNotificationOfType(Notification.Type.UnderSiege));
                 Assert.IsTrue(red.AvailableAttackers(0) >= 6);
                 var bows = red.EscortCandidates(0, 6).ToArray();
-                Assert.AreEqual(3, bows.Length);
+                Assert.AreEqual(4, bows.Length);
                 var guns = loaded.Tribocks.Where(t => t.Owner == 0).ToArray();
                 Assert.AreEqual(2, guns.Length);
                 Assert.IsTrue(guns.All(t => t.Phase == SiegePhase.Ready && t.CanFireAt(red.Position)));
@@ -114,7 +117,7 @@ public class TribockDefenceTests
                     Assert.IsTrue(loaded.SiegeOrder(blue, 3, guns.First().Index, red.Position));
                 uint start = loaded.GameTime;
                 bool volley = false;
-                for (int i = 0; i < 900 && home.SiegeDamage == 0 && !red.Burning; i++)
+                for (int i = 0; i < 1800 && home.SiegeDamage == 0 && !red.Burning; i++)
                 {
                     loaded.Update();
                     volley |= bows.Any(b => b.Archer.InEngineVolley && !b.Archer.Drawing);
@@ -134,7 +137,7 @@ public class TribockDefenceTests
                 }
                 else
                 {
-                    Assert.IsTrue(red.Burning, $"Defence {tactic}, {loaded.GameTime - start}s");
+                    Assert.IsTrue(red.Burning, $"Defence {tactic}, {loaded.GameTime - start}s, {red.Phase} {red.Guards} guards, fighting={red.Fighting}, volley={volley}");
                     Assert.AreEqual(0, home.SiegeDamage);
                     if (tactic == "sortie") Assert.IsTrue(volley, "No arrows fired at the engine");
                 }

@@ -1,7 +1,7 @@
 """Old save formats in the browser: IndexedDB, restart, load and continue.
 
 Puts the unchanged reference saves of every earlier format (Fixtures/Saves,
-formats 0 through 10) into the browser's save store, restarts the page,
+all archived formats) into the browser's save store, restarts the page,
 loads each one, lets the game run on and checks that the clock moves past the
 saved time. A second restart checks that loading left the stored original
 untouched (saves are only rewritten by an explicit save).
@@ -18,7 +18,10 @@ import harness
 
 FIXTURES = harness.ROOT / "Wimpeltal.Test" / "Fixtures" / "Saves"
 # format -> saved game time in seconds (see Fixtures/Saves/README.md)
-LEGACY = {0: 360, 1: 420, 2: 0, 3: 469, 4: 284, 5: 355, 6: 173, 7: 507, 8: 617, 9: 369, 10: 281}
+LEGACY = {0: 360, 1: 420, 2: 0, 3: 469, 4: 284, 5: 355, 6: 173, 7: 507, 8: 617, 9: 369, 10: 281, 11: 316}
+assert {p.name for p in FIXTURES.glob("format-*.save.gz")} == {
+    f"format-{version}.save.gz" for version in LEGACY
+}, "Update LEGACY when adding a reference save"
 
 if len(sys.argv) != 3:
     harness.fail_usage("legacy_saves.py <url|package folder> <chrome|firefox|webkit>")
@@ -90,7 +93,7 @@ def run(browser, url):
         slot.click(timeout=90000)
         hud = q("#game-hud")
         if version == 8:
-            # A mission opens with its lesson card, which covers the bar until closed.
+            # This mission opens with its lesson card, which covers the bar until closed.
             q("#letter button").first.click()
         hud.wait_for()
         clock = q("#game-hud time").first

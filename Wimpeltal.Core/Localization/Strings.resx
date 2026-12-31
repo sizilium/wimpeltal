@@ -852,7 +852,7 @@
   <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>My post is dear to me.</value></data>
   <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>My guards never forget a foe.</value></data>
   <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>The first shot</value></data>
-  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin laughs from across the river. Choose Military to build a trebuchet at the end of the road and hit one of his buildings.</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Each completed fortress lets you build one trebuchet. Choose Military to build it at the end of the road and hit one of Frollin’s buildings across the river.</value></data>
   <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>The far bank falls silent. Frollin sends a messenger with a white flag.</value></data>
   <data name="MissionGoal_TribockHit" xml:space="preserve"><value>Buildings hit by trebuchet</value></data>
   <data name="Advisor_tribockTrapped" xml:space="preserve"><value>Your trebuchet can’t reach the front from here. Cancel construction and pick a site with a clear route.</value></data>
@@ -885,7 +885,7 @@
   <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>The white cloth flies over the last outpost. This time Frollin raised it himself.</value></data>
   <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>Destroy Frollin’s main castle and take all his occupied outposts.</value></data>
   <data name="Trait_TribockFan" xml:space="preserve"><value>Trebuchet fan</value></data>
-  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Builds warehouses and supplies several trebuchets with stone.</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Builds fortresses and supplies several trebuchets with stone.</value></data>
   <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>The outpost is mine. My next stone cart stops here.</value></data>
   <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>Now the road leads right to your walls.</value></data>
   <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>Others collect gold. I collect stones.</value></data>

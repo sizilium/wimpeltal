@@ -87,3 +87,16 @@
     .build-grid button {font-size:.78rem;overflow-wrap:anywhere;}
 }
 @media(max-width:420px){.workforce{grid-template-columns:minmax(0,1fr)}}
+
+/* In short landscape view keep all three military rows and the hint in view. */
+@media (orientation:landscape) and (min-width:480px) and (max-height:480px) {
+    .construction .build-grid.military { grid-auto-rows:minmax(44px,1fr); }
+    .construction .build-grid.military button {
+        grid-template-columns:36% minmax(0,1fr); gap:.15rem;
+        grid-template-rows:minmax(0,1fr); padding-inline:1.15rem 1.8rem;
+    }
+    .construction .build-grid.military button > :is(canvas,.siege-art) {
+        max-height:100%; width:auto; max-width:100%; height:min(11dvh,46px);
+    }
+    .construction .build-grid.military button span { overflow-wrap:anywhere; }
+}

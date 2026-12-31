@@ -596,7 +596,7 @@
   <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>Le tengo cariño a mi puesto.</value></data>
   <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>Mis guardias no olvidan a un enemigo.</value></data>
   <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>El primer disparo</value></data>
-  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin se ríe desde la otra orilla. Elige el trabuquete en el menú militar, constrúyelo al final del camino y alcanza uno de sus edificios.</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Cada fortaleza terminada permite construir un trabuquete. Elígelo en el menú militar, constrúyelo al final del camino y alcanza un edificio de Frollin en la otra orilla.</value></data>
   <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>La otra orilla queda en silencio. Frollin manda un mensajero con una bandera blanca.</value></data>
   <data name="MissionGoal_TribockHit" xml:space="preserve"><value>Edificios alcanzados con el trabuquete</value></data>
   <data name="Advisor_tribockTrapped" xml:space="preserve"><value>Desde aquí tu trabuquete no llegará al frente. Cancela la construcción y elige un lugar con el camino despejado.</value></data>
@@ -629,7 +629,7 @@
   <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>El paño blanco ondea en el último puesto. Esta vez lo izó el propio Frollin.</value></data>
   <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>Destruid el castillo principal de Frollin y tomad todos sus puestos ocupados.</value></data>
   <data name="Trait_TribockFan" xml:space="preserve"><value>Fan del trabuquete</value></data>
-  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Construye almacenes y abastece de piedras a varios trabuquetes.</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Construye fortalezas y abastece de piedras a varios trabuquetes.</value></data>
   <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>El puesto es mío. Aquí parará el próximo carro de piedras.</value></data>
   <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>Ahora el camino llega a vuestras murallas.</value></data>
   <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>Otros acumulan oro. Yo colecciono piedras.</value></data>

@@ -271,16 +271,14 @@ public partial class MilitaryPatrolTests
             depot.Update(s.Game.Tick);
             Assert.IsNotNull(depot.Inventory);
         }
-        // Keep the castle's three ready bundles separate from strategic stock.
-        Assert.IsTrue(s.Castle.ReceiveBowGoods(2));
-        Assert.IsTrue(s.Castle.ReceiveBowGoods(2));
-        Assert.IsTrue(s.Castle.ReceiveBowGoods(2));
+        // Keep ready bundles separate from strategic stock.
+        for (int i = 0; i < s.Castle.BowCapacity; ++i) Assert.IsTrue(s.Castle.ReceiveBowGoods(2));
         for (int i=0; i<4; i++) s.Castle.Inventory.PushResource(Resource.Type.Lumber);
         s.Advance(1000,()=>depot.Inventory.GetCountOf(arrows) == archers);
         s.Advance(120);
         Assert.AreEqual((uint)archers,s.Game.GetResourceAmountInInventories(s.Defender,arrows));
         Assert.AreEqual((uint)archers,depot.Inventory.GetCountOf(arrows));
-        Assert.AreEqual(3,s.Castle.ArrowBundles);
+        Assert.AreEqual(4,s.Castle.ArrowBundles);
         Assert.AreEqual(3-archers,shop.ArrowBundles);
         Assert.AreEqual(0,shop.BowProduct);
         var restored = ReloadGame(s.Game);
@@ -288,9 +286,7 @@ public partial class MilitaryPatrolTests
         Assert.AreEqual((uint)archers,store.GetCountOf(arrows));
         Assert.IsTrue(restored.DemolishBuilding(shop.Position,restored.GetPlayer(s.Defender.Index)));
         var home = restored.GetBuilding(s.Castle.Index);
-        Assert.IsTrue(home.TakeArrowBundle());
-        Assert.IsTrue(home.TakeArrowBundle());
-        Assert.IsTrue(home.TakeArrowBundle());
+        for (int i = 0; i < 4; ++i) Assert.IsTrue(home.TakeArrowBundle());
         restored.SetSpeed(10);
         uint end = restored.GameTime + 250;
         while (restored.GameTime < end && home.ArrowBundles == 0) restored.Update();
@@ -299,20 +295,25 @@ public partial class MilitaryPatrolTests
     }
 
     [TestMethod, TestCategory("HeadlessSmoke")]
-    [DataRow(false)]
-    [DataRow(true)]
-    public void CastleKeepsExtraReadyBundleOnlyWithCompletedGallery(bool current)
+    [DataRow(26, 2)]
+    [DataRow(63, 3)]
+    [DataRow(64, 4)]
+    public void CastleKeepsExtraReadyBundleOnlyWithCompletedGallery(int rule, int capacity)
     {
         var s = new Scenario();
-        s.Game.RulesV27 = current;
+        s.Game.RulesV27 = rule >= 27;
+        s.Game.RulesV64 = rule >= 64;
         Assert.IsFalse(s.Castle.ReceiveBowGoods(2));
-        ArmCastle(s, 3);
-        Assert.IsTrue(s.Castle.ReceiveBowGoods(2));
-        Assert.IsTrue(s.Castle.ReceiveBowGoods(2));
-        Assert.AreEqual(current, s.Castle.ReceiveBowGoods(2));
+        int guards = rule >= 64 ? 4 : 3;
+        ArmCastle(s, guards);
+        Assert.IsFalse(s.Castle.AddArcher());
+        for (int i = 0; i < capacity; ++i) Assert.IsTrue(s.Castle.ReceiveBowGoods(2));
         Assert.IsFalse(s.Castle.ReceiveBowGoods(2));
         var loaded = ReloadGame(s.Game);
-        Assert.AreEqual(current ? 3 : 2, loaded.GetBuilding(s.Castle.Index).ArrowBundles);
+        var castle = loaded.GetBuilding(s.Castle.Index);
+        Assert.AreEqual(capacity, castle.ArrowBundles);
+        Assert.AreEqual(guards, castle.ArcherCount);
+        Assert.AreEqual(4, castle.BowCapacity);
         loaded.Close();
         s.Game.Close();
     }
@@ -366,9 +367,7 @@ public partial class MilitaryPatrolTests
         var second = s.PlaceReady(35,24,Building.Type.Bowyer);
         s.LinkToCastle(first);
         s.LinkBuildings(first,second);
-        Assert.IsTrue(s.Castle.ReceiveBowGoods(2));
-        Assert.IsTrue(s.Castle.ReceiveBowGoods(2));
-        Assert.IsTrue(s.Castle.ReceiveBowGoods(2));
+        for (int i = 0; i < s.Castle.BowCapacity; ++i) Assert.IsTrue(s.Castle.ReceiveBowGoods(2));
         s.Advance(400,()=>first.CanWorkBowyer && second.CanWorkBowyer);
         Assert.IsTrue(first.CanWorkBowyer && second.CanWorkBowyer);
         var store = s.Castle.Inventory;
@@ -906,7 +905,7 @@ public partial class MilitaryPatrolTests
         Assert.AreEqual(0,post.BowCapacity);
         end = game.GameTime + 420;
         while (game.GameTime < end && post.BowCapacity == 0) game.Update();
-        Assert.AreEqual(3,post.BowCapacity);
+        Assert.AreEqual(4,post.BowCapacity);
         Assert.AreEqual(0,post.ArcherCount);
     }
 
@@ -1554,6 +1553,10 @@ public partial class MilitaryPatrolTests
         var s = new Scenario();
         var (source, target) = Sortie(s);
         s.Game.GetSerf(target.FirstKnight).SerfType = Serf.Type.Knight4;
+        // Choose a duel where the first escort loses after a supportive salvo.
+        var battleSeed = new global::Wimpeltal.Random(Scenario.Seed);
+        for (int i = 0; i < battleSeed.State.Length; ++i)
+            s.Game.GetRandom().State[i] = battleSeed.State[i];
         var bow = source.Archers.Single();
         s.Defender.StartAttack();
         var first = s.Game.GetSerf(bow.State[6]);

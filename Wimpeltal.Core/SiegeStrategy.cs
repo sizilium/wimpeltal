@@ -38,17 +38,35 @@ public partial class Game
         return choice;
     }
 
-    // Give the first warehouse a head start. The normal construction planner
-    // still checks material reserves, links the road and sends the builders.
-    bool FanEconomyReady(Player p) =>
-        p.GetCompletedBuildingCount(Building.Type.Sawmill) > 0 &&
+    // Only older matches grant additional engines for warehouses.
+    internal Building.Type SiegeBuilding => RulesV64 ? Building.Type.Fortress : Building.Type.Stock;
+
+    bool FanEconomyReady(Player p, bool allowFinishingMill = false) =>
+        (allowFinishingMill ? HasAnyOfBuildingCompletedOrMaterialsAtPlace(p, Building.Type.Sawmill) :
+            p.GetCompletedBuildingCount(Building.Type.Sawmill) > 0) &&
         p.GetCompletedBuildingCount(Building.Type.Lumberjack) > 0 &&
         p.GetCompletedBuildingCount(Building.Type.Hut) > 0 &&
         (p.GetCompletedBuildingCount(Building.Type.Stonecutter) > 0 ||
          p.GetCompletedBuildingCount(Building.Type.StoneMine) > 0);
 
-    internal bool PlanSiegeStock(Player p)
+    internal bool PlanSiegeBuilding(Player p)
     {
+        if (RulesV64)
+        {
+            if (!TrebuchetUnlocked || IsTribockLesson || p.AI is not { CanAttack: true, CanExpand: true, BelowMilitaryLimit: true } ai ||
+                !p.HasCastle || p.EmergencyProgramActive || p.CastleUnderSiege || p.IncompleteBuildingCount >= 5) return false;
+            bool fan = ai.SiegePlanner;
+            uint forts = p.GetTotalBuildingCount(Building.Type.Fortress);
+            int target = fan ? 1 + ai.SiegeStocks : p.AISkill >= 30 ? 2 : 1;
+            if (forts >= target || GameTime < (fan ? 480 : 1320) + 720 * forts ||
+                p.GetIncompleteBuildingCount(Building.Type.Fortress) >= (fan && p.AISkill >= 30 ? 2 : 1)) return false;
+            // A fan can start while the supplied sawmill is being finished.
+            // The first wagon itself still waits for the full economy.
+            return FanEconomyReady(p, allowFinishingMill: fan && forts == 0) &&
+                GetFreeKnightCount(p) >= 6 + 2 * forts &&
+                GetResourceAmountInInventories(p, Resource.Type.Steel) >= 4 &&
+                GuardStrategy.CanSparePost(p, ai.ExpandFocus) && BuildingAvailableTo(Building.Type.Fortress, p);
+        }
         if (p.AI?.SiegePlanner == true)
         {
             int stocks = (int)p.GetTotalBuildingCount(Building.Type.Stock);
@@ -69,15 +87,15 @@ public partial class Game
         BuildingAvailableTo(Building.Type.Stock, p);
     }
 
-    internal uint SiegeStockSite(AI ai, Player player)
+    internal uint SiegeBuildingSite(AI ai, Player player)
     {
-        const Building.Type stock = Building.Type.Stock;
-        var routes = ai.LinkRoutes(stock);
+        var type = SiegeBuilding;
+        var routes = ai.LinkRoutes(type);
         var candidates = new Dictionary<uint, int>();
-        var existing = ai.SiegePlanner ? GetPlayerInventories(player).Select(s => GetFlag(s.Flag)?.Position)
+        var existing = !RulesV64 && ai.SiegePlanner ? GetPlayerInventories(player).Select(s => GetFlag(s.Flag)?.Position)
             .Where(pos => pos.HasValue).Select(pos => pos.Value).ToArray() : [];
-        // A second goods outlet helps most in a settled district well away
-        // from the castle. Keep its new road short and inside supplied land.
+        // A warehouse opens up a distant district. A fortress needs a short
+        // supply line and enough distance to leave room for the workshops.
         foreach (var f in GetPlayerFlags(player).Where(f => f.LandPaths > 0)
             .OrderByDescending(f => Map.Distance(f.Position, player.CastlePosition))
             .ThenBy(f => f.Position).Take(20))
@@ -88,15 +106,15 @@ public partial class Game
                 uint gate = Map.PositionAddSpirally(f.Position, i);
                 uint site = Map.MoveUpLeft(gate);
                 int distance = Map.Distance(player.CastlePosition, site);
-                if (distance < 5 || !CanBuildBuilding(site, stock, player)) continue;
+                if (distance < 5 || !CanBuildBuilding(site, type, player)) continue;
                 if (existing.Length > 1) distance = existing.Min(pos => Map.Distance(pos, gate));
                 if (distance < 5) continue;
-                int score = Math.Min(14, distance) - 3 * Map.Distance(f.Position, gate);
+                int score = (RulesV64 ? -distance : Math.Min(14, distance)) - 3 * Map.Distance(f.Position, gate);
                 if (!candidates.TryGetValue(site, out int old) || old < score) candidates[site] = score;
             }
         }
         foreach (var site in candidates.OrderByDescending(kv => kv.Value).ThenBy(kv => kv.Key).Take(12))
-            if (ai.CanLinkBuildingSite(site.Key, stock, routes)) return site.Key;
+            if (ai.CanLinkBuildingSite(site.Key, type, routes)) return site.Key;
         return Global.INVALID_MAPPOS;
     }
 
@@ -166,7 +184,7 @@ public partial class Game
         var wagons = group.Where(t => t.Built && t.Phase is SiegePhase.Idle or SiegePhase.Ready &&
             !depots.Any(d => Map.Distance(t.Position, d.Position) <= 6 && SafeSupplyLine(t, d.Position))).ToArray();
         if (wagons.Length == 0) return;
-        var flag = GetPlayerFlags(p).Where(f => !f.HasBuilding &&
+        var flag = GetPlayerFlags(p).Where(f => (RulesV64 || !f.HasBuilding) &&
                 wagons.Any(t => Map.Distance(t.Position, f.Position) <= 6) &&
                 !depots.Any(d => Map.Distance(f.Position, d.Position) < 5) && CanDepot(p, f.Position))
             .Select(f => new { f, score = wagons.Sum(t => Map.Distance(t.Position, f.Position) is > 0 and <= 6 &&
@@ -218,6 +236,14 @@ public partial class Game
             bool paired = group.Any(other => other != t && other.Guards >= 2 && other.Stones > 0 &&
                 (other.Target == castle.Position || other.CanFireAt(castle.Position)));
             bool inRange = t.CanStand(t.Position) && t.CanFireAt(castle.Position);
+            // One full load can never destroy a castle. Keep the first crew
+            // from draining the supply while the second fortress is built.
+            bool needsPartner = RulesV64 && castle.SiegeDamage >= Tribock.Capacity && castle.SecondSiegeEngine == 0;
+            if (needsPartner && castle.FirstSiegeEngine == t.Index && !paired)
+            {
+                DirectTribock(p, t, group);
+                continue;
+            }
             if (inRange && (paired || castle.SiegeDamage > 0 || p.AI.EarlySiegeMission && t.Stones >= 4))
             {
                 t.Aim(castle.Position);
@@ -232,9 +258,10 @@ public partial class Game
                 DirectTribock(p, t, group);
                 continue;
             }
-            if (t.Stones < 4 && t.LoadFlag < Map.TileCount && StonesComing(t)) continue;
+            int needed = needsPartner && castle.FirstSiegeEngine != t.Index ? 2 : 4;
+            if (t.Stones < needed && t.LoadFlag < Map.TileCount && StonesComing(t)) continue;
             if (!inRange && (ready.Length >= 2 || p.AI.EarlySiegeMission || castle.SiegeDamage > 0) &&
-                t.Stones >= 3 && !t.Fighting)
+                t.Stones >= Math.Min(needed, 3) && !t.Fighting)
             {
                 if (GameTime % 90 != 0) continue;
                 uint at = FiringPosition(t, castle, Global.INVALID_MAPPOS, group);

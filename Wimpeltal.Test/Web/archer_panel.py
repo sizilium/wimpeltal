@@ -42,7 +42,7 @@ def run(browser, name, url, out, touch=True):
             localize(lang);
             document.querySelector('#game-menus').innerHTML = '<section class="game-menu ' +
                 (post ? 'defenders' : 'stocks') + '"><footer></footer></section>';
-            window.state = [31,1,-1,0,0,86,135,255,0,0,0,0,0,post ? 3 : 16,post ? 2 : 10];
+            window.state = [31,1,-1,0,0,86,135,255,0,0,0,0,0,post ? 2 : 14,post ? 1 : 10];
             const invoke = (method,menu,...args) => {
                 if (menu === 'archer-priority') {
                     orders.push([menu,...args]);
@@ -91,7 +91,7 @@ def run(browser, name, url, out, touch=True):
         for post in (True, False):
             page.evaluate("([lang,p])=>mount(lang,p)", [lang, post])
             assert panel.locator("button[data-bow]:visible").count() == 1
-            assert panel.locator("button[data-bow]:visible .bow-item").all_text_contents() == (["3","2"] if post else ["16","10"])
+            assert panel.locator("button[data-bow]:visible .bow-item").all_text_contents() == (["2","1"] if post else ["14","10"])
             info, tip = panel.locator(".bow-info"), page.locator("#game-hint")
             assert tip.is_hidden()
             info.tap()
@@ -108,12 +108,12 @@ def run(browser, name, url, out, touch=True):
             page.evaluate("state[2]=0;state.push(state[13]-1,state[14],0,0,0,0);refresh()")
             stock = panel.locator(".bow-reserve .workplace-store")
             rows = stock.locator(".stock-units")
-            wood, stone = (3,2) if post else (16,10)
+            wood, stone = (2,1) if post else (14,10)
             assert rows.count() == 2 and rows.first.locator(":scope > canvas").count() == 1
             assert rows.first.locator(".stock-missing").count() == wood - 1
             assert rows.last.locator(".stock-missing").count() == stone
             assert "/" not in stock.inner_text()
-            page.evaluate("state[17]=2;state[18]=1;state[19]=1;refresh()")
+            page.evaluate("state[17]=1;state[18]=1;state[19]=1;refresh()")
             assert "→" not in panel.locator(".bow-reserve").inner_text()
             assert stock.locator(".stock-missing").count() == wood + stone - 1
             assert not panel.locator(".bow-builder").count()
@@ -141,7 +141,7 @@ def run(browser, name, url, out, touch=True):
             assert not panel.locator("button[data-bow]:visible").count()
             count = panel.locator("strong .guard-occupancy")
             assert not count.count()
-            places = 2 if post else 3
+            places = 2 if post else 4
             page.evaluate("n=>{state.splice(15);state[2]=100;state[3]=n;refresh()}", places)
             assert not priority.count()
             assert not panel.locator('[data-bow="1"]').count()
@@ -166,21 +166,21 @@ def run(browser, name, url, out, touch=True):
             assert not panel.locator(".bow-time, .bow-roster canvas").count()
             assert count.inner_text() == f"0 / {places}"
             assert "1–4" not in panel.inner_text() and "2–3" not in panel.inner_text()
-            page.evaluate("state[4]=0;state.push(0,0,18,0,40,1,3,0,3,50);if(state[3]===3)state.push(2,6,0,0,60);refresh()")
+            page.evaluate("state[4]=0;state.push(0,0,18,0,40,1,3,0,3,50);if(state[3]===4)state.push(2,6,0,0,60,0,5,0,0,40);refresh()")
             assert panel.locator(".bow-roster canvas").count() == places
             assert count.inner_text() == f"{places} / {places}"
             if lang == "de":
                 assert panel.evaluate("""p=>{
                     const icons=[...p.querySelectorAll('.bow-roster canvas')];
                     state[17]--;refresh();
-                    return new Set(icons.map(c=>c.toDataURL())).size===state[3] &&
+                    return new Set(icons.map(c=>c.toDataURL())).size===Math.min(3,state[3]) &&
                         icons.every((c,i)=>p.querySelectorAll('.bow-roster canvas')[i]===c);
                 }""")
             roster = panel.locator(".bow-roster").inner_text()
-            assert panel.locator(".bow-roster > div").last.locator("small").last.is_hidden() == (places == 3)
+            assert panel.locator(".bow-roster > div").last.locator("small").last.is_hidden() == (places == 4)
             assert "Schützenturm" not in roster
             assert "%" not in roster and "★" not in roster
-            assert [s[-3:] for s in panel.locator(".bow-roster b").all_text_contents()] == ["0/6","3/6","6/6"][:places]
+            assert [s[-3:] for s in panel.locator(".bow-roster b").all_text_contents()] == ["0/6","3/6","6/6","5/6"][:places]
             icons = panel.locator(".bow-roster canvas")
             sizes = icons.evaluate_all("list => list.map(c=>c.getBoundingClientRect().toJSON())")
             assert all(r["width"] >= 32 and abs(r["width"] - sizes[0]["width"]) < 1 and
@@ -189,11 +189,11 @@ def run(browser, name, url, out, touch=True):
             assert "s" not in roster
             assert panel.locator(".bow-roster > div").first.get_attribute("aria-label").endswith(" s")
             # Outbound and returning archers are absent until they reach the gate.
-            page.evaluate("state[18]=2;state[23]=1;if(state[3]===3)state[28]=2;refresh()")
+            page.evaluate("state[18]=2;state[23]=1;if(state[3]===4)state[28]=state[33]=2;refresh()")
             assert not panel.locator(".bow-roster canvas").count()
             assert count.inner_text() == f"0 / {places}" and count.is_visible()
             assert panel.locator('[data-bow="2"]').is_visible()
-            page.evaluate("state[18]=0;if(state[3]===3)state[28]=0;refresh()")
+            page.evaluate("state[18]=0;if(state[3]===4)state[28]=state[33]=0;refresh()")
             assert panel.locator(".bow-roster canvas").count() == places - 1
             assert count.inner_text() == f"{places-1} / {places}"
             assert "3/6" not in panel.locator(".bow-roster").inner_text()

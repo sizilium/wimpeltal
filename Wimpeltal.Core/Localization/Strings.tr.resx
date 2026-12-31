@@ -852,7 +852,7 @@
   <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>Karakolum benim için değerlidir.</value></data>
   <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>Nöbetçilerim düşmanı unutmaz.</value></data>
   <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>İlk atış</value></data>
-  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin karşı kıyıdan gülüyor. Askerî menüden mancınığı seçip yolun sonuna kurun ve binalarından birini vurun.</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Tamamlanan her hisar için bir mancınık kurabilirsiniz. Askerî menüden mancınığı seçip yolun sonuna kurun ve karşı kıyıdaki Frollin’in binalarından birini vurun.</value></data>
   <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>Karşı kıyı sessizliğe büründü. Frollin beyaz bayraklı bir elçi gönderdi.</value></data>
   <data name="MissionGoal_TribockHit" xml:space="preserve"><value>Mancınıkla vurulan binalar</value></data>
   <data name="Advisor_tribockTrapped" xml:space="preserve"><value>Mancınığın buradan cepheye ulaşamaz. İnşaatı iptal et ve yolu açık bir yer seç.</value></data>
@@ -885,7 +885,7 @@
   <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>Son karakolda beyaz bez dalgalanıyor. Bu kez bizzat Frollin çekti.</value></data>
   <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>Frollin’in ana kalesini yık ve asker bulunan tüm karakollarını ele geçir.</value></data>
   <data name="Trait_TribockFan" xml:space="preserve"><value>Mancınık tutkunu</value></data>
-  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Depolar kurar ve birden çok mancınığa taş sağlar.</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Hisarlar kurar ve birden çok mancınığa taş sağlar.</value></data>
   <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>Karakol benim. Sıradaki taş arabası burada duracak.</value></data>
   <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>Artık yol surlarına kadar geliyor.</value></data>
   <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>Başkaları altın toplar. Ben taş toplarım.</value></data>

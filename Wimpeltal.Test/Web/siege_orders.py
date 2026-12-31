@@ -13,6 +13,7 @@ parser.add_argument("output",type=Path)
 parser.add_argument("--browser",default="chrome")
 parser.add_argument("--quality",default="high")
 parser.add_argument("--executable")
+parser.add_argument("--cancel-trees",action="store_true",help="Cancel while the first guard is away")
 parser.add_argument("--destination",action="store_true",help="Check movement with the Doppel save")
 args=parser.parse_args()
 out=args.output
@@ -73,10 +74,14 @@ with harness.package_url(args.web) as url, sync_playwright() as pw:
                 assert dots.count()>0
                 planned=ring.get_attribute("style")
                 cmd("Bestätigen")
-                assert dock.is_hidden() and dots.count()==0 and supply.count()==0
+                assert dock.is_visible() and dots.count()==0 and supply.count()==0
                 assert ring.count()==1 and ring.get_attribute("style")==planned
                 snap("Fahrziel")
+                tap(555,570)
+                ring.wait_for(state="detached",timeout=2000)
+                assert dock.is_hidden()
                 tap(876,307)
+                ring.wait_for(timeout=2000)
                 page.mouse.click(1000,285,button="right")
                 page.wait_for_timeout(350)
                 assert ring.count()==1 and ring.get_attribute("style")!=planned and dots.count()==0
@@ -100,6 +105,14 @@ with harness.package_url(args.web) as url, sync_playwright() as pw:
                 snap("Markierung")
                 cmd("Bestätigen")
                 assert dock.locator('[data-tip="Bewegen"]').is_disabled()
+                stop=dock.locator(".stop-cut")
+                assert stop.is_visible()
+                if args.cancel_trees:
+                    stop.tap()
+                    stop.wait_for(state="detached",timeout=1200)
+                    page.wait_for_timeout(550)
+                    assert not stop.count() and not page.locator(".pin-q").count()
+                    snap("Abbruch")
                 page.locator("[data-hud=fast]").tap()
                 for i in range(54):
                     page.wait_for_timeout(350)
@@ -114,10 +127,11 @@ with harness.package_url(args.web) as url, sync_playwright() as pw:
                 assert page.locator("#letter").is_visible()
                 snap("Angriff")
                 assert warning.is_visible() and "angegriffen" in warning.get_attribute("aria-label")
-                for action in ("Bewegen","Aufstellen"):
+                for action in ("Bewegen","Aufstellen","Bäume fällen"):
                     button=dock.locator(f'[data-tip="{action}"]')
                     assert button.is_visible() and button.is_disabled()
-                assert dock.locator('[data-tip="Schutzritter"]').last.is_enabled()
+                guards=dock.locator('[data-tip="Schutzritter"]')
+                assert guards.count()==2 and guards.first.is_enabled() and guards.last.is_enabled()
                 for width,height in [(320,568),(568,320),(390,844),(768,1024)]:
                     page.set_viewport_size({"width":width,"height":height})
                     snap("Angriff-"+str(width))

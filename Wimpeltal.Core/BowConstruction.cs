@@ -11,14 +11,20 @@ internal partial class Building
     const int BowWorkSteps = 3 * 8;
     int BowKitMultiplier => Game.BowCostRulesV17 ? 2 : 1;
     // Keep the original bill of materials for unfinished annexes in older saves.
-    bool legacyBowKit;
+    int savedBowPlanks;
+    internal const int MaxBowSeats = 4;
+    internal int BowRange => Game.RulesV64 && BuildingType == Type.Castle ? 5 : 4;
+    internal uint BowFieldSize => BowRange == 5 ? 91u : 61u;
+    internal int CastleBowSeats => Game.RulesV64 ? MaxBowSeats : 3;
     internal int BowPlanks => BuildingType switch
     {
         Type.Castle => BowKitMultiplier * 8 - (Game.SupplyRules ? 2 : 0),
-        Type.Hut or Type.Tower when Game.RulesV45 && !legacyBowKit => 3,
+        Type.Hut or Type.Tower when savedBowPlanks > 0 => savedBowPlanks,
+        Type.Hut or Type.Tower when Game.RulesV45 => Game.RulesV64 ? 2 : 3,
         _ => BowKitMultiplier * 2
     };
-    internal int BowStones => BowKitMultiplier * (BuildingType == Type.Castle ? 5 : 1);
+    internal int BowStones => BuildingType is Type.Hut or Type.Tower && BowPlanks == 2 ? 1 :
+        BowKitMultiplier * (BuildingType == Type.Castle ? 5 : 1);
     uint bowWorker;
     int bowSteps = -1;
     internal int MissingBowPlanks { get; private set; }
@@ -33,7 +39,7 @@ internal partial class Building
     {
         Type.Hut or Type.Tower => 1,
         Type.Fortress => 2,
-        Type.Castle => 3,
+        Type.Castle => CastleBowSeats,
         _ => 0
     } : 0;
     public int BowTrainingSeconds { get; private set; }
@@ -252,7 +258,7 @@ internal partial class Building
         bowWorker = 0;
         if (bowSteps >= 0) state.ConstructionPriority = false;
         bowSteps = -1;
-        legacyBowKit = false;
+        savedBowPlanks = 0;
         BowStock = 0;
         BowTrainingSeconds = 0;
         if (losesSeats) ReduceBowReserve();
@@ -330,7 +336,11 @@ internal partial class Building
     {
         if (!AcceptBowWorker(builder) || ++bowSteps == BowWorkSteps)
         {
-            if (bowSteps == BowWorkSteps) state.ConstructionPriority = false;
+            if (bowSteps == BowWorkSteps)
+            {
+                state.ConstructionPriority = false;
+                savedBowPlanks = 0;
+            }
             if (bowWorker == builder.Index) bowWorker = 0;
             return true;
         }
@@ -341,7 +351,8 @@ internal partial class Building
     {
         if (bowSteps < 0) return;
         writer.Value("annex.steps").Write(bowSteps);
-        if (bowSteps < BowWorkSteps && BowPlanks == 3) writer.Value("annex.planks").Write(BowPlanks);
+        if (bowSteps < BowWorkSteps && BowPlanks is 2 or 3 && BuildingType is Type.Hut or Type.Tower)
+            writer.Value("annex.planks").Write(BowPlanks);
         writer.Value("annex.worker").Write(bowWorker);
         writer.Value("annex.training").Write(BowTrainingSeconds);
         if (MissingBowPlanks + MissingBowStones > 0)
@@ -358,8 +369,10 @@ internal partial class Building
     {
         if (!reader.HasValue("annex.steps")) return;
         bowSteps = Math.Clamp(reader.Value("annex.steps").ReadInt(), 0, BowWorkSteps);
-        legacyBowKit = bowSteps < BowWorkSteps && BuildingType is Type.Hut or Type.Tower &&
-            !reader.HasValue("annex.planks");
+        // Before rule 45, four boards were implicit. The board count uniquely
+        // identifies the kit, including the stone already delivered to the site.
+        if (bowSteps < BowWorkSteps && BuildingType is Type.Hut or Type.Tower)
+            savedBowPlanks = reader.HasValue("annex.planks") ? Math.Clamp(reader.Value("annex.planks").ReadInt(), 2, 4) : 4;
         bowWorker = reader.Value("annex.worker").ReadUInt();
         BowTrainingSeconds = Math.Clamp(reader.Value("annex.training").ReadInt(), -1, BowTrainingTime);
         if (bowSteps < BowWorkSteps && reader.HasValue("annex.material"))

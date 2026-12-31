@@ -312,7 +312,7 @@ internal sealed partial class Bowman
     {
         int distance = Map.Distance(Position, target);
         if (InField && (distance < 2 || distance > 3)) return false;
-        if (!InField && (distance < 1 || distance > 4)) return false;
+        if (!InField && (distance < 1 || distance > home.BowRange)) return false;
         return ClearShot(target);
     }
 
@@ -622,7 +622,7 @@ internal partial class Building
     internal bool AddArcher(BowKit kit = default)
     {
         if (!Game.BowRules || IsBurning || TrainedArchers >= BowCapacity) return false;
-        (archers ??= new(3)).Add(kit == default ? new Bowman(Game, this) : new Bowman(Game, this, kit));
+        (archers ??= new(MaxBowSeats)).Add(kit == default ? new Bowman(Game, this) : new Bowman(Game, this, kit));
         return true;
     }
 
@@ -817,8 +817,8 @@ internal partial class Building
         if (reader.HasValue("annex.cooldown")) fireCheckAfter = reader.Value("annex.cooldown").ReadUInt();
         if (reader.HasValue("annex.ignition")) ignition = reader.Value("annex.ignition").ReadUInt();
         if (reader.HasValue("annex.fire")) BowBurnSeconds = Math.Clamp(reader.Value("annex.fire").ReadInt(), 0, 20);
-        if (reader.HasValue("quivers")) bundles = Math.Clamp(reader.Value("quivers").ReadInt(), 0, BuildingType == Type.Bowyer ? 255 : 3);
-        for (int i = 0; i < 3 && reader.HasValue("archer." + i); i++)
+        if (reader.HasValue("quivers")) bundles = Math.Clamp(reader.Value("quivers").ReadInt(), 0, BuildingType == Type.Bowyer ? 255 : BuildingType == Type.Castle ? CastleBowSeats : 3);
+        for (int i = 0; i < MaxBowSeats && reader.HasValue("archer." + i); i++)
         {
             var bow = new Bowman(Game, this);
             bow.AwaitingRelief = Game.RulesV56 && reader.HasValue("archer.relief." + i);
@@ -837,7 +837,7 @@ internal partial class Building
                 bow.DrawingFor = aim[0].ReadUInt();
                 bow.DrawStart = aim[1].ReadUInt();
             }
-            (archers ??= new(3)).Add(bow);
+            (archers ??= new(MaxBowSeats)).Add(bow);
         }
     }
 }

@@ -8,20 +8,24 @@ namespace Wimpeltal.Test.Core;
 public partial class MilitaryPatrolTests
 {
     [TestMethod, TestCategory("HeadlessSmoke")]
-    [DataRow(false)]
-    [DataRow(true)]
-    public void TribockClearsTreesInPairsAndReturnsWithTimber(bool stop)
+    [DataRow(false, true)]
+    [DataRow(true, true)]
+    [DataRow(false, false)]
+    [DataRow(true, false)]
+    public void TribockClearsTreesInOrderAndReturnsWithTimber(bool stop, bool current)
     {
         var s = new Scenario();
         Game loaded = null;
         try
         {
+            s.Game.RulesV64 = current;
+            var limit = current ? 1 : 2;
             var t = SiegeAlarmCrew(s);
             var map = s.Map;
             uint[] trees = [map.Position(33,25),map.Position(32,27),map.Position(30,24),map.Position(33,23)];
             for (int i=0;i<trees.Length;i++)
                 map.SetObject(trees[i],i%2==0 ? Map.Object.Tree0 : Map.Object.Pine0,-1);
-            if (!stop && Environment.GetEnvironmentVariable("WIMPELTAL_TREE_SCENE") is { Length: > 0 } path)
+            if (current && !stop && Environment.GetEnvironmentVariable("WIMPELTAL_TREE_SCENE") is { Length: > 0 } path)
             {
                 s.Game.SetSpeed(1);
                 using var file = new MemoryStream();
@@ -44,13 +48,15 @@ public partial class MilitaryPatrolTests
             Assert.IsTrue(Order(trees[3])); // tap a waiting tree again
             Assert.IsFalse(t.TreeQueue.Contains(trees[3]));
             Assert.IsFalse(t.StartRoute(map.Position(29,25)));
-            s.Advance(12,()=>t.ActiveCutters==2);
-            Assert.AreEqual(2,t.ActiveCutters,PartyStatus(s));
-            CollectionAssert.AreEquivalent(trees[..2],t.ActiveTrees.ToArray());
-            CollectionAssert.AreEqual(new[] { trees[2] },t.TreeQueue);
+            s.Advance(12,()=>t.ActiveCutters==limit);
+            Assert.AreEqual(limit,t.ActiveCutters,PartyStatus(s));
+            CollectionAssert.AreEquivalent(trees[..limit],t.ActiveTrees.ToArray());
+            CollectionAssert.AreEqual(trees[limit..3],t.TreeQueue);
             if (stop)
             {
+                Assert.IsTrue(t.CanStopCutting);
                 Assert.IsTrue(s.Game.SiegeOrder(s.Defender,18,t.Index,0));
+                Assert.IsFalse(t.CanStopCutting);
                 Assert.AreEqual(0,t.TreeQueue.Count);
                 s.Advance(120,()=>!t.CuttingTrees);
                 Assert.IsFalse(t.CuttingTrees,PartyStatus(s));
@@ -63,15 +69,16 @@ public partial class MilitaryPatrolTests
             Assert.IsTrue(s.Game.Serfs.Any(k=>k.SerfState==Serf.State.Logging),PartyStatus(s));
             loaded=ReloadGame(s.Game);
             var wagon=loaded.Tribocks.Single();
-            CollectionAssert.AreEqual(new[] { trees[2] },wagon.TreeQueue);
-            Assert.AreEqual(2,wagon.ActiveCutters);
+            CollectionAssert.AreEqual(trees[limit..3],wagon.TreeQueue);
+            Assert.AreEqual(limit,wagon.ActiveCutters);
             loaded.Resume();
             loaded.SetSpeed(10);
             bool carried=false,ground=false;
-            for (int i=0;i<2000 && wagon.CuttingTrees;i++)
+            for (int i=0;i<4000 && wagon.CuttingTrees;i++)
             {
                 loaded.Update();
-                Assert.IsTrue(wagon.ActiveCutters<=2);
+                Assert.IsTrue(wagon.ActiveCutters <= limit);
+                Assert.IsTrue(loaded.Serfs.Count(k=>k.SerfState==Serf.State.Logging && k.SiegeTask!=null) <= 2);
                 carried |= loaded.Serfs.Any(k=>k.CarryingSiegeLog);
                 ground |= loaded.FadingLogs.Any(log=>loaded.Map.Distance(log.Position,wagon.Position)>=2);
             }
@@ -85,5 +92,15 @@ public partial class MilitaryPatrolTests
             Assert.IsTrue(wagon.StartRoute(loaded.Map.Position(29,25)));
         }
         finally { loaded?.Close(); s.Game.Close(); }
+    }
+
+    [TestMethod]
+    public void SwordCutsTakeLongerEvenAcrossClockWrap()
+    {
+        const ushort start=65000;
+        Assert.AreEqual(3072,Serf.SwordWorkTicks(start,3560));
+        int fine=0;
+        for(int i=0;i<4096;i++) fine+=Serf.SwordWorkTicks((ushort)(start+i),(ushort)(start+i+1));
+        Assert.AreEqual(3072,fine);
     }
 }

@@ -8,6 +8,19 @@ namespace Wimpeltal.Test.Core;
 [TestClass]
 public class TribockPlaygroundTests
 {
+    internal static Building AddFortress(Game game, Player owner)
+    {
+        var enemy = game.GetPlayer(1 - owner.Index);
+        uint site = game.Map.Geometry.Where(p => game.CanBuildBuilding(p, Building.Type.Fortress, owner))
+            .MaxBy(p => game.Map.Distance(p, enemy.CastlePosition));
+        var fortress = game.PlaceBuilding(site, Building.Type.Fortress, owner);
+        Assert.IsNotNull(fortress);
+        Assert.IsFalse(game.CanAddTribock(owner), "A construction site grants no additional wagon");
+        while (!fortress.IsDone) fortress.BuildProgress();
+        Assert.IsTrue(game.CanAddTribock(owner), "One more wagon when construction finishes");
+        return fortress;
+    }
+
     internal static Building AddWarehouse(Game game, Player owner)
     {
         var road = new Road();
@@ -23,7 +36,7 @@ public class TribockPlaygroundTests
         store.Update(game.Tick);
         Assert.IsTrue(store.HasInventory());
         Assert.AreEqual(store.Index, store.Inventory.Building);
-        Assert.IsTrue(game.CanAddTribock(owner), "One more wagon when construction finishes");
+        Assert.IsFalse(game.CanAddTribock(owner), "A completed warehouse grants no wagon");
         Assert.IsTrue(game.BuildRoad(road, owner), "Warehouse road");
         return store;
     }
@@ -113,9 +126,11 @@ public class TribockPlaygroundTests
                 Assert.IsTrue(t.CanStand(tile), Coords(tile));
                 return t;
             }
+            var warehouse = AddWarehouse(game, you);
+            AddFortress(game, you);
             var first = Cart(At(3, -1));
             Assert.IsFalse(game.SiegeOrder(you, 0, yard, 0));
-            var warehouse = AddWarehouse(game, you);
+            var fortress = AddFortress(game, you);
             var second = Cart(At(5, 3));
             Assert.IsFalse(game.SiegeOrder(you, 0, yard, 0));
             Assert.AreEqual(flag, game.Depots.Single().Position, "Depot");
@@ -196,8 +211,8 @@ public class TribockPlaygroundTests
             finally { loaded.Close(); }
 
             // Damage the original world only, keeping the exported rehearsal intact.
-            Assert.IsTrue(game.DemolishBuilding(warehouse.Position, you));
-            Assert.IsTrue(warehouse.IsBurning);
+            Assert.IsTrue(game.DemolishBuilding(fortress.Position, you));
+            Assert.IsTrue(fortress.IsBurning);
             using var loss = new MemoryStream();
             GameSave.Write(loss, game);
             loss.Position = 0;
@@ -208,7 +223,7 @@ public class TribockPlaygroundTests
                 Assert.AreEqual(2, reduced.Tribocks.Count);
                 Assert.IsTrue(reduced.Tribocks.All(t => t.Guards == 3 && t.Stones == 6));
                 Assert.IsTrue(reduced.SiegeOrder(owner, 8, second.Index, 0));
-                Assert.IsFalse(reduced.SiegeOrder(owner, 0, yard, 0), "A burning stock grants no second slot");
+                Assert.IsFalse(reduced.SiegeOrder(owner, 0, yard, 0), "A burning fortress grants no second slot");
                 reduced.Tribocks.Single().Ignite(1);
                 Assert.IsTrue(reduced.SiegeOrder(owner, 0, yard, 0), "Replace a burning wagon");
                 Assert.IsFalse(reduced.CanAddTribock(owner));

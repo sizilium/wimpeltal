@@ -596,7 +596,7 @@
   <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>这座哨所对我很重要。</value></data>
   <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>我的卫兵不会忘记仇敌。</value></data>
   <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>第一发石弹</value></data>
-  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin 在河对岸放声大笑。从军事菜单中选择配重投石机，在路的尽头建造一台，击中他的一座建筑。</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>每建好一座要塞，就能建造一台配重投石机。从军事菜单中选择配重投石机，在路的尽头建造一台，击中河对岸 Frollin 的一座建筑。</value></data>
   <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>对岸安静了下来。Frollin 派来一位手持白旗的信使。</value></data>
   <data name="MissionGoal_TribockHit" xml:space="preserve"><value>配重投石机击中的建筑</value></data>
   <data name="Advisor_tribockTrapped" xml:space="preserve"><value>你的投石机从这里到不了前线。取消建造，换个道路畅通的地方吧。</value></data>
@@ -629,7 +629,7 @@
   <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>最后一座哨所升起了白布。这一次，是弗罗林亲手升起的。</value></data>
   <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>摧毁弗罗林的主堡，夺取他所有驻军的哨所。</value></data>
   <data name="Trait_TribockFan" xml:space="preserve"><value>投石机迷</value></data>
-  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>建造仓库，为多台投石机供应石料。</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>建造要塞，为多台投石机供应石料。</value></data>
   <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>哨所归我了。下一辆运石车就停在这里。</value></data>
   <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>道路已经通到你的城墙下了。</value></data>
   <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>别人囤积黄金，我只收石头。</value></data>

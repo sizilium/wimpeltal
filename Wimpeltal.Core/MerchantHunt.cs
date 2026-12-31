@@ -64,8 +64,7 @@ public partial class Game
         CaravanFell?.Invoke(trip);
     }
 
-    // A tower reaches four fields.
-    const int CarefulTrader = 20, ArcherField = 61, DangerCost = 60;
+    const int CarefulTrader = 20, DangerCost = 60;
 
     // Null for everybody who takes the shortest way.
     internal HashSet<uint> TradeDanger(uint trader)
@@ -76,7 +75,7 @@ public partial class Game
         {
             if (post.ArcherCount == 0 || post.BowCapacity == 0 || post.IsBurning || AreAllies(trader, post.Player)) continue;
             danger ??= [];
-            for (uint i = 0; i < ArcherField; i++) danger.Add(Map.PositionAddSpirally(post.Position, i));
+            for (uint i = 0; i < post.BowFieldSize; i++) danger.Add(Map.PositionAddSpirally(post.Position, i));
         }
         return danger;
     }

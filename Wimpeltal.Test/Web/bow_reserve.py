@@ -47,7 +47,7 @@ def check(browser, url, out):
     assert panel.locator(".knight-recruitment").is_hidden()
     slider = panel.locator('#bow-reserve')
     p.screenshot(path=out / "open.png")
-    assert slider.is_visible() and slider.input_value() == '1' and slider.get_attribute('max') == '5', (
+    assert slider.is_visible() and slider.input_value() == '1' and slider.get_attribute('max') == '6', (
         p.evaluate("DotNet.invokeMethod('Wimpeltal.Web','DistributionValues','knights')"), panel.inner_text())
     assert panel.locator('.kit-archer b').inner_text() == '0'
     p.set_viewport_size(dict(width=320, height=568))
@@ -58,12 +58,12 @@ def check(browser, url, out):
     }""")
     bar = slider.bounding_box()
     p.touchscreen.tap(bar["x"] + bar["width"] - 9, bar["y"] + bar["height"] / 2)
-    assert panel.locator('.bow-recruitment output').inner_text() == "5 / 5"
+    assert panel.locator('.bow-recruitment output').inner_text() == "6 / 6"
     p.screenshot(path=out / 'reserve.png')
     panel.locator('.hub-close').tap()
     p.set_viewport_size(dict(width=1080, height=740))
     p.locator('[data-hud=military]').tap()
-    assert slider.input_value() == '5'
+    assert slider.input_value() == '6'
     slider.press("Home")
     assert slider.input_value() == '0' and panel.locator('.kit-archer b').inner_text() == '0'
     guard.check("reserve with bowyer")

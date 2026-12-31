@@ -5071,7 +5071,12 @@ namespace Wimpeltal
                 return false;
 
             var waiting = Direction.None;
-            if (occupant.SerfState != State.ReadyToEnter && !occupant.IsWaiting(ref waiting))
+            // A tandem porter reserves the flag during his whole outward step.
+            // The roadside carrier may already lift a previously delivered good.
+            bool passing = Game.RulesV64 && occupant.SerfType == Type.TransporterInventory &&
+                occupant.SerfState == State.LeavingBuilding &&
+                flag.Building is { BuildingType: Building.Type.Castle, Inventory.GateTrip: >= 2 };
+            if (!passing && occupant.SerfState != State.ReadyToEnter && !occupant.IsWaiting(ref waiting))
                 return false;
 
             if (!PickupRoadOpen(flag, approach)) return false;
@@ -5391,7 +5396,7 @@ namespace Wimpeltal
         /// and setting appropriate state.
         /// </summary>
         /// <param name="joinPos"></param>
-        void LeaveBuilding(bool joinPos)
+        void LeaveBuilding(bool joinPos, bool passing = false)
         {
             int slope;
             var building = GetBuildingAtPosition();
@@ -5411,7 +5416,9 @@ namespace Wimpeltal
             if (joinPos)
                 Game.Map.SetSerfIndex(Position, 0);
 
-            StartWalking(Direction.DownRight, slope, !joinPos);
+            StartWalking(Direction.DownRight, slope, !joinPos && !passing);
+            // The returning porter already occupies the doorway.
+            if (passing) Game.Map.SetSerfIndex(Position, (int)Index);
             SetState(State.LeavingBuilding);
             Game.AddSerfForDrawing(this, Position);
         }
@@ -6661,6 +6668,8 @@ namespace Wimpeltal
                 return;
             }
 
+            if (SerfType == Type.TransporterInventory && Game.RulesV64 && ReturnThroughCastleGate(newPosition))
+                return;
             EnterBuilding(stateData.ReadyToEnter.FieldB, false);
         }
 
@@ -7114,6 +7123,14 @@ namespace Wimpeltal
                 return;
             }
 
+            if (Game.RulesV64 && building.BuildingType == Building.Type.Castle)
+            {
+                // The helper will send the resident out on the next crossing.
+                if (inventory.HelperOut && Game.GetSerfAtPosition(Game.Map.MoveDownRight(Position)) is
+                    { SerfType: Type.TransporterInventory, SerfState: State.LeavingBuilding or State.DropResourceOut or State.ReadyToEnter }) return;
+                inventory.GateTrip = inventory.IsQueueFull() ? 1u : 0u;
+                inventory.GatePorter = inventory.GateTrip == 0 ? 0 : Index;
+            }
             SetState(State.MoveResourceOut);
             var resource = Resource.Type.None;
             uint destination = 0;
@@ -8224,9 +8241,22 @@ namespace Wimpeltal
             }
         }
 
-        void HandleSerfLoggingState()
+        // A sword does three quarters of an axe's work. Use the simulation
+        // clock for the fraction so that speed, save/load and tick wrap agree.
+        internal static int SwordWorkTicks(ushort from, ushort to)
         {
-            Counter -= WorkTicks();
+            int elapsed = unchecked((ushort)(to - from));
+            return elapsed - ((from & 3) + elapsed) / 4;
+        }
+
+        void HandleSerfLoggingState(bool sword = false)
+        {
+            if (sword)
+            {
+                Counter -= SwordWorkTicks(state.Tick, Game.Tick);
+                state.Tick = Game.Tick;
+            }
+            else Counter -= WorkTicks();
 
             while (Counter < 0)
             {

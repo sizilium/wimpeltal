@@ -85,7 +85,7 @@ SETUP = """async lang => {
     for (const b of menu.querySelectorAll("[data-zone]")) b.onclick = () => b.disabled = true;
     let session = 0, rows, crossing, done;
     window.completed = next => { done = true; rows = next; };
-    window.newScene = ([data, bridge]) => {
+    window.newScene = ([data, bridge, siege]) => {
         rows = data;
         done = false;
         crossing = bridge;
@@ -93,7 +93,7 @@ SETUP = """async lang => {
         menu.hidden = true;
         guard.setAttribute("aria-pressed","false");
         for (const b of menu.querySelectorAll("[data-zone]")) b.disabled = false;
-        advisor.advisorState(++session, 1, true, false);
+        advisor.advisorState(++session, 1, true, false, siege);
         if (bridge) queueMicrotask(() => advisor.bridgeQuestion());
         return Date.now();
     };
@@ -104,6 +104,10 @@ SETUP = """async lang => {
             case "AdvisorUnderAttack": return !!window.incoming;
             case "AdvisorSites": return rows.length;
             case "AdvisorHints": return rows;
+            case "SiegeAdvice": {
+                const [key,p,,,subject] = rows[0].split(",");
+                return args[0] === (key==="tribockTip"?1:2) ? [key,p,subject] : null;
+            }
             case "MissionReminder": return null;
             case "AdvisorProgress": return done ? 1 : 0;
             case "BridgeAdvice": return crossing;
@@ -168,13 +172,15 @@ def check(page, url, cases, roads, labels, out, lang):
     results = {}
     heard = 0
 
-    def begin(rows, bridge=""):
+    def begin(rows, bridge="", siege=0):
         # Each example represents a different settlement and a fresh player.
         if results:
             page.evaluate("localStorage.removeItem('wimpeltal.jost.history')")
             page.reload()
             page.evaluate(SETUP, lang)
-        return page.evaluate("args => newScene(args)", [rows, bridge])
+        if siege == 2:
+            page.evaluate("""async () => (await import("./advice-history.js")).rememberOnce("tribockTip")""")
+        return page.evaluate("args => newScene(args)", [rows, bridge, siege])
 
     def record(key, target="#advisor", *, row="", rank="", button=False):
         nonlocal heard
@@ -281,6 +287,16 @@ def check(page, url, cases, roads, labels, out, lang):
         assert q("#advisor").is_hidden()
         tick(1000)
         row = f"{key},2772,0,-1,0,-1,-1,None"
+        record(key, row=row)
+        visit(row)
+
+    # The engine and depot have a separate scheduler, outside the ordinary hint list.
+    for stage, key in enumerate(("tribockTip", "depotTip"), 1):
+        scene, second = key, ""
+        row = f"{key},2772,80,-1,15,-1,-1,None"
+        start = begin([row], siege=stage)
+        tick(75000)
+        tick(6000)
         record(key, row=row)
         visit(row)
 
@@ -436,7 +452,7 @@ if __name__ == "__main__":
     labels = json.loads((WEB / f"advisor-{lang}.json").read_text(encoding="utf-8-sig"))
     for control in ("close", "show"):
         del labels[control]
-    wanted = (set(cases) - set(SWAPS)) | {"rotate", "welcome", "tipSettings", "cursorTip", "stockTip", "balanceTip", *MENU, *STORIES, *BRIDGES}
+    wanted = (set(cases) - set(SWAPS)) | {"rotate", "welcome", "tipSettings", "cursorTip", "stockTip", "balanceTip", "tribockTip", "depotTip", *MENU, *STORIES, *BRIDGES}
     assert wanted == labels.keys() and set(SWAPS) <= cases.keys(), wanted ^ labels.keys()
     out.mkdir(exist_ok=True, parents=True)
     with harness.serve(WEB) as base, sync_playwright() as pw, harness.browser(pw, "chrome") as browser:

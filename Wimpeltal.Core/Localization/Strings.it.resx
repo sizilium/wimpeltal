@@ -596,7 +596,7 @@
   <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>Tengo molto alla mia postazione.</value></data>
   <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>Le mie guardie ricordano ogni nemico.</value></data>
   <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>Il primo lancio</value></data>
-  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin ride dall’altra sponda. Scegli il trabucco nel menu militare, costruiscilo in fondo alla strada e colpisci uno dei suoi edifici.</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Ogni fortezza completata consente di costruire un trabucco. Sceglilo nel menu militare, costruiscilo in fondo alla strada e colpisci un edificio di Frollin sull’altra sponda.</value></data>
   <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>Sull’altra sponda cala il silenzio. Frollin manda un messaggero con una bandiera bianca.</value></data>
   <data name="MissionGoal_TribockHit" xml:space="preserve"><value>Edifici colpiti dal trabucco</value></data>
   <data name="Advisor_tribockTrapped" xml:space="preserve"><value>Da qui il tuo trabucco non può raggiungere il fronte. Annulla la costruzione e scegli un posto con la strada libera.</value></data>
@@ -629,7 +629,7 @@
   <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>Sul posto di guardia rimasto sventola il drappo bianco. Stavolta lo ha issato Frollin in persona.</value></data>
   <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>Distruggete il castello principale di Frollin e conquistate tutti i suoi presidi occupati.</value></data>
   <data name="Trait_TribockFan" xml:space="preserve"><value>Amante dei trabucchi</value></data>
-  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Costruisce magazzini e rifornisce di pietre più trabucchi.</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Costruisce fortezze e rifornisce di pietre più trabucchi.</value></data>
   <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>Il presidio è mio. Il prossimo carro di pietre si fermerà qui.</value></data>
   <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>Ora la strada arriva fin sotto le vostre mura.</value></data>
   <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>Altri accumulano oro. Io raccolgo pietre.</value></data>

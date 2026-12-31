@@ -26,8 +26,8 @@ internal partial class Building
 
     // Ready bundles for reloading are separate from the shared warehouse stock.
     // A recruit on the way can still return a reserved bundle to this rack.
-    int ReadyBundleLimit => Game.RulesV27 && BuildingType == Type.Castle &&
-        !(bowWorker != 0 && BowTrainingSeconds == 90) ? 3 : 2;
+    int ReadyBundleLimit => Game.RulesV27 && BuildingType == Type.Castle
+        ? CastleBowSeats - (bowWorker != 0 && BowTrainingSeconds == BowTrainingTime ? 1 : 0) : 2;
     int bowsOnRoad, arrowsOnRoad;
     internal int FreightCount(Resource.Type type) => type == Resource.Type.Bow ? bowsOnRoad : arrowsOnRoad;
     internal void ReconcileFreight(Dictionary<(uint,Resource.Type),uint> loads)
@@ -348,7 +348,10 @@ internal partial class Building
             BowProduct = 0;
             recipient = destination = 0;
         }
-        else if ((Game.GameTime + Index) % 4 != 0) return;
+        // A newly arrived input can unblock a waiting order immediately.
+        else if ((Game.GameTime + Index) % 4 != 0 &&
+            !(Game.RulesV64 && (WantsBowWood || WantsBowSteel) &&
+              GetResourceCountInStock(0) > 0 && (!WantsBowSteel || GetResourceCountInStock(1) > 0))) return;
 
         WantsBowWood = WantsBowSteel = false;
         Dictionary<uint,(uint step,int distance)> roads = null;

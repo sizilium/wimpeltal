@@ -77,12 +77,16 @@ public class TribockMissionTests
             Assert.IsTrue(game.MissionRiver.Length > 0);
             Assert.IsTrue(game.MissionRiver.Any(p => map.IsInWater(p) && map.Distance(p, site) + map.Distance(p, target) == map.Distance(site, target)));
             Assert.IsFalse(game.GetPlayer(1).AI.CanAttack);
+            Assert.AreEqual(1u, player.GetCompletedBuildingCount(Building.Type.Fortress));
+            var fortress = game.GetPlayerBuildings(player).Single(b => b.BuildingType == Building.Type.Fortress);
+            Assert.IsTrue(game.LandSupply(player, game.GetFlag(fortress.FlagIndex)));
             Assert.IsTrue(game.CanBuildTribock(player, site) && game.CanDepot(player, flag));
             Snapshot(game, "Demo");
             game.RecordTribockHit(1);
             Assert.AreEqual(new MissionGoal("TribockHit", 0, 1), game.MissionGoals().Single());
             Assert.IsTrue(game.SiegeOrder(player, 0, site, 0));
             var wagon = game.Tribocks.Single();
+            Assert.IsFalse(game.CanAddTribock(player));
             Assert.AreEqual(TribockAdvice.Yard, TribockAdvice.Stage(game, player));
             for (int i = 0; i < 50000 && (!wagon.Built || wagon.Stones < 1 || wagon.Guards < 2); ++i) game.Update();
             Console.WriteLine($"Completed at {wagon.FinishedAt}, ready at {game.GameTime}, stones {wagon.Stones}, guards {wagon.Guards}");

@@ -42,8 +42,11 @@ internal sealed partial class BrowserView
             current.BuildType == hint.BuildType)
             choices += ",advice:" + current.BuildType;
         if (choices.Length != 0 && SiegeUI != null)
+        {
+            if (ui.Game.RulesV64) choices += ",fortressSiege";
             choices += ",siege:" + (!ui.Game.CanAddTribock(ui.Player) ? "full" :
                 ui.Game.CanBuildTribock(ui.Player, ui.MapCursorPosition) ? ui.MapCursorPosition.ToString() : "locked");
+        }
         return choices;
     }
 

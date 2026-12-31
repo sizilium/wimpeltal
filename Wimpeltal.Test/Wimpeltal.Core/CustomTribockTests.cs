@@ -92,6 +92,7 @@ public partial class MilitaryPatrolTests
         var game = scene.Game;
         try
         {
+            scene.PlaceReady(24, 30, Building.Type.Fortress);
             uint gate = scene.Map.Position(29, 25);
             uint yard = scene.Map.MoveUpLeft(gate);
             Assert.IsTrue(game.CanBuildTribock(scene.Defender, yard));
@@ -124,7 +125,7 @@ public partial class MilitaryPatrolTests
             foreach (var player in game.Players)
             {
                 Assert.IsTrue(player.IsAI && player.HasCastle);
-                Assert.IsFalse(game.PlanSiegeStock(player));
+                Assert.IsFalse(game.PlanSiegeBuilding(player));
             }
             Assert.IsFalse(game.HasSiegeHistory);
         }

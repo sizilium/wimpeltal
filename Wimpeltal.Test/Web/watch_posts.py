@@ -12,13 +12,13 @@ import harness
 # Face centres in the captured crop. A hold here must still identify the
 # knight, including those displaced by construction on the battlements.
 FACES = {
-    "Castle": [(235, 276), (269, 276), (202, 398), (258, 398), (356, 340)],
+    "Castle": [(235, 276), (269, 276), (202, 398), (258, 398), (229, 398)],
     "Fortress": [(202, 395), (228, 395), (188, 302), (319, 318)],
     "Tower": [(194, 375), (220, 382), (250, 378), (219, 434), (197, 462), (250, 469)],
     "Hut": [(189, 506), (216, 505), (240, 508)],
 }
 ORIGINAL = {
-    "Castle": [(229, 398), (332, 368), *FACES["Castle"][2:]],
+    "Castle": [(229, 398), (332, 368), *FACES["Castle"][2:4], (356, 340)],
     "Fortress": [(145, 364), (287, 386), *FACES["Fortress"][2:]],
 }
 

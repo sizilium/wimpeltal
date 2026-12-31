@@ -326,13 +326,14 @@ namespace Wimpeltal.AIStates
                 return;
             }
 
-            if (game.PlanSiegeStock(player) &&
-                (!lastBuildAttempts.TryGetValue(Building.Type.Stock, out long lastStock) ||
-                    ai.GameTime - lastStock >= 3 * Global.TICKS_PER_MIN) &&
-                ai.HasResourcesForBuilding(Building.Type.Stock, sparePlanks: 18, spareStones: 15))
+            var siegeBuilding = game.SiegeBuilding;
+            if (game.PlanSiegeBuilding(player) &&
+                (!lastBuildAttempts.TryGetValue(siegeBuilding, out long lastSiegeBuilding) ||
+                    ai.GameTime - lastSiegeBuilding >= 3 * Global.TICKS_PER_MIN) &&
+                ai.HasResourcesForBuilding(siegeBuilding, sparePlanks: 18, spareStones: 15))
             {
-                lastBuildAttempts[Building.Type.Stock] = ai.GameTime;
-                GoToState(ai, AI.State.BuildBuilding, Building.Type.Stock);
+                lastBuildAttempts[siegeBuilding] = ai.GameTime;
+                GoToState(ai, AI.State.BuildBuilding, siegeBuilding);
                 return;
             }
 

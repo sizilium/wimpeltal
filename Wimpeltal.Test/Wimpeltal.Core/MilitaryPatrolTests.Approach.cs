@@ -18,6 +18,7 @@ public partial class MilitaryPatrolTests
         {
             ArmCastle(s, 1);
             game.RulesV56 = modern;
+            game.RulesV64 = false;
             var guard = s.Castle.Archers.Single();
             var knight = s.AddAttacker(s.Castle, s.Map.Position(29, 25));
             game.SetSpeed(1);
@@ -73,6 +74,30 @@ public partial class MilitaryPatrolTests
             finally { restored.Close(); }
         }
         finally { game.Close(); }
+    }
+
+    [TestMethod, TestCategory("HeadlessSmoke")]
+    public void CastleWatchFiresOnTheFifthFieldOnlyUnderTheNewRule()
+    {
+        var s = new Scenario();
+        try
+        {
+            ArmCastle(s, 4);
+            var guard = s.Castle.Archers[0];
+            uint outer = s.Map.Position(29, 25);
+            Assert.IsFalse(guard.CanShoot(s.Map.Position(30, 25)));
+            s.Game.RulesV64 = false;
+            Assert.IsFalse(guard.CanShoot(outer));
+            s.Game.RulesV64 = true;
+            Assert.IsTrue(guard.CanShoot(outer));
+            var knight = s.AddAttacker(s.Castle, outer);
+            s.Game.SetSpeed(1);
+            s.Game.Update();
+            Assert.AreSame(knight, guard.Marcher);
+            Assert.IsTrue(guard.Drawing);
+            Assert.AreEqual(4, s.Map.Distance(knight.Position, s.Castle.Position));
+        }
+        finally { s.Game.Close(); }
     }
 
     [TestMethod, TestCategory("HeadlessSmoke")]
@@ -164,6 +189,7 @@ public partial class MilitaryPatrolTests
     [DataRow(1, false)]
     [DataRow(1, true)]
     [DataRow(3, true)]
+    [DataRow(4, true)]
     public void MarchVolleyRarelyKillsBeforeTheGate(int guards, bool current)
     {
         var s = new Scenario();
@@ -185,6 +211,7 @@ public partial class MilitaryPatrolTests
             try
             {
                 game.RulesV57 = current;
+                game.RulesV64 = guards == 4;
                 game.SetSpeed(10);
                 for (int j = 0; j < trial * 17; ++j) game.RandomInt();
                 var knight = game.GetSerf(id);
@@ -237,7 +264,7 @@ public partial class MilitaryPatrolTests
             }
             finally { game.Close(); }
         }
-        Console.WriteLine($"Killed on approach: {losses}/{runs} ({guards} guards, rule {(current ? 57 : 56)})");
+        Console.WriteLine($"Killed on approach: {losses}/{runs} ({guards} guards, rule {(guards == 4 ? 64 : current ? 57 : 56)})");
         Assert.IsTrue(losses > 0 && losses * 4 < runs);
     }
 }

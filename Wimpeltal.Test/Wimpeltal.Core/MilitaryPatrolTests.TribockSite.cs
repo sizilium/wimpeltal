@@ -19,6 +19,7 @@ public partial class MilitaryPatrolTests
                 foreach (var p in s.Map.Geometry) s.Map.SetOwner(p, 0);
                 foreach (var good in new[] { Resource.Type.Plank, Resource.Type.Steel, Resource.Type.Stone })
                     s.Castle.Inventory.SetCountOf(good, 40);
+                s.PlaceReady(24, 30, Building.Type.Fortress);
                 uint foot = s.Map.Position(29, 25), yard = s.Map.MoveUpLeft(foot);
                 Assert.IsTrue(game.BuildFlag(foot, s.Defender));
                 Assert.IsFalse(game.LandSupply(s.Defender, game.GetFlagAtPosition(foot)));
@@ -120,6 +121,7 @@ public partial class MilitaryPatrolTests
         var s = NeighbourFlagScene();
         try
         {
+            s.PlaceReady(24, 30, Building.Type.Fortress);
             uint foot = s.Map.Position(29, 25), yard = s.Map.MoveUpLeft(foot);
             Assert.IsTrue(s.Game.SiegeOrder(s.Defender, 0, yard, 0));
             Assert.AreEqual(1, s.Game.Depots.Count);

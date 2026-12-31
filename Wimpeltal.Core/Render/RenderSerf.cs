@@ -740,7 +740,7 @@ namespace Wimpeltal.Render
             Building.Type.Hut => (-2, -20),
             Building.Type.Tower => (0, -55),
             Building.Type.Fortress => slot == 0 ? (-29, -53) : (15, -47),
-            _ => slot switch { 0 => (-21, -42), 1 => (24, -40), _ => (1, -39) }
+            _ => slot switch { 0 => (-17, -43), 1 => (21, -41), 2 => (-9, -77), _ => (33, -75) }
         };
 
         internal static (int X, int Y) BowGallery(Building post, int slot = 0) =>
@@ -1276,7 +1276,11 @@ namespace Wimpeltal.Render
                         {
                             if (serf.SerfState == Serf.State.Building && serf.BuildingBowTower)
                             {
-                                var (gx,gy) = BowGallery(workplace, workplace.BowProgress >= 50 ? 1 : 0);
+                                // The two rear turrets rise before the front pair.
+                                int bay = workplace.BuildingType == Building.Type.Castle
+                                    ? workplace.BowProgress switch { < 25 => 2, < 50 => 3, < 75 => 0, _ => 1 }
+                                    : workplace.BowProgress >= 50 ? 1 : 0;
+                                var (gx,gy) = BowGallery(workplace, bay);
                                 x = renderPosition.X + gx;
                                 // Feet sit on the decking. The fascia and diagonal
                                 // supports below it belong to the scaffold.
@@ -1457,6 +1461,7 @@ namespace Wimpeltal.Render
                         t = unloading.Approach(walkVector.Length(), !site.IsDone);
                     float doorX = threshold.X + t * (16 + duelFlagOffset + berth.X - threshold.X);
                     float doorY = threshold.Y + t * (drop + berth.Y - threshold.Y);
+                    CastleTandem.Pass(serf, site, t, entering, ref doorX, ref doorY);
                     if (site.IsDone && site.Monument is { } project)
                     {
                         // On a staircase the earth road ends before the sill.

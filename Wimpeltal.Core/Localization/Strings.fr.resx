@@ -596,7 +596,7 @@
   <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>Je tiens à mon poste.</value></data>
   <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>Ma garde n’oublie aucun ennemi.</value></data>
   <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>Le premier tir</value></data>
-  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin rit sur l’autre rive. Dans « Militaire », choisissez le trébuchet, construisez-le au bout de la route et touchez un de ses bâtiments.</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Chaque forteresse achevée permet de construire un trébuchet. Choisissez-le dans « Militaire », construisez-le au bout de la route et touchez un bâtiment de Frollin sur l’autre rive.</value></data>
   <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>L’autre rive se tait. Frollin envoie un messager avec un drapeau blanc.</value></data>
   <data name="MissionGoal_TribockHit" xml:space="preserve"><value>Bâtiments touchés au trébuchet</value></data>
   <data name="Advisor_tribockTrapped" xml:space="preserve"><value>Ton trébuchet ne pourra pas rejoindre le front d’ici. Annule la construction et choisis un site avec un accès dégagé.</value></data>
@@ -629,7 +629,7 @@
   <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>Le drap blanc flotte sur le dernier poste. Cette fois, Frollin l’a hissé lui-même.</value></data>
   <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>Détruisez le château principal de Frollin et prenez tous ses postes occupés.</value></data>
   <data name="Trait_TribockFan" xml:space="preserve"><value>Adepte du trébuchet</value></data>
-  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Bâtit des entrepôts pour alimenter plusieurs trébuchets en pierres.</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Bâtit des forteresses et approvisionne plusieurs trébuchets en pierres.</value></data>
   <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>Ce poste est à moi. La prochaine charrette y fera halte.</value></data>
   <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>La route mène désormais au pied de vos murs.</value></data>
   <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>D’autres amassent de l’or. Moi, des pierres.</value></data>

@@ -852,7 +852,7 @@
   <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>Min post är mig kär.</value></data>
   <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>Mina vakter glömmer aldrig en fiende.</value></data>
   <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>Första skottet</value></data>
-  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin skrattar från andra stranden. Välj en blida i militärmenyn, bygg den vid vägens slut och träffa en av hans byggnader.</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>För varje färdig fästning kan du bygga en blida. Välj blidan i militärmenyn, bygg den vid vägens slut och träffa en av Frollins byggnader på andra stranden.</value></data>
   <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>Det blir tyst på andra stranden. Frollin skickar ett bud med vit flagg.</value></data>
   <data name="MissionGoal_TribockHit" xml:space="preserve"><value>Byggnader träffade med blida</value></data>
   <data name="Advisor_tribockTrapped" xml:space="preserve"><value>Din blida kan inte nå fronten härifrån. Avbryt bygget och välj en plats med fri väg fram.</value></data>
@@ -885,7 +885,7 @@
   <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>Det vita tyget vajar över sista posten. Den här gången hissade Frollin det själv.</value></data>
   <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>Förstör Frollins huvudborg och inta alla hans bemannade poster.</value></data>
   <data name="Trait_TribockFan" xml:space="preserve"><value>Kastmaskinsfantast</value></data>
-  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Bygger lager och förser flera blidor med sten.</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Bygger fästningar och förser flera blidor med sten.</value></data>
   <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>Posten är min. Här stannar nästa stenvagn.</value></data>
   <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>Nu går vägen ända fram till dina murar.</value></data>
   <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>Andra samlar guld. Jag samlar sten.</value></data>

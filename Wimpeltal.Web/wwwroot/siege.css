@@ -3,11 +3,54 @@
     background:url("art/siege-ui.webp") 0 0/200% 200% no-repeat;
     pointer-events:none; flex:none;
 }
-.siege-pair { display:flex; gap:.55rem; min-width:0; }
-.construction .build-grid .siege-pair button { flex:1 1 0; }
-.construction .build-grid .siege-pair button:nth-child(1) { flex-grow:2.1; }
-.construction .build-grid .siege-pair button:nth-child(2) { grid-template-columns:minmax(0,1fr); font-size:.78rem; }
-.siege-pair [data-build=StoneFlag] .siege-art { height:clamp(26px,5vh,48px) }
+/* Keep the same full tile for the fortress and the engine directly below it. */
+.construction .build-grid .fortress-bonus {
+    position:absolute; top:.25rem; right:.25rem; pointer-events:none;
+    width:clamp(26px,7.4vmin,38px); aspect-ratio:1; display:grid; place-items:center;
+    background:radial-gradient(circle at 40% 25%,#596653,#172923 78%);
+    border:1px solid #f6ce7c; border-radius:50%; box-shadow:0 2px 4px #081e2070;
+}
+.construction .build-grid .fortress-bonus .siege-art { width:86%; height:auto; }
+.fortress-bonus::before {
+    content:"+"; position:absolute; left:-.28em; bottom:-.09em;
+    color:#ffdf89; font:bold 1.1rem/1 system-ui; text-shadow:0 1px 2px #102119,0 -1px 2px #102119;
+}
+.construction .build-grid.military > :is([data-build="Tribock"],.siege-pair) { grid-column:2; }
+.siege-pair { min-width:0; display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:.35rem; }
+.construction .build-grid.military .siege-pair button { padding-inline:.15rem; }
+.construction .build-grid.military .siege-pair [data-build=StoneFlag] { grid-template-columns:minmax(0,1fr); }
+.construction .build-grid.military .siege-pair span { overflow-wrap:anywhere; }
+@media (max-width:700px), (max-height:480px) {
+    .construction .build-grid.military > .siege-pair { grid-template-columns:minmax(0,1.35fr) minmax(44px,1fr); }
+    .construction .build-grid.military .siege-pair [data-build=StoneFlag] .siege-art { width:75%; height:auto; max-width:44px; }
+    .construction .build-grid.military .siege-pair button { font-size:clamp(.68rem,3.05vw,.8rem); }
+    .construction .build-grid.military .siege-pair button {
+        grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,auto) auto; gap:1px;
+    }
+    .construction .build-grid.military .siege-pair button .siege-art { height:clamp(32px,7vh,56px); }
+    .construction .build-grid.military .siege-pair .guard::after { width:.62rem; height:.78rem; left:.25rem; top:.25rem; }
+    .construction .build-grid.military [data-build=Bowyer] span { overflow-wrap:anywhere; }
+}
+@media (max-width:360px) {
+    .construction .build-grid.military > .siege-pair { grid-template-columns:minmax(0,1.14fr) minmax(44px,1fr); gap:.2rem; }
+    .construction .build-grid.military .siege-pair button { padding-inline:0; font-size:.67rem; }
+}
+@media (orientation:landscape) and (max-height:480px) {
+    .construction .build-grid.military .siege-pair button { grid-template-rows:100%; }
+    .construction .build-grid.military .siege-pair .guard::after { display:none; }
+    .construction .build-grid.military .siege-pair :is(button,[data-build=StoneFlag]) {
+        grid-template-columns:minmax(0,32%) minmax(0,1fr); padding-inline:.35rem .1rem;
+    }
+    .construction .build-grid.military .siege-pair button .siege-art { height:auto; width:100%; max-width:46px; }
+}
+.construction .build-grid [aria-disabled=true] > .siege-art { opacity:.55; filter:grayscale(1); }
+.construction .build-grid.mines:has([data-build=StoneFlag]) :is([data-build=Flag],[data-build=StoneFlag]) {
+    grid-column:span 1; display:flex; justify-content:center; min-height:44px;
+}
+.construction .build-grid.mines [data-build=StoneFlag] .siege-art { height:2rem; }
+@media (max-height:480px) and (min-width:480px) {
+    .construction .build-grid.mines:has([data-build=StoneFlag]) :is([data-build=Flag],[data-build=StoneFlag]) { grid-column:span 2; }
+}
 button.flag-depot { display:inline-flex; align-items:center; justify-content:center; gap:.4em }
 button.flag-depot[hidden] { display:none }
 .game-menu.decision .decision-siege { width:7em; height:6em; margin:0 auto .4rem }
@@ -98,6 +141,16 @@ button.flag-depot[hidden] { display:none }
 .siege-note:empty { display:none }
 .siege-stock .absent { opacity:.23; filter:grayscale(1) }
 .siege-pin { position:absolute; left:0; top:0; pointer-events:none; border-radius:50%; z-index:4 }
+.pin-b {
+    width:37px; height:19px; border:2px dashed #ffcc74;
+    box-shadow:0 0 0 1px #67230d, inset 0 0 0 1px #67230d, 0 0 8px #ff954c;
+    background:#fa8c3824;
+}
+@media (prefers-reduced-motion:no-preference) {
+    .pin-b::after { content:""; position:absolute; inset:-2px; border:2px solid #ffb451;
+        border-radius:50%; animation:siege-barrier 1s ease-out 3 both; }
+    @keyframes siege-barrier { to { transform:scale(1.55); opacity:0; } }
+}
 .pin-p,.pin-t,.pin-a { width:7px;height:7px; background:#ffe69a; border:1px solid #60391c; box-shadow:0 0 4px #0009 }
 .pin-t,.pin-a { width:26px; height:26px; background:transparent; border:3px solid #ffdf8d; outline:2px solid #72341c }
 .siege-cut { display:block; width:38px; height:38px; background:center / contain no-repeat url("art/siege-cut.svg"); pointer-events:none }

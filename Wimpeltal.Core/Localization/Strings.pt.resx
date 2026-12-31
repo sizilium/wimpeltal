@@ -852,7 +852,7 @@
   <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>Tenho muito carinho pelo meu posto.</value></data>
   <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>Meus guardas não esquecem um inimigo.</value></data>
   <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>O primeiro disparo</value></data>
-  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin ri do outro lado do rio. Escolha o trabuco no menu militar, construa-o no fim da estrada e acerte uma das construções dele.</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Cada fortaleza concluída permite construir um trabuco. Escolha-o no menu militar, construa-o no fim da estrada e acerte uma construção de Frollin na outra margem.</value></data>
   <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>A outra margem fica em silêncio. Frollin envia um mensageiro com uma bandeira branca.</value></data>
   <data name="MissionGoal_TribockHit" xml:space="preserve"><value>Construções atingidas pelo trabuco</value></data>
   <data name="Advisor_tribockTrapped" xml:space="preserve"><value>O teu trabuco não chega à frente de batalha a partir daqui. Cancela a construção e escolhe um local com o caminho livre.</value></data>
@@ -885,7 +885,7 @@
   <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>O pano branco tremula no último posto. Desta vez foi o próprio Frollin que o içou.</value></data>
   <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>Destrua o castelo principal de Frollin e tome todos os postos ocupados por ele.</value></data>
   <data name="Trait_TribockFan" xml:space="preserve"><value>Fã de trabucos</value></data>
-  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Constrói armazéns e abastece vários trabucos com pedras.</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Constrói fortalezas e abastece vários trabucos com pedras.</value></data>
   <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>O posto é meu. A próxima carroça de pedras para aqui.</value></data>
   <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>Agora a estrada chega às suas muralhas.</value></data>
   <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>Outros juntam ouro. Eu junto pedras.</value></data>

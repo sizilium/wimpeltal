@@ -602,7 +602,7 @@
   <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>Mein Posten bleibt mir teuer.</value></data>
   <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>Meine Wache vergisst keinen Feind.</value></data>
   <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>Der erste Wurf</value></data>
-  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Frollin lacht vom anderen Ufer herüber. Bauen Sie am Ende der Strasse unter «Militär» einen Tribock und treffen Sie eines seiner Gebäude.</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>Jede fertige Burg erlaubt einen Tribock. Bauen Sie ihn unter «Militär» am Ende der Strasse und treffen Sie eines von Frollins Gebäuden am anderen Ufer.</value></data>
   <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>Drüben ist es still geworden. Frollin schickt einen Boten mit einem weissen Tuch.</value></data>
   <data name="MissionGoal_TribockHit" xml:space="preserve"><value>Gebäudetreffer mit dem Tribock</value></data>
   <data name="Advisor_tribockTrapped" xml:space="preserve"><value>Von hier kommt dein Tribock nicht an die Front. Brich den Bau ab und wähle einen Platz mit freiem Weg.</value></data>
@@ -635,7 +635,7 @@
   <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>Am letzten Posten hängt das weisse Tuch. Diesmal hat Frollin es selbst gehisst.</value></data>
   <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>Zerstören Sie Frollins Hauptburg und nehmen Sie alle seine besetzten Posten ein.</value></data>
   <data name="Trait_TribockFan" xml:space="preserve"><value>Tribock-Fan</value></data>
-  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Baut Lager und versorgt mehrere Triböcke mit Steinen.</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>Baut Burgen und versorgt mehrere Triböcke mit Steinen.</value></data>
   <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>Der Posten ist mein. Hier hält der nächste Steinwagen.</value></data>
   <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>Jetzt reicht die Strasse bis vor Eure Mauern.</value></data>
   <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>Andere sammeln Gold. Ich sammle Steine.</value></data>

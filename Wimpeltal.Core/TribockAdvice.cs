@@ -107,10 +107,10 @@ internal sealed class TribockAdvice
             if (stage == Intro)
                 return new AdvisorHint("tribockTip", wagon.Footprint, 80, Subject: wagon.Index);
             if (wagon.Phase is not (SiegePhase.Idle or SiegePhase.Ready)) continue;
-            var flag = game.Flags.Where(f => f.Player == player.Index && !f.HasBuilding &&
+            var flag = game.Flags.Where(f => f.Player == player.Index && (game.RulesV64 || !f.HasBuilding) &&
                     game.Map.Distance(wagon.Footprint, f.Position) <= 6 && game.SafeSupplyLine(wagon, f.Position))
                 .OrderBy(f => game.Map.Distance(wagon.Footprint, f.Position))
-                .FirstOrDefault(f => game.CanDepot(player, f.Position));
+                .FirstOrDefault(f => game.CanConvertSupplyFlag(player, f.Position));
             if (flag != null) return new AdvisorHint("depotTip", flag.Position, 70);
         }
         return null;

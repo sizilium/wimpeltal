@@ -23,7 +23,7 @@ param(
     # Profile labels of the rows to run (wildcards allowed), e.g. end-m5-*; with -Only and
     # -Browser this selects exactly one row of the matrix.
     [string[]]$Profile,
-    [string]$Dotnet = ("dotnet"),
+    [string]$Dotnet = "dotnet",
     [int]$TimeoutMinutes = 15,
     # Rows that run at the same time. Each row has its own browser, log and screenshot
     # folder, and the package server answers in threads. 1 = one after the other.
@@ -35,7 +35,8 @@ param(
     # Gate: also run the tests whose source files did not change since they last passed.
     [switch]$Complete,
     [string[]]$History = @((Join-Path $PSScriptRoot 'publish')),
-    [string]$ReceiptDirectory = (Join-Path $PSScriptRoot 'publish'),
+    [Parameter(DontShow)][string]$ReceiptDirectory,
+    [Parameter(DontShow)][string]$ExpectedPackageHash,
     [switch]$List
 )
 $ErrorActionPreference = 'Stop'
@@ -321,6 +322,9 @@ $packageEntry = [ordered]@{
     runtimes = $info.runtimes
     lite = $info.lite
 }
+if ($ExpectedPackageHash -and ($actualHash -ne $ExpectedPackageHash -or !$packageEntry.buildJsonMatches)) {
+    throw "Das Paket stimmt nicht mit dem aktuellen Build überein."
+}
 if ($info.contentSha256 -and $info.contentSha256 -ne $actualHash) {
     Write-Warning "Inhalt weicht von build.json ab: Paket wurde nach dem Build verändert."
 }
@@ -490,6 +494,14 @@ try {
         $command = if (Test-Path -LiteralPath $script) { @($py, '-X', 'utf8', $script) } else { @('node', (Join-Path $tests "$($row.Script).mjs")) }
         $queue.Add([pscustomobject]@{
             Slots = if ($row.Script -eq 'tablet_speed') { $Jobs }
+                    # Co-op checks shared 4x speed. The game correctly cancels it on
+                    # slow frames, so give the extra AI simulation time to keep up.
+                    # At 4x each human also has an AI. Avoid running two such matches
+                    # together on an eight-slot machine while keeping light tests parallel.
+                    elseif ($row.Script -eq 'multi_coop') {
+                        $seats = [int]$row.Env.WIMPELTAL_TEST_HUMANS
+                        [math]::Min(2 * $seats, $Jobs)
+                    }
                     elseif ($row.Script -in $heavy) { [math]::Min([int]$row.Env.WIMPELTAL_TEST_HUMANS, $Jobs) }
                     elseif ($row.Script -in @('coop_load','coop_wait')) { [math]::Min(3,$Jobs) }
                     else { 1 }
@@ -500,8 +512,10 @@ try {
     # Longest first (times of the last receipts), so that no slow row runs alone at the end.
     if ($Jobs -gt 1) {
         $known = @{}
-        foreach ($old in Get-ChildItem -Path (Join-Path $root 'publish\test-receipt-*.json') -ErrorAction SilentlyContinue |
-                 Sort-Object LastWriteTime | Select-Object -Last 20) {
+        $previousRuns = foreach ($folder in $History) {
+            Get-ChildItem -LiteralPath $folder -Filter 'test-receipt-*.json' -File -ErrorAction SilentlyContinue
+        }
+        foreach ($old in $previousRuns | Sort-Object LastWriteTime | Select-Object -Last 20) {
             try { foreach ($r in (Get-Content -LiteralPath $old.FullName -Raw | ConvertFrom-Json).results) {
                 if ($r.result -eq 'passed' -and $r.seconds -gt 0) {
                     $known["$($r.test)|$($r.browser)|$($r.profile)"] = $r.seconds
@@ -575,8 +589,8 @@ try {
                 detail = if ($state -ne 'passed') { $tail } else { $null }
             }
             # A stopped run keeps its passed tests for the next one.
-            if ($Set -eq 'gate' -and $state -eq 'passed') {
-                $kept = [ordered]@{ package = $packageEntry; verdict = 'partial'; results = @($finishedRows.Values | Where-Object { $_.result -eq 'passed' }) }
+            if ($Set -eq 'gate' -and $ReceiptDirectory -and $ExpectedPackageHash -and !$Only) {
+                $kept = [ordered]@{ package = $packageEntry; fromPublish = $true; verdict = 'partial'; results = @($finishedRows.Values) }
                 [IO.File]::WriteAllText((Join-Path $ReceiptDirectory "test-receipt-$($info.version)-teil.json"), ($kept | ConvertTo-Json -Depth 6), [Text.UTF8Encoding]::new($false))
             }
         }

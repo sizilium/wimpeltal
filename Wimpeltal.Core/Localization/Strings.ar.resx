@@ -596,7 +596,7 @@
   <data name="RivalLetter_Sollok_E" xml:space="preserve"><value>موقعي عزيز عليّ.</value></data>
   <data name="RivalLetter_Sollok_F" xml:space="preserve"><value>حرّاسي لا ينسون عدواً.</value></data>
   <data name="MissionText_Tribock_Subtitle" xml:space="preserve"><value>الرمية الأولى</value></data>
-  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>يضحك Frollin من الضفة المقابلة. اختر المنجنيق من القائمة العسكرية وابنه في نهاية الطريق ثم أصب أحد مبانيه.</value></data>
+  <data name="MissionText_Tribock_Briefing" xml:space="preserve"><value>يمكنك بناء منجنيق واحد لكل حصن مكتمل. اختر المنجنيق من القائمة العسكرية وابنه في نهاية الطريق ثم أصب أحد مباني Frollin على الضفة المقابلة.</value></data>
   <data name="MissionText_Tribock_Epilogue" xml:space="preserve"><value>ساد الصمت على الضفة المقابلة. أرسل Frollin رسولًا يحمل راية بيضاء.</value></data>
   <data name="MissionGoal_TribockHit" xml:space="preserve"><value>مبانٍ أصابها المنجنيق</value></data>
   <data name="Advisor_tribockTrapped" xml:space="preserve"><value>لن يصل منجنيقك إلى الجبهة من هنا. ألغِ البناء واختر مكانًا له طريق سالك.</value></data>
@@ -629,7 +629,7 @@
   <data name="MissionText_StoneRing_Epilogue" xml:space="preserve"><value>ترتفع الراية البيضاء فوق آخر موقع. هذه المرة رفعها فرولين بنفسه.</value></data>
   <data name="MissionGoal_StoneRingRule" xml:space="preserve"><value>دمّر قلعة فرولين الرئيسية واستولِ على كل مواقعه المأهولة بالجنود.</value></data>
   <data name="Trait_TribockFan" xml:space="preserve"><value>هاوي المنجنيق</value></data>
-  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>يبني مخازن ويمدّ عدة منجنيقات بالحجارة.</value></data>
+  <data name="Trait_TribockFan_Hint" xml:space="preserve"><value>يبني حصونًا ويمدّ عدة منجنيقات بالحجارة.</value></data>
   <data name="RivalLetter_TribockFan_A" xml:space="preserve"><value>صار الموقع لي. هنا ستقف عربة الحجارة التالية.</value></data>
   <data name="RivalLetter_TribockFan_B" xml:space="preserve"><value>الطريق يصل الآن إلى أسوارك.</value></data>
   <data name="RivalLetter_TribockFan_C" xml:space="preserve"><value>غيري يجمع الذهب. أنا أجمع الحجارة.</value></data>

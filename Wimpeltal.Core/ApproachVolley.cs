@@ -12,7 +12,7 @@ internal partial class Serf
         if (Position == previous || SerfState != State.KnightFreeWalking ||
             ActiveAssault is not { BowGuardEnabled: true, BowCapacity: > 0 } post) return;
         int range = Game.Map.Distance(post.Position, previous);
-        if (range is < 3 or > 4 || Game.Map.Distance(post.Position, Position) >= range) return;
+        if (range < 3 || range > post.BowRange || Game.Map.Distance(post.Position, Position) >= range) return;
         Bowman ready = null;
         foreach (var guard in post.AllArchers)
         {
@@ -71,7 +71,7 @@ internal sealed partial class Bowman
     internal bool DuelInReach()
     {
         // Called only when considering a new volley.
-        for (uint i = 1; i < (InField ? 37u : 61u); i++)
+        for (uint i = 1; i < (InField ? 37u : home.BowFieldSize); i++)
         {
             var tile = Map.PositionAddSpirally(Position, i);
             if (Serf.DuelAt(game, tile) is { } duel &&

@@ -104,8 +104,9 @@ public partial class MilitaryPatrolTests
     [DataRow((int)Building.Type.Hut, 25, 9)]
     [DataRow((int)Building.Type.Tower, 24, 8)]
     [DataRow((int)Building.Type.Fortress, 12, 4)]
-    [DataRow((int)Building.Type.Castle, 8, 3)]
-    public void FireVolleyBattlementsProtectTheGallery(int building, int first, int later)
+    [DataRow((int)Building.Type.Castle, 8, 3, false)]
+    [DataRow((int)Building.Type.Castle, 4, 1, true)]
+    public void FireVolleyBattlementsProtectTheGallery(int building, int first, int later, bool current = true)
     {
         var type = (Building.Type)building;
         foreach (bool legacy in new[] { false, true })
@@ -115,6 +116,7 @@ public partial class MilitaryPatrolTests
             try
             {
                 s.Game.RulesV58 = !legacy;
+                s.Game.RulesV64 = current && !legacy;
                 var post = type == Building.Type.Castle ? s.Castle : s.AddTower(30, 24, 1, type, guards: 1);
                 if (post == s.Castle) ArmCastle(s, 1);
                 else

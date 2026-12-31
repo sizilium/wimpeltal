@@ -340,6 +340,15 @@
     .hub-cards button { min-height:4.1rem; flex-direction:row; }
     .hub-cards i { width:2rem; height:2rem; flex-basis:2rem; }
     #game-menus .hub-cards button { min-height:3.5rem; }
+    @media (min-width:480px) and (orientation:landscape) {
+        #game-menus [data-hub=statistics] .hub-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        #game-menus [data-hub=statistics] h3 { margin:.15em 0; }
+    }
+    @media (min-width:650px) {
+        #game-menus [data-hub=statistics] .hub-cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
+        #game-menus [data-hub=statistics] .hub-cards button:last-child { grid-column:auto; }
+        #game-menus [data-hub=statistics] .hub-cards button { overflow-wrap:anywhere; }
+    }
 }
 
 @media (pointer:coarse) {
@@ -400,6 +409,10 @@
 .touch-ui .construction :is(.build-info, .build-touch-note) {
     flex:none; display:grid; place-items:center; box-sizing:border-box;
     height:2.6rem; min-height:0; margin:.2rem 0 0;
+}
+@media (max-width:480px) {
+    .touch-ui .construction :is(.build-info, .build-touch-note) { height:3.35rem; }
+    .touch-ui .construction .build-info .inline-hint { font-size:.8rem; line-height:1.15; }
 }
 @media (min-width:701px) and (min-height:541px) {
     /* Reserve the caption's actual height first. Only the art shrinks for

@@ -8,7 +8,7 @@ namespace Wimpeltal.Test.Core;
 public partial class MilitaryPatrolTests
 {
     [TestMethod, TestCategory("HeadlessSmoke")]
-    public void SiegeCastleOneOrderPerCompletedHomeOrStockAcrossSave()
+    public void SiegeCastleOneOrderPerCompletedFortressAcrossSave()
     {
         var s = new Scenario();
         var game = s.Game;
@@ -21,22 +21,26 @@ public partial class MilitaryPatrolTests
             Assert.IsTrue(game.BuildFlag(road.EndPosition, s.Defender));
             Assert.IsTrue(game.BuildRoad(road, s.Defender));
             uint Site(int i) => s.Map.Position((uint)(27 + 3*i), 24);
-            Assert.IsFalse(game.CanAddTribock(s.Invader)); // no castle
+            Assert.IsFalse(game.SiegeOrder(s.Defender, 0, Site(0), 0), "The founding castle grants no wagon.");
+            s.PlaceReady(18, 30, Building.Type.Stock);
+            Assert.IsFalse(game.CanAddTribock(s.Defender), "A warehouse grants no wagon.");
+            s.PlaceReady(18, 24, Building.Type.Fortress);
+            Assert.IsFalse(game.CanAddTribock(s.Invader));
             Assert.IsTrue(game.SiegeOrder(s.Defender, 0, Site(0), 0));
             Assert.IsFalse(game.SiegeOrder(s.Defender, 0, Site(1), 0));
             Assert.IsFalse(s.Map.HasFlag(s.Map.MoveDownRight(Site(1))));
-            var stock = game.PlaceBuilding(s.Map.Position(24, 30), Building.Type.Stock, s.Defender);
-            Assert.IsNotNull(stock);
+            var fortress = game.PlaceBuilding(s.Map.Position(24, 30), Building.Type.Fortress, s.Defender);
+            Assert.IsNotNull(fortress);
             Assert.IsFalse(game.CanAddTribock(s.Defender));
-            while (!stock.IsDone) stock.BuildProgress();
+            while (!fortress.IsDone) fortress.BuildProgress();
             Assert.IsTrue(game.SiegeOrder(s.Defender, 0, Site(1), 0));
             Assert.IsFalse(game.CanAddTribock(s.Defender));
-            s.PlaceReady(30, 30, Building.Type.Stock);
+            s.PlaceReady(30, 30, Building.Type.Fortress);
             Assert.IsTrue(game.SiegeOrder(s.Defender, 0, Site(2), 0));
             Assert.IsFalse(game.SiegeOrder(s.Defender, 0, Site(3), 0));
-            s.PlaceReady(36, 30, Building.Type.Stock);
+            s.PlaceReady(36, 30, Building.Type.Fortress);
             Assert.IsTrue(game.SiegeOrder(s.Defender, 0, Site(3), 0));
-            Assert.IsTrue(game.DemolishBuilding(stock.Position, s.Defender));
+            Assert.IsTrue(game.DemolishBuilding(fortress.Position, s.Defender));
             Assert.IsFalse(game.CanAddTribock(s.Defender));
             var restored = ReloadGame(game);
             try
@@ -141,8 +145,12 @@ public partial class MilitaryPatrolTests
             Assert.AreEqual((1, 5), (s.Castle.SiegeDamage, s.Castle.SiegeLimit));
             Assert.AreEqual((2, 4), (fortress.SiegeDamage, fortress.SiegeLimit));
             Assert.IsFalse(fortress.Strike(9));
+            Assert.IsTrue(s.Game.CanAddTribock(s.Defender));
+            Assert.IsFalse(s.Game.CanAddTribock(s.Invader));
             s.Invader.BuildingCaptured(fortress);
             Assert.AreEqual(1u, fortress.Player);
+            Assert.IsFalse(s.Game.CanAddTribock(s.Defender));
+            Assert.IsTrue(s.Game.CanAddTribock(s.Invader));
             var copy = ReloadGame(s.Game);
             try
             {

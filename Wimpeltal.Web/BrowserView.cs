@@ -521,7 +521,8 @@ internal sealed partial class BrowserView : IRenderView, IAudioInterface, ISprit
             siegeMusic = siege;
             BrowserInterop.SiegeMusic(siege);
         }
-        audio.Update(gui.IsGamePaused, gui.IsFastForwarding, ui?.Ingame == true ? ui.Game.Map : null);
+        audio.Update(gui.IsGamePaused, gui.IsFastForwarding, ui?.Ingame == true ? ui.Game.Map : null,
+            RoadGame is { WinningPlayer: < 0 } && gameMenu != "result" ? villageRain : 0);
         // Start after Update so an automatic defeat pause cannot cut off the drums.
         // The short call at ignition precedes the later victory celebration.
         if (ownCastleFire is { } own)

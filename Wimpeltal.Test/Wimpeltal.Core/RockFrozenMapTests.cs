@@ -49,7 +49,9 @@ public class RockFrozenMapTests
         for (uint i = 0; i < GameInfo.GetMissionCount(); i++) Add(GameInfo.GetMission(i));
         for (uint i = 0; i < GameInfo.GetTutorialCount(); i++) Add(GameInfo.GetTutorial(i));
         Add(GameInfo.GetIntroduction());
+        Assert.AreEqual("ACFD85A09120AA45", hash.ToString("X16"));
+        // The siege lesson now starts with a completed fortress.
         Add(GameInfo.GetMission(GameInfo.TribockLevel));
-        Assert.AreEqual("132E22EC08B86698", hash.ToString("X16"));
+        Assert.AreEqual("206CF18CFD267EC7", hash.ToString("X16"));
     }
 }
