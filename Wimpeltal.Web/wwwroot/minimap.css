@@ -11,6 +11,8 @@
     overflow: hidden;
 }
 #minimap.wide { width: min(32cqw, 43dvh, 20.5rem); }
+/* The same area as the older map shape. */
+#minimap.square { width: min(16.2cqw, 22.4dvh, 11.2rem); }
 #stage #minimap canvas {
     position: absolute;
     inset: 0;

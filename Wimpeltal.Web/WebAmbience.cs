@@ -11,7 +11,8 @@ internal static partial class BrowserInterop
         [JSMarshalAs<JSType.MemoryView>] Span<byte> samples);
 
     [JSImport("landscapeSound", Module)]
-    internal static partial void LandscapeSound(float wind, float leaves, float water, float pan, float sand, float rain);
+    internal static partial void LandscapeSound(float wind, float leaves, float water, float pan, float sand, float rain,
+        float sea, float surf, float side);
 }
 
 internal sealed class WebAmbience
@@ -32,7 +33,7 @@ internal sealed class WebAmbience
     {
         if (map?.RenderMap == null || gain <= 0)
         {
-            if (active) BrowserInterop.LandscapeSound(0, 0, 0, 0, 0, 0);
+            if (active) BrowserInterop.LandscapeSound(0, 0, 0, 0, 0, 0, 0, 0, 0);
             active = false;
             return;
         }
@@ -42,7 +43,7 @@ internal sealed class WebAmbience
         nextSample = now + 200;
         var center = map.RenderMap.GetCenteredPosition();
         float zoom = map.RenderMap.ZoomFactor;
-        float sum = 0, water = 0, pan = 0, woods = 0, exposed = 0, desert = 0;
+        float sum = 0, water = 0, pan = 0, sea = 0, surf = 0, side = 0, woods = 0, exposed = 0, desert = 0;
         for (int y = -6; y <= 6; y++)
             for (int x = -6; x <= 6; x++)
             {
@@ -55,6 +56,15 @@ internal sealed class WebAmbience
                 if (map.TypeDown(pos) is >= Map.Terrain.Desert0 and <= Map.Terrain.Desert2) desert += weight * .5f;
                 if (up <= Map.Terrain.Water3)
                 {
+                    // The sea has a sound of its own, loudest where it meets the land.
+                    if (Sea(map, pos))
+                    {
+                        sea += weight;
+                        if (!NearLand(map, pos)) continue;
+                        surf += weight;
+                        side += weight * x / 6f;
+                        continue;
+                    }
                     if (!shoreline.Audible(map, pos)) continue;
                     water += weight;
                     pan += weight * x / 6f;
@@ -66,9 +76,25 @@ internal sealed class WebAmbience
             }
         float trees = MathF.Min(1, 3 * woods / sum);
         float shore = MathF.Min(1, 3.5f * water / sum);
-        birdGain = (.5f + .5f * trees) * (1 - water / sum);
+        birdGain = (.5f + .5f * trees) * (1 - (water + sea) / sum);
         BrowserInterop.LandscapeSound(gain * (.48f + .52f * exposed / sum), gain * trees,
-            gain * shore, water > 0 ? pan / water : 0, gain * MathF.Min(1, 2 * desert / sum), gain * rain);
+            gain * shore, water > 0 ? pan / water : 0, gain * MathF.Min(1, 2 * desert / sum), gain * rain,
+            gain * MathF.Min(1, 1.6f * sea / sum), gain * MathF.Min(1, 6 * surf / sum), surf > 0 ? side / surf : 0);
+    }
+
+    // Along the waterline only some corners of a water triangle lie in the sea.
+    static bool Sea(Map map, uint pos) => map.Island &&
+        (map.IsSea(pos) || map.IsSea(map.MoveDown(pos)) || map.IsSea(map.MoveDownRight(pos)));
+
+    static bool NearLand(Map map, uint pos)
+    {
+        for (int d = 0; d < 6; d++)
+        {
+            uint p = pos;
+            for (int step = 0; step < 3; step++)
+                if (map.TypeUp(p = map.Move(p, (Direction)d)) > Map.Terrain.Water3) return true;
+        }
+        return false;
     }
 
     public bool Play(Effect effect, float gain)

@@ -402,24 +402,49 @@ namespace Wimpeltal
         protected MapPos[] directions = new MapPos[6];
 
         public uint Size { get; protected set; }
-        public uint ColumnSize { get; protected set; }
-        public uint RowSize { get; protected set; }
+        protected uint ColumnSize { get; set; }
+        protected uint RowSize { get; set; }
         public uint Columns { get; protected set; }
         public uint Rows { get; protected set; }
-        public uint ColumnMask { get; protected set; }
-        public uint RowMask { get; protected set; }
-        public int RowShift { get; protected set; }
-        public uint TileCount => Columns * Rows;
+        // Classic maps only, whose sides are powers of two.
+        protected uint ColumnMask { get; set; }
+        protected uint RowMask { get; set; }
+        protected int RowShift { get; set; }
+        public uint TileCount { get; protected set; }
 
-        public MapGeometry(uint size)
+        // New free and online maps are as high as they are wide on the screen:
+        // a tile is 32 by 20 pixels. Columns and rows stay multiples of the
+        // 16 tiles used by the generator and the save blocks. The area grows
+        // like that of the classic sizes.
+        static readonly (uint Columns, uint Rows)[] SquareSizes =
+            [(48, 80), (64, 112), (96, 160), (144, 224), (192, 320)];
+        // An island of the same size adds the sea around it, so that the land
+        // stays about as large as on an endless map.
+        static readonly (uint Columns, uint Rows)[] IslandSizes =
+            [(64, 112), (96, 144), (128, 192), (176, 272), (224, 352)];
+        const uint FirstSquareSize = 3;
+        // Exact row of every dense position: position * rowReciprocal >> 32.
+        uint rowReciprocal;
+
+        public bool Square { get; }
+        // Sea closes the seam all round. Nothing may cross it, and distances
+        // never take the way over it.
+        public bool Island { get; }
+
+        internal static bool HasSquare(uint size) =>
+            size >= FirstSquareSize && size < FirstSquareSize + SquareSizes.Length;
+
+        public MapGeometry(uint size, bool square = false, bool island = false)
         {
             Size = size;
+            Square = square && HasSquare(size);
+            Island = island && Square;
 
             Init();
         }
 
         public MapGeometry(MapGeometry other)
-            : this(other.Size)
+            : this(other.Size, other.Square, other.Island)
         {
 
         }
@@ -430,8 +455,7 @@ namespace Wimpeltal
         /// <returns></returns>
         public uint PositionColumn(MapPos position)
         {
-            return position & ColumnMask;
-
+            return Square ? SquareColumn(position) : position & ColumnMask;
         }
 
         /// <summary>
@@ -441,7 +465,19 @@ namespace Wimpeltal
         /// <returns></returns>
         public uint PositionRow(MapPos position)
         {
-            return (position >> RowShift) & RowMask;
+            return Square ? SquareRow(position) : (position >> RowShift) & RowMask;
+        }
+
+        uint SquareRow(MapPos position)
+        {
+            if (position >= TileCount) position %= TileCount;
+            return (uint)((ulong)position * rowReciprocal >> 32);
+        }
+
+        uint SquareColumn(MapPos position)
+        {
+            if (position >= TileCount) position %= TileCount;
+            return position - (uint)((ulong)position * rowReciprocal >> 32) * Columns;
         }
 
         /// <summary>
@@ -452,7 +488,7 @@ namespace Wimpeltal
         /// <returns></returns>
         public MapPos Position(uint x, uint y)
         {
-            return (y << RowShift) | x;
+            return Square ? y * Columns + x : (y << RowShift) | x;
         }
 
         /// <summary>
@@ -464,6 +500,9 @@ namespace Wimpeltal
         /// <returns></returns>
         public MapPos PositionAdd(MapPos position, int x, int y)
         {
+            if (Square)
+                return SquareAdd(position, x, y);
+
             return Position((uint)((int)Columns + (int)PositionColumn(position) + x) & ColumnMask, (uint)((int)Rows + (int)PositionRow(position) + y) & RowMask);
         }
 
@@ -475,8 +514,50 @@ namespace Wimpeltal
         /// <returns></returns>
         public MapPos PositionAdd(MapPos position, MapPos offset)
         {
+            if (Square)
+                return SquareAdd(position, offset);
+
             return Position((PositionColumn(position) + PositionColumn(offset)) & ColumnMask,
                     (PositionRow(position) + PositionRow(offset)) & RowMask);
+        }
+
+        MapPos SquareAdd(MapPos position, int x, int y) =>
+            Wrap(x + (int)SquareColumn(position), Columns) + Wrap(y + (int)SquareRow(position), Rows) * Columns;
+
+        // Both are dense positions, like the offsets of the spiral pattern.
+        MapPos SquareAdd(MapPos position, MapPos offset)
+        {
+            if (position >= TileCount) position %= TileCount;
+            uint sum = position + offset;
+            if (SquareColumn(position) + SquareColumn(offset) >= Columns) sum -= Columns;
+            return sum >= TileCount ? sum - TileCount : sum;
+        }
+
+        static uint Wrap(int value, uint count)
+        {
+            if ((uint)value < count) return (uint)value;
+            value %= (int)count;
+            return (uint)(value < 0 ? value + (int)count : value);
+        }
+
+        MapPos SquareMove(MapPos position, Direction direction)
+        {
+            if (position >= TileCount) position %= TileCount;
+            return direction switch
+            {
+                Direction.Right => Right(position),
+                Direction.DownRight => Down(Right(position)),
+                Direction.Down => Down(position),
+                Direction.Left => Left(position),
+                Direction.UpLeft => Up(Left(position)),
+                Direction.Up => Up(position),
+                _ => throw new IndexOutOfRangeException()
+            };
+
+            MapPos Right(MapPos p) => SquareColumn(p) == Columns - 1 ? p + 1 - Columns : p + 1;
+            MapPos Left(MapPos p) => SquareColumn(p) == 0 ? p + Columns - 1 : p - 1;
+            MapPos Down(MapPos p) => p + Columns < TileCount ? p + Columns : p + Columns - TileCount;
+            MapPos Up(MapPos p) => p >= Columns ? p - Columns : p + TileCount - Columns;
         }
 
         /// <summary>
@@ -487,11 +568,23 @@ namespace Wimpeltal
         /// <returns></returns>
         public int DistanceX(MapPos position1, MapPos position2)
         {
+            if (Island)
+                return OpenColumn(position2) - OpenColumn(position1);
+
+            if (Square)
+                return (int)Columns / 2 - (int)Wrap((int)Columns / 2 + (int)SquareColumn(position1) - (int)SquareColumn(position2), Columns);
+
             return (int)Columns / 2 - (int)(((int)Columns / 2 + (int)PositionColumn(position1) - (int)PositionColumn(position2)) & ColumnMask);
         }
 
         public int DistanceY(MapPos position1, MapPos position2)
         {
+            if (Island)
+                return (int)SquareRow(position2) - (int)SquareRow(position1);
+
+            if (Square)
+                return (int)Rows / 2 - (int)Wrap((int)Rows / 2 + (int)SquareRow(position1) - (int)SquareRow(position2), Rows);
+
             return (int)Rows / 2 - (int)(((int)Rows / 2 + (int)PositionRow(position1) - (int)PositionRow(position2)) & RowMask);
         }
 
@@ -503,6 +596,9 @@ namespace Wimpeltal
         /// <returns></returns>
         public MapPos Move(MapPos position, Direction direction)
         {
+            if (Square)
+                return SquareMove(position, direction);
+
             return PositionAdd(position, directions[(int)direction]);
         }
 
@@ -538,12 +634,40 @@ namespace Wimpeltal
 
         public MapPos MoveRightN(MapPos position, int count)
         {
+            if (Square)
+                return SquareAdd(position, count, 0);
+
             return PositionAdd(position, (MapPos)(directions[(int)Direction.Right] * count));
         }
 
         public MapPos MoveDownN(MapPos position, int count)
         {
+            if (Square)
+                return SquareAdd(position, 0, count);
+
             return PositionAdd(position, (MapPos)(directions[(int)Direction.Down] * count));
+        }
+
+        // Columns from the left edge of the picture, where every second row
+        // begins one tile further right.
+        internal int ScreenColumn(MapPos position)
+        {
+            int column = (int)PositionColumn(position) - (int)(PositionRow(position) >> 1);
+            return column < 0 ? column + (int)Columns : column;
+        }
+
+        // The column on a plane that is not rolled up at the sides.
+        int OpenColumn(MapPos position) => ScreenColumn(position) + (int)(SquareRow(position) >> 1);
+
+        // An even share of the 16-bit roll for every column and row.
+        internal uint RandomColumn(ushort roll) => Square ? roll * Columns >> 16 : roll & ColumnMask;
+        internal uint RandomRow(ushort roll) => Square ? roll * Rows >> 16 : roll & RowMask;
+
+        // Original binary saves pack both coordinates and know classic sizes only.
+        internal MapPos PositionFromSavedValue(uint value)
+        {
+            value >>= 2;
+            return Position(value & ColumnMask, (value >> (RowShift + 1)) & RowMask);
         }
 
         public Iterator Begin()
@@ -563,10 +687,19 @@ namespace Wimpeltal
                 throw new WimpeltalException(ErrorSystemType.Map, "Above size 23 the map positions can no longer fit into a 32-bit integer.");
             }
 
+            if (Square)
+            {
+                (Columns, Rows) = (Island ? IslandSizes : SquareSizes)[Size - FirstSquareSize];
+                TileCount = Columns * Rows;
+                rowReciprocal = uint.MaxValue / Columns + 1;
+                return;
+            }
+
             ColumnSize = 5 + Size / 2;
             RowSize = 5 + (Size - 1) / 2;
             Columns = 1u << (int)ColumnSize;
             Rows = 1u << (int)RowSize;
+            TileCount = Columns * Rows;
 
             ColumnMask = Columns - 1;
             RowMask = Rows - 1;
@@ -597,7 +730,7 @@ namespace Wimpeltal
                 return false;
 #pragma warning restore IDE0041
 
-            return self.Size == other.Size;
+            return self.Size == other.Size && self.Square == other.Square && self.Island == other.Island;
         }
 
         public static bool operator !=(MapGeometry self, MapGeometry other)
@@ -612,7 +745,7 @@ namespace Wimpeltal
 
         public override int GetHashCode()
         {
-            return Size.GetHashCode();
+            return Size.GetHashCode() ^ (Square ? 0x100 : 0) ^ (Island ? 0x200 : 0);
         }
 
         public bool Equals(MapGeometry x, MapGeometry y)

@@ -791,6 +791,12 @@ namespace Wimpeltal
 
             int count = 0;
             var map = Game.Map;
+            var target = position;
+
+            void Check(int distance)
+            {
+                if (!map.AcrossTheSea(target, position)) count = AvailableKnightsAtPosition(position, count, distance);
+            }
 
             // Iterate each shell around the position.
             for (int i = 0; i < 32; ++i)
@@ -799,36 +805,36 @@ namespace Wimpeltal
 
                 for (int j = 0; j < i + 1; ++j)
                 {
-                    count = AvailableKnightsAtPosition(position, count, i >> 3);
+                    Check(i >> 3);
                     position = map.MoveDown(position);
                 }
 
                 for (int j = 0; j < i + 1; ++j)
                 {
-                    count = AvailableKnightsAtPosition(position, count, i >> 3);
+                    Check(i >> 3);
                     position = map.MoveLeft(position);
                 }
                 for (int j = 0; j < i + 1; ++j)
                 {
-                    count = AvailableKnightsAtPosition(position, count, i >> 3);
+                    Check(i >> 3);
                     position = map.MoveUpLeft(position);
                 }
 
                 for (int j = 0; j < i + 1; ++j)
                 {
-                    count = AvailableKnightsAtPosition(position, count, i >> 3);
+                    Check(i >> 3);
                     position = map.MoveUp(position);
                 }
 
                 for (int j = 0; j < i + 1; ++j)
                 {
-                    count = AvailableKnightsAtPosition(position, count, i >> 3);
+                    Check(i >> 3);
                     position = map.MoveRight(position);
                 }
 
                 for (int j = 0; j < i + 1; ++j)
                 {
-                    count = AvailableKnightsAtPosition(position, count, i >> 3);
+                    Check(i >> 3);
                     position = map.MoveDownRight(position);
                 }
             }
@@ -862,7 +868,7 @@ namespace Wimpeltal
             for (uint i = mobile ? 0u : 7u; i <= 264; ++i)
             {
                 var position = map.PositionAddSpirally(target, i);
-                if (map.HasOwner(position) && map.GetOwner(position) == Index)
+                if (map.HasOwner(position) && map.GetOwner(position) == Index && !map.AcrossTheSea(target, position))
                     return true;
             }
             return false;

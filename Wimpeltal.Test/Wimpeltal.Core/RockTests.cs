@@ -124,10 +124,10 @@ public class RockTests
             try { return MissionDataTests.MapHash(game.Map); }
             finally { game.Close(); }
         }
-        ulong Free(bool rich)
+        ulong Free(bool rich, bool square = false)
         {
             var info = new GameInfo(new Random(seed), aiPlayersOnly: false) { MapSize = 4 };
-            var game = info.Instantiate(null, null, new Random(seed), richStone: rich);
+            var game = info.Instantiate(null, null, new Random(seed), richStone: rich, squareMap: square);
             try { return MissionDataTests.MapHash(game.Map); }
             finally { game.Close(); }
         }
@@ -135,6 +135,7 @@ public class RockTests
         Assert.AreEqual(Free(true), Online(61));
         Assert.AreEqual(Free(false), Online(60));
         Assert.AreNotEqual(Online(60), Online(61));
+        Assert.AreEqual(Free(true, square: true), Online(72));
     }
 
     [TestMethod, TestCategory("HeadlessSmoke")]

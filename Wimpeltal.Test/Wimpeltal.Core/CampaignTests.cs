@@ -238,9 +238,9 @@ namespace Wimpeltal.Test.Core
                     }
                     Assert.IsTrue(deposits > 0, label);
 
-                    // The initial camera centres on tile 0. Check several available sites nearby.
+                    // The opening view shows the planned site. Check several available sites nearby.
                     int choices = Enumerable.Range(0, 37).Count(i =>
-                        game.CanBuildCastle(game.Map.PositionAddSpirally(0, (uint)i), human));
+                        game.CanBuildCastle(game.Map.PositionAddSpirally(game.MissionSite(human), (uint)i), human));
                     Assert.IsTrue(choices >= 4, label);
                 }
                 finally
@@ -267,8 +267,7 @@ namespace Wimpeltal.Test.Core
             try
             {
                 var human = game.GetPlayer(0);
-                uint start = Enumerable.Range(0, 37).Select(i => game.Map.PositionAddSpirally(0, (uint)i))
-                    .First(pos => game.CanBuildCastle(pos, human));
+                uint start = game.MissionSite(human);
                 Assert.IsTrue(game.BuildCastle(start, human));
                 for (int i = 0; i < 30000 && game.GameTime < 600; ++i)
                     game.Update();

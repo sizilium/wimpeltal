@@ -44,6 +44,8 @@ internal partial class Map
                 }
             }
             byte limit = (hash % 100) switch { < 16 => barren, < 42 => 2, < 82 => 4, _ => 7 };
+            // The sea around an island always holds fish.
+            if (Island && lake.Exists(IsEdge)) limit = 4;
             foreach (uint p in lake) caps[p] = limit;
         }
         // Restore each course from its footprint. A fish-rich lake on the

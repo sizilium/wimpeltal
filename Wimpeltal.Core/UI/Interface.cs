@@ -1003,6 +1003,8 @@ namespace Wimpeltal.UI
 
                 if (this.Player.HomePosition != Global.INVALID_MAPPOS)
                     initialPosition = this.Player.HomePosition;
+                else if (!this.Player.HasCastle && Game.MissionSite(this.Player) is var site && site != Global.INVALID_MAPPOS)
+                    initialPosition = site; // a mission opens where its world has room for the castle
             }
             else
             {

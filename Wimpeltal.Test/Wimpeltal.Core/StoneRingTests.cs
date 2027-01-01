@@ -61,11 +61,11 @@ public class StoneRingTests
             Assert.IsTrue(human.HasCastle && enemy.HasCastle);
             Assert.IsTrue(game.TrebuchetUnlocked);
             Assert.IsEmpty(game.MissionRiver);
-            Assert.AreEqual(22, game.Map.Distance(human.CastlePosition, enemy.CastlePosition));
+            Assert.AreEqual(24, game.Map.Distance(human.CastlePosition, enemy.CastlePosition));
             foreach (var player in game.Players)
             {
                 Assert.IsTrue(game.GetResourceAmountInInventories(player, Resource.Type.Stone) >= 60);
-                Assert.IsTrue(game.Map.Geometry.Count(p => game.Map.Distance(player.CastlePosition, p) <= 6 &&
+                Assert.IsTrue(game.Map.Geometry.Count(p => game.Map.Distance(player.CastlePosition, p) <= 9 &&
                     game.Map.GetObject(p) is >= Map.Object.Stone0 and <= Map.Object.Stone7) >= 5);
             }
             Assert.IsNull(game.Project);

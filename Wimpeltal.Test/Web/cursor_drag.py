@@ -4,12 +4,15 @@
   leaves it there. The map stays still. A drag without the hold still pans.
 - Mouse: press on the cursor and drag.
 - The tile behind the castle, where a tap opens the castle, is reachable.
+- The castle is see-through while the cursor is behind it, and solid again afterwards.
 
     py -X utf8 cursor_drag.py <url|package folder> <screenshot folder> [chrome|firefox|webkit]
 """
+import io
 import sys
 from pathlib import Path
 
+from PIL import Image, ImageChops, ImageStat
 from playwright.sync_api import sync_playwright
 
 import harness
@@ -50,6 +53,12 @@ def run(browser, name, url, touch):
     def cursor(x, y):
         """Tile of the cursor if it is shown at this place, else -1."""
         return page.evaluate(CALL, ["CursorDrag", *at(x, y), True])
+
+    def middle(x, y):
+        """Middle of the cursor shown near this place. Held there, it lands exactly under the finger."""
+        held = [(x + dx, y + dy) for dy in range(-40, 41, 5) for dx in range(-40, 41, 5) if cursor(x + dx, y + dy) >= 0]
+        assert held, "no cursor here"
+        return tuple((min(p[i] for p in held) + max(p[i] for p in held)) / 2 for i in (0, 1))
 
     def drag(a, b, hold, before_lift=0):
         if not touch:
@@ -105,6 +114,8 @@ def run(browser, name, url, touch):
     start = cursor(*site)
     assert start >= 0, "the cursor is not at the tapped site"
 
+    origin = middle(*site)
+
     # Carry it to the upper part of the castle picture: ground behind the castle.
     top = min(p[1] for p in castle)
     assert max(p[1] for p in castle) - top > 60, "the castle is not finished"
@@ -118,8 +129,9 @@ def run(browser, name, url, touch):
     # The map did not move: the castle is where it was, and the old spot is free.
     assert key(*castle[0]) == "Castle" and cursor(*site) == -1
 
-    # Straight back again, to the same tile.
-    drag(behind, site, 320)
+    # Straight back again, to the same tile. The cursor keeps its distance to the
+    # finger, so both ends are its middle: no luck with the place of the first tap.
+    drag(middle(*behind), origin, 320)
     assert cursor(*site) == start
 
     if touch:
@@ -133,6 +145,49 @@ def run(browser, name, url, touch):
         away = next(p for p in spots if abs(p[0] - site[0]) + abs(p[1] - site[1]) > 150)
         drag(away, (away[0] + 40, away[1] + 40), 0)
         assert cursor(*site) == start
+
+    # Behind the middle of the castle. Look at the front wall below the cursor.
+    page.evaluate(CALL, ["HudAction", "home"])
+    page.wait_for_timeout(600)
+    castle = [p for p in spots if key(*p) == "Castle"]
+    top, low = min(p[1] for p in castle), max(p[1] for p in castle)
+    middle = sorted(p[0] for p in castle)[len(castle) // 2]
+    wall = dict(x=middle - 14, y=top + (low - top) * .68, width=28, height=(low - top) * .2)
+    held = sorted((p for p in spots if cursor(*p) >= 0), key=lambda p: p[0])
+    assert held, "the cursor is out of the picture"
+    held = held[len(held) // 2]
+
+    def front():
+        return Image.open(io.BytesIO(page.screenshot(clip=wall))).convert("RGB")
+
+    def change(a, b):
+        return sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3
+
+    # A castle just built shines golden for some seconds. Wait until that is over.
+    solid = front()
+    for _ in range(20):
+        page.wait_for_timeout(1000)
+        before, solid = solid, front()
+        if change(before, solid) < .4:
+            break
+    hidden = (middle, top + (low - top) // 2)
+    drag(held, hidden, 320)
+    page.wait_for_timeout(400)
+    faded = change(solid, front())
+    page.screenshot(path=out / f"{name}-{'touch' if touch else 'mouse'}-veil.png")
+    assert faded > 15, f"the castle still hides the cursor ({faded:.1f})"
+    # Well in front of the castle: the cursor and its dots must not cover the wall.
+    drag(hidden, (middle, low + 120), 320)
+    # People pass in front of the wall: look a few times.
+    for _ in range(8):
+        page.wait_for_timeout(400)
+        back = change(solid, front())
+        print(f"  {back:.1f}", end="")
+        if back < faded / 6:
+            break
+    page.screenshot(path=out / f"{name}-{'touch' if touch else 'mouse'}-solid.png")
+    assert back < faded / 6, f"the castle stays see-through ({back:.1f} of {faded:.1f})"
+    print(f"  front wall changed by {faded:.1f}, afterwards {back:.1f}")
     guard.check(f"{name} {'touch' if touch else 'mouse'}")
     context.close()
     print(name, "touch" if touch else "mouse", "cursor drag passed", flush=True)

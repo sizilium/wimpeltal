@@ -17,7 +17,7 @@ public class TribockDefenceTests
         var info = new GameInfo(new Wimpeltal.Random(seed), 5,
             [PlayerInfo.Create(0, PlayerFace.You, 40, 40), PlayerInfo.Create(1, PlayerFace.YouRed, 40, 40)]);
         // The scripted approach and the sortie use the original valley at (13, 94).
-        var game = info.Instantiate(null, null, new Wimpeltal.Random(seed), longValleys: false);
+        var game = info.Instantiate(null, null, new Wimpeltal.Random(seed), longValleys: false, squareMap: false);
         using var save = new MemoryStream();
         uint castle = game.Map.Position(13, 94);
         try

@@ -47,7 +47,7 @@ def run(browser, url):
     page.goto(harness.diagnose(url))
     q('#front-menu [data-menu=missions]').click(timeout=60000)
     q('#touch-start').click()
-    q('#production-guide footer > button').click()
+    q('#production-guide footer > button').click(timeout=90000)
     q('#game-hud').wait_for(state='visible')
     build = q('[data-hud=build]')
 
@@ -81,7 +81,20 @@ def run(browser, url):
     q('#game-hud[data-castle=true]').wait_for()
     flag = page.evaluate(SCAN, [["Flag"], castle[0] + 34, castle[1] + 18, 40])
     assert flag, "castle flag not found"
-    fx, fy = flag
+    # The scan meets the edge of a flag first. All steps below count from its middle.
+    def middle(spot):
+        return page.evaluate("""([x, y]) => {
+        const hit = (a, b) => DotNet.invokeMethod('Wimpeltal.Web', 'TooltipKey', a, b) === 'Flag';
+        let l = x, r = x, t = y, b = y;
+        while (hit(l - 1, y)) l--;
+        while (hit(r + 1, y)) r++;
+        x = Math.round((l + r) / 2);
+        while (hit(x, t - 1)) t--;
+        while (hit(x, b + 1)) b++;
+        return [x, Math.round((t + b) / 2)];
+    }""", spot)
+
+    fx, fy = middle(flag)
     print("castle", castle, "flag", flag, flush=True)
 
     def at(dx, dy):
@@ -117,7 +130,11 @@ def run(browser, url):
     q('[data-hud=pause]').click()
     settle()
     assert action() == 'BuildRoad'
-    sx, sy = at(48, 82)
+    # How far below the castle the flag of the hut lies depends on the slope.
+    hut = page.evaluate(SCAN, [["Flag"], fx + 40, fy + 75, 34])
+    assert hut, "flag of the hut not found"
+    sx, sy = middle(hut)
+    assert sy > fy + 30, (sx, sy)
     box = q('#game').bounding_box()
     scale = min(box['width']/960, box['height']/640)
     def flag_clip(x, y):
@@ -149,10 +166,10 @@ def run(browser, url):
             return isMapPointVisible(480,320) && !isMapPointVisible(10,320)
                 && !isMapPointVisible(480,620);
         }""")
-        point(*at(48, 82), 'touch')
+        point(sx, sy, 'touch')
         build.tap()
     else:
-        point(*at(48, 82))
+        point(sx, sy)
         build.click()
     assert key(*at(62, 2)) != 'Flag'
     q('[data-hud=build][data-action-code=BuildRoadStarred]').wait_for()
@@ -170,11 +187,13 @@ def run(browser, url):
             sites.click()
         page.mouse.move(380, 310)
         page.mouse.down(button='right')
-        page.mouse.move(582, 451, steps=6)
+        # The map follows 1.6 times as fast. This brings the flag of the hut beside the toolbar,
+        # on its left: to the right the camera stops at the western sea of the island.
+        page.mouse.move(380 + (50 - sx) / 1.604, 310 + (617 - sy) / 1.604, steps=6)
         page.mouse.up(button='right')
         settle()
         assert action() == 'BuildRoad'
-        edge = page.evaluate(SCAN, [['Flag'], 884, 617, 19])
+        edge = page.evaluate(SCAN, [['Flag'], 50, 617, 19])
         assert edge and edge[1] > 600, 'Flag not beside toolbar'
         clip = flag_clip(*edge)
         selected = flag_pixels()

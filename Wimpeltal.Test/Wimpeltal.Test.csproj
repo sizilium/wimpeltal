@@ -24,6 +24,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\Wimpeltal.Web\wwwroot\duel-craft.wav" LogicalName="duel-craft.wav" />
     <EmbeddedResource Include="Fixtures/Saves/*.save.gz" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Fixtures/Saves/world-*.bin.gz" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
     <Compile Include="..\Wimpeltal.Web\WebSound.cs" Link="Web\WebSound.cs" />
     <Compile Include="..\Wimpeltal.Web\WebToolSounds.cs" Link="Web\WebToolSounds.cs" />
   </ItemGroup>

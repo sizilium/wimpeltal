@@ -3,6 +3,9 @@
 export const extraLanguages = ["pt","pl","tr","sv","zh","hi","ar"];
 const originals = ["de","en","it","fr","es","nl"];
 const labels = new Map([
+    ["World",["Mundo","Świat","Dünya","Värld","世界","दुनिया","العالم"]],
+    ["Endless world",["Mundo infinito","Świat bez końca","Sonsuz dünya","Ändlös värld","无尽世界","अंतहीन दुनिया","عالم بلا نهاية"]],
+    ["Island world",["Mundo insular","Świat wyspy","Ada dünyası","Övärld","岛屿世界","द्वीप की दुनिया","عالم الجزيرة"]],
     ["Rivers",["Rios","Rzeki","Nehirler","Floder","河流","नदियाँ","الأنهار"]],
     ["Goal",["Objetivo","Cel","Hedef","Mål","目标","लक्ष्य","الهدف"]],
     ["Destroy the castle",["Destruir o castelo","Zniszcz zamek","Kaleyi yok et","Förstör slottet","摧毁主堡","किला नष्ट करें","دمّر القلعة"]],

@@ -52,7 +52,7 @@ public class MapProbeTests
             var rows = new List<double[]>();
             for (uint i = 0; i < GameInfo.GetMissionCount(); ++i)
             {
-                var info = GameInfo.GetMission(i);
+                var info = LegacyCampaign.GetMission(i);
                 info.Landscape = parameters;
                 var game = info.Instantiate(null, null, new Random(info.RandomBase));
                 try { rows.Add(Stats(game)); }
@@ -85,7 +85,7 @@ public class MapProbeTests
             if (game.CanBuildCastle(p, human)) sites++;
             slope += Math.Abs((int)map.GetHeight(p) - (int)map.GetHeight(map.MoveRight(p)));
         }
-        int near = Enumerable.Range(0, 37).Count(i => game.CanBuildCastle(map.PositionAddSpirally(0, (uint)i), human));
+        int near = Enumerable.Range(0, 37).Count(i => game.CanBuildCastle(map.PositionAddSpirally(game.MissionSite(human), (uint)i), human));
         int types = map.Geometry.Where(p => map.GetResourceType(p) != Map.Minerals.None && map.GetResourceAmount(p) > 0)
             .Select(map.GetResourceType).Distinct().Count();
         // Largest walkable component, share of all land tiles.

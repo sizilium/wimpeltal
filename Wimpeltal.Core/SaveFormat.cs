@@ -24,7 +24,8 @@ internal static class SaveFormat
         IntroducePersona,           // 7 -> 8
         IntroduceAssaultOrdersAndSharedGoods, // 8 -> 9
         IntroduceCustomVictory,      // 9 -> 10
-        IntroduceSiege               // 10 -> 11
+        IntroduceSiege,              // 10 -> 11
+        IntroduceSquareMaps          // 11 -> 12
     ];
 
     internal static int Current => Upgrades.Length;
@@ -110,6 +111,13 @@ internal static class SaveFormat
             throw new InvalidDataException("Unexpected siege state in an older save.");
     }
 
+    static void IntroduceSquareMaps(ConfigFile file, string header)
+    {
+        // Earlier worlds keep their sides. Only a new map carries the mark.
+        if (file.Contains(header, "map.square") || file.Contains(header, "map.island"))
+            throw new InvalidDataException("Unexpected map shape in an older save.");
+    }
+
     static void IntroduceCustomVictory(ConfigFile file, string header)
     {
         // No choice in old saves. Keep their original castle-only rule.
@@ -172,7 +180,13 @@ internal static class SaveFormat
             throw new InvalidDataException("Invalid trebuchet rule.");
         uint size = Number(file, header, "map.size");
         if (size is < 3 or > Game.MaxMapSize) throw new InvalidDataException("Unsupported map size.");
-        var geometry = new MapGeometry(size);
+        bool square = file.Contains(header, "map.square");
+        if (square && (Number(file, header, "map.square") != 1 || !MapGeometry.HasSquare(size)))
+            throw new InvalidDataException("Invalid map shape.");
+        bool island = file.Contains(header, "map.island");
+        if (island && (Number(file, header, "map.island") != 1 || !square))
+            throw new InvalidDataException("Invalid island.");
+        var geometry = new MapGeometry(size, square, island);
         uint spans = Number(file, header, "bridges");
         if (spans > geometry.TileCount) throw new InvalidDataException("Invalid bridge count.");
         for (int i = 0; i < spans; i++)

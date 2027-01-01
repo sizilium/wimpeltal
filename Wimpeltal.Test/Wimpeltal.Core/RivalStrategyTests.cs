@@ -81,7 +81,7 @@ public partial class MilitaryPatrolTests
     [DataRow(9, PlayerFace.HomenDoublehorn)]
     [DataRow(12, PlayerFace.KumpyOnefinger)]
     [DataRow(14, PlayerFace.Kallina)]
-    [DataRow(15, PlayerFace.Frollin)]
+    [DataRow(25, PlayerFace.Frollin)]
     public void CampaignProfilesRespectTheOpeningTruce(int mission, PlayerFace face)
     {
         var info = GameInfo.GetMission((uint)mission - 1);
@@ -89,8 +89,7 @@ public partial class MilitaryPatrolTests
         try
         {
             var blue = game.GetPlayer(0);
-            var site = Enumerable.Range(0, 37).Select(i => game.Map.PositionAddSpirally(0, (uint)i))
-                .First(p => game.CanBuildCastle(p, blue));
+            var site = game.MissionSite(blue);
             Assert.IsTrue(game.BuildCastle(site, blue));
             blue.AI = new PeacefulBuilder(blue);
             void Advance(uint minute)

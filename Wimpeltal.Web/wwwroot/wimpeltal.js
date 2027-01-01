@@ -37,6 +37,7 @@ import { installTutorial } from "./tutorial.js";
 export { renderTutorial, tutorialPoint } from "./tutorial.js";
 export { renderHud, renderDeposits, reportSurvey } from "./hud.js";
 import { updateLandscape } from "./ambience.js";
+import { updateSurf } from "./surf-sound.js";
 import { knightWardrobe, guardKitPixels, wardrobeRows } from "./knight-kit.js";
 export function guardKit(view,rank) { return bgra(guardKitPixels(view,rank)); }
 import { surveyOutfit } from "./geologist.js";
@@ -219,6 +220,7 @@ import { RenderBudget, rasterSize } from "./render-budget.js";
 import { StillPicture, stillInterval } from "./still-picture.js";
 import { createSplendour } from "./splendour.js";
 import { createBlaze } from "./blaze.js";
+import { createSea } from "./sea.js";
 let budget, raster, bufferLimit, textureLimit, reducedUniform, crispWorkers;
 let atlasTarget, pageInfo, maxPages;
 // The high level draws the world through splendour.js. It asks for nothing
@@ -243,6 +245,19 @@ const blaze = createBlaze({
     draw(id, count, words) { draw(id, count, logicalHeight, 0, words); },
     glow(count) { splendour.glow(count); }
 });
+// The sea of an island world, on every level.
+const sea = createSea({
+    get gl() { return gl; }, get budget() { return budget; }, get width() { return logicalWidth; }, get height() { return logicalHeight; },
+    get level() { return budget.weak ? 0 : budget.quality; }, get forest() { return worldSheets[6]; },
+    restore() {
+        gl.useProgram(basicProgram);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindVertexArray(streamBatch.vao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, streamBatch.buffer);
+    }
+});
+export function seaMap(columns, rows, level, tiles) { sea.map(columns, rows, level, tiles.slice()); }
+export const drawSea = sea.draw;
 export const scenery = splendour.scenery;
 export const sceneryMaterials = splendour.materials;
 export function sceneryPlants(bytes) { splendour.plants(new Float32Array(bytes.slice().buffer)); }
@@ -3800,9 +3815,11 @@ export function audioVolume(preference, value) {
     if (tavern) updateMusic();
 }
 
-export function landscapeSound(air, leaves, water, pan, sand = 0, rain = 0) {
+export function landscapeSound(air, leaves, water, pan, sand = 0, rain = 0, sea = 0, surf = 0, side = 0) {
     updateLandscape(audio, volumeNode, air, leaves, water, pan, sand,
         effectsEnabled && volume && !document.hidden && !menuVisible ? rain : 0);
+    // Without wind the game is paused or silent.
+    updateSurf(audio, volumeNode, air > 0, sea, surf, side);
 }
 
 export function registerFieldSound(id, rate, pcm) {

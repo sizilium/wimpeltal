@@ -87,6 +87,7 @@ public class MatchSnapshotTests
     [DataRow(69)]
     [DataRow(70)]
     [DataRow(71)]
+    [DataRow(72)]
     public void GallerySupportFollowsTheOriginalRoom(int ruleset)
     {
         OnlineMatch Create(int seat) => OnlineMatch.Create(seat, "8667715887436237", null, null, ruleset: ruleset);
@@ -121,6 +122,7 @@ public class MatchSnapshotTests
         Assert.AreEqual(ruleset >= 69, guest.Game.RulesV69);
         Assert.AreEqual(ruleset >= 70, guest.Game.RulesV70);
         Assert.AreEqual(ruleset >= 71, guest.Game.RulesV71);
+        Assert.AreEqual(ruleset >= 72, guest.Game.Map.Geometry.Square);
         foreach (var match in new[] { host, guest })
         {
             Assert.IsTrue(match.Apply(0, [1, match.Sites[0]]));
@@ -401,5 +403,20 @@ public class MatchSnapshotTests
             if (!MatchSnapshot.Restore(recording.Fresh(1), broken)) refused++;
         }
         Assert.AreEqual(12, refused);
+    }
+
+    // Written by 2.4.10. A new field of the engine that the picture alone needs
+    // belongs into MatchSnapshot.Local, else every stored match is replayed in full.
+    [TestMethod]
+    public void WorldOfTheReleaseBeforeStaysReadable()
+    {
+        using var file = typeof(MatchSnapshotTests).Assembly.GetManifestResourceStream("world-2.4.10.bin.gz");
+        using var unpacked = new System.IO.Compression.GZipStream(file, System.IO.Compression.CompressionMode.Decompress);
+        using var bytes = new MemoryStream();
+        unpacked.CopyTo(bytes);
+        var match = OnlineMatch.Create(0, "8667715887436237", null, null, 2, 2, 3, [30, 30, 30, 30], [35, 35], 71, false, 1, 1, true, [1, 2], [4, 5]);
+        Assert.IsTrue(MatchSnapshot.Restore(match, bytes.ToArray()));
+        Assert.AreEqual(60000, match.Tick);
+        Assert.AreEqual("cdf18922d370c3ba", match.Checksum());
     }
 }

@@ -25,8 +25,7 @@ public class AIStoneSupplyTests
             var map = game.Map;
             var blue = game.GetPlayer(0);
             var player = game.GetPlayer(1);
-            var start = Enumerable.Range(0, 37).Select(i => map.PositionAddSpirally(0, (uint)i))
-                .First(pos => game.CanBuildCastle(pos, blue));
+            var start = game.MissionSite(blue);
             Assert.IsTrue(game.BuildCastle(start, blue));
             for (int n = 0; n < 90000 && game.GameTime < 1800; n++)
                 game.Update();

@@ -86,6 +86,7 @@ namespace Wimpeltal
             bool secondRiver = MoreRivers && map.Size == 7 && (random.State[2] & 1) != 0;
             bool preferLong = (random.State[0] & 3) != 1;
             var stoneRandom = RichStone ? StoneRandom(random) : null;
+            if (World != null) PrepareWorld(random);
             random ^= new Random(0x5a5a, 0xa5a5, 0xc3c3);
 
             RandomInt();
@@ -106,8 +107,12 @@ namespace Wimpeltal
                     break;
             }
 
+            if (World != null) Sculpt();
+            if (map.Island) ShapeIsland();
             ClampHeights();
-            CreateWaterBodies();
+            if (map.Island) MarkSea();
+            if (World != null) FloodHollows();
+            else CreateWaterBodies();
             HeightsRebase();
             InitTypes();
             RemoveIslands();
@@ -132,12 +137,14 @@ namespace Wimpeltal
             // exact positions and amounts of harvestable stone and minerals.
             foreach (var tile in tiles)
                 tile.Object = Map.PlayableObject(tile.Object);
+            if (map.Island) ClearSea();
 
             // Keep the classic resource rolls and object placement. Only new maps
             // pass through this step, never terrain read from a saved game.
             ConsolidateMountains();
             EnsureMineralDeposits();
             if (TerrainV41) SpaceSummitCrosses();
+            if (World != null) Furnish();
 
             // Select a clear valley on the finished map. The classic object
             // and deposit rolls must stay identical even on a river map.
@@ -846,16 +853,23 @@ namespace Wimpeltal
 
                     if (4 * num >= map.Geometry.TileCount)
                         break;
+                    if (map.Island)
+                    {
+                        // No part may stay behind that nobody can walk to.
+                        foreach (var other in map.Geometry)
+                            if (tags[(int)other] == 2) tags[(int)other] = Unreachable;
+                    }
                 }
             }
 
             // Change every position that was not tagged (i.e. tag is 0) to water.
             foreach (var position in map.Geometry)
             {
-                if (tiles[(int)position].Height > 0 && tags[(int)position] == 0)
+                if (tiles[(int)position].Height > 0 && tags[(int)position] is 0 or Unreachable)
                 {
                     tiles[(int)position].Height = 0;
                     tiles[(int)position].TypeUp = Map.Terrain.Water0;
+                    if (map.Island) tiles[(int)position].TypeDown = Map.Terrain.Water0;
                     tiles[(int)position].TypeUp = Map.Terrain.Water0;
 
                     tiles[(int)map.MoveLeft(position)].TypeDown = Map.Terrain.Water0;
@@ -1052,7 +1066,9 @@ namespace Wimpeltal
         {
             // Initialize random areas of desert based on spiral pattern.
             // Only TerrainGrass1 triangles will be converted to desert.
-            for (uint i = 0; i < map.RegionCount; ++i)
+            // A mission world names its own deserts.
+            if (World != null) PaintDeserts();
+            for (uint i = 0; World == null && i < map.RegionCount; ++i)
             {
                 for (int tryIndex = 0; tryIndex < 200; ++tryIndex)
                 {

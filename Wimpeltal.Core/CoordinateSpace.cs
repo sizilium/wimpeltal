@@ -50,14 +50,19 @@ namespace Wimpeltal
     {
         readonly Map map = null;
         readonly RenderMap renderMap = null;
-        readonly int columnRowFactor = 2;
+        readonly int mapWidth, mapHeight;
+        // Rows are staggered: one map height further down, the same tile
+        // stands this far to the left.
+        readonly int skew;
 
         internal CoordinateSpace(Map map, RenderMap renderMap)
         {
             this.map = map;
             this.renderMap = renderMap;
 
-            columnRowFactor = (map.Size % 2 == 0) ? 4 : 2;
+            mapWidth = (int)map.Columns * RenderMap.TILE_WIDTH;
+            mapHeight = (int)map.Rows * RenderMap.TILE_HEIGHT;
+            skew = (int)map.Rows * RenderMap.TILE_WIDTH / 2;
         }
 
         public Position TileSpaceToMapSpace(MapPos position)
@@ -104,35 +109,24 @@ namespace Wimpeltal
 
         (int X, int Y) Project(int x, int y)
         {
-            int mapWidth = (int)map.Columns * RenderMap.TILE_WIDTH;
-            int mapHeight = (int)map.Rows * RenderMap.TILE_HEIGHT;
-
             int renderX = ScrollX * RenderMap.TILE_WIDTH;
             int renderY = ScrollY * RenderMap.TILE_HEIGHT;
 
             x -= renderX;
             y -= renderY;
 
-            /*int yDifference = Math.Min(0, -(mapHeight - Global.MAX_VIRTUAL_SCREEN_HEIGHT));
-
-            while (y < yDifference)
-            {
-                x -= mapWidth / columnRowFactor;
-                y += mapHeight;
-            }*/
-
             // Positions a bit above or left of the view are not wrapped to the other
             // side of the map. Otherwise sprites which reach into the view from there
             // (like road segments which start above the view) would be cut off.
             while (y < -ViewMarginY)
             {
-                x -= mapWidth / columnRowFactor;
+                x -= skew;
                 y += mapHeight;
             }
 
             while (y >= mapHeight - ViewMarginY)
             {
-                x += mapWidth / columnRowFactor;
+                x += skew;
                 y -= mapHeight;
             }
 
@@ -151,9 +145,7 @@ namespace Wimpeltal
 
         internal IReadOnlyList<Position> GetMapRepeatOffsets(Size viewport)
         {
-            int width = (int)map.Columns * RenderMap.TILE_WIDTH;
-            int height = (int)map.Rows * RenderMap.TILE_HEIGHT;
-            int skew = width / columnRowFactor;
+            int width = mapWidth, height = mapHeight;
             var offsets = new List<Position>();
             for (int y = 0, repeat = 0; y - ViewMarginY < viewport.Height + RenderMap.TILE_HEIGHT; y += height, ++repeat)
             {
@@ -175,9 +167,6 @@ namespace Wimpeltal
 
         public Position ViewSpaceToMapSpace(int x, int y)
         {
-            int mapWidth = (int)map.Columns * RenderMap.TILE_WIDTH;
-            int mapHeight = (int)map.Rows * RenderMap.TILE_HEIGHT;
-
             int renderX = ScrollX * RenderMap.TILE_WIDTH;
             int renderY = ScrollY * RenderMap.TILE_HEIGHT;
 
@@ -186,13 +175,13 @@ namespace Wimpeltal
 
             while (y < 0)
             {
-                x += (columnRowFactor - 1) * mapWidth / columnRowFactor;
+                x -= skew;
                 y += mapHeight;
             }
 
             while (y >= mapHeight)
             {
-                x -= (columnRowFactor - 1) * mapWidth / columnRowFactor;
+                x += skew;
                 y -= mapHeight;
             }
 
@@ -212,18 +201,15 @@ namespace Wimpeltal
 
         void NormalizeMapPosition(ref int x, ref int y)
         {
-            int mapWidth = (int)map.Columns * RenderMap.TILE_WIDTH;
-            int mapHeight = (int)map.Rows * RenderMap.TILE_HEIGHT;
-
             while (y < 0)
             {
-                x -= mapWidth / columnRowFactor;
+                x -= skew;
                 y += mapHeight;
             }
 
             while (y >= mapHeight)
             {
-                x += mapWidth / columnRowFactor;
+                x += skew;
                 y -= mapHeight;
             }
 
@@ -236,8 +222,6 @@ namespace Wimpeltal
 
         double SquaredDistanceToMapPosition(MapPos position, int x, int y)
         {
-            int mapWidth = (int)map.Columns * RenderMap.TILE_WIDTH;
-            int mapHeight = (int)map.Rows * RenderMap.TILE_HEIGHT;
             var mapPosition = TileSpaceToMapSpace(position);
             int distanceX = Math.Abs(x - mapPosition.X);
             int distanceY = Math.Abs(y - mapPosition.Y);
@@ -245,13 +229,10 @@ namespace Wimpeltal
             if (distanceY > mapHeight / 2)
             {
                 distanceY = mapHeight - distanceY;
-
-                mapPosition.X += mapWidth / columnRowFactor;
-                mapPosition.X -= mapWidth;
-
-                distanceX = Math.Abs(x - mapPosition.X);
+                distanceX = Math.Abs(x - mapPosition.X + (mapPosition.Y < y ? skew : -skew));
             }
 
+            distanceX %= mapWidth;
             if (distanceX > mapWidth / 2)
                 distanceX = mapWidth - distanceX;
 

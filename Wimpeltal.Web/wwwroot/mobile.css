@@ -17,9 +17,9 @@
         background:linear-gradient(#28463af7,#122a22fc); border:1px solid #dbb778;
         box-shadow:0 10px 38px #04181080; touch-action:pan-y; user-select:none;
     }
-    #touch-setup.custom-setup { height:calc(450px + clamp(44px,9dvh,68px) + 3.3rem); }
+    #touch-setup.custom-setup { height:calc(499px + clamp(44px,9dvh,68px) + 3.3rem); }
     .setup-choice, .setup-character { display:flex; align-items:center; gap:.3rem; font-size:.94rem; }
-    .setup-rivers { margin-bottom:.3rem; }
+    .setup-island, .setup-rivers { margin-bottom:.3rem; }
     .setup-rules { display:flex; align-items:stretch; gap:.7rem; padding-bottom:.65rem; margin-bottom:.65rem; border-bottom:1px solid #d0c4964a; }
     .setup-choice > span { flex:0 1 24%; overflow-wrap:anywhere; }
     :is(#touch-setup,#mp-panel) .setup-choice button { flex:1 1 0; align-self:stretch; min-width:44px; min-height:44px; padding:2px;
@@ -37,7 +37,7 @@
     :is(#touch-setup,#mp-panel) .setup-character label { display:block; max-width:42%; font:inherit; overflow-wrap:anywhere; }
     #touch-setup .setup-character { padding-top:.3rem; }
     #touch-setup.custom-setup:has(.character-description:not([hidden])) {
-        height:calc(450px + clamp(44px,9dvh,68px) + 6.8rem);
+        height:calc(499px + clamp(44px,9dvh,68px) + 6.8rem);
     }
     #touch-setup .setup-character select { flex:1; width:0; min-width:0; min-height:44px; font:inherit; font-size:1rem;
         color:#fff2ce; background:#112820; border:1px solid #c9b37a91; border-radius:.5rem; padding-inline:.4rem; }
@@ -218,6 +218,7 @@
     #game-hud #hud-help { display:none; }
     #minimap { bottom:calc(var(--bottom) + 68px); right:calc(6px + var(--right)); width:min(44vw,34vh,13rem); width:min(44vw,34dvh,13rem); }
     #minimap.wide { width:min(58vw,57vh,16.5rem); width:min(58vw,57dvh,16.5rem); }
+    #minimap.square { width:min(34vw,26vh,10rem); width:min(34vw,26dvh,10rem); }
     #game-menus {
         padding:calc(5px + var(--top)) calc(5px + var(--right)) calc(5px + var(--bottom)) calc(5px + var(--left));
     }

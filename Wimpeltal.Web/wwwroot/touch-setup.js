@@ -169,6 +169,47 @@ function missionGoals(goals, sheets, monuments = []) {
 }
 
 // Draw at menu time even when the landscape and building sheets are still loading.
+// Land that runs out of the picture on every side, or an island in the sea.
+function worldChoice(island) {
+    const icon=node("canvas");
+    icon.width=288;icon.height=144;icon.setAttribute("aria-hidden","true");
+    const c=icon.getContext("2d");
+    c.scale(4,4);c.lineJoin=c.lineCap="round";
+    function paint(d,fill,line,w=.9) {
+        const path=new Path2D(d);
+        if(fill){c.fillStyle=fill;c.fill(path);}
+        if(line){c.lineWidth=w;c.strokeStyle=line;c.stroke(path);}
+    }
+    const frame=new Path2D();
+    frame.roundRect(3,2.5,66,31,4);
+    c.save();c.clip(frame);
+    const ground=c.createLinearGradient(0,2,0,34);
+    for(const [at,color] of island?[[0,"#2a86ad"],[1,"#115a86"]]:[[0,"#7da24a"],[1,"#aebf55"]])ground.addColorStop(at,color);
+    c.fillStyle=ground;c.fillRect(0,0,72,36);
+    if(island) {
+        for(const d of ["M6 9q3-2.4 6 0t6 0","M55 7q3-2.4 6 0t6 0","M5 27q3-2.4 6 0t6 0","M56 28q3-2.4 6 0t6 0","M28 32q3-2.4 6 0t6 0"])
+            paint(d,null,"#bfeef2c0",1.1);
+        const land="M17 20Q15 12 25 10T41 7T55 14T51 25T34 28T17 20Z";
+        paint(land,"#5cc6cf","#5cc6cf",7);paint(land,"#f6fffb","#f6fffb",4.2);
+        paint(land,"#ebcf8c","#ebcf8c",2.8);paint("M21 19.5Q20 14 27 12.5T41 9.5T51.5 15T48 22.5T34 25T21 19.5Z","#8fae4c","#6f8f3c");
+    } else {
+        paint("M-2 14Q9 8 20 13T44 11T74 13V-2H-2Z","#648f42",null);
+        paint("M-2 27Q14 20 31 26T74 23V38H-2Z","#c3cb62",null);
+    }
+    paint(island?"M29 19l5-8 5 8Z":"M24 20l7-11 7 11Z","#9a8f80","#54483b");
+    paint(island?"M32.1 14l1.9-3 1.9 3-1.9 1.1Z":"M28.5 13l2.5-4 2.5 4-2.5 1.4Z","#fbfdf8",null);
+    for(const [x,y] of island?[[26,20],[43,15],[46,20],[41,22]]:[[9,12],[14,22],[47,13],[56,25],[63,12],[44,25],[18,31]])
+        paint(`M${x-2.4} ${y}l2.4-6 2.4 6Z`,"#3f7037","#254a2a",.7);
+    c.restore();
+    c.lineWidth=1.6;c.strokeStyle="#603719";c.stroke(frame);
+    c.lineWidth=.7;c.strokeStyle="#ffe5a0";c.stroke(frame);
+    // The land goes on beyond the frame.
+    if(!island) for(const d of ["M9.5 14.5L5.5 18l4 3.5","M62.5 14.5l4 3.5-4 3.5","M32.5 6.8L36 4.3l3.5 2.5","M32.5 29.2l3.5 2.5 3.5-2.5"]) {
+        paint(d,null,"#493219",3.2);paint(d,null,"#fff0ba",1.5);
+    }
+    return icon;
+}
+
 function landscapeChoice(level) {
     const icon=node("canvas");
     icon.width=288;icon.height=144;icon.setAttribute("aria-hidden","true");
@@ -465,13 +506,19 @@ export function setupRules(sheets,values,change) {
             });
             tile.removeAttribute("title");
             tile.dataset.tip=label;
-            tile.append(key==="rivers"?landscapeChoice(i):victoryChoice(sheets,i));
+            tile.append(key==="island"?worldChoice(i):key==="rivers"?landscapeChoice(i):victoryChoice(sheets,i));
             tile.setAttribute("aria-pressed",String(i === selectedValue));
             row.append(tile);
         });
         return row;
     }
 
+    // Online matches with older rules know only the endless world.
+    const worlds = values.island == null ? [] : [setupChoice("island", values.island,
+        localText("Welt","World","Mondo","Monde","Mundo","Wereld"), [
+        localText("Endloswelt","Endless world","Mondo infinito","Monde sans fin","Mundo infinito","Eindeloze wereld"),
+        localText("Inselwelt","Island world","Mondo isola","Monde insulaire","Mundo isla","Eilandwereld")
+    ])];
     const rivers = setupChoice("rivers", values.rivers, localText("Flüsse","Rivers","Fiumi","Rivières","Ríos","Rivieren"), [
         localText("Keine","None","Nessuno","Aucune","Ninguno","Geen"),
         localText("Wenige","Few","Pochi","Peu","Pocos","Weinig"),
@@ -486,7 +533,7 @@ export function setupRules(sheets,values,change) {
     const rules = node("div");
     rules.className = "setup-rules";
     rules.append(goals,siegeRule(values.tribock,change));
-    return [rivers,rules];
+    return [...worlds,rivers,rules];
 }
 
 export function characterPicker(id,name,value,options,tribock,change) {

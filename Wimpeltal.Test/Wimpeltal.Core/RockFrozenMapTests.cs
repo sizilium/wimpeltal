@@ -46,7 +46,7 @@ public class RockFrozenMapTests
     {
         ulong hash = 1469598103934665603UL;
         void Add(GameInfo info) => hash = Fold(hash, info.Instantiate(null, null, new Random(info.RandomBase)));
-        for (uint i = 0; i < GameInfo.GetMissionCount(); i++) Add(GameInfo.GetMission(i));
+        for (uint i = 0; i < GameInfo.GetMissionCount(); i++) Add(LegacyCampaign.GetMission(i));
         for (uint i = 0; i < GameInfo.GetTutorialCount(); i++) Add(GameInfo.GetTutorial(i));
         Add(GameInfo.GetIntroduction());
         Assert.AreEqual("ACFD85A09120AA45", hash.ToString("X16"));

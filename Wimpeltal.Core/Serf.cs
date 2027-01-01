@@ -7173,14 +7173,22 @@ namespace Wimpeltal
             if (flag == null)
                 return;
 
-            if (!flag.DropResource((Resource.Type)(stateData.MoveResourceOut.Resource - 1), stateData.MoveResourceOut.ResourceDestination))
+            var resource = (Resource.Type)(stateData.MoveResourceOut.Resource - 1);
+            if (!flag.DropResource(resource, stateData.MoveResourceOut.ResourceDestination))
             {
-                throw new WimpeltalException(Game, ErrorSystemType.Serf, "Failed to drop resource.");
+                // Somebody filled the last place while the door was open. Waiting
+                // on the flag would block the road, so the load goes back inside.
+                Game.CancelTransportedResource(resource, stateData.MoveResourceOut.ResourceDestination);
+                if (flag.Building?.Inventory is { } inventory) inventory.PushResource(resource);
+                else Game.LoseResource(resource);
+                SetState(State.ReadyToEnter);
+                stateData.ReadyToEnter.FieldB = 0;
+                return;
             }
             flag.HouseGoodPlaced();
 
             if (carryingTavernExtra)
-                Game.ReportBonusDelivery(Position, (Resource.Type)(stateData.MoveResourceOut.Resource - 1));
+                Game.ReportBonusDelivery(Position, resource);
             SetState(State.ReadyToEnter);
             stateData.ReadyToEnter.FieldB = 0;
         }
@@ -8757,7 +8765,7 @@ namespace Wimpeltal
                     int row = ((random >> 8) & 0x1f) - 16;
                     var destination = map.PositionAdd(Position, column, row);
 
-                    if (map.GetObject(destination) == 0)
+                    if (map.GetObject(destination) == 0 && !map.AcrossTheSea(Position, destination))
                     {
                         SetState(State.FreeSailing);
 

@@ -12,14 +12,14 @@ public class MissionGoalTests
     [DataRow(8u)]
     public void TwoTowersCanBeBuiltInTheStartingTerritory(uint index)
     {
-        var game = Create(index);
+        // Old mission 6 required towers on its classic map.
+        var game = index == 5 ? CreateClassic(index) : Create(index);
         try
         {
-            if (index == 5) game.LoadObjectives(2); // old mission 6 required towers
+            if (index == 5) game.LoadObjectives(2);
             var map = game.Map;
             var blue = game.GetPlayer(0);
-            uint castle = Enumerable.Range(0, 37).Select(i => map.PositionAddSpirally(0, (uint)i))
-                .First(p => game.CanBuildCastle(p, blue));
+            uint castle = index == 5 ? NearOrigin(game) : game.MissionSite(blue);
             Assert.IsTrue(game.BuildCastle(castle, blue));
             for (int i = 0; i < 2; i++)
             {
@@ -85,8 +85,7 @@ public class MissionGoalTests
             try
             {
                 var map = game.Map;
-                uint start = Enumerable.Range(0, 37).Select(i => map.PositionAddSpirally(0, (uint)i))
-                    .First(p => game.CanBuildCastle(p, game.GetPlayer(0)));
+                uint start = game.MissionSite(game.GetPlayer(0));
                 var queue = new System.Collections.Generic.Queue<uint>();
                 var reached = new System.Collections.Generic.HashSet<uint> { start };
                 queue.Enqueue(start);
@@ -122,8 +121,7 @@ public class MissionGoalTests
             var player = game.GetPlayer(0);
             int Fish(uint p) => Enumerable.Range(1, 64).Select(i => map.PositionAddSpirally(p, (uint)i))
                 .Where(map.IsInWater).Sum(tile => (int)map.GetResourceFish(tile));
-            uint castle = Enumerable.Range(0, 37).Select(i => map.PositionAddSpirally(0, (uint)i))
-                .First(p => game.CanBuildCastle(p, player));
+            uint castle = game.MissionSite(player);
             Assert.IsTrue(game.BuildCastle(castle, player));
             uint site = map.Geometry.Where(p => game.CanBuildBuilding(p, Building.Type.Fisher, player))
                 .OrderByDescending(Fish).First();
@@ -161,26 +159,29 @@ public class MissionGoalTests
         finally { game.Close(); }
     }
     [TestMethod, TestCategory("HeadlessSmoke")]
-    [DataRow(2u)]
-    [DataRow(3u)]
-    [DataRow(6u)]
-    public void MissionStartPreservesBordersAndGivesEqualConnectedWorkshops(uint index)
+    [DataRow(2u, true)]
+    [DataRow(3u, true)]
+    [DataRow(6u, true)]
+    [DataRow(2u, false)]
+    [DataRow(3u, false)]
+    [DataRow(6u, false)]
+    public void MissionStartPreservesBordersAndGivesEqualConnectedWorkshops(uint index, bool classic)
     {
         uint[] borders = null;
-        foreach (bool legacy in new[] { true, false })
+        // Objectives without workshops only exist on the classic maps.
+        foreach (bool legacy in classic ? [true, false] : new[] { false })
         {
-            var game = Create(index);
+            var game = classic ? CreateClassic(index) : Create(index);
             try
             {
                 if (legacy) game.StartMissionGoals(true);
                 var player = game.GetPlayer(0);
-                uint castle = Enumerable.Range(0, 37).Select(i => game.Map.PositionAddSpirally(0, (uint)i))
-                    .First(p => game.CanBuildCastle(p, player));
+                uint castle = classic ? NearOrigin(game) : game.MissionSite(player);
                 Assert.IsTrue(game.BuildCastle(castle, player));
                 for (int i = 0; i < 5000 && game.Players.Any(p => !p.HasCastle); ++i) game.Update();
                 var owners = game.Map.Geometry.Select(p => (uint)game.Map.GetOwner(p)).ToArray();
                 if (legacy) borders = owners;
-                else CollectionAssert.AreEqual(borders, owners);
+                else if (classic) CollectionAssert.AreEqual(borders, owners);
                 var type = index == 2 ? Building.Type.Mill : Building.Type.Forester;
                 for (int pass = 0; pass < 2; pass++)
                 {
@@ -314,6 +315,15 @@ public class MissionGoalTests
         }
         finally { game.Close(); }
     }
+
+    static Game CreateClassic(uint index)
+    {
+        var info = LegacyCampaign.GetMission(index);
+        return info.Instantiate(null, null, new Random(info.RandomBase));
+    }
+
+    static uint NearOrigin(Game game) => Enumerable.Range(0, 37).Select(i => game.Map.PositionAddSpirally(0, (uint)i))
+        .First(p => game.CanBuildCastle(p, game.GetPlayer(0)));
 
     static Game Create(uint index)
     {

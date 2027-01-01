@@ -17,7 +17,8 @@ public class RiverTests
         {
             var seeds = new Random("4835227678513462");
             int dry = 0, few = 0, many = 0, singles = 0;
-            int runs = size == 3 ? samples * 8 : samples;
+            // Enough small maps to measure one dry map in a hundred.
+            int runs = size == 3 ? samples * 32 : samples;
             for (int i = 0; i < runs; ++i)
             {
                 var seed = new Random(seeds.Next(), seeds.Next(), seeds.Next());
@@ -169,7 +170,7 @@ public class RiverTests
 
         static ulong RoundTrip(GameInfo info, bool rivers, bool longRivers = true)
         {
-            var game = info.Instantiate(null, null, new Random(info.RandomBase), rivers: rivers, fisheries: false, longRivers: longRivers, richStone: false);
+            var game = info.Instantiate(null, null, new Random(info.RandomBase), rivers: rivers, fisheries: false, longRivers: longRivers, richStone: false, squareMap: false);
             try
             {
                 ulong hash = MissionDataTests.MapHash(game.Map);
@@ -273,7 +274,7 @@ public class RiverTests
             var info = new GameInfo(seed, false) { MapSize = size };
             if (ClassicMapGenerator.RiverRandom(seed, size) != null)
             {
-                var old = info.Instantiate(null, null, new Random(seed), terrainV41: false);
+                var old = info.Instantiate(null, null, new Random(seed), terrainV41: false, squareMap: false);
                 try
                 {
                     if (old.Map.FishChannel.Length > 0) oldMaps++;
@@ -287,7 +288,7 @@ public class RiverTests
                 }
                 finally { old.Close(); }
             }
-            var game = info.Instantiate(null, null, new Random(seed), fisheries: false, richStone: false);
+            var game = info.Instantiate(null, null, new Random(seed), fisheries: false, richStone: false, squareMap: false);
             var classic = info.Instantiate(null, null, new Random(seed), rivers: false);
             try
             {
@@ -350,7 +351,7 @@ public class RiverTests
 
     static void CheckSave(GameInfo info, Random seed, Map classic, int courses)
     {
-        var game = info.Instantiate(null, null, new Random(seed));
+        var game = info.Instantiate(null, null, new Random(seed), squareMap: false);
         try
         {
             // The reshaped lakeshore can also submerge a tile outside the

@@ -5,7 +5,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <WimpeltalVersionMajor>2</WimpeltalVersionMajor>
     <WimpeltalVersionMinor>4</WimpeltalVersionMinor>
-    <WimpeltalVersionPatch>10</WimpeltalVersionPatch>
+    <WimpeltalVersionPatch>11</WimpeltalVersionPatch>
 
     <Version>$(WimpeltalVersionMajor).$(WimpeltalVersionMinor).$(WimpeltalVersionPatch)</Version>
     <AssemblyVersion>$(Version).0</AssemblyVersion>

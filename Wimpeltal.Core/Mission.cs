@@ -181,7 +181,7 @@ namespace Wimpeltal
                 Name = name;
                 Random = random;
                 Players = players;
-                Landscape = MissionLandscape.Classic;
+                World = null;
                 TextKey = null;
                 PennantMinutes = null;
             }
@@ -190,7 +190,7 @@ namespace Wimpeltal
             public bool IsIntro;
             public Random Random;
             public PlayerInfo.Preset[] Players;
-            public MissionLandscape Landscape;
+            public MissionWorld World;
             // Resource stem of subtitle, briefing and epilogue, e.g. "Mission_Start".
             public string TextKey;
             // A win within [0] minutes earns three pennants, within [1] two, within [2] one.
@@ -217,9 +217,9 @@ namespace Wimpeltal
         static Rival R(PlayerFace face, uint intelligence, uint supplies, RivalRules? rules = null) =>
             new(face, intelligence, supplies, rules);
 
-        // Each stage is a fresh map. Preserve level numbers,
-        // seeds and localized names so campaign progress and saved games keep their identity.
-        static Mission Campaign(string code, string seed, MissionLandscape landscape, uint[] pennantMinutes,
+        // Each stage is a fresh map (MissionWorlds.List.cs). Preserve level numbers
+        // and localized names so campaign progress and saved games keep their identity.
+        static Mission Campaign(string code, uint[] pennantMinutes,
             params Rival[] rivals)
         {
             int index = missionCount++;
@@ -231,9 +231,10 @@ namespace Wimpeltal
                 players[i + 1] = new PlayerInfo.Preset((uint)rivals[i].Face, rivals[i].Intelligence, rivals[i].Supplies,
                     PlayerInfo.Position.None, rivals[i].Rules ?? RivalRules.Default);
             string key = "Mission_" + code;
-            return new Mission(() => Strings.ResourceManager.GetString(key, Strings.Culture), new Random(seed), players)
+            var world = MissionWorld.For(index);
+            return new Mission(() => Strings.ResourceManager.GetString(key, Strings.Culture), new Random(world.Seed), players)
             {
-                Landscape = landscape,
+                World = world,
                 // Texts use their own prefix: "Mission_" keys are the untranslated mission codes.
                 TextKey = "MissionText_" + code,
                 PennantMinutes = pennantMinutes
@@ -253,90 +254,75 @@ namespace Wimpeltal
             // Mean rival intelligence rises each mission, including transitions
             // to larger groups. Rival supplies, personalities and rules are independent.
             // 1-10: duels. Small armies, competent builders; 1-3 never attack.
-            Campaign("Start", "6851231761241723", MissionLandscape.Classic, [65, 95, 155],
+            Campaign("Start", [65, 95, 155],
                 R(PlayerFace.Balduin, 20, 4, RivalRules.PeacefulWithin(6))),
-            Campaign("Station", "3571145853242552", MissionLandscape.Lakes, [65, 95, 160],
+            Campaign("Station", [65, 95, 160],
                 R(PlayerFace.LadyAmalie, 22, 6, RivalRules.PeacefulWithin(10))),
-            Campaign("Unity", "5255183871528368", MissionLandscape.Classic, [65, 100, 160],
+            Campaign("Unity", [65, 100, 160],
                 R(PlayerFace.KumpyOnefinger, 24, 8, RivalRules.Peaceful)),
-            Campaign("Wave", "2148837876542462", MissionLandscape.Classic, [65, 100, 165],
+            Campaign("Wave", [65, 100, 165],
                 R(PlayerFace.Frollin, 25, 10)),
-            Campaign("Export", "7481174511656141", MissionLandscape.Highlands, [70, 105, 170],
+            Campaign("Export", [70, 105, 170],
                 R(PlayerFace.Kallina, 26, 12)),
-            Campaign("Option", "7658682285642153", MissionLandscape.LakesAndHills, [70, 105, 175],
+            Campaign("Option", [70, 105, 175],
                 R(PlayerFace.Rasparuk, 27, 14)),
-            Campaign("Record", "8741522265745558", MissionLandscape.Classic, [75, 110, 180],
+            Campaign("Record", [75, 110, 180],
                 R(PlayerFace.CountAldaba, 28, 16)),
-            Campaign("Scale", "3466712254821231", MissionLandscape.Classic, [75, 110, 185],
+            Campaign("Scale", [75, 110, 185],
                 R(PlayerFace.KingRolph, 29, 18)),
-            Campaign("Sign", "2325651488512437", MissionLandscape.LakesAndHills, [75, 115, 190],
+            Campaign("Sign", [75, 115, 190],
                 R(PlayerFace.HomenDoublehorn, 30, 20)),
-            Campaign("Acorn", "2186713225885213", MissionLandscape.Lakes, [80, 120, 195],
+            Campaign("Acorn", [80, 120, 195],
                 R(PlayerFace.Sollok, 31, 22)),
             // 11-21: two rivals, one careful builder and one with the larger army.
-            Campaign("Chopper", "8115255747432164", MissionLandscape.Highlands, [95, 140, 235],
+            Campaign("Chopper", [95, 140, 235],
                 R(PlayerFace.LadyAmalie, 33, 12), R(PlayerFace.Balduin, 30, 16)),
-            Campaign("Gate", "4682144832344481", MissionLandscape.LakesAndHills, [95, 145, 240],
+            Campaign("Gate", [95, 145, 240],
                 R(PlayerFace.KumpyOnefinger, 33, 13), R(PlayerFace.Frollin, 31, 17)),
-            Campaign("Island", "1748482627331142", MissionLandscape.Classic, [100, 150, 245],
+            Campaign("Island", [100, 150, 245],
                 R(PlayerFace.Balduin, 34, 14), R(PlayerFace.Rasparuk, 31, 18)),
-            Campaign("Legion", "7516388234147731", MissionLandscape.Classic, [100, 150, 250],
+            Campaign("Legion", [100, 150, 250],
                 R(PlayerFace.Kallina, 34, 15), R(PlayerFace.LadyAmalie, 32, 19)),
-            Campaign("Piece", "8888577587531661", MissionLandscape.LakesAndHills, [105, 155, 255],
+            Campaign("Piece", [105, 155, 255],
                 R(PlayerFace.Frollin, 35, 16), R(PlayerFace.CountAldaba, 32, 20)),
-            Campaign("Rival", "2143826575368646", MissionLandscape.Lakes, [105, 155, 260],
+            Campaign("Rival", [105, 155, 260],
                 R(PlayerFace.KumpyOnefinger, 35, 17), R(PlayerFace.KingRolph, 33, 21)),
-            Campaign("Savage", "1626428424375742", MissionLandscape.Classic, [110, 160, 265],
+            Campaign("Savage", [110, 160, 265],
                 R(PlayerFace.Rasparuk, 36, 18), R(PlayerFace.Kallina, 33, 22)),
-            Campaign("Xaver", "2554648721588814", MissionLandscape.Lakes, [110, 165, 270],
+            Campaign("Xaver", [110, 165, 270],
                 R(PlayerFace.Balduin, 36, 19), R(PlayerFace.HomenDoublehorn, 34, 23)),
-            Campaign("Blade", "4611377881351255", MissionLandscape.Highlands, [115, 170, 280],
+            Campaign("Blade", [115, 170, 280],
                 R(PlayerFace.LadyAmalie, 37, 20), R(PlayerFace.Sollok, 34, 24)),
-            Campaign("Beacon", "1563575811511138", MissionLandscape.Classic, [115, 170, 285],
+            Campaign("Beacon", [115, 170, 285],
                 R(PlayerFace.Kallina, 37, 21), R(PlayerFace.KingRolph, 35, 25)),
-            Campaign("Pasture", "8264176523346364", MissionLandscape.Highlands, [120, 175, 290],
+            Campaign("Pasture", [120, 175, 290],
                 R(PlayerFace.CountAldaba, 38, 22), R(PlayerFace.HomenDoublehorn, 35, 26)),
             // 22-26: three rivals.
-            Campaign("Omnus", "5824768177786551", MissionLandscape.Classic, [130, 195, 325],
+            Campaign("Omnus", [130, 195, 325],
                 R(PlayerFace.Balduin, 37, 16), R(PlayerFace.LadyAmalie, 35, 18), R(PlayerFace.Frollin, 39, 20)),
-            Campaign("Tribute", "8145165511542741", MissionLandscape.Lakes, [135, 200, 335],
+            Campaign("Tribute", [135, 200, 335],
                 R(PlayerFace.Kallina, 37, 17), R(PlayerFace.Rasparuk, 36, 19), R(PlayerFace.KumpyOnefinger, 39, 21)),
-            Campaign("Fountain", "7246255846154152", MissionLandscape.LakesAndHills, [140, 205, 340],
+            Campaign("Fountain", [140, 205, 340],
                 R(PlayerFace.LadyAmalie, 38, 18), R(PlayerFace.KingRolph, 36, 20), R(PlayerFace.Balduin, 39, 22)),
-            Campaign("Chude", "8848182118675726", MissionLandscape.Classic, [140, 210, 350],
+            Campaign("Chude", [140, 210, 350],
                 R(PlayerFace.Frollin, 38, 19), R(PlayerFace.Kallina, 36, 21), R(PlayerFace.HomenDoublehorn, 40, 23)),
-            Campaign("Trailer", "6415765782868162", MissionLandscape.LakesAndHills, [145, 215, 360],
+            Campaign("Trailer", [145, 215, 360],
                 R(PlayerFace.Rasparuk, 39, 20), R(PlayerFace.KumpyOnefinger, 36, 22), R(PlayerFace.CountAldaba, 40, 24)),
             // 27-31: four rivals, ending with the strongest builders.
-            Campaign("Canyon", "6778312251133471", MissionLandscape.LakesAndHills, [175, 260, 430],
+            Campaign("Canyon", [175, 260, 430],
                 R(PlayerFace.KingRolph, 39, 18), R(PlayerFace.Frollin, 37, 20), R(PlayerFace.Sollok, 40, 22), R(PlayerFace.Balduin, 38, 24)),
-            Campaign("Repress", "6474687882256538", MissionLandscape.Classic, [180, 265, 440],
+            Campaign("Repress", [180, 265, 440],
                 R(PlayerFace.HomenDoublehorn, 39, 19), R(PlayerFace.CountAldaba, 37, 21), R(PlayerFace.LadyAmalie, 40, 23), R(PlayerFace.KumpyOnefinger, 39, 25)),
-            Campaign("Yoki", "7538524342484531", MissionLandscape.Classic, [185, 275, 455],
+            Campaign("Yoki", [185, 275, 455],
                 R(PlayerFace.Kallina, 39, 20), R(PlayerFace.Sollok, 38, 22), R(PlayerFace.Rasparuk, 40, 24), R(PlayerFace.KingRolph, 39, 26)),
-            Campaign("Passive", "7776454683513662", MissionLandscape.Lakes, [190, 280, 470],
+            Campaign("Passive", [190, 280, 470],
                 R(PlayerFace.CountAldaba, 40, 21), R(PlayerFace.KingRolph, 39, 23), R(PlayerFace.HomenDoublehorn, 40, 25), R(PlayerFace.Kallina, 39, 27)),
-            Campaign("Pyrdacor", "5263784753748468", MissionLandscape.Highlands, [195, 290, 480],
+            Campaign("Pyrdacor", [195, 290, 480],
                 R(PlayerFace.Sollok, 40, 22), R(PlayerFace.HomenDoublehorn, 40, 24), R(PlayerFace.KingRolph, 40, 26), R(PlayerFace.CountAldaba, 40, 28)),
-            Campaign("StoneRing", "6482472353186732", MissionLandscape.Classic, [85, 125, 210],
+            Campaign("StoneRing", [85, 125, 210],
                 R(PlayerFace.Frollin, 40, 36)),
         ];
 
-        // A handful of clearly different landscapes. Classic keeps the generator defaults
-        // (and the exact maps of earlier versions for the same seed).
-        // Measured over the 31 mission seeds (share of the map, mean): Classic 5 % water and
-        // 19 % mountains; Lakes 21 % and 6 %; Highlands 1 % and 36 %; LakesAndHills 11 % and 12 %.
-        // A lower spikyness lifts the terrain (more mountains), a higher water level floods
-        // more basins and a larger lake area lets each basin grow further.
-        internal static LandscapeParameters LandscapeOf(MissionLandscape landscape) => landscape switch
-        {
-            MissionLandscape.Lakes => new(60, 30, 0x9999),
-            MissionLandscape.Highlands => new(20, 14, 0x7800),
-            MissionLandscape.LakesAndHills => new(60, 30, 0x8000),
-            _ => LandscapeParameters.Classic
-        };
-
-        /// <summary>Subtitle, briefing or epilogue of a campaign mission in the current language.</summary>
         public static string GetMissionText(uint mission, MissionText part, bool classic = false, bool previous = false, bool rivers = true)
         {
             if (mission == TribockLevel)
@@ -355,9 +341,6 @@ namespace Wimpeltal
 
         public static string MissionGoalText(string key) =>
             Strings.ResourceManager.GetString("MissionGoal_" + key, Strings.Culture) ?? "";
-
-        public static MissionLandscape GetMissionLandscape(uint mission) =>
-            mission < missions.Length ? missions[mission].Landscape : MissionLandscape.Classic;
 
         /// <summary>Seconds of game time for three, two and one pennants (ascending).</summary>
         public static uint[] GetMissionPennantSeconds(uint mission) => mission == TribockLevel ? [600, 1200, 1800] : mission < missions.Length
@@ -406,6 +389,8 @@ namespace Wimpeltal
         internal RiverAmount Rivers { get; set; } = RiverAmount.Few;
         internal VictoryCondition? CustomVictory { get; set; }
         internal bool? CustomTribock { get; set; }
+        // An island in the sea instead of a landscape without an end.
+        internal bool Island { get; set; }
 
         // Map generation advances the seed. Keep the menu choices independent
         // of the running game and start every rematch from a fresh copy.
@@ -413,11 +398,11 @@ namespace Wimpeltal
             Players.Where(p => p != null).Select(p =>
                 new PlayerInfo(p.Face, p.Color, p.Intelligence, p.Supplies)
                 { SelectedCharacter = p.SelectedCharacter }).ToArray())
-        { Rivers = Rivers, CustomVictory = CustomVictory, CustomTribock = CustomTribock };
+        { Rivers = Rivers, CustomVictory = CustomVictory, CustomTribock = CustomTribock, Island = Island };
 
         public string Seed => RandomBase.ToString();
 
-        internal Random RandomBase { get; private set; }
+        internal Random RandomBase { get; set; }
 
         public uint PlayerCount => (uint)players.Count;
         public uint MultiplayerPlayerCount => (uint)players.Count(p => p != null);
@@ -440,20 +425,21 @@ namespace Wimpeltal
         readonly string name = "";
         readonly Func<string> missionName;
         readonly bool intro = false;
-        // Only campaign presets override the classic landscape parameters.
+        // Only the maps of earlier campaigns override the classic landscape parameters.
         internal LandscapeParameters? Landscape { get; set; }
+        // The shaped world of a campaign mission.
+        internal MissionWorld World { get; set; }
         int gameType; // Game.GameType
         uint level = 0;
 
         GameInfo(Mission missionPreset)
         {
-            // Double the available land for the final five-player missions.
-            MapSize = missionPreset.Players.Length == 5 ? 4u : 3u;
+            World = missionPreset.World;
+            MapSize = World?.Size ?? 3u;
+            Island = World?.Island ?? false;
             missionName = missionPreset.Name;
             RandomBase = missionPreset.Random;
             intro = missionPreset.IsIntro;
-            Landscape = missionPreset.Landscape == MissionLandscape.Classic
-                ? null : LandscapeOf(missionPreset.Landscape);
             gameType = (int)Game.GameType.Mission;
 
             for (int i = 0; i < missionPreset.Players.Length; ++i)
@@ -631,14 +617,7 @@ namespace Wimpeltal
 
             var gameInfo = new GameInfo(missions[(int)mission]);
             gameInfo.level = mission;
-            if (mission == 30) gameInfo.MapSize = 5;
-            if (mission == StoneRingLevel)
-            {
-                // A short, dry approach leaves the supply wagons exposed on both flanks.
-                gameInfo.GetPlayer(0).CastlePosition = new(44, 52);
-                gameInfo.GetPlayer(1).CastlePosition = new(55, 41);
-                gameInfo.GetPlayer(1).SelectedCharacter = PlayerFace.TribockFan;
-            }
+            if (mission == StoneRingLevel) gameInfo.GetPlayer(1).SelectedCharacter = PlayerFace.TribockFan;
 
             return gameInfo;
         }
@@ -703,7 +682,8 @@ namespace Wimpeltal
 
         internal Game Instantiate(Render.IRenderView renderView, Audio.IAudioInterface audioInterface, Random headlessSeed,
             bool coop = false, bool rivers = true, bool fisheries = true, bool longRivers = true, bool moreRivers = true,
-            bool terrainV41 = true, bool longValleys = true, bool richStone = true)
+            bool terrainV41 = true, bool longValleys = true, bool richStone = true,
+            bool squareMap = true)
         {
             var game = new Game(renderView, audioInterface, headlessSeed) { IsCoop = coop };
 
@@ -714,11 +694,11 @@ namespace Wimpeltal
                     TerrainV41 = terrainV41 && longRivers && moreRivers,
                     LongValleys = longValleys && terrainV41 && longRivers && moreRivers,
                     RichStone = richStone };
-            var course = rivers && game.BridgeRules && gameType == (int)Game.GameType.Mission && !intro &&
-                (Landscape ?? LandscapeParameters.Classic) == LandscapeOf(GetMissionLandscape(level))
-                ? CampaignRiver.For((int)level) : null;
+            bool campaign = gameType == (int)Game.GameType.Mission && !intro;
+            var course = rivers && game.BridgeRules && campaign && World == null ? CampaignRiver.For((int)level) : null;
             // Free maps retain the lake fish rules even when no rivers are requested.
-            if (!game.Init(MapSize, RandomBase, landscape, fisheries && freeMap, course))
+            if (!(World != null ? game.Init(World)
+                : game.Init(MapSize, RandomBase, landscape, fisheries && freeMap, course, squareMap && freeMap, Island && squareMap && freeMap)))
             {
                 return null;
             }
@@ -771,6 +751,10 @@ namespace Wimpeltal
                 game.BuildCastle(position, player);
             }
 
+            if (World is { Founded: true })
+                foreach (var player in game.Players.ToList())
+                    game.BuildCastle(game.MissionSite(player), player);
+
             if (game.IsTribockLesson) game.StartTribockLesson();
             if (gameType == (int)Game.GameType.Tutorial && level == 6)
             {
@@ -786,15 +770,6 @@ namespace Wimpeltal
         Subtitle,
         Briefing,
         Epilogue
-    }
-
-    // Landscape preset of a campaign mission (only consulted when a new mission map is made).
-    public enum MissionLandscape
-    {
-        Classic,
-        Lakes,
-        Highlands,
-        LakesAndHills
     }
 
     // Mission switches for an AI opponent. The AI saves them itself

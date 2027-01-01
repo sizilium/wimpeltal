@@ -23,6 +23,7 @@
 using Wimpeltal.Data;
 using Wimpeltal.Render;
 using System;
+using System.Collections.Generic;
 
 namespace Wimpeltal.UI
 {
@@ -240,6 +241,58 @@ namespace Wimpeltal.UI
             {
                 if (mapCursorSprite != null)
                     mapCursorSprite.Visible = Visible && Enabled && !interf.AwaitingTutorialSite && !SiegeSelected;
+            }
+
+            RevealCursor(mapCursorSprites[0]?.Visible == true);
+        }
+
+        HashSet<Building> hiding = new(), hidingNow = new();
+        MapPos revealed = Global.INVALID_MAPPOS;
+        long lastReveal;
+        int revealAge, revealMisses;
+        // Buildings grow, burn and scroll under a resting cursor.
+        const int RevealInterval = 8;
+
+        // A building in front of the build cursor becomes see-through, so that the
+        // ground, roads and people behind it can be seen.
+        void RevealCursor(bool shown)
+        {
+            if (!interf.RenderView.UseExternalPanel || interf.Game == null) return;
+            long now = Environment.TickCount64;
+            float elapsed = Math.Clamp(now - lastReveal, 0, 1000);
+            lastReveal = now;
+            var centre = interf.MapCursorPosition;
+            if (!shown || !interf.Ingame)
+            {
+                hiding.Clear();
+                revealed = Global.INVALID_MAPPOS;
+            }
+            else if (revealed != centre || ++revealAge >= RevealInterval)
+            {
+                bool moved = revealed != centre;
+                revealed = centre;
+                revealAge = 0;
+                hidingNow.Clear();
+                Look(centre);
+                // While a road is drawn its next step matters as much.
+                if (interf.IsBuildingRoad)
+                    foreach (var direction in DirectionCycleCW.CreateDefault())
+                        Look(map.Move(centre, direction));
+                // One miss can come from sprites that have not followed a scroll yet.
+                if (moved || hidingNow.IsSupersetOf(hiding) || ++revealMisses > 1)
+                {
+                    revealMisses = 0;
+                    (hiding, hidingNow) = (hidingNow, hiding);
+                }
+            }
+            interf.Game.AdvanceVeil(hiding, elapsed);
+
+            void Look(MapPos tile)
+            {
+                var point = map.RenderMap.CoordinateSpace.TileSpaceToViewSpace(tile);
+                var shift = !interf.IsBuildingRoad && interf.Game.GetBuildingAtPosition(tile) is { } building
+                    ? RoadCurve.Entrance(building) : RoadMarkerShift(tile);
+                interf.Game.FindHiding(tile, point.X + shift.X, point.Y + shift.Y, hidingNow);
             }
         }
 

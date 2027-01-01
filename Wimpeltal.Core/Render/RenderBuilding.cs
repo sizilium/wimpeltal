@@ -42,6 +42,8 @@ namespace Wimpeltal.Render
         System.Numerics.Vector2 Subpixel { get; set; }
         float Light { get; set; }
         float Opacity { get; set; }
+        // Share left of a building that hides the build cursor, 1 otherwise.
+        float Veil { get; set; }
         // Wall: height of a finished facade in map pixels, 0 for a building site.
         void SetFire(float phase, float seconds, float seed, float wall);
         void SetEntrance(float x, float y, float width, float opening, float height = 0, float arch = 0);
@@ -478,6 +480,24 @@ namespace Wimpeltal.Render
                         burningSprites[i].Visible = value;
                 }
             }
+        }
+
+        // See-through as a whole: walls, scaffold, flags, guards and smoke alike.
+        internal void SetVeil(float veil)
+        {
+            void Apply(ISprite part)
+            {
+                if (part is ISceneEffect effect) effect.Veil = veil;
+            }
+            Apply(sprite);
+            Apply(frameSprite);
+            Apply(crossOrStoneSprite);
+            Apply(guildBanner);
+            Apply(workshop);
+            Apply(arenaGate);
+            foreach (var part in additionalSprites) Apply(part);
+            foreach (var part in stones) Apply(part);
+            foreach (var part in planks) Apply(part);
         }
 
         uint MonumentArt => CampaignProject.ArtIndex + (uint)building.Monument.Cell;

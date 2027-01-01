@@ -35,6 +35,15 @@ export function installOverview(t, invoke) {
             invoke("VisitMapTile", world.w/2, world.h/2);
             return;
         }
+        if (world.island) {
+            // Nothing lies beyond the sea. A castle is where it is drawn.
+            const castle = event.type === "pointerdown" && world.castles.find(c =>
+                Math.hypot((u-c.x/world.w)*box.width, (v-c.y/world.h)*box.height) <= 5);
+            if (castle) home = {x:event.clientX, y:event.clientY};
+            const y = castle ? castle.y : Math.min(world.h-1, Math.round(v*world.h));
+            invoke("VisitMapTile", castle ? castle.x : Math.min(world.w-1, Math.round(u*world.w+(y & 1)/2)), y);
+            return;
+        }
         const row = Math.round(v * world.h);
         // Crossing the vertical seam shifts the staggered map by half its height.
         const col = Math.round(u * world.w + (row & 1) / 2);
@@ -54,18 +63,23 @@ export function installOverview(t, invoke) {
     new ResizeObserver(draw).observe(canvas);
 }
 
-export function mapOverview(w, h, bytes) {
+export function mapOverview(w, h, bytes, island) {
     const data = bytes.slice();
     if (world && w === world.w && h === world.h && data.every((v,i) => v === world.data[i])) return;
     const paletteBytes = data.length - 4*w*h;
     const teams = Array.from({length: paletteBytes/3}, (_, i) => Array.from(data.subarray(i * 3, i * 3 + 3)));
     const colors = teams.map(rgb => "rgb(" + rgb.join(",") + ")");
     const centre = paletteBytes + 4*((h/2)*w + w/2);
-    world = {w, h, data, paletteBytes, teams, colors, home: data[centre + 3] === 24};
-    // A tile is 32 by 20 and every second map size is twice as wide. The frame
-    // takes the shape of the world, so the viewfinder looks like the screen.
+    const castles = [];
+    for (let i = 0; island && i < w * h; ++i)
+        if (data[paletteBytes + 4*i + 3] === 24) castles.push({x: i % w, y: Math.floor(i / w)});
+    world = {w, h, island, castles, data, paletteBytes, teams, colors, home: !island && data[centre + 3] === 24};
+    // A tile is 32 by 20. New worlds are square, older ones up to three times
+    // as wide. The frame takes the shape of the world, so the viewfinder looks
+    // like the screen.
     panel.style.aspectRatio = String(w * 32 / (h * 20));
     panel.classList.toggle("wide", w > h);
+    panel.classList.toggle("square", w * 32 < h * 25);
     draw();
 }
 
@@ -138,10 +152,12 @@ function drawCamera() {
     const tw = overlay.width / world.w, th = overlay.height / world.h;
     const density = overlay.width / canvas.clientWidth;
     ctx.clearRect(0, 0, overlay.width, overlay.height);
-    for (let row = -1; row <= 1; ++row) {
+    // An island has no seam to draw across.
+    const turns = world.island ? 0 : 1;
+    for (let row = -turns; row <= turns; ++row) {
         const x = camera.x - row * world.h / 2;
         const y = camera.y + row * world.h;
-        for (let col = -1; col <= 1; ++col) {
+        for (let col = -turns; col <= turns; ++col) {
             const left = (x + col * world.w - camera.width / 2) * tw;
             const top = (y - camera.height / 2) * th;
             ctx.lineWidth = 2.6 * density;
@@ -158,12 +174,12 @@ function drawCamera() {
     for (let i = 0; i < siege.length; i += 3) {
         const color = world.colors[siege[i+2]];
         if (!color) continue;
-        for (let row = -1; row <= 1; ++row) {
+        for (let row = -turns; row <= turns; ++row) {
             const y = (siege[i+1] + row * world.h) * th;
             if (y < -margin || y > overlay.height + margin) continue;
             const column = siege[i] - row * world.h / 2;
             const wrapped = (column % world.w + world.w) % world.w;
-            for (let col = -1; col <= 1; ++col) {
+            for (let col = -turns; col <= turns; ++col) {
                 const x = (wrapped + col * world.w) * tw;
                 if (x >= -margin && x <= overlay.width + margin)
                     drawMapSite(ctx, x, y, 240, color, radius, .8 * density);

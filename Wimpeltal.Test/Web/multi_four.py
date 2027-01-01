@@ -139,9 +139,8 @@ def chat(pages, out, label):
     pages[0].locator("#mp-input").fill("")
     shared = pages[0].evaluate(CAMERA)
     here = shared[0]
-    # MapGeometry packs positions with 5 + size // 2 column bits.
-    # A four-human co-op map has 256 columns, not the 128 of a size-5 map.
-    columns = 1 << (5 + pages[0].evaluate(DIGEST)["mapSize"] // 2)
+    # Square maps since rule 72 (MapGeometry.SquareSizes). Positions count row by row.
+    columns = {3: 48, 4: 64, 5: 96, 6: 144, 7: 192}[pages[0].evaluate(DIGEST)["mapSize"]]
 
     def near(a, b):
         row_a, col_a = divmod(a, columns)
@@ -192,11 +191,12 @@ def settings(page, config, *, edit=False):
     if not edit:
         for selector in ("#mp-classic", "#mp-coop", "#mp-ai", "#mp-map", "#mp-humans"):
             expect(page.locator(selector)).to_be_disabled()
-        expect(page.locator("#mp-rules button:disabled")).to_have_count(6)
+        expect(page.locator("#mp-rules button:disabled")).to_have_count(8)
     if "rivers" in config:
-        for group in ("rivers", "victory"):
+        for group in ("island", "rivers", "victory"):
             tile = page.locator(f"#mp-rules .setup-{group} button").nth(config[group])
-            if edit:
+            # The choice that is already set sends nothing.
+            if edit and tile.get_attribute("aria-pressed") != "true":
                 exchange(page, "configure", tile.tap)
             expect(tile).to_have_attribute("aria-pressed", "true")
         machine = page.locator("#mp-rules .setup-tribock")
@@ -277,7 +277,7 @@ def play(browser, label, url, db, humans, size, out, *, coop=False):
               "supplies": [26, 34, 22, 29, 38, 12, 16, 31][:humans+ai],
               "skills": [20, 34, 40, 12][:ai] if ai != 1 else [28]}
     if humans == 2:
-        config.update(rivers=2 if coop else 0, victory=1, tribock=True, characters=[20,3], faces=[6,5])
+        config.update(island=0 if coop else 1, rivers=2 if coop else 0, victory=1, tribock=True, characters=[20,3], faces=[6,5])
 
     def start(restored=False):
         host.locator("#mp-share").wait_for()

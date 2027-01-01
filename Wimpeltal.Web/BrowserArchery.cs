@@ -359,6 +359,7 @@ internal sealed partial class BrowserView
                     {
                         Building.Type.Hut => 0, Building.Type.Tower => 1, Building.Type.Fortress => 2, _ => 3
                     });
+                    bowPoses.Add(field ? 1 : RoadGame.VeilOf(post));
                 }
                 if (loudest > 0)
                     BrowserInterop.ArrowSound(stage, actor.FireArrow, loudest * audio.ZoomGain, from, to, fast);
@@ -406,7 +407,7 @@ internal sealed partial class BrowserView
                     sy < CropY - 40 * scale || sy > screen.Height - CropY + 40 * scale) continue;
                 float z = .05f + (feet.Y + RenderSerf.PaintedFootDepth) * .00001f;
                 bowPoses.AddRange([age < 0 ? -2 : -3, sx, sy, z, pose.Facing, -1, pose.Color, pose.Rank,
-                    age < 0 ? 99 : age, 0, 0, 0, 0, pose.Ammo, 0, 0, 0]);
+                    age < 0 ? 99 : age, 0, 0, 0, 0, pose.Ammo, 0, 0, 0, 1]);
             }
         }
         audio.GalleryFire = galleryFire;

@@ -53,15 +53,16 @@ def check(browser, url, name, out):
 
     host.route("**/save-sync", contacts)
     initial = exchange(host, "host", q("#mp-create").tap)
-    assert (initial["ruleset"],initial["mapSize"],initial["rivers"],initial["victory"],initial["tribock"]) == (RULESET,4,1,0,False)
+    assert (initial["ruleset"],initial["mapSize"],initial["island"],initial["rivers"],initial["victory"],initial["tribock"]) == (RULESET,4,0,1,0,False)
     expect(q("#mp-map option")).to_have_count(5)
     rules = q("#mp-rules")
-    assert rules.locator("button").evaluate_all("""bs=>bs.length===6 && bs.every(b=>
+    assert rules.locator("button").evaluate_all("""bs=>bs.length===8 && bs.every(b=>
         !b.textContent.trim() && b.dataset.tip && b.getAttribute('aria-label')===b.dataset.tip)""")
     assert select("map",7)["mapSize"] == 7
     assert select("map",4)["mapSize"] == 4
     if q("#mp-ai").input_value() != "2":
         select("ai", 2)
+    assert exchange(host,"configure",rules.locator(".setup-island button").last.tap)["island"] == 1
     assert exchange(host,"configure",rules.locator(".setup-rivers button").last.tap)["rivers"] == 2
     assert exchange(host,"configure",rules.locator(".setup-victory button").last.tap)["victory"] == 1
     q("#mp-players button").nth(2).tap()
@@ -109,7 +110,7 @@ def check(browser, url, name, out):
     q("#mp-friends .friends-list button").first.wait_for(timeout=12000)
     classic = measure("classic")
     response = exchange(host, "configure", q("#mp-coop").tap)
-    assert (response["rivers"],response["victory"],response["faces"]) == (2,1,[6,5])
+    assert (response["island"],response["rivers"],response["victory"],response["faces"]) == (1,2,1,[6,5])
     expect(q("#mp-coop")).to_have_attribute("aria-pressed", "true")
     coop = measure("coop")
     assert select("humans", 4)["mapSize"] == 7

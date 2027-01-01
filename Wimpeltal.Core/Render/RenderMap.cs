@@ -77,7 +77,7 @@ namespace Wimpeltal.Render
                 int first = (int)renderMap.ScrollX + (row >> 1);
                 for (int c = -MarginX; c < columns; ++c)
                 {
-                    var position = map.Position((uint)(first + c) & map.ColumnMask, (uint)row & map.RowMask);
+                    var position = map.WrappedPosition(first + c, row);
                     if (tiles[position]) continue;
                     tiles[position] = true;
                     marked.Add(position);
@@ -86,7 +86,7 @@ namespace Wimpeltal.Render
         }
     }
 
-    internal class RenderMap
+    internal partial class RenderMap
     {
         internal const int TILE_WIDTH = 32;
         internal const int TILE_HEIGHT = 20;
@@ -179,7 +179,10 @@ namespace Wimpeltal.Render
         readonly Size viewportSize;
         readonly uint numColumns = 0;
         readonly uint numRows = 0;
-        readonly int columnRowFactor = 2;
+        // The view scrolls over an endless plane. After this many columns and
+        // rows it shows the same tiles again, and the same place in the ground
+        // pattern, which repeats every 32 columns and 64 rows.
+        readonly int scrollColumns, scrollRows;
         Map map = null;
         ITextureAtlas textureAtlasTiles = null;
         ITextureAtlas textureAtlasWaves = null;
@@ -219,7 +222,8 @@ namespace Wimpeltal.Render
             CoordinateSpace = new CoordinateSpace(map, this);
             RepeatOffsets = CoordinateSpace.GetMapRepeatOffsets(viewportSize);
 
-            columnRowFactor = (map.Size % 2 == 0) ? 4 : 2;
+            scrollColumns = CommonMultiple((int)map.Columns, 32);
+            scrollRows = CommonMultiple(CommonMultiple((int)map.Rows, 2 * (int)map.Columns), 64);
 
             ScrollX = 0;
             ScrollY = 0;
@@ -292,7 +296,12 @@ namespace Wimpeltal.Render
         {
             int sprite = ((int)(position ^ 5) + (tick >> 3)) & 0xf;
 
-            if (map.TypeUp(position) <= Map.Terrain.Water3 && map.TypeDown(position) <= Map.Terrain.Water3)
+            // The open sea has a swell of its own, see sea.js.
+            if (map.IsSea(position))
+            {
+                waves[index].Visible = false;
+            }
+            else if (map.TypeUp(position) <= Map.Terrain.Water3 && map.TypeDown(position) <= Map.Terrain.Water3)
             {
                 waves[index].X = x;
                 waves[index].Y = y;
@@ -435,6 +444,7 @@ namespace Wimpeltal.Render
 
         public bool ScrollByPixels(double dx, double dy)
         {
+            if (map.Island) return MoveCamera(dx, dy);
             var (columns, rows) = pan.Move(dx, dy);
             if (columns == 0 && rows == 0)
                 return false;
@@ -448,31 +458,38 @@ namespace Wimpeltal.Render
 
         public void Scroll(int x, int y)
         {
-            int column = (int)ScrollX + x;
-            int row = (int)ScrollY + y;
-
-            if (column < 0)
-                column += (int)map.Columns;
-
-            if (row < 0)
-                row += columnRowFactor * (int)map.Rows;
-
-            SetScrollPosition((uint)column, (uint)row);
+            if (map.Island) MoveCamera(x * TILE_WIDTH, y * TILE_HEIGHT);
+            else SetScrollPosition((int)ScrollX + x, (int)ScrollY + y);
         }
 
         public void ScrollTo(uint x, uint y)
         {
             pan = default;
-            SetScrollPosition(x, y);
+            SetScrollPosition((int)x, (int)y);
+            if (map.Island) MoveCamera(0, 0);
         }
 
-        void SetScrollPosition(uint x, uint y)
+        static int CommonMultiple(int a, int b)
         {
-            if (ScrollX == x && ScrollY == y)
+            int multiple = a;
+            while (multiple % b != 0) multiple += a;
+            return multiple;
+        }
+
+        static uint Wrap(int value, int count)
+        {
+            value %= count;
+            return (uint)(value < 0 ? value + count : value);
+        }
+
+        void SetScrollPosition(int x, int y)
+        {
+            uint column = Wrap(x, scrollColumns), row = Wrap(y, scrollRows);
+            if (ScrollX == column && ScrollY == row)
                 return;
 
-            ScrollX = x;
-            ScrollY = y;
+            ScrollX = column;
+            ScrollY = row;
 
             UpdatePosition();
         }
@@ -481,7 +498,7 @@ namespace Wimpeltal.Render
         {
             pan = default;
             ScrollY = map.PositionRow(position);
-            ScrollX = map.PositionColumn(position) - ScrollY / 2;
+            ScrollX = Wrap((int)map.PositionColumn(position) - (int)ScrollY / 2, scrollColumns);
 
             UpdatePosition();
         }
@@ -492,6 +509,7 @@ namespace Wimpeltal.Render
             int rows = (int)numRows / 2;
 
             ScrollToMapPosition(map.PositionAdd(position, -columns - rows / 2, -rows));
+            if (map.Island) MoveCamera(0, 0);
         }
 
         uint LightTile(int index, uint sprite, uint apex, uint left, int apexY, int leftY, int rightY)
@@ -638,10 +656,7 @@ namespace Wimpeltal.Render
 
         public MapPos GetMapOffset()
         {
-            uint realColumn = (ScrollX + ScrollY / 2) & map.ColumnMask;
-            uint realRow = ScrollY & map.RowMask;
-
-            return map.Position(realColumn, realRow);
+            return map.WrappedPosition((int)(ScrollX + ScrollY / 2), (int)ScrollY);
         }
 
         /// <summary>
@@ -718,12 +733,6 @@ namespace Wimpeltal.Render
         void UpdatePosition()
         {
             lighting?.Clear();
-            ScrollX &= map.ColumnMask;
-
-            // cap at double rows as half rows have influence on the column
-            if (ScrollY >= columnRowFactor * map.Rows)
-                ScrollY &= map.RowMask;
-
             bool odd = ScrollY % 2 == 1;
             int index = 0;
             var position = GetMapOffset();

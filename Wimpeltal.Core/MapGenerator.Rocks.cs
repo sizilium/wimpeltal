@@ -51,22 +51,22 @@ internal partial class ClassicMapGenerator
                 if (Map.IsRock(GetObject(map.PositionAddSpirally(centre, i)))) return true;
             return false;
         }
-
-        // Open meadow only. As after CleanUp, a walk around the rock stays free.
-        bool RockSite(uint p)
-        {
-            var nw = tiles[map.MoveUpLeft(p)];
-            if (tiles[p].Object != Map.Object.None || tiles[p].Mineral != Map.Minerals.None ||
-                !Meadow(tiles[p].TypeUp) || !Meadow(tiles[p].TypeDown) || !Meadow(nw.TypeUp) || !Meadow(nw.TypeDown) ||
-                !Meadow(tiles[map.MoveLeft(p)].TypeDown) || !Meadow(tiles[map.MoveUp(p)].TypeUp)) return false;
-            for (int d = 0; d < 6; d++)
-            {
-                uint next = map.Move(p, (Direction)d);
-                if (IsInWater(next) || Map.MapSpaceFromObject[(int)tiles[next].Object] >= Map.Space.Impassable) return false;
-            }
-            return true;
-        }
-
-        static bool Meadow(Map.Terrain t) => t is Map.Terrain.Grass1 or Map.Terrain.Grass2;
     }
+
+    // Open meadow only. As after CleanUp, a walk around the rock stays free.
+    bool RockSite(uint p)
+    {
+        var nw = tiles[map.MoveUpLeft(p)];
+        if (tiles[p].Object != Map.Object.None || tiles[p].Mineral != Map.Minerals.None ||
+            !OpenMeadow(tiles[p].TypeUp) || !OpenMeadow(tiles[p].TypeDown) || !OpenMeadow(nw.TypeUp) || !OpenMeadow(nw.TypeDown) ||
+            !OpenMeadow(tiles[map.MoveLeft(p)].TypeDown) || !OpenMeadow(tiles[map.MoveUp(p)].TypeUp)) return false;
+        for (int d = 0; d < 6; d++)
+        {
+            uint next = map.Move(p, (Direction)d);
+            if (IsInWater(next) || Map.MapSpaceFromObject[(int)tiles[next].Object] >= Map.Space.Impassable) return false;
+        }
+        return true;
+    }
+
+    static bool OpenMeadow(Map.Terrain t) => t is Map.Terrain.Grass1 or Map.Terrain.Grass2;
 }

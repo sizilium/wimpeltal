@@ -301,7 +301,9 @@ namespace Wimpeltal
         // This is used for the background game when the game init box is active.
         public void ScrollMapRandomly()
         {
-            if (Map != null)
+            if (Map is { Island: true })
+                Map.CenterMapPosition(Map.PicturePosition(30 + state.Random.Next() % 40, 30 + state.Random.Next() % 40));
+            else if (Map != null)
                 Map.ScrollTo(state.Random.Next() % Map.Columns, state.Random.Next() % Map.Rows);
         }
 
@@ -495,9 +497,10 @@ namespace Wimpeltal
 
         // Only new games consult the generator. Loading reads the stored map,
         // so a mission saved before its landscape changed continues unchanged.
-        internal bool Init(uint mapSize, Random random, LandscapeParameters? landscape = null, bool fisheries = false, CampaignRiver course = null)
+        internal bool Init(uint mapSize, Random random, LandscapeParameters? landscape = null, bool fisheries = false, CampaignRiver course = null,
+            bool square = false, bool island = false)
         {
-            Map = new Map(new MapGeometry(mapSize), renderView, useDeterministicPathfinding: RunAiSearchInline);
+            Map = new Map(new MapGeometry(mapSize, square, island), renderView, useDeterministicPathfinding: RunAiSearchInline);
             var generator = new ClassicMissionMapGenerator(Map, random);
 
             generator.Init(landscape ?? LandscapeParameters.Classic);
@@ -513,6 +516,19 @@ namespace Wimpeltal
             if (fisheries) Map.SetFishHabitat(generator.RiverChannel, stock: true);
             state.GoldTotal = Map.GetGoldDeposit();
 
+            return true;
+        }
+
+        // The world of a campaign mission, shaped by its own list of features.
+        internal bool Init(MissionWorld world)
+        {
+            Map = new Map(new MapGeometry(world.Size, true, world.Island), renderView, useDeterministicPathfinding: RunAiSearchInline);
+            var generator = new ClassicMissionMapGenerator(Map, new Random(world.Seed)) { World = world };
+            generator.Init(world.Landscape);
+            generator.Generate();
+            Map.AddChangeHandler(this);
+            Map.InitTiles(generator);
+            state.GoldTotal = Map.GetGoldDeposit();
             return true;
         }
 
@@ -2294,7 +2310,7 @@ namespace Wimpeltal
                 {
                     var checkPosition = Map.PositionAdd(position, j, i);
 
-                    if (Map.HasBuilding(checkPosition))
+                    if (Map.HasBuilding(checkPosition) && !Map.AcrossTheSea(position, checkPosition))
                     {
                         var building = GetBuildingAtPosition(checkPosition);
 
@@ -2389,6 +2405,12 @@ namespace Wimpeltal
                         if (old != playerIndex && AreAllies(old, (uint)playerIndex) &&
                             tempArray[(int)old * calculateDiameter * calculateDiameter + tile] > 0)
                             playerIndex = (int)old;
+                    }
+                    // A realm ends at the edge of an island map.
+                    if (Map.Island)
+                    {
+                        uint pos = Map.PositionAdd(position, j, i);
+                        if (Map.AcrossTheSea(position, pos)) playerIndex = Map.HasOwner(pos) ? (int)Map.GetOwner(pos) : -1;
                     }
                     owners[tile] = playerIndex;
                 }
@@ -2943,6 +2965,29 @@ namespace Wimpeltal
                 return true;
 
             return GetPlayerBuildings(player, type).Any(building => building.HasAllConstructionMaterialsAtLocation());
+        }
+
+        readonly Render.BuildingVeil veil = new();
+
+        internal float VeilOf(Building building) => veil.Of(building);
+
+        internal void AdvanceVeil(IReadOnlyCollection<Building> hiding, float milliseconds) =>
+            veil.Advance(hiding, milliseconds, building => renderBuildings.GetValueOrDefault(building));
+
+        // Buildings drawn over the point (x, y) of this tile, in sprite coordinates.
+        internal void FindHiding(MapPos tile, int x, int y, HashSet<Building> found)
+        {
+            // The same six rings as in PickBuilding.
+            for (uint i = 1; i < 127; i++)
+            {
+                if (GetBuildingAtPosition(Map.PositionAddSpirally(tile, i)) is not { } building ||
+                    found.Contains(building) || !renderBuildings.TryGetValue(building, out var image)) continue;
+                bool hides = Render.BuildingVeil.Hides(image, x, y);
+                foreach (var repeat in Map.RenderMap.RepeatOffsets)
+                    hides = hides || Render.BuildingVeil.Hides(image, x + repeat.X, y + repeat.Y) ||
+                        Render.BuildingVeil.Hides(image, x - repeat.X, y - repeat.Y);
+                if (hides) found.Add(building);
+            }
         }
 
         internal MapPos PickBuilding(MapPos tile, int x, int y)
@@ -3561,7 +3606,7 @@ namespace Wimpeltal
                 int firstColumn = scrollX + (int)Math.Floor(row / 2.0);
 
                 for (int c = -RenderObjectAreaMarginX; c < columns; ++c)
-                    nextRenderObjectArea.Add(Map.Position((uint)(firstColumn + c) & Map.ColumnMask, (uint)row & Map.RowMask));
+                    nextRenderObjectArea.Add(Map.WrappedPosition(firstColumn + c, row));
             }
 
             foreach (var position in renderObjectArea)
@@ -4880,7 +4925,7 @@ namespace Wimpeltal
             uint size = gameReader.Value("map.size").ReadUInt();
 
             // Initialize remaining map dimensions.
-            Map = new Map(new MapGeometry(size), renderView);
+            Map = new Map(new MapGeometry(size, gameReader.HasValue("map.square"), gameReader.HasValue("map.island")), renderView);
 
             foreach (var subreader in reader.GetSections("map"))
             {
@@ -5125,6 +5170,8 @@ namespace Wimpeltal
         internal void WriteTo(SaveWriterText writer)
         {
             writer.Value("map.size").Write(Map.Size);
+            if (Map.Geometry.Square) writer.Value("map.square").Write(true);
+            if (Map.Island) writer.Value("map.island").Write(true);
             writer.Value("game_type").Write(gameType);
             if (CustomVictory is { } victory) writer.Value("victory").Write((int)victory);
             if (CustomTribock is { } tribock) writer.Value("tribock").Write(tribock);

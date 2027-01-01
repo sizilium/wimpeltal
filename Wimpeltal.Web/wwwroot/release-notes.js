@@ -355,8 +355,63 @@ const notes243 = {
         "في الخرائط الجديدة صخور أكبر وحجارة أكثر قليلًا."]
 };
 
+const notes2411 = {
+    de: [notes243.de[0],
+        "Wähle für ein neues Spiel zwischen Endloswelt und Inselwelt. Eine Insel endet immer am Meer, mit Wellen, Brandung und Stränden aus Sand, Kies und Fels.",
+        "Neue Welten sind jetzt so hoch wie breit.",
+        "Alle 32 Missionen spielen in neuen, eigens gestalteten Welten, einige davon auf Inseln."],
+    en: [notes243.en[0],
+        "Choose between an endless world and an island for a new game. An island always ends at the sea, with waves, surf and beaches of sand, pebbles and rock.",
+        "New worlds are now as high as they are wide.",
+        "All 32 missions take place in new, individually designed worlds, some of them on islands."],
+    it: [notes243.it[0],
+        "Per una nuova partita scegli tra mondo infinito e isola. L’isola finisce sempre nel mare, con onde, risacca e spiagge di sabbia, ciottoli e roccia.",
+        "I nuovi mondi ora sono alti quanto larghi.",
+        "Tutte le 32 missioni si svolgono in nuovi mondi creati apposta, alcuni su isole."],
+    fr: [notes243.fr[0],
+        "Pour une nouvelle partie, choisis entre un monde sans fin et une île. L’île se termine toujours par la mer, avec ses vagues, son ressac et ses plages de sable, de galets et de rochers.",
+        "Les nouveaux mondes sont désormais aussi hauts que larges.",
+        "Les 32 missions se déroulent dans de nouveaux mondes conçus un par un, dont certains sur des îles."],
+    es: [notes243.es[0],
+        "En una partida nueva puedes elegir entre un mundo sin fin y una isla. La isla siempre termina en el mar, con olas, rompientes y playas de arena, guijarros y roca.",
+        "Los mundos nuevos son ahora tan altos como anchos.",
+        "Las 32 misiones se juegan en mundos nuevos diseñados uno a uno, algunos en islas."],
+    nl: [notes243.nl[0],
+        "Kies voor een nieuw spel tussen een eindeloze wereld en een eiland. Een eiland eindigt altijd bij de zee, met golven, branding en stranden van zand, kiezels en rots.",
+        "Nieuwe werelden zijn nu even hoog als breed.",
+        "Alle 32 missies spelen in nieuwe, apart ontworpen werelden, sommige op eilanden."],
+    pt: [notes243.pt[0],
+        "Para um novo jogo, escolha entre um mundo sem fim e uma ilha. A ilha termina sempre no mar, com ondas, rebentação e praias de areia, seixos e rocha.",
+        "Os novos mundos agora são tão altos quanto largos.",
+        "Todas as 32 missões acontecem em mundos novos, criados um a um, alguns em ilhas."],
+    pl: [notes243.pl[0],
+        "W nowej grze wybierz świat bez końca albo wyspę. Wyspa zawsze kończy się morzem, z falami, przybojem i plażami z piasku, kamyków i skał.",
+        "Nowe światy są teraz tak wysokie jak szerokie.",
+        "Wszystkie 32 misje toczą się w nowych, osobno zaprojektowanych światach, niektóre na wyspach."],
+    tr: [notes243.tr[0],
+        "Yeni oyunda sonsuz dünya ile ada arasında seçim yap. Ada her zaman denizde biter: dalgalar, kıyıya vuran köpükler, kumlu, çakıllı ve kayalık sahiller.",
+        "Yeni dünyaların yüksekliği artık genişliğine eşit.",
+        "32 görevin hepsi yeni, tek tek tasarlanmış dünyalarda geçiyor, bazıları adalarda."],
+    sv: [notes243.sv[0],
+        "Välj mellan en ändlös värld och en ö när du startar ett nytt spel. Ön slutar alltid vid havet, med vågor, bränningar och stränder av sand, småsten och klippor.",
+        "Nya världar är nu lika höga som breda.",
+        "Alla 32 uppdrag utspelar sig i nya, särskilt formade världar, några av dem på öar."],
+    zh: [notes243.zh[0],
+        "新游戏可以选择无尽世界或海岛世界。海岛的尽头总是大海，有起伏的波浪、拍岸的浪花，还有沙滩、卵石滩和岩石海岸。",
+        "新世界的高度现在与宽度相同。",
+        "全部32个任务都有了逐一设计的新世界，其中一些在海岛上。"],
+    hi: [notes243.hi[0],
+        "नए खेल के लिए अंतहीन दुनिया या द्वीप चुनो। द्वीप हमेशा समुद्र पर ख़त्म होता है, जहाँ लहरें उठती हैं और रेत, कंकड़ और चट्टानों के किनारों से टकराती हैं।",
+        "नई दुनियाएँ अब उतनी ही ऊँची हैं जितनी चौड़ी।",
+        "सभी 32 मिशन अब नई, अलग-अलग गढ़ी गई दुनियाओं में होते हैं, जिनमें से कुछ द्वीपों पर हैं।"],
+    ar: [notes243.ar[0],
+        "اختر في لعبة جديدة بين عالم بلا نهاية وجزيرة. تنتهي الجزيرة دائمًا عند البحر، بأمواجه المتكسرة على شواطئ من الرمل والحصى والصخور.",
+        "أصبح ارتفاع العوالم الجديدة مساويًا لعرضها.",
+        "تدور المهمات الـ 32 كلها في عوالم جديدة صُمم كل منها على حدة، وبعضها على جزر."]
+};
+
 // Newest first. Keep each previous table under its original version.
-const releases = [["2.4.3", notes243], ["2.4.1", notes241], ["2.4.0", notes240], ["2.3.205", notes205], ["2.3.201", notes201], ["2.3.197", notes]];
+const releases = [["2.4.11", notes2411], ["2.4.3", notes243], ["2.4.1", notes241], ["2.4.0", notes240], ["2.3.205", notes205], ["2.3.201", notes201], ["2.3.197", notes]];
 
 export function newsTitle() {
     const current = releases[0][1];

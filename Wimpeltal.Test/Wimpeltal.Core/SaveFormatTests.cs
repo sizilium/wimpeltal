@@ -85,6 +85,7 @@ public class SaveFormatTests
     // regenerated or replaced; a changed byte is a test failure.
     static readonly (string Name, string Sha256)[] ArchivedFixtures =
     [
+        ("format-12.save.gz", "9a63c503d347be315f34a700c01f9815974adb1e277d5579ad11cfa429341050"),
         ("format-11.save.gz", "4364a2d268fc07358c696536d88919083997bfd0eeca60cddab68e793246f4ec"),
         ("format-10.save.gz", "213c41776365704ee0c0be9bd0b92860d9bb37b713ce8a9fe9f739a244e322ec"),
         ("format-9.save.gz", "65ab944e9668e81f35dc74697cafcecf6b8c7a9a53a4bbdb314c4aa4883d8de7"),
@@ -131,6 +132,7 @@ public class SaveFormatTests
     [DataRow(9, 369, 2, false)]
     [DataRow(10, 281, 2, false)]
     [DataRow(11, 316, 2, false)]
+    [DataRow(12, 300, 2, true)]
     public void ArchivedGameResumesAndRoundTrips(int version, int seconds, int players, bool allAi)
     {
         string original = Fixture(version);
@@ -140,6 +142,7 @@ public class SaveFormatTests
         try
         {
             Assert.AreEqual((uint)seconds, game.GameTime);
+            Assert.AreEqual(version == 12, game.Map.Geometry.Square);
             if (version == 11) Assert.AreEqual(2,game.Tribocks.Single().Guards);
             if (version == 10)
             {

@@ -189,11 +189,11 @@ internal sealed partial class BrowserView
         var map = game.Map;
         if (territory.Count == 0)
         {
-            replayOrigin = castle ? you.CastlePosition : 0;
+            replayOrigin = map.Island ? map.PicturePosition(50, 50) : castle ? you.CastlePosition : 0;
             replayWidth = Math.Min((int)map.Columns, 112);
             replayHeight = Math.Min((int)map.Rows, 96);
         }
-        else if (founded && replayOrigin != you.CastlePosition)
+        else if (founded && !map.Island && replayOrigin != you.CastlePosition)
         {
             // Re-centre the actual pre-founding samples, never today's buildings.
             // The world wraps and its rows are staggered, just like ReplayCell.

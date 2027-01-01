@@ -1297,8 +1297,16 @@ def check(browser, name):
             hud("build").tap()
         panel.wait_for()
 
-    # Mission 1 has a row of large sites along its northern, unclaimed border.
-    open_site(target(["BuildLarge"],120,north=True))
+    # Large sites by the northern, unclaimed border. Only there the menu opens with the military tab.
+    for radius in range(196, 60, -12):
+        site = target(["BuildLarge"], radius, north=True)
+        if not site:
+            continue
+        open_site(site)
+        if tabs.last.get_attribute("aria-pressed") == "true":
+            break
+        panel.locator(".hub-close").tap()
+        q("#game-menus").wait_for(state="hidden")
     assert tabs.count() == 3 and tabs.last.get_attribute("aria-pressed") == "true"
     assert panel.locator("[data-build=Tower][data-action]").is_visible()
     snap("frontier")
@@ -1629,22 +1637,24 @@ def check(browser, name):
     # minimap itself. A fixed 960x640 frame showed hidden terrain on phones.
     q("#minimap canvas").last.evaluate("""c => {
         const ctx = c.getContext("2d");
+        const map = DotNet.invokeMethod("Wimpeltal.Web", "RealmReplay");
+        const shape = map.width * 32 / (map.height * 20);
         ctx.strokeRect = function(x, y, w, h) {
-            c.cameraAspect = (w/c.width) / (h/c.height);
+            c.cameraAspect = shape * (w/c.width) / (h/c.height);
             CanvasRenderingContext2D.prototype.strokeRect.call(this, x, y, w, h);
         };
     }""")
     hud("map").tap()
     q("#minimap").wait_for()
-    page.wait_for_function("document.querySelector('#minimap canvas:last-child').cameraAspect < .35")
+    page.wait_for_function("document.querySelector('#minimap canvas:last-child').cameraAspect < .56")
     page.set_viewport_size({"width":844,"height":390})
-    page.wait_for_function("document.querySelector('#minimap canvas:last-child').cameraAspect > .65")
+    page.wait_for_function("document.querySelector('#minimap canvas:last-child').cameraAspect > 1.04")
     mini = q("#minimap").bounding_box()
     bar = q("#game-hud").bounding_box()
     assert mini["x"] >= bar["x"] + bar["width"] + 6, (mini, bar)
     assert abs(mini["y"] + mini["height"] - bar["y"] - bar["height"]) < 2, (mini, bar)
     page.set_viewport_size({"width":360,"height":760})
-    page.wait_for_function("document.querySelector('#minimap canvas:last-child').cameraAspect < .35")
+    page.wait_for_function("document.querySelector('#minimap canvas:last-child').cameraAspect < .56")
     mini = q("#minimap").bounding_box()
     assert mini["y"] + mini["height"] < q("#game-hud").bounding_box()["y"]
     q("#minimap canvas").last.evaluate("c => delete c.getContext('2d').strokeRect")
@@ -1685,8 +1695,13 @@ def check(browser, name):
         assert camera() != after_drag, "Second contact during pan must not reset zoom"
     overview = q("#minimap canvas").first
     bounds = overview.bounding_box()
-    # Mission 1 has a castle near the seam. The centre is always home.
-    overview.tap(position={"x":bounds["width"]*.5,"y":bounds["height"]*.5})
+    # Mission 1 is an island: its map keeps the sea at the edge, the castle is not in the centre.
+    castle_at = page.evaluate("""() => {
+        const {width,height} = DotNet.invokeMethod("Wimpeltal.Web", "RealmReplay");
+        const {cell} = DotNet.invokeMethod("Wimpeltal.Web", "Chronicle").entries.find(e => e.kind === "castle");
+        return [(cell % width + .5) / width, (Math.floor(cell / width) + .5) / height];
+    }""")
+    overview.tap(position={"x":bounds["width"]*castle_at[0],"y":bounds["height"]*castle_at[1]})
     page.wait_for_function("DotNet.invokeMethod('Wimpeltal.Web','TooltipKey',480,320) === 'Castle'")
     overview.tap(position={"x":bounds["width"]*.85,"y":bounds["height"]*.5})
     assert q("#minimap").is_visible()

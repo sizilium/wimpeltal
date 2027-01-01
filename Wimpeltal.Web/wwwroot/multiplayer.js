@@ -125,7 +125,7 @@ export function installMultiplayer({sheets,limitedDevice,invoke,version,enter,ex
             const response = await fetch("./save-sync",{
                 method:"POST", mode:"same-origin",credentials:"omit",cache:"no-store",redirect:"error",
                 headers:{"Content-Type":"application/json",Authorization:"Bearer "+key},
-                body:JSON.stringify({op,action,version:build,...(op==="multi" ? {multiSeats:4,playerSettings:1,maxRuleset:71} : {}),...args}),signal:controller.signal
+                body:JSON.stringify({op,action,version:build,...(op==="multi" ? {multiSeats:4,playerSettings:1,maxRuleset:72} : {}),...args}),signal:controller.signal
             });
             if (key !== credential() || response.status === 401) throw Error("auth");
             if (response.status === 429) throw Error("limited");
@@ -286,7 +286,7 @@ export function installMultiplayer({sheets,limitedDevice,invoke,version,enter,ex
                 // Always take the complete setup from the server, including for replays.
                 const started = next.ruleset >= 59
                     ? invoke("MultiplayerStartRules",...params,next.supplies,next.skills,next.ruleset,
-                        next.coop,next.rivers,next.victory,next.tribock,next.characters,next.faces)
+                        next.coop,next.rivers,next.victory,next.tribock,next.characters,next.faces,next.island ?? 0)
                     : next.supplies && next.skills
                     ? invoke(next.coop ? "MultiplayerStartCoop" : "MultiplayerStartPlayers",...params,next.supplies,next.skills,next.ruleset ?? 1)
                     : !next.coop && invoke("MultiplayerStartConfigured",...params);

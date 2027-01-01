@@ -19,6 +19,9 @@ def check(browser, url, out, name):
     page.add_init_script("localStorage.setItem('wimpeltal.productionGuideSeen','1')")
     page.goto(url, wait_until="domcontentloaded")
     q("[data-menu=missions]").tap(timeout=90000)
+    # Mission 2 is an endless world: its map is centred on the castle. Islands are not.
+    q("#setup-more").tap()
+    page.wait_for_function("document.querySelector('#setup-value').textContent.includes('2 /')")
     q("#touch-start").tap(timeout=90000)
     q("#game-hud").wait_for(timeout=90000)
     page.touchscreen.tap(*target(page, ["BuildCastle"]))
@@ -28,9 +31,21 @@ def check(browser, url, out, name):
     q("[data-hud=map]").tap()
     canvas = q("#minimap canvas").first
     canvas.wait_for()
-    # Mission 1, three tiles west of the castle. A site adds Demolish to the bar.
-    assert page.evaluate("DotNet.invokeMethod('Wimpeltal.Web','VisitMapTile',29,32)")
-    q("[data-hud=build][data-action-code=BuildSmall]").tap()
+    # A few tiles beside the castle, in its row. A site adds Demolish to the bar.
+    columns, rows = page.evaluate("(({width,height})=>[width,height])(DotNet.invokeMethod('Wimpeltal.Web','RealmReplay'))")
+    site_button = q("[data-hud=build][data-action-code=BuildSmall], [data-hud=build][data-action-code=BuildLarge]")
+    for column in (columns // 2 + d for d in (-3, -4, -5, 3, 4, 5, 6, -6)):
+        assert page.evaluate("([x,y]) => DotNet.invokeMethod('Wimpeltal.Web','VisitMapTile',x,y)", [column, rows // 2])
+        page.wait_for_timeout(300)
+        if site_button.is_visible():
+            break
+    else:
+        raise AssertionError("no site beside the castle")
+    # The middle of the tile: Firefox taps on whole pixels.
+    site, line = (column + .25) / columns, (rows // 2 + .5) / rows
+    site_button.tap()
+    if not q("[data-build=Lumberjack]").is_visible():
+        q(".build-tabs button").first.tap()
     q("[data-build=Lumberjack]").tap()
     q("#game-menus").wait_for(state="hidden")
     q("[data-hud=secondary]").wait_for()
@@ -55,8 +70,8 @@ def check(browser, url, out, name):
         # WebKit supports touch taps only, so use mouse capture for the drag.
         # Firefox in touch mode emits pointer events only for finger taps.
         label = f"{name}-{w}-{inset}"
-        for i, u in enumerate((.8, 29/64, .2, 29/64, .8)):
-            x, y = box["x"] + u * box["width"], box["y"] + box["height"] / 2
+        for i, u in enumerate((.8, site, .2, site, .8)):
+            x, y = box["x"] + u * box["width"], box["y"] + line * box["height"]
             if cdp:
                 cdp.send("Input.dispatchTouchEvent", dict(type="touchMove" if i else "touchStart",
                                                          touchPoints=[dict(x=x, y=y, id=1)]))

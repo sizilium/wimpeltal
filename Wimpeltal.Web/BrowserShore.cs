@@ -74,7 +74,9 @@ internal sealed partial class BrowserView
                 // The two triangles sharing each positive edge, as in Map.RoadSegmentInWater.
                 int above = Surface(map.TypeUp(map.MoveUp(pos)));
                 int left = Surface(map.TypeDown(map.MoveLeft(pos)));
-                if (rounded) Bends(pos, x, row * height, down, up, left, above);
+                // The sea brings its own beaches and surf, see sea.js.
+                bool sea = map.IsSea(pos);
+                if (rounded && !sea) Bends(pos, x, row * height, down, up, left, above);
                 if (down != above) Border(pos, x, row * height, 0, down, above);
                 if (up != down) Border(pos, x, row * height, 1, up, down);
                 if (up != left) Border(pos, x, row * height, 2, left, up);
@@ -119,7 +121,7 @@ internal sealed partial class BrowserView
             int dy = axis == 0 ? 0 : height;
             if (positive < 0 || negative < 0)
             {
-                if (!rounded)
+                if (!rounded && !map.IsSea(tile) && !map.IsSea(map.Move(tile, (Direction)axis)))
                 {
                     uint edge = 2 * axis + (positive < 0 ? 1u : 0u);
                     Place(tile, x + dx / 2, y + dy / 2, axis,

@@ -15,9 +15,9 @@ $webModules = @{
     tutorial    = '^tutorial\.(js|css)$'
     saves       = '^(saves|online-saves|save-sync|profile-sync|storage|recovery|sync-panel)\.(js|css)$'
     offline     = '^(sw|offline)\.js$'
-    drawing     = '^(landscape|meadow|siege-(art|machine|people)|birds|blaze|building-stages|landmarks|scaffolds|skiff|splendour(-shaders)?|squirrel|village|painted-settler|work-[^/]*)\.js$'
+    drawing     = '^(landscape|meadow|siege-(art|machine|people)|birds|blaze|building-stages|landmarks|scaffolds|skiff|splendour(-shaders)?|sea(-shaders)?|squirrel|village|painted-settler|work-[^/]*)\.js$'
 }
-$drawing = '^/Wimpeltal\.Core/Render/|^/Wimpeltal\.Web/(WebAssets[^/]*|Browser(SiegeArt|Village|Scenery|Shore|Birds|Snow|Squirrel|Naps))\.cs$'
+$drawing = '^/Wimpeltal\.Core/Render/|^/Wimpeltal\.Web/(WebAssets[^/]*|Browser(SiegeArt|Village|Scenery|Shore|Sea|Birds|Snow|Squirrel|Naps))\.cs$'
 $areaFiles = @{
     engine      = 'Wimpeltal.Core/**.cs', 'Wimpeltal.Core/*.csproj', 'Wimpeltal.Web/**.cs', 'Wimpeltal.Web/*.csproj', 'Directory.Build.props#build'
     # The test project references Core and Network, plus two linked audio
@@ -25,7 +25,7 @@ $areaFiles = @{
     simulation  = 'Wimpeltal.Core/**', 'Wimpeltal.Network/**.cs', 'Wimpeltal.Network/*.csproj', 'Directory.Build.props#build',
                   'Wimpeltal.Web/WebSound.cs', 'Wimpeltal.Web/WebToolSounds.cs', 'Wimpeltal.Web/wwwroot/duel-craft.wav', 'Wimpeltal.Web/wwwroot/advisor.js'
     csharp      = 'Wimpeltal.Test/**.cs', 'Wimpeltal.Test/**.csproj', 'Wimpeltal.Test/Fixtures/**'
-    camera      = @('Wimpeltal.Core/Render/RenderMap.cs')
+    camera      = @('Wimpeltal.Core/Render/RenderMap*.cs')
     drawing     = 'Wimpeltal.Core/Render/**.cs', 'Wimpeltal.Web/*.cs', 'Wimpeltal.Web/wwwroot/*.webp', 'Wimpeltal.Web/wwwroot/art/**', 'Wimpeltal.Web/prepare-*.mjs'
     ground      = 'Wimpeltal.Web/BrowserLayer*.cs', 'Wimpeltal.Web/BrowserView.cs', 'Wimpeltal.Web/BrowserTexture.cs',
                   'Wimpeltal.Web/WebAssets.World.cs', 'Wimpeltal.Web/WebAssets.cs', 'Wimpeltal.Core/Render/**.cs',
@@ -67,9 +67,10 @@ $testAreas = @{
     advisor_targets = 'advisor', 'advisorData', 'saves', 'panels', 'reports', 'tutorial', 'military', 'options'
     intro_video = 'intro', 'start', 'advisor', 'saves', 'service', 'options'
     touch_hints = 'panels', 'saves', 'reports', 'advisor', 'military'
-    cursor_drag = 'panels', 'saves'
+    cursor_drag = 'panels', 'saves', 'drawing'
     play_comfort = 'panels', 'audio', 'saves'
     hud_figures = 'panels', 'drawing', 'saves'
+    island_world = 'camera', 'drawing', 'panels', 'options', 'saves'
     startup_stages = 'start', 'saves', 'panels', 'tutorial'
     tablet_speed = 'start', 'drawing', 'saves', 'lateGame'
     tablet_start = 'start', 'panels', 'reports', 'saves', 'drawing', 'options'

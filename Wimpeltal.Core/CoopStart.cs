@@ -49,7 +49,16 @@ internal static class CoopStart
             // Leave room for four economies per front, but keep allies in
             // trading range. Preserve the historical sites on smaller maps.
             int row = (humans == 4 ? 36 : 28) * (seat % humans);
+            // The narrower square map of the smallest team size would leave
+            // less than 64 steps between the fronts. Shift one of them down.
+            if (seat >= humans && map.Geometry.Square && map.Columns < 128) row += 96;
             uint center = map.PositionAdd(0, (seat < humans ? 0 : 64) + row / 2, row);
+            if (map.Island)
+            {
+                // One team on the western shore, the other one on the eastern.
+                int lane = (humans == 4 ? 36 : 28) * (2 * (seat % humans) - humans + 1) / 2;
+                center = map.PositionAdd(map.PicturePosition(seat < humans ? 25 : 75, 50), lane / 2, lane);
+            }
             int best = int.MinValue;
             sites[seat] = Global.INVALID_MAPPOS;
             foreach (var candidate in candidates)

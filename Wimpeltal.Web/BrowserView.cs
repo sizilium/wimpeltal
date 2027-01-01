@@ -220,6 +220,7 @@ internal sealed partial class BrowserView : IRenderView, IAudioInterface, ISprit
         Zoom = zoom;
         audio.ZoomGain = Wimpeltal.Audio.Audio.GetZoomEffectGain(zoom, MaxZoom);
         ZoomChanged?.Invoke(this, System.EventArgs.Empty);
+        KeepOnIsland();
     }
 
     public void ResetZoom() => SetZoom(0);
@@ -294,6 +295,7 @@ internal sealed partial class BrowserView : IRenderView, IAudioInterface, ISprit
         art.FineTurns = quality >= 2 && art.HasTurnArt;
         CropX = cropX;
         CropY = cropY;
+        KeepOnIsland();
         if (gui.ActiveViewer.MainInterface is { } active)
         {
             active.SetWebSpeedLimit(quality, weak);
@@ -513,6 +515,7 @@ internal sealed partial class BrowserView : IRenderView, IAudioInterface, ISprit
             }
             else if (layer.Layer is not (Layer.Buildings or Layer.Serfs))
                 layer.Render();
+            if (layer.Layer == Layer.Waves && RoadGame?.Map is { Island: true }) DrawSea(scale);
         }
         bool siege = !menu && ui?.Ingame == true && ui.AccessRights == Viewer.Access.Player &&
             ui.Player?.CastleUnderSiege == true;

@@ -28,7 +28,7 @@ public class CampaignWarTests
         var info = GameInfo.GetMission((uint)number - 1);
         var game = info.Instantiate(null, null, new Random(info.RandomBase));
         var human = game.GetPlayer(0);
-        Assert.IsTrue(game.BuildCastle(game.Map.Geometry.First(p => game.CanBuildCastle(p, human)), human));
+        Assert.IsTrue(game.BuildCastle(game.MissionSite(human), human));
         game.SetSpeed(10);
         for (int i = 0; i < 400000 && !game.Players.Skip(1).All(p => Posts(game, p).Any()); ++i) game.Update();
         Assert.IsTrue(game.Players.Skip(1).All(p => Posts(game, p).Any()), "Every rival holds a post.");
@@ -283,7 +283,7 @@ public class CampaignWarTests
         try
         {
             var human = game.GetPlayer(0);
-            Assert.IsTrue(game.BuildCastle(game.Map.Geometry.First(p => game.CanBuildCastle(p, human)), human));
+            Assert.IsTrue(game.BuildCastle(game.MissionSite(human), human));
             const Notification.Type lesson = Notification.Type.MissionLesson;
             // Bridges are needed at once, their letter comes with the castle.
             Assert.AreEqual(number == 7, human.HasNotificationOfType(lesson));

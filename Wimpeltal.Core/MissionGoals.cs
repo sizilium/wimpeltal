@@ -86,25 +86,42 @@ public partial class Game
         return 0;
     }
 
-    internal void StartMissionGoals(bool original = false) => LoadObjectives(original ? 1u :
+    internal void StartMissionGoals(bool original = false) => LoadObjectives(original ? 1u : Map.Geometry.Square ? 8u :
         MissionLevel == 6 && MissionRiver.Length > 0 ? 7u :
         (MissionRiver.Length == 0 ? 3u : 4u) + (MissionLevel >= GameInfo.FirstWarLevel ? 2u : 0u));
 
     // 1 and 2: before the landmarks. 3 and 4: landmarks, without and with a river.
     // 5 and 6: the same two with the orders to conquer. 7: full-length river in mission 7.
-    bool HasRiverObjectives => goalRevision is 4 or 6 or 7;
+    // 8: the square worlds and islands of MissionWorld with their own rivers.
+    bool HasRiverObjectives => goalRevision is 4 or 6 or 7 or 8;
 
     internal void LoadObjectives(uint revision)
     {
         goalRevision = revision;
         bool campaign = GameTypeValue == (int)GameType.Mission;
-        MissionRiver = campaign && HasRiverObjectives
+        MissionRiver = campaign && revision >= 8 ? MissionWorld.For(MissionLevel)?.River(Map) ?? [] : campaign && HasRiverObjectives
             ? CampaignRiver.For(MissionLevel, legacy: revision < 7)?.Trace(Map).ToArray() ?? [] : [];
         goals = !campaign ? [] : revision >= 3
             ? GameInfo.MissionGoals(MissionLevel, rivers: HasRiverObjectives, war: revision >= 5) : GameInfo.PreviousGoals(MissionLevel, originalGoals);
         objectives[0] = goals;
         for (int seat = 1; seat < objectives.Length; ++seat)
             objectives[seat] = Project == null ? [] : (MissionGoal[])goals.Clone();
+    }
+
+    /// <summary>
+    /// The start site planned for a player in the world of this mission. The human may
+    /// found elsewhere, a rival then keeps its distance and searches for itself.
+    /// </summary>
+    internal uint MissionSite(Player player)
+    {
+        if (goalRevision < 8 || MissionWorld.For(MissionLevel) is not { } world || player.Index >= world.Starts.Length)
+            return Global.INVALID_MAPPOS;
+        uint centre = world.Tile(Map, world.Starts[player.Index]);
+        if (!world.Founded && Players.Any(p => p != player && p.HasCastle && Map.Distance(centre, p.CastlePosition) < 16))
+            return Global.INVALID_MAPPOS;
+        for (uint i = 0; i < 91; ++i)
+            if (Map.PositionAddSpirally(centre, i) is var site && CanBuildCastle(site, player)) return site;
+        return Global.INVALID_MAPPOS;
     }
 
     internal string CampaignText(MissionText part) =>

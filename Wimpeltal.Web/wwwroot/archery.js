@@ -819,10 +819,19 @@ export function createArchery(texture,draw,sheets) {
             batch[n-2]=seed;
             batch[n-1]=0;
         }
-        // 17 floats per BrowserArchery entry. Place the front rail after
+        // 18 floats per BrowserArchery entry. Place the front rail after
         // archers to blend its curved highlights over their boots. The
         // translucent fire and sparks must blend over the finished rail.
-        for(let pass=0;pass<3;pass++) for(let i=0;i<data.length;i+=17) {
+        // The last one is the share left of a building that hides the build cursor.
+        let veilFrom=0, veil=1;
+        function applyVeil() {
+            if(veil<1) for(let j=veilFrom;j<n;j+=16) if(batch[j+11]!==11) batch[j+15]*=veil;
+            veilFrom=n;
+        }
+        for(let pass=0;pass<3;pass++) for(let i=0;i<data.length;i+=18) {
+            applyVeil();
+            // Arrows in flight stay fully visible.
+            veil=pass===2 ? 1 : data[i+17];
             const kind=data[i], x=data[i+1], y=data[i+2], z=data[i+3];
             const fire=data[i+14]===1, burn=data[i+15];
             if(kind>=0) {
@@ -1068,6 +1077,7 @@ export function createArchery(texture,draw,sheets) {
                 sprite(hotX,hotY,34,228,4,.07921,1,0xffec87);
             }
         }
+        applyVeil();
         // The last pass contains only arrows and their translucent trails.
         // Keep a view of our own batch, never the borrowed WASM memory.
         flight=firstArrow>=0 && firstArrow<n ? batch.subarray(firstArrow,n) : null;

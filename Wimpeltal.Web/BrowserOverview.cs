@@ -18,7 +18,7 @@ internal static partial class BrowserInterop
 
     [JSImport("mapOverview", Module)]
     internal static partial void MapOverview(int columns, int rows,
-        [JSMarshalAs<JSType.MemoryView>] Span<byte> cells);
+        [JSMarshalAs<JSType.MemoryView>] Span<byte> cells, bool island);
 }
 
 internal sealed partial class BrowserView
@@ -54,6 +54,8 @@ internal sealed partial class BrowserView
     static uint OverviewOrigin(Interface ui)
     {
         var map = ui.Game.Map;
+        // An island is shown as it lies in its sea, never turned around a castle.
+        if (map.Island) return map.PicturePosition(50, 50);
         return ui.Player is { HasCastle: true } player && player.HomePosition < map.TileCount
             ? player.HomePosition : map.Position(map.Columns / 2, map.Rows / 2);
     }
@@ -211,7 +213,7 @@ internal sealed partial class BrowserView
                 };
             }
         }
-        BrowserInterop.MapOverview(width, height, overview);
+        BrowserInterop.MapOverview(width, height, overview, map.Island);
         nextOverviewUpdate = Environment.TickCount64 + Math.Clamp(width * height / 64, 1000, 4000);
     }
 }

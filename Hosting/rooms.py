@@ -13,7 +13,7 @@ import json
 import re
 import secrets
 
-RULESET = 71
+RULESET = 72
 LIVE_RULESET = 40  # Rules 41 and later are fixed when the room is created.
 DEFAULT = (2, 0, 3, False)
 SEATS = ("host", "guest", "third", "fourth")
@@ -178,6 +178,12 @@ def setup_values(req, config, game=None, ruleset=None):
             if type(option) is not int or not 0 <= option <= limit:
                 return None
             values[key] = option
+        if (room_ruleset(game) if game else ruleset) >= 72:
+            # 0 is the endless world, 1 an island in the sea.
+            option = req.get("island", old_options.get("island", 0))
+            if type(option) is not int or not 0 <= option <= 1:
+                return None
+            values["island"] = option
         enabled = req.get("tribock", old_options.get("tribock", False))
         if type(enabled) is not bool:
             return None

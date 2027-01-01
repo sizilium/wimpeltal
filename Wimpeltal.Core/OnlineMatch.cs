@@ -112,6 +112,15 @@ internal sealed class OnlineMatch
             // across the remaining quadrants of the wrapping map.
             uint center = map.Position(seatIndex is 1 or 2 ? map.Columns / 2 : 0,
                 seatIndex is 1 or 3 ? map.Rows / 2 : 0);
+            if (map.Geometry.Square)
+            {
+                // Four equal steps down the map that close at the seam. The
+                // second seat is still opposite the first.
+                int step = seatIndex switch { 1 => 2, 2 => 1, 3 => 3, _ => 0 };
+                center = map.WrappedPosition(-step * (int)map.Columns / 4, step * (int)map.Rows / 4);
+            }
+            // The first two seats face each other across the island.
+            if (map.Island) center = map.PicturePosition(seatIndex is 0 or 3 ? 27 : 73, seatIndex is 0 or 2 ? 27 : 73);
             Sites[seatIndex] = map.Geometry.Where(x => game.CanBuildCastle(x, game.GetPlayer(seatIndex)))
                 .OrderBy(x => map.Distance(center, x)).DefaultIfEmpty(Global.INVALID_MAPPOS).First();
         }
@@ -131,7 +140,7 @@ internal sealed class OnlineMatch
     internal static OnlineMatch Create(int seat, string seed, Render.IRenderView view, Audio.IAudioInterface audio,
         int humans = 2, int ai = 0, int mapSize = 3, int[] supplies = null, int[] skills = null, int ruleset = 1,
         bool coop = false, int rivers = 1, int victory = 0, bool tribock = false,
-        int[] characters = null, int[] faces = null)
+        int[] characters = null, int[] faces = null, bool island = false)
     {
         if (ruleset is < 1 or > CurrentRuleset ||
             seat < 0 || seat >= humans || seed?.Length != 16 || seed.Any(c => c < '1' || c > '8')) return null;
@@ -164,12 +173,13 @@ internal sealed class OnlineMatch
             info.Rivers = (RiverAmount)rivers;
             info.CustomVictory = (VictoryCondition)victory;
             info.CustomTribock = tribock;
+            info.Island = island;
             for(int i=0; i<ai; i++) info.GetPlayer((uint)(humans+i)).SelectedCharacter = (PlayerFace)(characters?[i] ?? 0);
         }
         // An explicit simulation seed also selects inline, deterministic AI searches.
         var game = info.Instantiate(view, audio, new Random(seed), coop, rivers: ruleset >= 28, fisheries: ruleset >= 30,
             longRivers: ruleset >= 31, moreRivers: ruleset >= 34, terrainV41: ruleset >= 41, longValleys: ruleset >= 59,
-            richStone: ruleset >= 61);
+            richStone: ruleset >= 61, squareMap: ruleset >= 72);
         if (game == null) return null;
         game.MiddleAttackRules = ruleset >= 42;
         if (!game.MiddleAttackRules)
@@ -250,7 +260,7 @@ internal sealed class OnlineMatch
     // one tick onwards: mines can rest, merchants reserve goods still to come. Only
     // from rule 31 on. Rules 41 and later (including bridge priority)
     // follow the original room even after a snapshot is restored.
-    const int CurrentRuleset = 71;
+    const int CurrentRuleset = 72;
     const int LatestLiveRules = 40;
     bool CanModernize => Game.BridgeApproaches && !Game.RulesV40;
     int nextModernize;

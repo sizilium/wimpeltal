@@ -78,6 +78,8 @@ $matrix = @(
     Row cursor_drag chrome touch+mouse '{url} {out} chrome' 'gate','full'
     Row play_comfort chrome tablet '{url} {out} chrome' 'gate','full'
     Row hud_figures chrome tablet '{url} {out} chrome' 'gate','full'
+    Row island_world chrome 'phone+desktop' '{dir} {out} chrome' 'gate','full'
+    Row island_world firefox 'phone+desktop' '{dir} {out} firefox' 'full'
     Row cursor_drag 'firefox+webkit' touch+mouse '{url} {out} firefox webkit' 'full'
     Row touch_hints firefox touch '{url} {out} firefox' 'full'
     Row keyboard_viewport webkit iphone-installed '{dir} {out} webkit' 'gate','full'

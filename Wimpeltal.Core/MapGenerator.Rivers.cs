@@ -75,7 +75,9 @@ internal partial class ClassicMapGenerator
         }
         // Keep the largest lake for fishing and shipping. Stable tie order
         // also keeps the same lake on every multiplayer client.
-        foreach (var lake in lakes.OrderBy(l => l.Count).Take(lakes.Count / 2))
+        // The sea around an island is not one of the lakes.
+        int reclaimed = (map.Island ? lakes.Count - 1 : lakes.Count) / 2;
+        foreach (var lake in lakes.OrderBy(l => l.Count).Take(reclaimed))
         foreach (uint tri in lake)
         {
             var tile = tiles[tri / 2];

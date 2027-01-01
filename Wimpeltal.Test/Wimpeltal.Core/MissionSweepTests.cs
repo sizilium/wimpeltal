@@ -95,7 +95,8 @@ public class MissionSweepTests
             var stats = AIStates.AIMatchStats.Enable(game);
             Assert.AreEqual(active, player.IsAI);
             var map = game.Map;
-            var near = Enumerable.Range(0, 37).Select(i => map.PositionAddSpirally(0, (uint)i))
+            uint planned = player.HasCastle ? player.CastlePosition : game.MissionSite(player);
+            var near = Enumerable.Range(0, 37).Select(i => map.PositionAddSpirally(planned, (uint)i))
                 .Where(p => game.CanBuildCastle(p, player)).ToArray();
             int sites = map.Geometry.Count(p => game.CanBuildCastle(p, player));
             int rocks = map.Geometry.Count(p => Map.IsRock(map.GetObject(p)));
@@ -175,9 +176,7 @@ public class MissionSweepTests
                 Assert.AreEqual((uint)(minute * 60), game.GameTime);
                 if (minute == 10)
                 {
-                    if (blue.HasCastle)
-                        Assert.AreEqual(map.Position((uint)blue.CastlePosition.Column, (uint)blue.CastlePosition.Row), start);
-                    else Assert.IsTrue(near.Length >= 4);
+                    if (!info.World.Founded) Assert.IsTrue(near.Length >= 4);
                     Assert.IsTrue(rocks > 0 && minerals.Count == 4);
                     Assert.AreEqual(info.PlayerCount, (uint)players.Length);
                     foreach (var p in players)

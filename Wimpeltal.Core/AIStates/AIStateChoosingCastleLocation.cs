@@ -56,9 +56,10 @@ namespace Wimpeltal.AIStates
 
             // Use the same site selection for both sides in a team match.
             // A human may have chosen a different site and blocked this one.
-            if (game.IsCoop)
+            // Every rival of a mission has its place in the world of that mission.
+            if (game.IsCoop || game.HasMissionGoals)
             {
-                uint site = game.Online.PreferredSite(player.Index);
+                uint site = game.IsCoop ? game.Online.PreferredSite(player.Index) : game.MissionSite(player);
                 if (site < game.Map.TileCount && game.BuildCastle(site, player))
                 {
                     GoToState(ai, AI.State.CastleBuilt);

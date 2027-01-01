@@ -1611,7 +1611,8 @@ namespace Wimpeltal
                 {
                     var checkPosition = map.PositionAddSpirally(Position, (uint)offset);
 
-                    if (map.HasOwner(checkPosition) && !Game.AreAllies(map.GetOwner(checkPosition), Player))
+                    if (map.HasOwner(checkPosition) && !Game.AreAllies(map.GetOwner(checkPosition), Player) &&
+                        !map.AcrossTheSea(Position, checkPosition))
                     {
                         state.ThreatLevel = (byte)threatLevel;
                         return;

@@ -254,16 +254,16 @@ class CoopTests(unittest.TestCase):
                 self.assertFalse(valid_command(command, coop, 15))
 
     def test_rival_rules_are_fixed_when_the_room_opens(self):
-        for rule in range(54, 71):
+        for rule in range(54, 72):
             self.now += 61  # Each room gets its own join rate-limit window.
             room = self.multi(self.host, "host", coop=True, maxRuleset=rule)
             self.room = room["room"]
             self.assertEqual(room["ruleset"], rule)
             if rule >= 55:
                 self.multi(self.guest, "join", 409, maxRuleset=rule - 1, code=room["code"])
-            joined = self.multi(self.guest, "join", maxRuleset=71, code=room["code"])
+            joined = self.multi(self.guest, "join", maxRuleset=72, code=room["code"])
             self.assertEqual(joined["ruleset"], rule)
-            self.multi(self.host, "leave", maxRuleset=71)
+            self.multi(self.host, "leave", maxRuleset=72)
 
     def test_59_options_persist_and_follow_ai_seats(self):
         options = dict(rivers=2, victory=1, tribock=True, characters=[20, 7], faces=[3, 4])
@@ -282,9 +282,28 @@ class CoopTests(unittest.TestCase):
         self.assertEqual(off["characters"], [0, 7, 0])
         self.assertEqual((off["victory"], off["rivers"]), (1, 2))
 
+    def test_72_island_is_the_choice_of_the_host(self):
+        for invalid in (2, -1, True, "1", None):
+            self.multi(self.host, "host", 400, coop=True, maxRuleset=72, island=invalid)
+        room = self.multi(self.host, "host", coop=True, maxRuleset=72)
+        self.room = room["room"]
+        self.assertEqual(room["island"], 0)
+        chosen = self.multi(self.host, "configure", island=1, maxRuleset=72, lobbyRevision=room["lobbyRevision"])
+        self.assertEqual(chosen["island"], 1)
+        # Every other choice keeps it, and the guest sees it.
+        grown = self.multi(self.host, "configure", humans=3, ai=3, coop=True, maxRuleset=72, lobbyRevision=chosen["lobbyRevision"])
+        self.assertEqual(grown["island"], 1)
+        joined = self.multi(self.guest, "join", maxRuleset=72, code=room["code"])
+        self.assertEqual(joined["island"], 1)
+
+    def test_older_rooms_have_no_island(self):
+        room = self.multi(self.host, "host", coop=True, maxRuleset=71, island=1)
+        self.room = room["room"]
+        self.assertNotIn("island", room)
+
     def test_capabilities_and_limits(self):
         _, features = self.service.handle(dict(REQUEST_METHOD="GET", QUERY_STRING="providers"))
-        self.assertEqual((features["multiSeats"], features["coopSeats"], features["maxRuleset"]), (4, 8, 71))
+        self.assertEqual((features["multiSeats"], features["coopSeats"], features["maxRuleset"]), (4, 8, 72))
         for bad in [dict(coop=1), dict(coop="true"), dict(coop=None), dict(humans=1),
                     dict(humans=5), dict(humans=4, mapSize=6), dict(humans=4, ai=3), dict(ai=1), dict(ai=3), dict(mapSize=4), dict(mapSize=7),
                     dict(humans=3, mapSize=5), dict(humans=3, ai=2),

@@ -175,13 +175,13 @@ def run(browser, url):
             }
             // The two fire arrows should remain individually readable at mid-flight.
             draw(1,540,low,new Float32Array([
-                -1,300,200,.05,1,-1,0x04bcc4,0,29,0,0,76,37,5,1,0,1,
-                -2,376,237,.05,-5,-1,0xda3321,1,29,0,0,-76,-37,4,1,0,1]));
+                -1,300,200,.05,1,-1,0x04bcc4,0,29,0,0,76,37,5,1,0,1,1,
+                -2,376,237,.05,-5,-1,0xda3321,1,29,0,0,-76,-37,4,1,0,1,1]));
             const pair=parts.filter(p=>p[5]===438 || p[5]===454);
             check(pair.length===2 && pair[0][1]>pair[1][1]+10,'separate return arc');
             draw(1,540,low,new Float32Array([
-                -1,300,200,.05,1,-1,0x04bcc4,0,45,0,0,76,37,5,1,0,1,
-                -2,376,237,.05,-5,-1,0xda3321,1,45,0,0,-76,-37,4,1,0,1]));
+                -1,300,200,.05,1,-1,0x04bcc4,0,45,0,0,76,37,5,1,0,1,1,
+                -2,376,237,.05,-5,-1,0xda3321,1,45,0,0,-76,-37,4,1,0,1,1]));
             const flashes=parts.filter(p=>p[4]===270 && p[5]===6);
             check(flashes.length===2 && flashes[0][0]+4<373 && flashes[0][1]+4>=234 &&
                 flashes[1][1]+4===196,'impact in front of escort and on rail');

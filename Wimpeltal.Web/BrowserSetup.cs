@@ -91,6 +91,12 @@ public static partial class BrowserGame
             game.Rivers = (RiverAmount)value;
             return true;
         }
+        if (action == "island")
+        {
+            if (slot != 0 || value is < 0 or > 1) return false;
+            game.Island = value == 1;
+            return true;
+        }
         if (action == "character")
             return value >= 0 && value <= byte.MaxValue && game.SelectOpponent((uint)slot, (PlayerFace)value);
         if (draft == null) return view?.EditSetup(slot, action, value) == true;
@@ -163,7 +169,6 @@ public static partial class BrowserGame
             briefing = details ? GameInfo.GetMissionText(index, MissionText.Briefing) : "",
             goals = details ? GoalSummary(GameInfo.MissionGoals((int)index)) : null,
             epilogue = details ? GameInfo.GetMissionText(index, MissionText.Epilogue) : "",
-            landscape = GameInfo.GetMissionLandscape(index).ToString(),
             // Game seconds for three, two and one pennants.
             pennantSeconds = GameInfo.GetMissionPennantSeconds(index).Select(seconds => (int)seconds).ToArray(),
             opponents = rivals.Select(player => new
@@ -192,6 +197,7 @@ internal sealed partial class BrowserView
         portrait = (int)player.Face - 1,
         color = $"rgb({player.Color.Red},{player.Color.Green},{player.Color.Blue})",
         character = (int)player.Strategy,
+        island = game.Island ? 1 : 0,
         rivers = (int)game.Rivers,
         victory = (int)game.CustomVictory.GetValueOrDefault(),
         tribock = game.CustomTribock.GetValueOrDefault(),

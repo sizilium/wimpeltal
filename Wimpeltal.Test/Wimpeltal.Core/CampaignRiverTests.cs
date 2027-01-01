@@ -14,7 +14,7 @@ public class CampaignRiverTests
     [DataRow(23)]
     public void SavedPreRiverCampaignKeepsItsOwnGoals(int number)
     {
-        var info = GameInfo.GetMission((uint)(number - 1));
+        var info = LegacyCampaign.GetMission((uint)(number - 1));
         var game = info.Instantiate(null, null, new Random(info.RandomBase), rivers: false);
         game.LoadObjectives(3);
         try
@@ -46,7 +46,7 @@ public class CampaignRiverTests
     [DataRow(6u)]
     public void EarlierFestivalSavesKeepTheShortCourse(uint revision)
     {
-        var info = GameInfo.GetMission(6);
+        var info = LegacyCampaign.GetMission(6);
         var game = new Game(null, null, new Random(info.RandomBase));
         try
         {
@@ -78,7 +78,10 @@ public class CampaignRiverTests
         try
         {
             var player = game.GetPlayer(0);
-            Assert.IsTrue(game.BuildCastle(game.Map.Position(1, 1), player));
+            // As soon as the settlement reaches the river, whose bank begins beyond the first fields.
+            uint castle = game.Map.Geometry.Where(p => game.CanBuildCastle(p, player))
+                .OrderBy(p => game.MissionRiver.Min(w => game.Map.Distance(p, w))).ThenBy(p => p).First();
+            Assert.IsTrue(game.BuildCastle(castle, player));
             if (Environment.GetEnvironmentVariable("WIMPELTAL_BRIDGE_SCENES") is { } folder)
                 Assert.IsTrue(GameStore.Instance.Save(Path.Combine(folder, "festival.save"), game));
             uint Progress(Game g) => g.MissionGoals().Single(goal => goal.Key == "RiverBridge").Current;
@@ -112,7 +115,7 @@ public class CampaignRiverTests
     }
 
     [TestMethod]
-    public void EveryOtherMissionHasANavigableCourse()
+    public void MissionRiversAreNavigable()
     {
         for (uint n = 1; n <= GameInfo.GetMissionCount(); ++n)
         {
@@ -122,16 +125,15 @@ public class CampaignRiverTests
             {
                 var map = game.Map;
                 var river = game.MissionRiver;
-                Assert.AreEqual(n >= 7 && n % 2 == 1, river.Length > 0, $"Mission {n}");
+                Assert.AreEqual(n is 7 or 11 or 13 or 15 or 17 or 21 or 23 or 24 or 27 or 29 or 31, river.Length > 0, $"Mission {n}");
                 if (river.Length == 0) continue;
                 Assert.AreEqual(river.Length, river.Distinct().Count(), $"Mission {n}");
                 Assert.IsTrue(river.All(p => map.IsInWater(p)), $"Mission {n}");
                 if (n == 7)
                 {
                     Assert.AreEqual((int)map.Rows, river.Select(map.PositionRow).Distinct().Count());
-                    var course = river.Take(CampaignRiver.For(6).Course.Length + 1).ToArray();
-                    Assert.IsTrue(course.Zip(course.Skip(1), (a,b) => map.Distance(a,b)).All(d => d == 1));
-                    Assert.AreEqual(1, (int)map.Distance(course[^1], course[0]));
+                    Assert.IsTrue(river.Zip(river.Skip(1), (a,b) => map.Distance(a,b)).All(d => d == 1));
+                    Assert.AreEqual(1, (int)map.Distance(river[^1], river[0]));
                 }
                 using var stream = new MemoryStream();
                 GameSave.Write(stream, game);

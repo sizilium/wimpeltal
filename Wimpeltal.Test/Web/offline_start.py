@@ -76,7 +76,15 @@ class Host(harness._Release):
 def change(path, text):
     """Writes a file of the served copy; its compressed copies would hide the change."""
     for suffix in (".br", ".gz"):
-        Path(str(path) + suffix).unlink(missing_ok=True)
+        # Windows refuses while the server still sends the file.
+        for attempt in range(50):
+            try:
+                Path(str(path) + suffix).unlink(missing_ok=True)
+                break
+            except PermissionError:
+                if attempt == 49:
+                    raise
+                time.sleep(.1)
     path.write_text(text, encoding="utf8")
 
 

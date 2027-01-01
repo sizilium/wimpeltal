@@ -122,7 +122,7 @@ public class BridgeTrafficTests
             PlayerInfo.Create(1, PlayerFace.Friend, 40, 20) });
         // The shore and bank fixtures refer to coordinates on the pre-59 course.
         // RiverTests.CheckCrossing exercises the newly generated channels.
-        var game = info.Instantiate(null, null, new Random(seed), longValleys: false);
+        var game = info.Instantiate(null, null, new Random(seed), longValleys: false, squareMap: false);
         try
         {
             var map = game.Map;

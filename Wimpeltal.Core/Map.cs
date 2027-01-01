@@ -1313,7 +1313,7 @@ namespace Wimpeltal
                 updateState.InitialPosition = 0;
             }
 
-            regions = (ushort)((geometry.Columns >> 5) * (geometry.Rows >> 5));
+            regions = (ushort)((geometry.TileCount + 512) >> 10);
 
             InitSpiralPosPattern();
         }
@@ -1353,9 +1353,6 @@ namespace Wimpeltal
         public uint Size => Geometry.Size;
         public uint Columns => Geometry.Columns;
         public uint Rows => Geometry.Rows;
-        public uint ColumnMask => Geometry.ColumnMask;
-        public uint RowMask => Geometry.RowMask;
-        public int RowShift => Geometry.RowShift;
         public uint RegionCount => regions;
         public uint TileCount => Geometry.TileCount;
 
@@ -1390,6 +1387,9 @@ namespace Wimpeltal
         {
             return Geometry.Position(x, y);
         }
+
+        // The tile at any column and row of the endlessly repeated map.
+        internal MapPos WrappedPosition(int x, int y) => Geometry.PositionAdd(0, x, y);
 
         // Addition of two map positions.
         public MapPos PositionAdd(MapPos position, int x, int y)
@@ -1428,6 +1428,7 @@ namespace Wimpeltal
 
             int columns = Math.Abs(distanceColumn);
             int rows = Math.Abs(distanceRow);
+            if (Island) return columns + rows;
             return Math.Min(columns + rows,
                 Math.Min(Math.Max((int)Geometry.Columns - columns, rows),
                     Math.Max(columns, (int)Geometry.Rows - rows)));
@@ -1456,8 +1457,8 @@ namespace Wimpeltal
         /// <param name="random"></param>
         public void GetRandomCoordinate(ref uint column, ref uint row, Random random)
         {
-            uint randomColumn = random.Next() & Geometry.ColumnMask;
-            uint randomRow = random.Next() & Geometry.RowMask;
+            uint randomColumn = Geometry.RandomColumn(random.Next());
+            uint randomRow = Geometry.RandomRow(random.Next());
 
             column = randomColumn;
             row = randomRow;
@@ -1821,7 +1822,7 @@ namespace Wimpeltal
             {
                 var position = PositionAddSpirally(basePosition, i);
 
-                if (targetSearchFunc(this, position))
+                if (!AcrossTheSea(basePosition, position) && targetSearchFunc(this, position))
                 {
                     if (GetOwner(position) == owner)
                         return position;
@@ -2780,6 +2781,8 @@ namespace Wimpeltal
                 return false;
             }
 
+            if (Island && IsEdge(otherPosition)) return false;
+
             if (IsInWater(position) != IsInWater(otherPosition) &&
                 !(endThere || HasFlag(position) || HasFlag(otherPosition)))
             {
@@ -3034,15 +3037,7 @@ namespace Wimpeltal
 
         public MapPos PositionFromSavedValue(uint val)
         {
-            val >>= 2;
-
-            uint x = val & ColumnMask;
-
-            val >>= (RowShift + 1);
-
-            uint y = val & RowMask;
-
-            return Position(x, y);
+            return Geometry.PositionFromSavedValue(val);
         }
 
         // Initialize spiral_pos_pattern from spiral_pattern. 
@@ -3050,10 +3045,7 @@ namespace Wimpeltal
         {
             for (int i = 0; i < 295; ++i)
             {
-                uint x = (uint)(SpiralPattern[2 * i] & (int)Geometry.ColumnMask);
-                uint y = (uint)(SpiralPattern[2 * i + 1] & (int)Geometry.RowMask);
-
-                spiralPosPattern[i] = Position(x, y);
+                spiralPosPattern[i] = WrappedPosition(SpiralPattern[2 * i], SpiralPattern[2 * i + 1]);
             }
         }
 

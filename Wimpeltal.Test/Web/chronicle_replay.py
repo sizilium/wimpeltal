@@ -52,8 +52,10 @@ def check(browser, url, out, name):
         const {entries}=DotNet.invokeMethod("Wimpeltal.Web","Chronicle");
         const {cell,t}=entries.find(e=>e.kind==="castle");
         const castle=i=>(atob(frames[i].data).charCodeAt(cell)&31)===31;
+        // Mission 1 is an island: its map is not centred on the castle, so the castle must be the only one.
+        const castles=i=>[...atob(frames[i].data)].filter(c=>(c.charCodeAt(0)&31)===31).length;
         const n=frames.findIndex(f=>f.seconds===t);
-        return cell===width*height/2+width/2 && frames[0].seconds===0 && !castle(0) && n>0 && castle(n) ? n : -1;
+        return cell>=0 && cell<width*height && castles(n)===1 && frames[0].seconds===0 && !castle(0) && n>0 && castle(n) ? n : -1;
     }""")
     assert foundation > 0
     castle.locator(".chronicle-event").tap()

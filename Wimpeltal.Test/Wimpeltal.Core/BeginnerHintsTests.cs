@@ -15,9 +15,9 @@ namespace Wimpeltal.Test.Core
     public class BeginnerHintsTests
     {
         const string Seed = "8667715887436237";
-        // On the maps of rule 61 PlaceUnconnected runs into an old carrier fault with Seed
+        // On the maps of rule 72 PlaceUnconnected runs into an old carrier fault with Seed
         // ("Path has no other end flag", about one seed in eight, before rule 61 too).
-        const string TakeoverSeed = "7711223344556688";
+        const string TakeoverSeed = "2831713285431227";
 
         static int Count(Player player, Notification.Type type) => player.PendingMessages(t => t == type);
 
@@ -453,7 +453,7 @@ namespace Wimpeltal.Test.Core
                     for (int dx = -radius; dx <= radius; dx++)
                     {
                         if (Math.Max(Math.Abs(dx), Math.Abs(dy)) != radius) continue;
-                        var pos = map.Position((uint)(column + dx) & map.ColumnMask, (uint)(row + dy) & map.RowMask);
+                        var pos = map.WrappedPosition((int)column + dx, (int)row + dy);
                         var building = game.PlaceBuilding(pos, type, player);
                         if (building == null) continue;
                         if (BeginnerHints.Find(game, player).Any(m => m.Building == building)) return building;

@@ -26,9 +26,11 @@ public class MissionDataTests
         return hash;
     }
 
-    static ulong NewMapHash(GameInfo info, bool rivers = true, bool longValleys = true, bool richStone = true)
+    static ulong NewMapHash(GameInfo info, bool rivers = true, bool longValleys = true, bool richStone = true,
+        bool squareMap = true)
     {
-        var game = info.Instantiate(null, null, new Random(info.RandomBase), rivers: rivers, longValleys: longValleys, richStone: richStone);
+        var game = info.Instantiate(null, null, new Random(info.RandomBase), rivers: rivers, longValleys: longValleys, richStone: richStone,
+            squareMap: squareMap);
         try { return MapHash(game.Map); }
         finally { game.Close(); }
     }
@@ -52,11 +54,11 @@ public class MissionDataTests
         // original hashes pinned separately, including the old fish rolls.
         var info = new GameInfo(new Random(seed), aiPlayersOnly: false) { MapSize = size };
         Assert.IsNull(info.Landscape);
-        var legacy = info.Instantiate(null, null, new Random(seed), fisheries: false, moreRivers: false, richStone: false);
+        var legacy = info.Instantiate(null, null, new Random(seed), fisheries: false, moreRivers: false, richStone: false, squareMap: false);
         try { Assert.AreEqual(expected, MapHash(legacy.Map).ToString("X16")); }
         finally { legacy.Close(); }
-        var classic = info.Instantiate(null, null, new Random(seed), fisheries: false, terrainV41: false, richStone: false);
-        var current = info.Instantiate(null, null, new Random(seed), terrainV41: false, richStone: false);
+        var classic = info.Instantiate(null, null, new Random(seed), fisheries: false, terrainV41: false, richStone: false, squareMap: false);
+        var current = info.Instantiate(null, null, new Random(seed), terrainV41: false, richStone: false, squareMap: false);
         try
         {
             Assert.AreEqual(withRiver ?? expected, MapHash(classic.Map).ToString("X16"));
@@ -84,10 +86,10 @@ public class MissionDataTests
                 else
                     Assert.IsTrue(current.Map.GetResourceFish(p) <= current.Map.FishCapacity(p));
             }
-            foreach (int rule in new[] { 41, 58, 59, 60, 61 })
+            foreach (int rule in new[] { 41, 58, 59, 60, 61, 71, 72 })
             {
                 var fresh = OnlineMatch.Create(0, seed, null, null, mapSize: (int)size, ruleset: rule);
-                try { Assert.AreEqual(MapHash(fresh.Game.Map), NewMapHash(info, longValleys: rule >= 59, richStone: rule >= 61)); }
+                try { Assert.AreEqual(MapHash(fresh.Game.Map), NewMapHash(info, longValleys: rule >= 59, richStone: rule >= 61, squareMap: rule >= 72)); }
                 finally { fresh.Game.Close(); }
             }
         }
@@ -95,7 +97,7 @@ public class MissionDataTests
     }
 
     [TestMethod, TestCategory("HeadlessSmoke")]
-    public void MissionLandscapesUseAFewPresetsAndClassicKeepsOldMaps()
+    public void EarlierCampaignMapsStayReproducible()
     {
         var classic = new Dictionary<uint, string>
         {
@@ -104,49 +106,16 @@ public class MissionDataTests
             [14] = "833F1EC06C6D91D0",
             [22] = "2E0D5901532CD622", [29] = "3D90E870A5AA792C"
         };
-        var used = new HashSet<MissionLandscape>();
-        for (uint index = 0; index < GameInfo.GetMissionCount(); ++index)
-        {
-            var landscape = GameInfo.GetMissionLandscape(index);
-            used.Add(landscape);
-            var info = GameInfo.GetMission(index);
-            Assert.AreEqual(landscape == MissionLandscape.Classic, info.Landscape == null, $"Mission {index + 1}");
-            if (classic.TryGetValue(index + 1, out string expected))
-            {
-                Assert.AreEqual(MissionLandscape.Classic, landscape);
-                Assert.AreEqual(expected, NewMapHash(info, rivers: false).ToString("X16"), $"Mission {index + 1}");
-            }
-        }
-        Assert.AreEqual(Enum.GetValues<MissionLandscape>().Length, used.Count, "Every preset is used.");
-
-        // Each preset is clearly different on average over all mission seeds.
-        double Share(MissionLandscape preset, Func<Map.Terrain, bool> terrain)
-        {
-            double sum = 0;
-            for (uint index = 0; index < GameInfo.GetMissionCount(); ++index)
-            {
-                var info = GameInfo.GetMission(index);
-                info.Landscape = preset == MissionLandscape.Classic ? null : GameInfo.LandscapeOf(preset);
-                var game = info.Instantiate(null, null, new Random(info.RandomBase));
-                try { sum += game.Map.Geometry.Count(p => terrain(game.Map.TypeUp(p))) / (double)game.Map.Geometry.TileCount; }
-                finally { game.Close(); }
-            }
-            return sum / GameInfo.GetMissionCount();
-        }
-        static bool Water(Map.Terrain t) => t <= Map.Terrain.Water3;
-        static bool Mountain(Map.Terrain t) => t >= Map.Terrain.Tundra0;
-        Assert.IsTrue(Share(MissionLandscape.Lakes, Water) > 3 * Share(MissionLandscape.Classic, Water));
-        Assert.IsTrue(Share(MissionLandscape.Highlands, Mountain) > 1.6 * Share(MissionLandscape.Classic, Mountain));
-        Assert.IsTrue(Share(MissionLandscape.LakesAndHills, Water) > 1.8 * Share(MissionLandscape.Classic, Water));
+        foreach (var (number, expected) in classic)
+            Assert.AreEqual(expected, NewMapHash(LegacyCampaign.GetMission(number - 1), rivers: false).ToString("X16"), $"Mission {number}");
     }
 
-    // A mission saved before its preset changed keeps its stored map: loading never asks the generator.
+    // A mission saved before it got its own world keeps its stored map: loading never asks the generator.
     [TestMethod, TestCategory("HeadlessSmoke")]
     public void SavedMissionKeepsItsOwnMapAndContinuesIdentically()
     {
-        uint index = 1; // Mission 2 now uses the lakes preset.
-        Assert.AreNotEqual(MissionLandscape.Classic, GameInfo.GetMissionLandscape(index));
-        var info = GameInfo.GetMission(index);
+        uint index = 1;
+        var info = LegacyCampaign.GetMission(index);
         info.Landscape = null; // The map 2.3.76 created for this mission.
         var game = info.Instantiate(null, null, new Random(info.RandomBase));
         Game loaded = null, again = null;
@@ -239,7 +208,7 @@ public class MissionDataTests
     // otherwise "no attack" would prove nothing.
     [TestMethod, TestCategory("MissionRules")]
     [DataRow(0, false)]
-    [DataRow(0, true)]
+    [DataRow(1, true)]
     [DataRow(1, false)]
     public void PeacefulOpponentNeverAttacksAndKeepsItsLimit(int index, bool control)
     {

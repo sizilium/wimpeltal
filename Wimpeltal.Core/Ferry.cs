@@ -155,7 +155,7 @@ internal partial class Serf
             for (uint i = 1; i < 295; ++i)
             {
                 uint bank = Game.Map.PositionAddSpirally(Position, i);
-                if (!CanPatrolStand(Game.Map, bank) || Game.Map.HasSerf(bank)) continue;
+                if (!CanPatrolStand(Game.Map, bank) || Game.Map.HasSerf(bank) || Game.Map.AcrossTheSea(Position, bank)) continue;
                 Position = bank;
                 break;
             }

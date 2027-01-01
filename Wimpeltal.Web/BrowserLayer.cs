@@ -15,6 +15,7 @@ internal sealed class BrowserNode(int width, int height) : IMaskedLayerSprite, I
     public (int Front, float Depth) ShadowBase { get; set; }
     public float Light { get; set; } = 1;
     public float Opacity { get; set; } = 1;
+    public float Veil { get; set; } = 1;
     public int Effect { get; private set; }
     public Vector4 EffectParameters { get; private set; }
 
@@ -665,18 +666,21 @@ internal sealed partial class BrowserLayer(BrowserView view, Layer layer, Browse
                 shadows.Add(new DrawItem(new ScreenRect(x, y, w, h),
                     new Vector4(tex.X + sourceOffset * sourceScale, tex.Y, plan?.X ?? cut, plan?.Y ?? node.Wind),
                     new Vector4(sourceWidth, sourceHeight, .04f, plan == null ? 10 : 20 + built),
-                    new Vector4(pivot, sourceScale, node.Opacity, foundation.Depth)));
+                    new Vector4(pivot, sourceScale, node.Opacity * node.Veil, foundation.Depth)));
             }
             if (!ground && layer != Layer.Paths && node.Effect != 13 && (x + w <= 0 || y + h <= 0 || x >= right)) continue;
             int mode = node.Colored ? 2 : node.Masked ? 1 : node.Wind != 0 && !view.LowDetail ? 3 : 0;
             bool road = layer == Layer.Paths && node.Masked && zoomPixels && texture.SourceScale(mask) > 1;
             float style = mode + (sourceScale == 4 ? 16 : zoomPixels ? 4 : 0);
             Vector4 parameters = new Vector4(color.R, color.G, color.B, color.A) / 255f;
-            if (node.Effect != 0)
+            // A see-through house keeps its door shut: the swinging leaf has no opacity.
+            bool veiled = node.Veil < 1 && node.Effect != 11;
+            int effect = veiled && node.Effect == 12 ? 0 : node.Effect;
+            if (effect != 0)
             {
                 // Keep the actual atlas slot width during a door swing. A
                 // landmark and its ordinary counterpart can have different UVs.
-                style = node.Effect == 12 ? 12 + sourceScale * .125f : node.Effect;
+                style = effect == 12 ? 12 + sourceScale * .125f : effect;
                 parameters = node.EffectParameters;
             }
             else if (road)
@@ -685,16 +689,17 @@ internal sealed partial class BrowserLayer(BrowserView view, Layer layer, Browse
                 style = 8 + (node.SurfaceSeed >> 22) / 1024f;
                 parameters = RoadParameters(node);
             }
-            else if (node.Light != 1 || node.Opacity != 1)
-                parameters *= new Vector4(node.Light, node.Light, node.Light, node.Opacity);
+            else if (node.Light != 1 || node.Opacity != 1 || veiled)
+                parameters *= new Vector4(node.Light, node.Light, node.Light, node.Opacity * node.Veil);
             // Fire and fading ruins need the same depth-read-only pass as smoke.
-            bool translucent = layer == Layer.Buildings && (node.Effect == 11 || node.Opacity < 1);
+            bool translucent = layer == Layer.Buildings && (node.Effect == 11 || node.Opacity < 1) ||
+                veiled && layer is (Layer.Buildings or Layer.Objects);
             bool plume = node.Plume;
             var batch = translucent || plume ? translucentItems : items;
             if (view.VillageActive)
             {
-                if (node.CatHome is uint home) view.AddHouseCat(home);
-                if (node.DrinkingGuard != 0) view.DrawTankard(node.DrinkingGuard, x, y, scale, z);
+                if (node.CatHome is uint home && !veiled) view.AddHouseCat(home);
+                if (node.DrinkingGuard != 0 && !veiled) view.DrawTankard(node.DrinkingGuard, x, y, scale, z);
                 if (node.WorkerId != 0 && node.Feet is { } pivotFeet && !node.BehindCounter)
                 {
                     float foot = (pivotFeet.Y + offsetY + lane.Y) * scale + translateY;
@@ -703,8 +708,8 @@ internal sealed partial class BrowserLayer(BrowserView view, Layer layer, Browse
                 }
             }
             var source = new Vector4(tex.X + sourceOffset * sourceScale, tex.Y,
-                node.Effect == 12 ? node.EntranceProfile.X : mode == 3 ? node.Wind : mask.X + sourceOffset * (road ? 2 : 1),
-                node.Effect == 12 ? node.EntranceProfile.Y : mask.Y);
+                effect == 12 ? node.EntranceProfile.X : mode == 3 ? node.Wind : mask.X + sourceOffset * (road ? 2 : 1),
+                effect == 12 ? node.EntranceProfile.Y : mask.Y);
             if (plan != null)
             {
                 style = 18 + built;
@@ -722,7 +727,7 @@ internal sealed partial class BrowserLayer(BrowserView view, Layer layer, Browse
                 h -= trim;
                 source.Y += rows * sourceScale;
                 sourceHeight -= rows;
-                if (node.Effect == 12) parameters.Y -= rows;
+                if (effect == 12) parameters.Y -= rows;
             }
             if (plume)
             {
