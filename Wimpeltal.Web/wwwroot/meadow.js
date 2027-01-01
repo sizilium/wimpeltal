@@ -22,7 +22,7 @@ export function meadowTints() {
                 mix(field[y1+x0],field[y1+x1],t),smooth(y-j));
         };
     }
-    const moisture = noise(9,8), swath = noise(25,19), speckle = noise(72,59);
+    const moisture = noise(9,8), swath = noise(25,19), speckle = noise(72,59), border = noise(47,37);
     for (let y=0; y<height; ++y)
     for (let x=0; x<width; ++x) {
         const u=x/width, v=y/height;
@@ -37,7 +37,8 @@ export function meadowTints() {
         pixels[index] = 126 + 72*warm - 26*cool;
         pixels[index+1] = 127 + 11*warm - 9*cool;
         pixels[index+2] = 128 + 18*warm + 60*cool;
-        pixels[index+3] = 255;
+        // Where two surfaces meet, this bends the line between them.
+        pixels[index+3] = 128 + 84*border(u,v) + 40*fine;
     }
     return {width, height, pixels};
 }

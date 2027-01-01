@@ -8,6 +8,66 @@ import harness
 from multi_four import RULESET, exchange, player
 
 
+def check_pending_lobby(host, name, out):
+    # Hold a real configure request between tap and reply. Final screenshots alone
+    # missed the two to four frames where iOS hid the arrows and moved every row.
+    host.set_viewport_size(dict(width=874, height=402))
+    panel = host.locator("#mp-panel")
+    island = panel.locator(".setup-island button").last
+    waiting = []
+
+    def hold(route):
+        data = route.request.post_data_json
+        if data and data.get("op") == "multi" and data.get("action") == "configure":
+            waiting.append(route)
+        else:
+            route.fallback()
+
+    def release():
+        # A poll already in flight can precede the settings request.
+        for _ in range(200):
+            if waiting:
+                break
+            host.wait_for_timeout(25)
+        assert len(waiting) == 1
+        return exchange(host, "configure", waiting.pop().continue_)
+
+    def appearance():
+        return panel.evaluate("""p => [p.scrollTop, ...Array.from(
+            p.querySelectorAll('button,select,input[type=range]')).filter(n => n.getClientRects().length).map(n => {
+            const {x,y,width,height} = n.getBoundingClientRect();
+            const {appearance,backgroundColor,opacity} = getComputedStyle(n);
+            // Buttons intentionally change colour on hover and selection.
+            return [n.id,x,y,width,height,appearance,n.matches("select") && backgroundColor,opacity,n.disabled];
+        })]""")
+
+    host.route("**/save-sync", hold)
+    before = appearance()
+    island.tap()
+    expect(panel).to_have_attribute("aria-busy", "true")
+    host.wait_for_timeout(100)
+    assert appearance() == before, (name, before, appearance())
+    # Raw touch also exercises the input lock. A locator tap would auto-wait.
+    box = panel.locator(".setup-rivers button").first.bounding_box()
+    host.touchscreen.tap(box["x"]+box["width"]/2, box["y"]+box["height"]/2)
+    host.screenshot(path=out / f"{name}-pending.png", mask=[host.locator("#mp-share")])
+    reply = release()
+    assert reply["island"] == 1 and reply["rivers"] == 1
+    expect(island).to_have_attribute("aria-pressed", "true")
+    expect(panel).not_to_have_attribute("aria-busy", "true")
+    assert appearance() == before, (name, before, appearance())
+    # Switching back with Enter must not send Tab to the invite field below the fold.
+    other = panel.locator(".setup-island button").first
+    other.press("Enter")
+    expect(panel).to_have_attribute("aria-busy", "true")
+    host.keyboard.press("Tab")
+    expect(panel).to_be_focused()
+    assert appearance() == before
+    assert release()["island"] == 0
+    host.unroute("**/save-sync", hold)
+    expect(other).to_be_focused()
+
+
 def check(browser, url, name, out):
     errors = []
     host = player(browser, url, 0, errors)
@@ -58,6 +118,7 @@ def check(browser, url, name, out):
     rules = q("#mp-rules")
     assert rules.locator("button").evaluate_all("""bs=>bs.length===8 && bs.every(b=>
         !b.textContent.trim() && b.dataset.tip && b.getAttribute('aria-label')===b.dataset.tip)""")
+    check_pending_lobby(host, name, out)
     assert select("map",7)["mapSize"] == 7
     assert select("map",4)["mapSize"] == 4
     if q("#mp-ai").input_value() != "2":

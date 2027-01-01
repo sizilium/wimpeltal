@@ -512,16 +512,20 @@ namespace Wimpeltal.Render
             if (map.Island) MoveCamera(0, 0);
         }
 
-        uint LightTile(int index, uint sprite, uint apex, uint left, int apexY, int leftY, int rightY)
+        uint LightTile(int index, uint sprite, uint apex, uint left, int apexY, int leftY, int rightY, bool up)
         {
             if (lighting == null) return sprite;
             var triangle = (ILitTriangle)triangles[index];
             if (sprite == 32) // A reused land triangle may now cover water.
             {
-                triangle.SetLighting(System.Numerics.Vector3.UnitX, false);
+                triangle.SetWater();
                 return sprite;
             }
-            triangle.SetLighting(lighting.Plane(apex, left, apexY, leftY, rightY), sprite < 8);
+            var (corners, edges) = up
+                ? lighting.Surfaces(apex, left, map.TypeUp(apex), map.TypeDown(map.MoveLeft(apex)), map.TypeDown(apex), map.TypeDown(left))
+                : lighting.Surfaces(apex, left, map.TypeDown(left), map.TypeUp(left), map.TypeUp(map.MoveRight(left)), map.TypeUp(map.MoveUp(left)));
+            triangle.SetLand(lighting.Plane(apex, left, apexY, leftY, rightY), corners, edges,
+                apexY + 64 * (apexY + leftY) + 4096 * (apexY + rightY));
             return (sprite & ~7u) + 4; // Neutral material, lit by the shader.
         }
 
@@ -550,7 +554,7 @@ namespace Wimpeltal.Render
 
             triangles[index].Y = yOffset + maskOffsets[(uint)mask].Y;
             sprite = LightTile(index, sprite, apex, position, yOffset - triangles[index].Y,
-                TILE_HEIGHT + 4 * (height - left), TILE_HEIGHT + 4 * (height - right));
+                TILE_HEIGHT + 4 * (height - left), TILE_HEIGHT + 4 * (height - right), true);
             triangles[index].TextureAtlasOffset = textureAtlasTiles.OffsetFor(triangles[index].TextureAtlasOffset, sprite);
             triangles[index].MaskTextureAtlasOffset = textureAtlasTiles.GetOffset((uint)MaskUpSprites[mask]);
         }
@@ -580,7 +584,7 @@ namespace Wimpeltal.Render
 
             triangles[index].Y = yOffset + TILE_HEIGHT + maskOffsets[81u + (uint)mask].Y;
             sprite = LightTile(index, sprite, position, leftPoint, yOffset + TILE_HEIGHT - triangles[index].Y,
-                -TILE_HEIGHT + 4 * (height - left), -TILE_HEIGHT + 4 * (height - right));
+                -TILE_HEIGHT + 4 * (height - left), -TILE_HEIGHT + 4 * (height - right), false);
             triangles[index].TextureAtlasOffset = textureAtlasTiles.OffsetFor(triangles[index].TextureAtlasOffset, sprite);
             triangles[index].MaskTextureAtlasOffset = textureAtlasTiles.GetOffset((uint)MaskDownSprites[mask]);
         }

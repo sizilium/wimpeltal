@@ -280,25 +280,50 @@ export function multiplayerUI({sheets,characters,limitedDevice=()=>false,configu
         drawStatus();
     }
     const locked = () => room?.seat !== 0 || !!room?.reserved || !!room?.reservations?.length;
+    // A network round trip must not switch every control to its disabled
+    // appearance. In particular WebKit resizes native selects without arrows.
+    const controls = "button,select,input[type=range]";
+    const supportsInert = "inert" in panel;
+    if (!supportsInert) {
+        // Older mobile browsers can also activate a select through its label.
+        const block = event => {
+            if (!pending || !event.target.closest(controls + ",label")) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        };
+        for (const type of ["pointerdown","mousedown","click","keydown"])
+            panel.addEventListener(type,block,true);
+        // The range control also handles raw touches independently of pointer events.
+        panel.addEventListener("touchstart",block,{capture:true,passive:false});
+    }
+    function availability(control, disabled) {
+        if (control.disabled !== disabled) control.disabled = disabled;
+        if (supportsInert && control.inert !== pending) control.inert = pending;
+    }
     function buttons() {
-        for (const slider of get("values").querySelectorAll("input")) slider.disabled = pending || locked();
+        for (const slider of get("values").querySelectorAll("input")) availability(slider, locked());
         get("save-name").readOnly = saving;
         for (const control of panel.querySelectorAll("select"))
-            control.disabled = pending || (control !== recipient && (locked() || control.options.length === 1));
+            availability(control, control !== recipient && (locked() || control.options.length === 1));
         for (const button of panel.querySelectorAll("button")) {
-            const disabled = pending || (button.id === "mp-start" && !ready()) ||
+            const disabled = (button.id === "mp-start" && !ready()) ||
                 (button.id === "mp-classic" && locked()) ||
                 (button.id === "mp-coop" && (locked() || (room.ruleset < 14 && room.players.length > 3))) ||
                 (locked() && (button.id === "mp-next" || button.closest("#mp-rules") !== null)) ||
                 (button.id === "mp-save-submit" && (saving || !get("save-name").value.trim())) ||
                 (saving && ["mp-leave","mp-confirm","mp-save"].includes(button.id)) ||
                 (button.id === "mp-send" && !input.value.trim());
-            if (button.disabled !== disabled) button.disabled = disabled;
+            availability(button, disabled);
         }
     }
     async function run(action) {
         if (pending) return;
         pending = true;
+        // An inert focus target would drop keyboard focus onto the page body.
+        // Keep typing in chat possible while an earlier message is in flight.
+        if (panel.contains(document.activeElement) && document.activeElement.matches(controls))
+            panel.focus({preventScroll:true});
+        panel.setAttribute("aria-busy","true");
         buttons();
         status("");
         try { return await action(); }
@@ -306,6 +331,7 @@ export function multiplayerUI({sheets,characters,limitedDevice=()=>false,configu
         finally {
             pending = false;
             buttons();
+            panel.removeAttribute("aria-busy");
             if (view && !panel.contains(document.activeElement)) panel.focus({preventScroll:true});
         }
     }
@@ -437,7 +463,6 @@ export function multiplayerUI({sheets,characters,limitedDevice=()=>false,configu
             });
             const slider = line.querySelector("input");
             slider.id = "mp-"+id;
-            slider.disabled = pending || locked();
             values.append(line);
         }
         row(0,"supplies",seat,"supplies",browserText("Vorräte","Supplies"));
@@ -981,6 +1006,7 @@ export function multiplayerUI({sheets,characters,limitedDevice=()=>false,configu
             dismiss();
         } else if (event.key === "Tab") {
             event.preventDefault();
+            if (pending) return;
             const targets = [...panel.querySelectorAll("button:enabled,input:enabled,select:enabled")].filter(x => x.getClientRects().length);
             const i = targets.indexOf(document.activeElement);
             targets[(i + (event.shiftKey ? -1 : 1) + targets.length) % targets.length]?.focus();

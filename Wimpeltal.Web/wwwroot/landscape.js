@@ -475,51 +475,8 @@ function landscapeCanvas(id, w, h, forest, birch, density = 4) {
             }
         }
     }
-    function foothills(index) {
-        // Along the edge: flecks of mixed soil, low moss and scree. Across
-        // it: blend at full strength over the seam, fading into each face.
-        const pair = index >> 2;
-        const [a,b] = [[0,1],[0,2],[1,2],[0,3],[1,3],[2,3]][pair];
-        const paints = ["#709747","#dcaf6b","#808c91","#e2edf0"];
-        const soil = ["#bca65c","#819068","#aa987e","#aec3ac","#dfd5bb","#b9c8ce"][pair];
-        let seed = 73657 + index * 7543;
-        const rand = () => ((seed = (Math.imul(seed,1664525)+1013904223) >>> 0) / 4294967296);
-        const gradient = ctx.createLinearGradient(0,0,0,h);
-        gradient.addColorStop(0,paints[a]+"00");
-        gradient.addColorStop(.26,paints[a]+"65");
-        gradient.addColorStop(.46,soil+"ea");
-        gradient.addColorStop(.54,soil+"ea");
-        gradient.addColorStop(.74,paints[b]+"65");
-        gradient.addColorStop(1,paints[b]+"00");
-        ctx.fillStyle = gradient;
-        ctx.fillRect(0,0,w,h);
-        for (let j=0; j<64; ++j) {
-            const x=rand()*w, y=h/2+(rand()+rand()-1)*7;
-            oval((y < h/2 ? paints[a] : paints[b])+"5a", x,y,.4+rand()*2.2,.2+rand()*.6,rand()-.5);
-        }
-        for (let j=0; j<18; ++j) {
-            const x=rand()*w, y=h/2+(rand()+rand()-1)*9, r=.23+rand()*.68;
-            if (a===0 && y<h/2+1) {
-                line("#42643fbc", .38,x-r,y-r,x,y,x+r*.4,y-1.55*r);
-                line("#b3c46cd8", .29,x,y,x+.8*r,y-r);
-            } else {
-                oval("#504a3a6c",x,y,r,r*.68,.15);
-                oval(b===3 ? "#f2f6f3d6" : b===1 ? "#efd28fc2" : "#b5b4a4bd",
-                    x-.09,y-.18,r*.83,r*.46,-.17);
-            }
-        }
-        const ends = ctx.createLinearGradient(0,0,w,0);
-        ends.addColorStop(0,"transparent");
-        ends.addColorStop(.15,"black");
-        ends.addColorStop(.85,"black");
-        ends.addColorStop(1,"transparent");
-        ctx.globalCompositeOperation = "destination-in";
-        ctx.fillStyle = ends;
-        ctx.fillRect(0,0,w,h);
-    }
     if (id <= -400) shore(-400-id, true, true);
     else if (id <= -300) shore(-300-id, true);
-    else if (id <= -200) foothills(-200-id);
     else if (id <= -100) shore(-100-id);
     else if (id === -1) {
         const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);

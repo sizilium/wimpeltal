@@ -12,6 +12,8 @@ rows = subprocess.check_output(["node", "--input-type=module", "-e",
 source = (root / "wimpeltal.js").read_text(encoding="utf8").replace("${wardrobeRows}", rows)
 motion = (root / "landmarks.js").read_text(encoding="utf8").split("const landmarkMotion = `")[1].split("`")[0]
 source = source.replace("${landmarkMotion}", motion)
+rocks = (root / "massif.js").read_text(encoding="utf8").split("const rockMix = `")[1].split("`")[0]
+source = source.replace("${rockMix}", rocks)
 shaders = [re.search(rf"const {name} = `(.*?)`;", source, re.S)[1] for name in ("vertex", "fragment")]
 
 

@@ -10,14 +10,16 @@ import { shorePlants } from "./landscape.js";
 // plus the tile that a sub-tile pan can uncover and a rim for the blur.
 const FIELD = { x: 80, y: 88, width: 1152, height: 832 };
 const PLANTS = 60, PLANT_COLUMNS = 10, PLANT_DENSITY = 6;
-const UNIT = { noises: 4, near0: 5, near1: 6, wide0: 7, wide1: 8, paints: 9, first: 10, second: 11 };
+// Units 0 to 5 belong to the basic program; `second` is only needed while the
+// field is blurred, before near0 is bound for the ground.
+const UNIT = { noises: 4, massif: 5, near0: 6, near1: 7, wide0: 8, wide1: 9, paints: 10, first: 11, second: 6 };
 const EMPTY = new Float32Array(4);
 const PIXELS = 9e6; // largest finer picture, about 3840 x 2160
 
 export function createSplendour(host) {
     let gl, programs, building, art, failed = false, active = false, tier = 0;
     let scene, shade, field, noises, paints, plantArt, plantBatch, blank;
-    let tiles, plants, plantCount = 0, plantsDirty = false;
+    let plants, plantCount = 0, plantsDirty = false;
     let groundCount = 0, fieldDirty = true, casting = false, usable = false;
     let time = 0, clock = 0, paused = false;
     let size = { width: 0, height: 0, scale: 1 };
@@ -70,7 +72,7 @@ export function createSplendour(host) {
         const list = Object.entries(building);
         if (parallel && !list.every(([, p]) => gl.getProgramParameter(p, parallel.COMPLETION_STATUS_KHR))) return false;
         const done = {};
-        const units = { atlas: 0, meadow: 1, meadowTint: 2, noises: UNIT.noises, near0: UNIT.near0, near1: UNIT.near1,
+        const units = { atlas: 0, meadow: 1, meadowTint: 2, massif: UNIT.massif, noises: UNIT.noises, near0: UNIT.near0, near1: UNIT.near1,
             wide0: UNIT.wide0, wide1: UNIT.wide1, paints: UNIT.paints, first: UNIT.first, second: UNIT.second,
             plants: UNIT.first, shade: UNIT.first, scene: UNIT.first };
         for (const [name, program] of list) {
@@ -176,8 +178,8 @@ export function createSplendour(host) {
         return texture;
     }
 
-    // The four painted materials in their own resolution (the basic tiles keep
-    // a fifth of it), their borders cross-faded so that they repeat.
+    // Painted sand and water in their own resolution (the basic tiles keep a
+    // fifth of it), their borders cross-faded so that they repeat.
     function paintTextures(image) {
         const n = 512, over = 64, texture = gl.createTexture();
         const sheet = document.createElement("canvas"), tile = document.createElement("canvas");
@@ -185,10 +187,10 @@ export function createSplendour(host) {
         tile.width = tile.height = n;
         const s = sheet.getContext("2d"), t = tile.getContext("2d", { willReadFrequently: true });
         bind(UNIT.paints, texture, gl.TEXTURE_2D_ARRAY);
-        gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 10, gl.RGBA8, n, n, 4);
+        gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 10, gl.RGBA8, n, n, 2);
         const w = image.naturalWidth / 2, h = image.naturalHeight / 2, pad = w * 5 / 627;
-        // Sheet order: grass, rock, sand, water. Snow is laid over the rock.
-        [1, 1, 2, 3].forEach((cell, layer) => {
+        // Sheet order: grass, rock, sand, water.
+        [2, 3].forEach((cell, layer) => {
             s.drawImage(image, cell % 2 * w + pad, (cell >> 1) * h + pad, w - 2 * pad, h - 2 * pad, 0, 0, n + over, n + over);
             // Fade the surplus below into the top, then the right into the left.
             for (let i = 0; i < over; ++i) {
@@ -203,22 +205,10 @@ export function createSplendour(host) {
                 t.drawImage(sheet, n + i, 0, 1, n, i, 0, 1, n);
             }
             const p = t.getImageData(0, 0, n, n).data;
-            for (let i = 0; layer < 3 && i < p.length; i += 4) {
-                if (layer === 2) {
-                    // The painting is a glowing orange; the desert of this game is tan.
-                    const l = (p[i] + p[i + 1] + p[i + 2]) / 461 - 1;
-                    p[i] = 214 * (1 + .72 * l); p[i + 1] = 165 * (1 + .85 * l); p[i + 2] = 96 * (1 + 1.05 * l);
-                } else if (layer) {
-                    const l = Math.max(0, Math.min(1, ((p[i] + p[i + 1] + p[i + 2]) / 765 - .32) / .42));
-                    const k = l * l * (3 - 2 * l);
-                    p[i] = 172 + 50 * k; p[i + 1] = 191 + 40 * k; p[i + 2] = 213 + 26 * k;
-                } else {
-                    // Keep the familiar cool grey of the mountains.
-                    const l = .3 * p[i] + .5 * p[i + 1] + .2 * p[i + 2];
-                    p[i] = .25 * p[i] + .75 * l * .97;
-                    p[i + 1] = .25 * p[i + 1] + .75 * l * 1.02;
-                    p[i + 2] = .25 * p[i + 2] + .75 * l * 1.10;
-                }
+            for (let i = 0; !layer && i < p.length; i += 4) {
+                // The painting is a glowing orange; the desert of this game is tan.
+                const l = (p[i] + p[i + 1] + p[i + 2]) / 461 - 1;
+                p[i] = 214 * (1 + .72 * l); p[i + 1] = 165 * (1 + .85 * l); p[i + 2] = 96 * (1 + 1.05 * l);
             }
             gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, n, n, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(p.buffer));
         });
@@ -369,7 +359,6 @@ export function createSplendour(host) {
         for (let i = 0; i < 2; ++i) gl.clearBufferfv(gl.COLOR, i, EMPTY);
         const at = use("field");
         gl.uniform2f(at.atlasSize, host.groundAtlas.width, host.groundAtlas.height);
-        gl.uniform4fv(at.tiles, tiles);
         gl.uniform4f(at.shift, (1 - view.scale) * host.width / 2, (1 - view.scale) * host.height / 2, 1 / view.scale, 0);
         gl.bindVertexArray(host.ground.vao);
         gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, groundCount);
@@ -427,14 +416,13 @@ export function createSplendour(host) {
     }
 
     return {
-        // From the engine: camera, atlas places of the materials, bank plants.
+        // From the engine: camera, bank plants.
         scenery(x, y, scale, stopped) {
             view.x = x;
             view.y = y;
             view.scale = scale;
             paused = stopped;
         },
-        materials(places) { tiles = Float32Array.from(places); },
         plants(values) {
             plants = values;
             plantCount = values.length / 4;
@@ -443,8 +431,6 @@ export function createSplendour(host) {
         begin() {
             active = false;
             if (!wanted()) return;
-            // The materials arrive with the first frame of a map.
-            if (!tiles) return;
             const now = performance.now();
             watch(now);
             const ready = prepare();

@@ -15,7 +15,7 @@ $webModules = @{
     tutorial    = '^tutorial\.(js|css)$'
     saves       = '^(saves|online-saves|save-sync|profile-sync|storage|recovery|sync-panel)\.(js|css)$'
     offline     = '^(sw|offline)\.js$'
-    drawing     = '^(landscape|meadow|siege-(art|machine|people)|birds|blaze|building-stages|landmarks|scaffolds|skiff|splendour(-shaders)?|sea(-shaders)?|squirrel|village|painted-settler|work-[^/]*)\.js$'
+    drawing     = '^(landscape|meadow|massif|siege-(art|machine|people)|birds|blaze|building-stages|landmarks|scaffolds|skiff|splendour(-shaders)?|sea(-shaders)?|squirrel|village|painted-settler|work-[^/]*)\.js$'
 }
 $drawing = '^/Wimpeltal\.Core/Render/|^/Wimpeltal\.Web/(WebAssets[^/]*|Browser(SiegeArt|Village|Scenery|Shore|Sea|Birds|Snow|Squirrel|Naps))\.cs$'
 $areaFiles = @{
@@ -29,7 +29,7 @@ $areaFiles = @{
     drawing     = 'Wimpeltal.Core/Render/**.cs', 'Wimpeltal.Web/*.cs', 'Wimpeltal.Web/wwwroot/*.webp', 'Wimpeltal.Web/wwwroot/art/**', 'Wimpeltal.Web/prepare-*.mjs'
     ground      = 'Wimpeltal.Web/BrowserLayer*.cs', 'Wimpeltal.Web/BrowserView.cs', 'Wimpeltal.Web/BrowserTexture.cs',
                   'Wimpeltal.Web/WebAssets.World.cs', 'Wimpeltal.Web/WebAssets.cs', 'Wimpeltal.Core/Render/**.cs',
-                  'Wimpeltal.Web/wwwroot/terrain-materials.webp', 'Wimpeltal.Web/wwwroot/meadow.js', 'Wimpeltal.Web/wwwroot/landscape.js',
+                  'Wimpeltal.Web/wwwroot/terrain-materials.webp', 'Wimpeltal.Web/wwwroot/meadow.js', 'Wimpeltal.Web/wwwroot/massif.js', 'Wimpeltal.Web/wwwroot/landscape.js',
                   'Wimpeltal.Web/prepare-crops.mjs', 'Wimpeltal.Web/wwwroot/splendour*.js'
     offline     = @('Hosting/sw-kill.js')
     format1     = @('Wimpeltal.Test/Fixtures/Saves/format-1.save.gz')

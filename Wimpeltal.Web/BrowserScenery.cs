@@ -8,8 +8,6 @@ internal static partial class BrowserInterop
 {
     [JSImport("scenery", Module)]
     internal static partial void Scenery(float x, float y, float scale, bool paused);
-    [JSImport("sceneryMaterials", Module)]
-    internal static partial void SceneryMaterials(double[] places);
     [JSImport("sceneryPlants", Module)]
     internal static partial void SceneryPlants([JSMarshalAs<JSType.MemoryView>] Span<byte> plants);
 }
@@ -37,17 +35,6 @@ internal sealed partial class BrowserView
         if (!rich) return;
         if (bankPlants == null)
         {
-            // Neutral rock, snow, sand and water, see RenderMap.LightTile.
-            var ground = TextureAtlasManager.Instance.GetOrCreate(Layer.Landscape);
-            ReadOnlySpan<uint> sprites = [12, 20, 28, 32];
-            var places = new double[8];
-            for (int i = 0; i < 4; i++)
-            {
-                var offset = ground.GetOffset(sprites[i]);
-                places[2 * i] = offset.X;
-                places[2 * i + 1] = offset.Y;
-            }
-            BrowserInterop.SceneryMaterials(places);
             var banks = TextureAtlasManager.Instance.GetOrCreate(Layer.Waves);
             bankPlants = new();
             for (uint i = 0; i < 30 * WebAssets.BendVariants; i++)

@@ -331,11 +331,17 @@ def play(browser, label, url, db, humans, size, out, *, coop=False):
         boundary = (floor // 500 + 1) * 500
         for p in pages:
             p.wait_for_function(DIGEST + "?.tick > " + str(boundary + 100), polling=300)
-        with closing(sqlite3.connect(db)) as conn:
-            counts = conn.execute(
-                "SELECT count(*),count(distinct hash) FROM digests WHERE room=? AND tick=?",
-                (room, boundary),
-            ).fetchone()
+        # A device reports its hash with one of its next requests: on a busy PC that
+        # can come after it has moved on. A different hash never passes.
+        for _ in range(40):
+            with closing(sqlite3.connect(db)) as conn:
+                counts = conn.execute(
+                    "SELECT count(*),count(distinct hash) FROM digests WHERE room=? AND tick=?",
+                    (room, boundary),
+                ).fetchone()
+            if counts[0] >= humans or counts[1] > 1:
+                break
+            host.wait_for_timeout(250)
         assert counts == (humans, 1), (boundary, counts)
 
     exchange(host, "host", host.locator("#mp-create").tap)

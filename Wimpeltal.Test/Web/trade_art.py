@@ -89,6 +89,7 @@ with harness.package_url(str(root)) as url, sync_playwright() as p:
                 if (uploads!==1) throw Error("Repeated village atlas upload");
                 const {knightWardrobe,wardrobeRows} = await import("./knight-kit.js");
                 const {landmarkMotion} = await import("./landmarks.js");
+                const {rockMix} = await import("./massif.js");
                 const {workshopPixels} = await import("./workshops.js");
                 const sites = ("Baker Butcher Castle CoalMine Farm Fisher Forester Fortress GoldMine " +
                     "GoldSmelter IronMine Lumberjack Mill PigFarm Residence Sawmill SteelSmelter Stock " +
@@ -240,7 +241,7 @@ with harness.package_url(str(root)) as url, sync_playwright() as p:
                 for (const [name,kind] of [["vertex",gl.VERTEX_SHADER],["fragment",gl.FRAGMENT_SHADER]]) {
                     const shader = gl.createShader(kind);
                     gl.shaderSource(shader,source.split("const "+name+" = `")[1].split("`")[0]
-                        .replace("${wardrobeRows}",wardrobeRows).replace("${landmarkMotion}",landmarkMotion));
+                        .replace("${wardrobeRows}",wardrobeRows).replace("${landmarkMotion}",landmarkMotion).replace("${rockMix}",rockMix));
                     gl.compileShader(shader);
                     if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS))
                         throw Error(gl.getShaderInfoLog(shader));

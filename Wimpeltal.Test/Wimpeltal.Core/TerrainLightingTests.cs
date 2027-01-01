@@ -37,6 +37,45 @@ public class TerrainLightingTests
         Assert.IsTrue(Sample(Map.Terrain.Grass1, 7, 1) < .82f);
     }
 
+    // The shader rounds the border between two surfaces from these numbers.
+    // If the two faces at an edge disagreed, every triangle would show again.
+    [TestMethod, TestCategory("HeadlessSmoke")]
+    public void FacesAtAnEdgeCarryTheSameSurroundings()
+    {
+        var map = new Map(new MapGeometry(3), null);
+        var generator = new FlatGrassMapGenerator(map);
+        var kinds = new[] { Map.Terrain.Grass1, Map.Terrain.Desert1, Map.Terrain.Tundra1, Map.Terrain.Snow1, Map.Terrain.Water1 };
+        int next = 7;
+        foreach (var tile in generator.GetLandscape())
+        {
+            tile.TypeUp = kinds[(next = next * 31 % 997) % 5];
+            tile.TypeDown = kinds[(next = next * 31 % 997) % 5];
+        }
+        map.InitTiles(generator);
+        var lighting = new TerrainLighting(map);
+        for (uint left = 0; left < map.Geometry.TileCount; ++left)
+        {
+            // The two faces that share the edge from `left` to its right neighbour.
+            uint right = map.MoveRight(left), top = map.MoveUp(left), bottom = map.MoveDownRight(left);
+            var above = map.TypeDown(top);
+            var below = map.TypeUp(left);
+            var up = lighting.Surfaces(top, left, above, above, above, below);
+            var down = lighting.Surfaces(bottom, left, below, below, below, above);
+            uint upCorners = (uint)up.Corners, downCorners = (uint)down.Corners;
+            uint upEdges = (uint)up.Edges, downEdges = (uint)down.Edges;
+            Assert.AreEqual(upCorners >> 12, downCorners >> 12);
+            Assert.AreEqual(upEdges & 4095, downEdges & 4095);
+            Assert.AreEqual(lighting.Surfaces(right, left, above, above, above, above).Corners % 4096, upEdges & 4095);
+            // Water has its own shader; land keeps its surface up to the bank.
+            bool wetAbove = above <= Map.Terrain.Water3, wetBelow = below <= Map.Terrain.Water3;
+            uint upOwn = upEdges >> 12 & 7, downOwn = downEdges >> 12 & 7;
+            if (!wetAbove) Assert.AreEqual(wetBelow ? upOwn : downOwn, upEdges >> 21);
+            if (!wetBelow) Assert.AreEqual(wetAbove ? downOwn : upOwn, downEdges >> 21);
+            // Exact as a float, otherwise the codes would arrive damaged.
+            foreach (float code in new[] { up.Corners, up.Edges, down.Corners, down.Edges }) Assert.IsTrue(code < 1 << 24);
+        }
+    }
+
     [TestMethod, TestCategory("HeadlessSmoke")]
     [DataRow((int)Map.Terrain.Grass1)]
     [DataRow((int)Map.Terrain.Tundra2)]

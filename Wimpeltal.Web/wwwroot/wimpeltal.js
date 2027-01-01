@@ -215,6 +215,7 @@ let createBatch;
 let still, gl, streamBatch, groundBatch, groundPan, resolution, atlasSize, running = false, logicalWidth, logicalHeight, menuVisible;
 const textures = new Map();
 import { createMeadow, meadowTints } from "./meadow.js";
+import { createMassif, rockMix } from "./massif.js";
 import { startOffline } from "./offline.js";
 import { RenderBudget, rasterSize } from "./render-budget.js";
 import { StillPicture, stillInterval } from "./still-picture.js";
@@ -259,7 +260,6 @@ const sea = createSea({
 export function seaMap(columns, rows, level, tiles) { sea.map(columns, rows, level, tiles.slice()); }
 export const drawSea = sea.draw;
 export const scenery = splendour.scenery;
-export const sceneryMaterials = splendour.materials;
 export function sceneryPlants(bytes) { splendour.plants(new Float32Array(bytes.slice().buffer)); }
 
 const vertex = `#version 300 es
@@ -282,6 +282,13 @@ flat out float mode;
 flat out vec4 maskBox;
 out vec4 breach;
 const vec2 corners[4] = vec2[4](vec2(0,0), vec2(1,0), vec2(0,1), vec2(1,1));
+// 0 slabs, .5 fissures, 1 scree. Whole waves over the 1024 x 1280 units after
+// which the view plane repeats.
+float rockKind(vec2 world) {
+    vec2 w = world * 6.2831853 / vec2(1024., 1280.);
+    return .47 + .25 * sin(3. * w.x + 4. * w.y + 1.) + .23 * sin(-2. * w.x + 5. * w.y + 2.6) +
+        .20 * sin(5. * w.x - 3. * w.y) + .14 * sin(6. * w.x + 7. * w.y + 4.);
+}
 void main() {
     // Extra vertices in the building shadow pass collapse for loose materials.
     vec2 corner = corners[min(gl_VertexID, 3)];
@@ -435,6 +442,10 @@ void main() {
         // pixels per pixel and a whole zoom level no centre is in the band.
         vec2 reach = (1. - corner) * .0625;
         gl_Position.xy += vec2(-reach.x, reach.y) * 2. / resolution;
+        bool land = details.w == 9.0;
+        // Land carries the surfaces around it where water has its tile size.
+        vec2 codes = details.xy;
+        if (land) details.xy = vec2(32., 41.);
         vec2 local = details.xy * (corner - reach / rect.zw);
         terrainLight = tint.x + dot(tint.yz, local);
         // Mask in logical atlas units; the fragment shader scales by the
@@ -444,9 +455,33 @@ void main() {
         // The thin black lines it aimed at are closed by the reach above.
         maskUv = (source.zw + local) / atlasSize;
         maskBox = vec4(source.zw, source.zw + details.xy) / atlasSize.xyxy;
+        if (land) {
+            // Place in the triangle: shares of apex, left and right corner.
+            // Like the light they are extrapolated to the corners of the quad.
+            mode = 5.;
+            texUv = source.xy + local;
+            vec3 rows = vec3(mod(tint.w, 64.), mod(floor(tint.w / 64.), 64.), floor(tint.w / 4096.));
+            vec2 drop = rows.yz - rows.x;
+            float across = (local.x - 16.) / 16.;
+            float left = (local.y - rows.x - across * drop.y) / (drop.x + drop.y);
+            breach.xy = vec2(1. - 2. * left - across, left);
+            // Which rock lies where, see rockTone. A slow wave, read at the
+            // three corners, so neighbours agree along their edge.
+            vec3 kinds = vec3(rockKind(source.xy + vec2(16., rows.x)), rockKind(source.xy + vec2(0., rows.y)),
+                rockKind(source.xy + vec2(32., rows.z)));
+            breach.z = dot(kinds, vec3(breach.xy, left + across));
+            // Most faces lie among their own kind and need no mixing.
+            uint corners = uint(codes.x), edges = uint(codes.y), own = edges >> 12 & 7u;
+            uint other = 4095u & ~(7u << 3u * own);
+            bool alone = (corners & (other | other << 12)) == 0u && (edges & other) == 0u;
+            portal = vec2(float(own), alone ? 1. : 0.);
+            canopy = codes;
+            bounds = color = vec4(0);
+            return;
+        }
         float density = details.w == 15.0 ? 2.0 : 1.0;
-        mode = details.w == 9.0 ? 5.0 : 1.0;
-        texUv = mode == 5.0 ? source.xy + local : (source.xy + local * density) / atlasSize;
+        mode = 1.;
+        texUv = (source.xy + local * density) / atlasSize;
         color = vec4(1.0);
         canopy = vec2(0);
         bounds = vec4(source.xy, source.xy + details.xy * density) / atlasSize.xyxy;
@@ -463,16 +498,6 @@ void main() {
     // Roads carry high-density coverage and texture. Terrain and buildings
     // use independent masks at the regular atlas density.
     mode = !fullFrame && details.w >= 8.0 ? 4.0 : mod(details.w, 4.0);
-    if (details.w == 13.0) {
-        // Align the feathered strip to the shared edge of two land faces.
-        vec2 normal = normalize(vec2(-tint.y,tint.x)) * tint.z;
-        vec2 span = tint.xy * ((corner.x-.5)*1.25) + normal * ((corner.y-.5)*details.y);
-        vec2 center = rect.xy + .5 * rect.zw + vec2(.49);
-        vec2 pos = (center + span * rect.zw / details.xy) / resolution;
-        gl_Position.xy = vec2(pos.x * 2.0 - 1.0, 1.0 - pos.y * 2.0);
-        color = vec4(1.);
-        mode = 0.;
-    }
     maskUv = mode == 3.0 ? corner : (source.zw + details.xy * corner * (mode == 4.0 ? 2.0 : 1.0)) / atlasSize;
     canopy = mode == 3.0 ? vec2(source.z / details.x, details.x * sourceScale / atlasSize.x) : vec2(0);
     if (mode == 4.0) canopy = fract(vec2(7.0, 23.0) * details.w);
@@ -527,6 +552,7 @@ vec4 atlasFetch(ivec2 cell) { return texelFetch(atlas, cell, 0); }
 uniform sampler2D meadow;
 uniform sampler2D wardrobe;
 uniform sampler2D meadowTint;
+uniform sampler2D massif;
 uniform bool reduced;
 uniform bool workerDetail;
 in vec2 texUv;
@@ -563,6 +589,27 @@ vec4 groundMask() {
 // masks are 0 or 1 and nothing changes.
 bool groundOwns() {
     return groundMask().a > .2;
+}
+${rockMix}
+// Shares of meadow, sand, rock and snow at this point of a land face. A
+// quadratic patch over its three corners (mean of the faces around them) and
+// three edges (mean of the two faces): the same value from both sides of an
+// edge, its own surface in the middle, and no corner of a triangle left.
+vec4 around(uint code) {
+    vec4 n = vec4(code & 7u, code >> 3 & 7u, code >> 6 & 7u, code >> 9 & 7u);
+    return n / max(1., n.x + n.y + n.z + n.w);
+}
+vec4 only(uint kind) { return vec4(equal(uvec4(kind & 7u), uvec4(0u, 1u, 2u, 3u))); }
+vec4 landShares() {
+    uint corners = uint(canopy.x), edges = uint(canopy.y);
+    vec4 own = only(edges >> 12);
+    vec3 b = vec3(breach.xy, 1. - breach.x - breach.y);
+    vec4 land = max(vec4(0.), b.x * b.x * around(corners) + b.y * b.y * around(corners >> 12) + b.z * b.z * around(edges) +
+        b.x * b.y * (own + only(edges >> 15)) + b.x * b.z * (own + only(edges >> 18)) + b.y * b.z * (own + only(edges >> 21)));
+    // A lone face stays visible as a rounded patch; any other would grow teeth.
+    uint mine = edges >> 12 & 7u;
+    bool lone = (edges >> 15 & 7u) != mine && (edges >> 18 & 7u) != mine && (edges >> 21 & 7u) != mine;
+    return lone ? mix(land, own, clamp(8. * b.x * b.y * b.z, 0., .3)) : land;
 }
 // The atlas layout is fixed at startup, even if shadows are enabled later.
 vec2 sectionUv(vec2 origin, vec2 extent, vec2 local, float layoutCode) {
@@ -739,16 +786,54 @@ void main() {
         vec2 uv = texUv / vec2(512.0, 320.0);
         vec2 dx = dFdx(uv), dy = dFdy(uv);
         if (!groundOwns()) discard;
-        vec4 grass = textureGrad(meadow, uv, dx * .8, dy * .8);
-        if (reduced) {
-            pixel = vec4(grass.rgb * terrainLight, grass.a);
-            return;
+        bool alone = portal.y > .5;
+        // Shares of meadow, sand, rock and snow.
+        vec4 land = alone ? only(uint(portal.x)) : landShares();
+        vec4 tint = reduced ? vec4(.5) : textureLod(meadowTint, uv * .5, 0.0);
+        vec3 grass = vec3(0.);
+        if (land.x > .01) {
+            grass = textureGrad(meadow, uv, dx * .8, dy * .8).rgb;
+            // Preserve flower and clover highlights in the drier golden patches.
+            if (!reduced) grass *= mix(tint.rgb * 2., vec3(1.0), smoothstep(.61, .91, max(grass.r, grass.b)));
+            if (alone) {
+                pixel = vec4(grass * terrainLight, 1.);
+                return;
+            }
         }
-        vec3 tint = textureLod(meadowTint, uv * .5, 0.0).rgb * 2.0;
-        // Preserve flower and clover highlights in the drier golden patches.
-        float highlight = smoothstep(.61, .91, max(grass.r, grass.b));
-        grass.rgb *= mix(tint, vec3(1.0), highlight);
-        pixel = vec4(grass.rgb * terrainLight, grass.a);
+        vec4 stone = textureGrad(massif, uv, dx * .8, dy * .8);
+        float tone = rockTone(stone.rgb, breach.z + .5 * (tint.a - .5));
+        vec3 rock = rockPaint(tone), snow = snowPaint(stone.a);
+        vec3 sand = mix(vec3(.66, .485, .265), vec3(.93, .735, .455), smoothstep(.2, .8, stone.a));
+        vec4 w = land;
+        if (!alone) {
+            // The higher grain wins: turf creeps into joints, stones stick out
+            // of the grass. The border follows the drawing, not the triangles.
+            vec4 height = vec4(.30 + .9 * (grass.g - .5), .25 + .8 * (stone.a - .5), .28 + 1.1 * (tone - .5), .32 + .9 * (stone.a - .5));
+            // A slow bend hides the even steps of the rows.
+            vec2 turn = uv * 6.2831853;
+            float bend = reduced ? .17 * (sin(9. * turn.x + 2. * sin(7. * turn.y)) + sin(13. * turn.y - 6. * turn.x))
+                : 1.1 * (tint.a - .5);
+            height += bend * vec4(1., .5, 0., -1.);
+            vec4 score = mix(vec4(-9.), land + .45 * height, step(.012, land));
+            w = max(vec4(0.), score - max(max(score.x, score.y), max(score.z, score.w)) + .12);
+            w /= w.x + w.y + w.z + w.w;
+        }
+        float hill = w.z + w.w;
+        // Slopes that turn away from the sun fall off much deeper than in the
+        // meadow, ridges catch more of it.
+        float form = terrainLight < 1. ? pow(terrainLight, 2.1) : 1. + (terrainLight - 1.) * mix(1.35, .45, w.w);
+        form = max(form, .26 + .2 * form);
+        // Cool in the shade, a little warmer in the light.
+        vec3 alpine = form * mix(vec3(.92, .98, 1.10), vec3(1.02, 1., .97), smoothstep(.5, 1.05, form));
+        // The foot of the mountain and the lip of the snow lie in shade.
+        float foot = land.z + land.w;
+        alpine *= 1. - .24 * (1. - smoothstep(.45, .85, foot));
+        alpine *= 1. - .22 * w.z * smoothstep(.10, .45, land.w);
+        vec3 light = mix(vec3(terrainLight * (1. - .20 * smoothstep(.12, .5, foot))), alpine, hill);
+        vec3 paint = grass * w.x + sand * w.y + rock * w.z + snow * w.w;
+        // Bare earth where the turf thins out.
+        paint *= mix(vec3(1.), vec3(.86, .78, .66), 2. * w.x * (1. - w.x));
+        pixel = vec4(paint * light, 1.);
         return;
     }
     if (mode == 2.0) {
@@ -1039,6 +1124,9 @@ function initGl() {
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.uniform1i(gl.getUniformLocation(program, "meadow"), 1);
+    createMassif(gl, 5, budget.weak && budget.quality === 0 ? 2 : 4);
+    gl.useProgram(program);
+    gl.uniform1i(gl.getUniformLocation(program, "massif"), 5);
     const tints = meadowTints();
     gl.activeTexture(gl.TEXTURE2);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());

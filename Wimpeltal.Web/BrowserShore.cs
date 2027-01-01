@@ -8,20 +8,13 @@ internal sealed partial class WebAssets
     // two sides and six variations. See landscapePixels in landscape.js.
     internal const int ShoreWidth = 38, ShoreHeight = 42;
     internal const uint ShoreStart = 32, ShoreVariants = 6;
-    internal const uint EdgeStart = ShoreStart + 6 * ShoreVariants, EdgeVariants = 4;
-    internal const uint BendStart = EdgeStart + 6 * EdgeVariants, BendVariants = 2;
-    internal const int EdgeWidth = 40, EdgeHeight = 18;
+    internal const uint BendStart = ShoreStart + 6 * ShoreVariants, BendVariants = 2;
 
     internal static void AddShoreArtwork(TextureAtlasManager atlas)
     {
         for (int i = 0; i < 6 * ShoreVariants; i++)
             atlas.AddSprite(Layer.Waves, ShoreStart + (uint)i,
                 Landscape(-100 - i, ShoreWidth, ShoreHeight, 0, 0));
-        // Six unordered pairs of land surfaces. The vertex shader aligns
-        // each painted strip with the actual projected edge, including hills.
-        for (int i = 0; i < 6 * EdgeVariants; i++)
-            atlas.AddSprite(Layer.Waves, EdgeStart + (uint)i,
-                Landscape(-200 - i, EdgeWidth, EdgeHeight, 0, 0));
         // Six starting rays, each bordering one to five wet triangles.
         for (int i = 0; i < 6 * 5 * BendVariants; i++)
             atlas.AddSprite(Layer.Waves, BendStart + (uint)i,
@@ -32,7 +25,6 @@ internal sealed partial class WebAssets
 internal sealed partial class BrowserView
 {
     readonly List<BrowserNode> shore = new();
-    readonly List<BrowserNode> edges = new();
     RenderMap shoreMap;
     uint shoreOrigin, shoreRevision;
     bool roundedShore;
@@ -51,14 +43,12 @@ internal sealed partial class BrowserView
         {
             // The new map attaches a fresh set of waves. Draw plants last.
             foreach (var old in shore) old.Delete();
-            foreach (var old in edges) old.Delete();
             shore.Clear();
-            edges.Clear();
             shoreMap = render;
         }
         if (render == null) return;
         shoreOrigin = origin;
-        int count = 0, edgeCount = 0;
+        int count = 0;
         var atlas = TextureAtlasManager.Instance.GetOrCreate(Layer.Waves);
         var waves = layers[Layer.Waves];
         const int width = RenderMap.TILE_WIDTH, height = RenderMap.TILE_HEIGHT;
@@ -70,38 +60,31 @@ internal sealed partial class BrowserView
             int startX = -width - ((row + parity) & 1) * width / 2;
             for (int x = startX; x <= VirtualScreen.Size.Width + 2 * width; x += width, pos = map.MoveRight(pos))
             {
-                int up = Surface(map.TypeUp(pos)), down = Surface(map.TypeDown(pos));
+                bool up = Wet(map.TypeUp(pos)), down = Wet(map.TypeDown(pos));
                 // The two triangles sharing each positive edge, as in Map.RoadSegmentInWater.
-                int above = Surface(map.TypeUp(map.MoveUp(pos)));
-                int left = Surface(map.TypeDown(map.MoveLeft(pos)));
-                // The sea brings its own beaches and surf, see sea.js.
+                bool above = Wet(map.TypeUp(map.MoveUp(pos)));
+                bool left = Wet(map.TypeDown(map.MoveLeft(pos)));
+                // Land meets land in the ground shader (landShares). The sea brings its own beaches and surf, see sea.js.
                 bool sea = map.IsSea(pos);
                 if (rounded && !sea) Bends(pos, x, row * height, down, up, left, above);
-                if (down != above) Border(pos, x, row * height, 0, down, above);
-                if (up != down) Border(pos, x, row * height, 1, up, down);
-                if (up != left) Border(pos, x, row * height, 2, left, up);
+                if (rounded) continue;
+                if (down != above) Bank(pos, x, row * height, 0, down);
+                if (up != down) Bank(pos, x, row * height, 1, up);
+                if (up != left) Bank(pos, x, row * height, 2, left);
             }
         }
         for (int i = count; i < shore.Count; i++) shore[i].Visible = false;
-        for (int i = edgeCount; i < edges.Count; i++) edges[i].Visible = false;
 
-        static int Surface(Map.Terrain type) => type switch
-        {
-            <= Map.Terrain.Water3 => -1,
-            <= Map.Terrain.Grass3 => 0,
-            <= Map.Terrain.Desert2 => 1,
-            <= Map.Terrain.Tundra2 => 2,
-            _ => 3
-        };
+        static bool Wet(Map.Terrain type) => type <= Map.Terrain.Water3;
 
-        void Bends(uint tile, int x, int y, int down, int up, int left, int above)
+        void Bends(uint tile, int x, int y, bool down, bool up, bool left, bool above)
         {
             // Clockwise from the right ray. Each wet run owns the two adjacent
             // half-edges, even when lakes touch at a point.
             uint back = map.MoveUpLeft(tile);
-            int wet = (down < 0 ? 1 : 0) | (up < 0 ? 2 : 0) | (left < 0 ? 4 : 0) |
+            int wet = (down ? 1 : 0) | (up ? 2 : 0) | (left ? 4 : 0) |
                 (map.TypeUp(back) <= Map.Terrain.Water3 ? 8 : 0) |
-                (map.TypeDown(back) <= Map.Terrain.Water3 ? 16 : 0) | (above < 0 ? 32 : 0);
+                (map.TypeDown(back) <= Map.Terrain.Water3 ? 16 : 0) | (above ? 32 : 0);
             if (wet is 0 or 63) return;
             for (int ray = 0; ray < 6; ++ray)
             {
@@ -115,33 +98,14 @@ internal sealed partial class BrowserView
             bool Water(int sector) => (wet & (1 << (sector % 6))) != 0;
         }
 
-        void Border(uint tile, int x, int y, uint axis, int positive, int negative)
+        void Bank(uint tile, int x, int y, uint axis, bool wetSide)
         {
             int dx = axis == 0 ? width : axis == 1 ? width / 2 : -width / 2;
             int dy = axis == 0 ? 0 : height;
-            if (positive < 0 || negative < 0)
-            {
-                if (!rounded && !map.IsSea(tile) && !map.IsSea(map.Move(tile, (Direction)axis)))
-                {
-                    uint edge = 2 * axis + (positive < 0 ? 1u : 0u);
-                    Place(tile, x + dx / 2, y + dy / 2, axis,
-                        WebAssets.ShoreStart + edge * WebAssets.ShoreVariants, WebAssets.ShoreVariants);
-                }
-                return;
-            }
-            int a = Math.Min(positive, negative), b = Math.Max(positive, negative);
-            uint pair = (uint)(a + b * (b - 1) / 2);
-            uint variant = (unchecked(tile * 2654435761u + axis * 2246822519u) >> 16) % WebAssets.EdgeVariants;
-            if (edgeCount == edges.Count)
-                edges.Add(new BrowserNode(WebAssets.EdgeWidth, WebAssets.EdgeHeight) { Layer = waves });
-            var strip = edges[edgeCount++];
-            strip.TextureAtlasOffset = atlas.GetOffset(WebAssets.EdgeStart + pair * WebAssets.EdgeVariants + variant);
-            int h = (int)map.GetHeight(tile);
-            dy += 4 * (h - (int)map.GetHeight(map.Move(tile, (Direction)axis)));
-            strip.SetBiomeEdge(dx, dy, positive > negative ? 1 : -1);
-            strip.X = x + dx / 2 - strip.Width / 2;
-            strip.Y = y - 4 * h + dy / 2 - strip.Height / 2;
-            strip.Visible = true;
+            if (map.IsSea(tile) || map.IsSea(map.Move(tile, (Direction)axis))) return;
+            uint edge = 2 * axis + (wetSide ? 1u : 0u);
+            Place(tile, x + dx / 2, y + dy / 2, axis,
+                WebAssets.ShoreStart + edge * WebAssets.ShoreVariants, WebAssets.ShoreVariants);
         }
 
         void Place(uint tile, int x, int y, uint axis, uint start, uint variants)

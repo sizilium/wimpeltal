@@ -3,6 +3,8 @@
 // loader, so tools that read the two basic shaders in wimpeltal.js still find
 // exactly two.
 
+import { rockMix } from "./massif.js";
+
 // Screen (logical pixels) -> view plane of the terrain mesh -> world. The
 // smallest map repeats every 1024 x 1280 map units including its half-row
 // shift. Everything anchored here uses a divisor of that period: no seams.
@@ -30,25 +32,25 @@ uniform vec2 groundPan;
 uniform vec2 atlasSize;
 uniform vec4 shift;     // field pass: buffered origin on screen, 1 / zoom
 uniform vec4 field;
-uniform vec4 tiles[2];  // atlas places of rock, snow, sand and water
 out vec2 maskUv;
 flat out vec4 maskBox;
 flat out vec4 kind;     // rock, snow, sand, water
 out float light;
 const vec2 corners[4] = vec2[4](vec2(0,0), vec2(1,0), vec2(0,1), vec2(1,1));
-float at(vec2 tile) { return all(lessThan(abs(source.xy - tile), vec2(.5))) ? 1. : 0.; }
 void main() {
     vec2 corner = corners[min(gl_VertexID, 3)];
     vec2 reach = (1. - corner) * .0625;
     #ifdef FIELD
     reach = vec2(0.);
     #endif
-    vec2 local = details.xy * (corner - reach / rect.zw);
+    vec2 extent = vec2(32., 41.);
+    vec2 local = extent * (corner - reach / rect.zw);
     maskUv = (source.zw + local) / atlasSize;
-    maskBox = vec4(source.zw, source.zw + details.xy) / atlasSize.xyxy;
+    maskBox = vec4(source.zw, source.zw + extent) / atlasSize.xyxy;
     light = tint.x + dot(tint.yz, local);
-    kind = vec4(0);
-    if (details.w > 13.) kind = vec4(at(tiles[0].xy), at(tiles[0].zw), at(tiles[1].xy), at(tiles[1].zw));
+    // Meadow has none of the four. Land carries its surface, see BrowserLayer.
+    uint own = details.w > 13. ? 4u : uint(details.y) >> 12 & 7u;
+    kind = vec4(equal(uvec4(own), uvec4(2u, 3u, 1u, 4u)));
     #ifdef FIELD
     // Map units, independent of the zoom: a face covers whole texels.
     vec2 p = floor((rect.xy - shift.xy) * shift.z + .5) + local;
@@ -123,11 +125,12 @@ ${noise}
 ${maskLookup}
 uniform sampler2D meadow;
 uniform sampler2D meadowTint;
+uniform sampler2D massif;   // three rocks and the drifts, see massif.js
 uniform sampler2D near0;    // rock, snow, sand, water
 uniform sampler2D near1;    // light, land, -, coverage
 uniform sampler2D wide0;
 uniform sampler2D wide1;
-uniform sampler2DArray paints; // rock, snow, sand, water
+uniform sampler2DArray paints; // sand, water
 uniform vec4 logical;       // logical pixels per fragment, offsets
 out vec4 pixel;
 const vec2 span = vec2(128., 80.);
@@ -139,6 +142,7 @@ vec3 paint(vec2 world, float layer, float choice, vec2 dx, vec2 dy) {
     vec3 b = textureGrad(paints, vec3(p + vec2(.37, .59), layer), dx / span, dy / span).rgb;
     return mix(a, b, smoothstep(-.12, .12, choice - .5 + .35 * (b.g - a.g)));
 }
+${rockMix}
 void main() {
     if (!owns()) discard;
     vec2 screen = vec2(gl_FragCoord.x * logical.x + logical.z, logical.w - gl_FragCoord.y * logical.y);
@@ -149,7 +153,7 @@ void main() {
     vec4 broad = cloudNoise(world / vec2(512., 320.));
     vec4 fine = cloudNoise(world / vec2(128., 80.));
     // Bend the lookup a little: triangle edges become natural outlines.
-    vec2 bend = ((broad.xy - .5) * 7. + (fine.zw - .5) * 6.) * vec2(1., .8) * field.zw;
+    vec2 bend = ((broad.xy - .5) * 10. + (fine.zw - .5) * 8.) * vec2(1., .8) * field.zw;
     vec4 near = texture(near0, at + bend) / max(.001, texture(near1, at + bend).a);
     vec4 here = texture(near1, at);
     float light = 2. * here.r / max(.02, here.g);
@@ -161,8 +165,19 @@ void main() {
 
     vec3 color = vec3(0.);
     if (wet < .62) {
-        // A share of the wide field rounds the spikes of single triangles.
-        vec4 mild = mix(near, far, .25);
+        // The near field jumps along the triangles, so the line would follow
+        // them however much of the wide field is added. Four more reads next
+        // to a border (never inside a surface) turn the jump into a slope.
+        vec4 mild = near;
+        if (max(max(far.x, far.y), max(far.z, 1. - far.x - far.y - far.z)) < .985) {
+            vec2 r = field.zw * vec2(8., 6.4);
+            vec4 sum = near;
+            for (int i = 0; i < 4; ++i) {
+                vec2 q = at + bend + r * (i < 2 ? vec2(float(i) * 2. - 1., .35) : vec2(.35, float(i) * 2. - 5.));
+                sum += textureLod(near0, q, 0.) / max(.001, textureLod(near1, q, 0.).a);
+            }
+            mild = mix(sum * .2, far, .3);
+        }
         vec4 land = vec4(mild.xyz, max(0., 1. - mild.x - mild.y - mild.z - mild.w));
         // The shallows borrow the surface of their bank.
         land /= max(.02, land.x + land.y + land.z + land.w);
@@ -174,15 +189,20 @@ void main() {
         grass *= mix(tint, vec3(1.), smoothstep(.61, .91, max(grass.r, grass.b)));
         float hGrass = .35 + .5 * (fine.y - .5) + .5 * (grass.g - .5);
         if (land.x + land.y > .01) {
-            rock = paint(world, 0., broad.z, dx, dy);
-            snow = paint(world, 1., broad.z, dx, dy);
-            hRock = .3 + 1.2 * (dot(rock, vec3(.333)) - .55);
-            hSnow = .3 + .9 * (snow.g - .85) + .6 * (fine.w - .5);
-            // Quiet strokes: the relief must read before the brushwork does.
-            rock = mix(vec3(.492, .526, .600), rock, .55);
+            // Slabs, fissures and scree over a field as wide as the view.
+            vec4 stone = textureGrad(massif, world / turf, dx / turf * .8, dy / turf * .8);
+            // The same slow waves as rockKind in wimpeltal.js, with ragged borders.
+            vec2 k = world * 6.2831853 / vec2(1024., 1280.);
+            float kind = .47 + .25 * sin(3. * k.x + 4. * k.y + 1.) + .23 * sin(-2. * k.x + 5. * k.y + 2.6)
+                + .20 * sin(5. * k.x - 3. * k.y) + .14 * sin(6. * k.x + 7. * k.y + 4.);
+            float tone = rockTone(stone.rgb, kind + .5 * (broad.z - .5));
+            rock = rockPaint(tone);
+            snow = snowPaint(stone.a);
+            hRock = .3 + 1.1 * (tone - .5);
+            hSnow = .3 + .9 * (stone.a - .5) + .6 * (fine.w - .5);
         }
         if (land.z > .01) {
-            sand = paint(world, 2., broad.w, dx, dy);
+            sand = paint(world, 0., broad.w, dx, dy);
             hSand = .3 + .8 * (sand.g - .6);
         }
         vec4 score = mix(vec4(-9.), land + .34 * vec4(hRock, hSnow, hSand, hGrass), step(.015, land));
@@ -214,8 +234,8 @@ void main() {
         vec2 flow = vec2(time * 1.9, time * .7);
         vec2 wobble = 2.2 * vec2(sin(world.y * 6.2831853 / 51.2 + time * .8), cos(world.x * 6.2831853 / 64. + time * .66))
             + 3. * (fine.xy - .5);
-        vec3 one = textureGrad(paints, vec3((world + flow + wobble) / span, 3.), dx / span, dy / span).rgb;
-        vec3 two = textureGrad(paints, vec3((world - flow * .8 - wobble.yx) / span + .41, 3.), dx / span, dy / span).rgb;
+        vec3 one = textureGrad(paints, vec3((world + flow + wobble) / span, 1.), dx / span, dy / span).rgb;
+        vec3 two = textureGrad(paints, vec3((world - flow * .8 - wobble.yx) / span + .41, 1.), dx / span, dy / span).rgb;
         vec3 sheet = mix(one, two, .5);
         float caustic = min(one.r, two.r);
         float depth = smoothstep(.5, 1., wet) * .3 + .7 * smoothstep(.5, 1., far.w);

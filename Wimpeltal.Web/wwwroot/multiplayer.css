@@ -1,5 +1,5 @@
 #mp-open svg { flex:none; filter:drop-shadow(0 2px 1px #092117); }
-#front-menu.mp-ready[aria-busy=true] button { cursor:progress; opacity:.75; }
+#front-menu.mp-ready[aria-busy=true] button { cursor:progress; }
 html.multiplayer:not(.coop) #game-hud .hud-playback [data-hud=fast],
 html.multiplayer:not(.host.mp-can-save) #game-menus [data-action=ShowSave] { display:none; }
 html.multiplayer:not(.host.mp-can-save) [data-hub=game] .hub-cards [data-action=ShowQuit] { grid-column:1/-1; }
@@ -31,6 +31,19 @@ html.multiplayer:not(.host.mp-can-save) [data-hub=game] .hub-cards [data-action=
     display:flex; flex-direction:column; gap:.8rem; outline:none;
 }
 #mp-panel > * { flex:none; }
+#mp-panel[aria-busy=true] { cursor:progress; }
+/* Keep quick updates completely still. A slow reply gets an out-of-flow indicator. */
+#mp-panel[aria-busy=true]::after {
+    content:""; position:fixed; right:calc(var(--right) + 1rem); bottom:calc(var(--bottom) + 1rem);
+    width:1rem; height:1rem; pointer-events:none; opacity:0;
+    border:3px solid #ffda85; border-inline-end-color:#946c35; border-radius:50%;
+    background:#18352e; box-shadow:0 0 0 4px #18352e,0 2px 9px 4px #0006;
+    animation:mp-wait .12s .35s forwards,preparing .8s .35s linear infinite;
+}
+@keyframes mp-wait { to { opacity:1; } }
+@media (prefers-reduced-motion:reduce) {
+    #mp-panel[aria-busy=true]::after { animation:mp-wait 0s .35s forwards; }
+}
 #mp-panel header, #mp-panel p { margin:0; }
 #mp-panel h2 { flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:clamp(1.35rem,6vw,2rem); }
 #mp-portrait { flex:none; width:32px; height:32px; }

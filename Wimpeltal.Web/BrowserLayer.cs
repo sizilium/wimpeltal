@@ -19,19 +19,22 @@ internal sealed class BrowserNode(int width, int height) : IMaskedLayerSprite, I
     public int Effect { get; private set; }
     public Vector4 EffectParameters { get; private set; }
 
-    public void SetLighting(Vector3 plane, bool meadow)
+    // RenderMap calls one of these for every changed triangle, including
+    // terrain edits with an unchanged light plane.
+    public void SetWater()
     {
-        // RenderMap calls this for every changed triangle, including water
-        // and terrain edits with an unchanged light plane.
         layer?.InvalidateGround();
-        Effect = meadow ? 9 : 14;
-        EffectParameters = new(plane, 1);
+        Effect = 14;
+        EffectParameters = Vector4.UnitX;
     }
 
-    public void SetBiomeEdge(int dx, int dy, int side)
+    internal Vector2 Surfaces { get; private set; }
+    public void SetLand(Vector3 plane, float corners, float edges, float shape)
     {
-        Effect = 13;
-        EffectParameters = new(dx, dy, side, 0);
+        layer?.InvalidateGround();
+        Effect = 9;
+        EffectParameters = new(plane, shape);
+        Surfaces = new(corners, edges);
     }
 
     public void SetFire(float phase, float seconds, float seed, float wall)
@@ -457,13 +460,15 @@ internal sealed partial class BrowserLayer(BrowserView view, Layer layer, Browse
     void AddTerrain(BrowserNode node, ScreenRect rect, float z)
     {
         var mask = node.MaskTextureAtlasOffset;
-        bool grass = node.Effect == 9;
+        // Land is painted from its place in the world, only water from a tile.
+        bool land = node.Effect == 9;
         var origin = view.GroundOrigin;
         var tex = node.TextureAtlasOffset;
-        float material = grass ? 9 : node.SourceScale > 1 ? 15 : 14;
+        float material = land ? 9 : node.SourceScale > 1 ? 15 : 14;
         items.Add(new DrawItem(rect,
-            new Vector4(grass ? node.X + origin.X : tex.X, grass ? node.Y + origin.Y : tex.Y, mask.X, mask.Y),
-            new Vector4(node.Width, node.Height, z, material), node.EffectParameters));
+            new Vector4(land ? node.X + origin.X : tex.X, land ? node.Y + origin.Y : tex.Y, mask.X, mask.Y),
+            new Vector4(land ? node.Surfaces.X : node.Width, land ? node.Surfaces.Y : node.Height, z, material),
+            node.EffectParameters));
     }
 
     // Keep the two Vector4 locals by reference across the call boundary.
@@ -559,8 +564,7 @@ internal sealed partial class BrowserLayer(BrowserView view, Layer layer, Browse
                 h += 2 * WebAssets.RoadMarginY * scale;
             }
             // The top of a tall offscreen object can still cast onto the screen.
-            // A projected biome strip can extend beyond its unrotated bounds.
-            float margin = ground ? view.RichGround ? 40 * scale : 1 : worldDepth ? h * .5f + 12 * scale : layer == Layer.Paths || node.Effect == 13 ? 24 * scale : 0;
+            float margin = ground ? view.RichGround ? 40 * scale : 1 : worldDepth ? h * .5f + 12 * scale : layer == Layer.Paths ? 24 * scale : 0;
             if (x + w + margin <= view.CropX || y + h + margin <= view.CropY ||
                 x - margin >= right - view.CropX || y - margin >= bottom - view.CropY)
                 continue;
@@ -668,7 +672,7 @@ internal sealed partial class BrowserLayer(BrowserView view, Layer layer, Browse
                     new Vector4(sourceWidth, sourceHeight, .04f, plan == null ? 10 : 20 + built),
                     new Vector4(pivot, sourceScale, node.Opacity * node.Veil, foundation.Depth)));
             }
-            if (!ground && layer != Layer.Paths && node.Effect != 13 && (x + w <= 0 || y + h <= 0 || x >= right)) continue;
+            if (!ground && layer != Layer.Paths && (x + w <= 0 || y + h <= 0 || x >= right)) continue;
             int mode = node.Colored ? 2 : node.Masked ? 1 : node.Wind != 0 && !view.LowDetail ? 3 : 0;
             bool road = layer == Layer.Paths && node.Masked && zoomPixels && texture.SourceScale(mask) > 1;
             float style = mode + (sourceScale == 4 ? 16 : zoomPixels ? 4 : 0);
