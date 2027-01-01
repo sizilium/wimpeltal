@@ -192,9 +192,9 @@ internal sealed partial class Tribock
 
     // Match the terrain of the actual edge, not the decoration on the shore.
     // The planner and the moving wagon both pay for the same slope and sand.
-    internal int StepTicks(uint from, uint to, Direction direction)
+    internal int StepTicks(uint from, uint to, Direction direction) => StepTicks(game.Map, from, to, direction);
+    internal static int StepTicks(Map map, uint from, uint to, Direction direction)
     {
-        var map = game.Map;
         var (a, b) = map.EdgeTerrain(from, direction);
         int scale = Map.IsSand(a) || Map.IsSand(b) ? DesertCost : 1;
         return Pace * scale * Serf.WalkingDuration((int)map.GetHeight(to) - (int)map.GetHeight(from));
@@ -390,47 +390,50 @@ internal sealed partial class Tribock
     {
         if (start == None) start = Position;
         var map = game.Map;
-        var open = new PriorityQueue<(uint tile, int cost),(int,uint)>();
-        var back = new Dictionary<uint,(uint from, int cost)> { [start] = (start,0) };
-        open.Enqueue((start,0),(0,start));
+        var ways = WagonGroundCache.For(map);
+        using var unchanged = ways.Keep();
+        var open = ways.Start(start);
+        open.Enqueue((start,0), start);
         uint best = None;
         score = int.MaxValue;
         while (budget-- > 0 && open.TryDequeue(out var step,out var estimate))
         {
-            uint cur = step.tile;
-            if (step.cost != back[cur].cost) continue;
-            if (estimate.Item1 >= score) break;
-            if (risk == null && cur == end) { best = cur; score = step.cost; break; }
+            uint cur = step.Tile;
+            if (step.Cost != ways.Cost(cur)) continue;
+            if ((int)(estimate >> 32) >= score) break;
+            if (risk == null && cur == end) { best = cur; score = step.Cost; break; }
             if (risk != null && cur != start && map.Distance(cur,end) <= radius && CanStand(cur, ignoreWagons) && cur != futureFlag)
             {
                 int penalty = risk(cur);
-                if (penalty >= 0 && step.cost + penalty < score)
+                if (penalty >= 0 && step.Cost + penalty < score)
                 {
                     best = cur;
-                    score = step.cost + penalty;
+                    score = step.Cost + penalty;
                 }
             }
             for (int d=0;d<6;d++)
             {
                 var direction = (Wimpeltal.Direction)d;
+                int ticks = ways.Ticks(game, cur, direction);
+                if (ticks == 0) continue;
                 uint next = map.Move(cur, direction);
                 // Without regard for other wagons this is a future tree, which always blocks.
                 if (next == futureFlag && (ignoreWagons || !game.RulesV71)) continue;
-                bool seen = back.TryGetValue(next, out var earlier);
-                if (seen && earlier.cost <= step.cost + Pace * Serf.FlatStepTicks) continue;
-                if (!game.WagonStep(cur, next, direction, this, ignoreWagons)) continue;
-                int cost = step.cost + StepTicks(cur, next, direction) + (risk == null ? Danger(next) : 0);
-                if (seen && earlier.cost <= cost) continue;
-                back[next] = (cur,cost);
+                bool seen = ways.Reached(next, out int earlier);
+                if (seen && earlier <= step.Cost + Pace * Serf.FlatStepTicks) continue;
+                if (!ignoreWagons && !game.WagonFree(next, this, ways)) continue;
+                int cost = step.Cost + ticks + (risk == null ? Danger(next) : 0);
+                if (seen && earlier <= cost) continue;
+                ways.Reach(next, cur, cost);
                 int remaining = Math.Max(0, map.Distance(next,end) - radius);
-                open.Enqueue((next,cost),(cost + Pace * Serf.FlatStepTicks * remaining, next));
+                open.Enqueue((next,cost), (ulong)(uint)(cost + Pace * Serf.FlatStepTicks * remaining) << 32 | next);
             }
         }
         // An unfinished search cannot prove that a pass has no short bypass.
-        if (ignoreWagons && budget < 0 && open.TryPeek(out _, out var pending)) score = Math.Min(score, pending.Item1);
+        if (ignoreWagons && budget < 0 && open.TryPeek(out _, out var pending)) score = Math.Min(score, (int)(pending >> 32));
         if (best == None) return null;
         var path = new List<uint>();
-        for (; best != start; best = back[best].from) path.Add(best);
+        for (; best != start; best = ways.Before(best)) path.Add(best);
         path.Reverse();
         return path;
     }

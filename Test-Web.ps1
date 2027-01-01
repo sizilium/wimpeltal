@@ -242,6 +242,7 @@ $matrix = @(
     Row offline_logic node source '' 'source'
     Row input_rules node source '' 'source'
     Row minimap_home node source '' 'source'
+    Row minimap_refresh 'chrome+firefox+webkit' source '' 'source'
     Row render_budget node source '' 'source'
     Row campaign_storage 'chrome+firefox+webkit' source '' 'source'
     Row advisor_history 'chrome+firefox+webkit' source '' 'source'

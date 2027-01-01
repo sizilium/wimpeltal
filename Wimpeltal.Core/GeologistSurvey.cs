@@ -114,9 +114,16 @@ internal partial class Serf
         if (unreachable?.Contains(start) == true) return false;
         if (start == goal)
             return true;
-        var costs = new Dictionary<uint, int> { [start] = 0 };
-        var open = new PriorityQueue<(uint Position, Direction First, int Cost), (int Total, int Remaining)>();
-        open.Enqueue((start, Direction.None, 0), (0, 0));
+        if (unreachable == null && !CanPatrolStand(map, goal)) return false;
+        // Without a way this floods the whole land, thousands of tiles in one
+        // step of a large world. Marks in arrays instead of a dictionary.
+        var costs = WagonGroundCache.For(map);
+        costs.Begin(start);
+        // Total and distance remaining in one number. The order of equal steps
+        // decides the way he takes, so the queue is filled exactly as before.
+        var open = new PriorityQueue<(uint Position, Direction First, int Cost), long>();
+        open.Enqueue((start, Direction.None, 0), 0);
+        int visited = 0;
         while (open.TryDequeue(out var node, out _))
         {
             if (node.Position == goal)
@@ -124,26 +131,48 @@ internal partial class Serf
                 step = node.First;
                 return true;
             }
-            if (node.Cost > costs[node.Position])
+            // A long search is often a hopeless one: see whether the goal lies in a
+            // small pocket of its own, among rocks or on an islet.
+            if (++visited == 512 && unreachable == null && Enclosed(map, goal, start, avoidTraffic)) return false;
+            if (node.Cost > costs.Cost(node.Position))
                 continue;
 
             for (Direction direction = Direction.Right; direction <= Direction.Up; ++direction)
             {
                 uint next = map.Move(node.Position, direction);
                 int cost = node.Cost + 1;
-                if ((costs.TryGetValue(next, out int known) && known <= cost) ||
+                if ((costs.Reached(next, out int known) && known <= cost) ||
                     (avoidTraffic && map.HasSerf(next) && next != goal) ||
                     !CanPatrolStand(map, next) || map.RoadSegmentInWater(node.Position, direction))
                     continue;
                 int remaining = map.Distance(next, goal);
-                costs[next] = cost;
-                open.Enqueue((next, node.Cost == 0 ? direction : node.First, cost), (cost + remaining, remaining));
+                costs.Reach(next, node.Position, cost);
+                open.Enqueue((next, node.Cost == 0 ? direction : node.First, cost), (long)(cost + remaining) << 32 | (uint)remaining);
             }
         }
         // Several nearby sites can share a disconnected island. A failed
         // search has already exhausted that island for this stock entrance.
-        unreachable?.UnionWith(costs.Keys);
+        if (unreachable != null)
+            for (uint tile = 0; tile < map.TileCount; ++tile)
+                if (costs.Reached(tile, out _)) unreachable.Add(tile);
         return false;
+    }
+
+    // True only if every way out of the goal is known and none leads to the start.
+    static bool Enclosed(Map map, uint goal, uint start, bool avoidTraffic)
+    {
+        var pocket = new HashSet<uint> { goal };
+        var open = new Queue<uint>();
+        open.Enqueue(goal);
+        while (open.TryDequeue(out uint tile))
+            for (var direction = Direction.Right; direction <= Direction.Up; ++direction)
+            {
+                uint next = map.Move(tile, direction);
+                if (map.RoadSegmentInWater(tile, direction)) continue;
+                if (next == start || pocket.Count > 512) return false;
+                if (CanPatrolStand(map, next) && !(avoidTraffic && map.HasSerf(next)) && pocket.Add(next)) open.Enqueue(next);
+            }
+        return true;
     }
 
     bool WalkToSurveyPoint(uint target)

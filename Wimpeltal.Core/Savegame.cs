@@ -134,8 +134,22 @@ namespace Wimpeltal
 
         SaveReaderTextValue(ReadOnlyMemory<char> part) => value = part;
 
-        public int ReadInt() => int.Parse(value.Span, CultureInfo.InvariantCulture);
-        public uint ReadUInt() => uint.Parse(value.Span, CultureInfo.InvariantCulture);
+        public int ReadInt() => Digits(value.Span, out int number) ? number : int.Parse(value.Span, CultureInfo.InvariantCulture);
+        public uint ReadUInt() => Digits(value.Span, out int number) ? (uint)number : uint.Parse(value.Span, CultureInfo.InvariantCulture);
+        // Nearly every cell is a short plain number. Everything else takes the
+        // general parser with its own errors.
+        static bool Digits(ReadOnlySpan<char> text, out int number)
+        {
+            number = 0;
+            if (text.Length is 0 or > 9) return false;
+            foreach (char c in text)
+            {
+                int digit = c - '0';
+                if ((uint)digit > 9) return false;
+                number = 10 * number + digit;
+            }
+            return true;
+        }
         public bool ReadBool() => ReadInt() != 0;
         public long ReadLong() => long.Parse(value.Span, CultureInfo.InvariantCulture);
         public ushort ReadWord() => ushort.Parse(value.Span, CultureInfo.InvariantCulture);
@@ -154,8 +168,11 @@ namespace Wimpeltal
     internal sealed class SaveWriterTextValue
     {
         string first = "";
-        StringBuilder list;
-        public string Value => list?.ToString() ?? first;
+        // Plain characters. A builder costs several calls per number, which an
+        // interpreted runtime feels in every checkpoint of a large world.
+        char[] list;
+        int length;
+        public string Value => list != null ? new string(list, 0, length) : first;
         internal int Order;
         internal string Name;
 
@@ -170,13 +187,13 @@ namespace Wimpeltal
         public void Write(object val) => Append(Convert.ToString(val, CultureInfo.InvariantCulture));
         public void Write(string val) => Append(val ?? "");
         public void Write(char val) => Append(val.ToString());
-        public void Write(int val) { if ((uint)val < 100u) AppendSmall((uint)val); else AppendFormatted(val); }
-        public void Write(uint val) { if (val < 100u) AppendSmall(val); else AppendFormatted(val); }
+        public void Write(int val) { if (val >= 0) AppendDigits((uint)val); else AppendFormatted(val); }
+        public void Write(uint val) => AppendDigits(val);
         public void Write(long val) => AppendFormatted(val);
         public void Write(ulong val) => AppendFormatted(val);
         public void Write(short val) => AppendFormatted(val);
-        public void Write(ushort val) { if (val < 100) AppendSmall(val); else AppendFormatted(val); }
-        public void Write(byte val) { if (val < 100) AppendSmall(val); else AppendFormatted(val); }
+        public void Write(ushort val) => AppendDigits(val);
+        public void Write(byte val) => AppendDigits(val);
         public void Write(sbyte val) => AppendFormatted(val);
         public void Write(float val) => AppendFormatted(val);
         public void Write(double val) => AppendFormatted(val);
@@ -189,7 +206,29 @@ namespace Wimpeltal
         void Append(string text)
         {
             if (first.Length == 0) first = text;
-            else (list ??= new StringBuilder(first)).Append(',').Append(text);
+            else AppendPart(text);
+        }
+
+        // Room for a comma and the next entry.
+        char[] Reserve(int count)
+        {
+            if (list == null)
+            {
+                list = new char[Math.Max(64, 2 * (first.Length + count + 1))];
+                first.CopyTo(0, list, 0, first.Length);
+                length = first.Length;
+            }
+            else if (length + count + 1 > list.Length)
+                Array.Resize(ref list, Math.Max(2 * list.Length, length + count + 1));
+            return list;
+        }
+
+        void AppendPart(ReadOnlySpan<char> text)
+        {
+            var chars = Reserve(text.Length);
+            chars[length++] = ',';
+            text.CopyTo(chars.AsSpan(length));
+            length += text.Length;
         }
 
         static readonly string[] SmallNumbers = CreateSmallNumbers();
@@ -204,17 +243,27 @@ namespace Wimpeltal
 
         // Most map and serf values are 0..99 (about nine in ten in a large game);
         // the digits are the invariant decimal text, as for any other number.
-        void AppendSmall(uint val)
+        void AppendDigits(uint val)
         {
             if (first.Length == 0)
             {
-                first = SmallNumbers[val];
+                first = val < 100u ? SmallNumbers[val] : val.ToString(CultureInfo.InvariantCulture);
                 return;
             }
-            var builder = (list ??= new StringBuilder(first)).Append(',');
+            var chars = list;
+            if (chars == null || length + 11 > chars.Length) chars = Reserve(10);
+            int end = length;
+            chars[end++] = ',';
             if (val >= 10u)
-                builder.Append((char)('0' + val / 10u));
-            builder.Append((char)('0' + val % 10u));
+            {
+                int digits = 2;
+                for (uint rest = val / 100u; rest != 0; rest /= 10u) digits++;
+                for (int i = end + digits - 1; i > end; i--, val /= 10u) chars[i] = (char)('0' + val % 10u);
+                chars[end] = (char)('0' + val);
+                end += digits;
+            }
+            else chars[end++] = (char)('0' + val);
+            length = end;
         }
 
         void AppendFormatted<T>(T val) where T : ISpanFormattable
@@ -230,12 +279,12 @@ namespace Wimpeltal
                 Append(val.ToString(null, CultureInfo.InvariantCulture));
                 return;
             }
-            (list ??= new StringBuilder(first)).Append(',').Append(buffer[..written]);
+            AppendPart(buffer[..written]);
         }
 
         internal void WriteTo(TextWriter writer)
         {
-            if (list != null) writer.Write(list);
+            if (list != null) writer.Write(list, 0, length);
             else writer.Write(first);
         }
     }
@@ -248,6 +297,9 @@ namespace Wimpeltal
         public abstract SaveReaderTextValue Value(string name);
         public abstract Readers GetSections(string name);
         public abstract bool HasValue(string name);
+
+        // The whole list at once, or false if it is not exactly that many short plain numbers.
+        public virtual bool ReadNumbers(string name, Span<int> numbers) => false;
     }
 
     internal abstract class SaveWriterText
@@ -753,6 +805,8 @@ namespace Wimpeltal
     {
         protected readonly string name = "";
         protected readonly int number;
+        // Split only what is asked for. Map lists are read straight from the text.
+        readonly Dictionary<string, string> texts;
         protected readonly ReaderValues values = new ReaderValues();
 
         public override string Name => name;
@@ -775,23 +829,46 @@ namespace Wimpeltal
                 number = int.Parse(value);
             }
 
-            var vals = file.GetValues(name);
-
-            foreach (string vname in vals)
-            {
-                if (!values.ContainsKey(vname))
-                    values.Add(vname, new SaveReaderTextValue(file.Value(name, vname, "")));
-            }
+            texts = file.Section(name);
         }
 
         public override SaveReaderTextValue Value(string name)
         {
-            if (!values.ContainsKey(name))
+            if (values.TryGetValue(name, out var value)) return value;
+            if (!texts.TryGetValue(name, out string text))
             {
                 throw new WimpeltalException(ErrorSystemType.Savegame, "Failed to load value: " + name);
             }
 
-            return values[name];
+            return values[name] = new SaveReaderTextValue(text);
+        }
+
+        public override bool ReadNumbers(string name, Span<int> numbers)
+        {
+            if (!texts.TryGetValue(name, out string text)) return false;
+            int count = 0, number = 0, digits = 0;
+            foreach (char c in text)
+            {
+                int digit = c - '0';
+                if ((uint)digit <= 9)
+                {
+                    if (++digits > 9) return false;
+                    number = 10 * number + digit;
+                }
+                else
+                {
+                    if (c != ',' || digits == 0 || count == numbers.Length) return false;
+                    numbers[count++] = number;
+                    number = digits = 0;
+                }
+            }
+            // A list may end with a separator.
+            if (digits != 0)
+            {
+                if (count == numbers.Length) return false;
+                numbers[count++] = number;
+            }
+            return count == numbers.Length;
         }
 
         public override Readers GetSections(string name)
@@ -801,7 +878,7 @@ namespace Wimpeltal
 
         public override bool HasValue(string name)
         {
-            return values.ContainsKey(name);
+            return texts.ContainsKey(name);
         }
     }
 

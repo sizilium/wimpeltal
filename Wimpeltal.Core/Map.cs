@@ -1132,6 +1132,43 @@ namespace Wimpeltal
             gameTiles.ResetDirtyFlag();
         }
 
+        // One row of the small overview map: ground and slope, owner, roads and
+        // what stands there, one byte each from the lowest. Rows are read on all
+        // devices while the map is open, so the tiles are read without detours.
+        // Returns whether the row differs from the one that was there.
+        internal bool ReadOverview(Game game, MapPos position, Span<uint> row)
+        {
+            LandscapeTile[] land = landscapeTiles;
+            GameTile[] tiles = gameTiles;
+            int columns = (int)Columns, column = (int)PositionColumn(position);
+            int start = (int)position - column, down = (int)MoveDown((MapPos)start);
+            bool changed = false;
+            var here = land[position];
+            for (int i = 0; i < row.Length; ++i)
+            {
+                int at = start + column, below = down + column;
+                if (++column == columns) column = 0;
+                var next = land[start + column];
+                var tile = tiles[at];
+                var thing = here.Object;
+                int shade = 8 + (int)next.Height - (int)land[below].Height;
+                uint value = (uint)here.TypeUp | (uint)(shade < 0 ? 0 : shade > 15 ? 15 : shade) << 4 |
+                    tile.Owner << 8 | (uint)(tile.Paths & 0x3f) << 16;
+                if (thing != Object.None)
+                {
+                    if (thing == Object.Flag) value |= 255u << 24;
+                    else if (thing >= Object.SmallBuilding && thing <= Object.Castle)
+                        value |= (uint)(byte)(game.GetBuildingAtPosition((MapPos)at)?.BuildingType ?? Building.Type.None) << 24;
+                    else if (thing >= Object.Tree0 && thing <= Object.Palm3) value |= 254u << 24;
+                }
+                here = next;
+                if (row[i] == value) continue;
+                row[i] = value;
+                changed = true;
+            }
+            return changed;
+        }
+
         // One column per property: neighbouring tiles are alike and compress well.
         internal void WriteTiles(System.IO.BinaryWriter data)
         {
@@ -2951,6 +2988,7 @@ namespace Wimpeltal
             y = reader.Value("pos")[1].ReadUInt();
 
             var position = Position(x, y);
+            if (ReadBlock(reader, position)) return;
 
             for (y = 0; y < SAVE_MAP_TILE_SIZE; ++y)
             {
@@ -2990,6 +3028,41 @@ namespace Wimpeltal
             }
         }
 
+        // Every save with these nine lists holds plain numbers. Anything else
+        // goes through the cell by cell reader above.
+        bool ReadBlock(SaveReaderText reader, MapPos position)
+        {
+            const int side = SAVE_MAP_TILE_SIZE, count = side * side;
+            Span<int> cells = stackalloc int[9 * count];
+            Span<int> paths = cells[..count], height = cells.Slice(count, count), up = cells.Slice(2 * count, count),
+                down = cells.Slice(3 * count, count), idle = cells.Slice(4 * count, count), thing = cells.Slice(5 * count, count),
+                serf = cells.Slice(6 * count, count), mineral = cells.Slice(7 * count, count), amount = cells.Slice(8 * count, count);
+            if (!reader.ReadNumbers("paths", paths) || !reader.ReadNumbers("height", height) ||
+                !reader.ReadNumbers("type.up", up) || !reader.ReadNumbers("type.down", down) ||
+                !reader.ReadNumbers("idle_serf", idle) || !reader.ReadNumbers("object", thing) ||
+                !reader.ReadNumbers("serf", serf) || !reader.ReadNumbers("resource.type", mineral) ||
+                !reader.ReadNumbers("resource.amount", amount)) return false;
+            for (int i = 0; i < count; i++)
+            {
+                var tile = PositionAdd(position, Position((uint)(i % side), (uint)(i / side)));
+                var gameTile = gameTiles[(int)tile];
+                var landscapeTile = landscapeTiles[(int)tile];
+                gameTile.Paths = (byte)(paths[i] & 0x3f);
+                gameTile.WaterPairs = (ushort)(paths[i] >> 6);
+                landscapeTile.Height = (uint)height[i] & 0x1f;
+                landscapeTile.TypeUp = (Terrain)up[i];
+                landscapeTile.TypeDown = (Terrain)down[i];
+                gameTile.IdleSerf = idle[i] != 0;
+                landscapeTile.Object = PlayableObject((Object)thing[i]);
+                if (landscapeTile.Object is Object.NewTree or Object.NewPine)
+                    gameTile.FastGrowth = reader.HasValue($"fast_growth.{i}");
+                gameTile.Serf = (uint)serf[i];
+                landscapeTile.Mineral = (Minerals)mineral[i];
+                landscapeTile.ResourceAmount = amount[i];
+            }
+            return true;
+        }
+
         public void WriteTo(SaveWriterText writer)
         {
             uint i = 0;
@@ -3003,31 +3076,38 @@ namespace Wimpeltal
                     mapWriter.Value("pos").Write(tx);
                     mapWriter.Value("pos").Write(ty);
 
+                    SaveWriterTextValue height = mapWriter.Value("height"), up = mapWriter.Value("type.up"),
+                        down = mapWriter.Value("type.down"), paths = mapWriter.Value("paths"), thing = mapWriter.Value("object");
+                    // The mark of a tree on the first tile comes before these in the file.
+                    SaveWriterTextValue serf = null, idle = null, mineral = null, amount = null;
+
                     for (uint y = 0; y < SAVE_MAP_TILE_SIZE; ++y)
                     {
                         for (uint x = 0; x < SAVE_MAP_TILE_SIZE; ++x)
                         {
                             var position = Position(tx + x, ty + y);
 
-                            mapWriter.Value("height").Write(GetHeight(position));
-                            mapWriter.Value("type.up").Write((int)TypeUp(position));
-                            mapWriter.Value("type.down").Write((int)TypeDown(position));
-                            mapWriter.Value("paths").Write(gameTiles[(int)position].SavedPaths);
-                            mapWriter.Value("object").Write((int)GetObject(position));
+                            height.Write(GetHeight(position));
+                            up.Write((int)TypeUp(position));
+                            down.Write((int)TypeDown(position));
+                            paths.Write(gameTiles[(int)position].SavedPaths);
+                            thing.Write((int)GetObject(position));
                             if (gameTiles[(int)position].FastGrowth)
                                 mapWriter.Value($"fast_growth.{y * SAVE_MAP_TILE_SIZE + x}").Write(true);
-                            mapWriter.Value("serf").Write(GetSerfIndex(position));
-                            mapWriter.Value("idle_serf").Write(GetIdleSerf(position));
+                            (serf ??= mapWriter.Value("serf")).Write(GetSerfIndex(position));
+                            (idle ??= mapWriter.Value("idle_serf")).Write(GetIdleSerf(position));
+                            mineral ??= mapWriter.Value("resource.type");
+                            amount ??= mapWriter.Value("resource.amount");
 
                             if (IsInWater(position))
                             {
-                                mapWriter.Value("resource.type").Write(0);
-                                mapWriter.Value("resource.amount").Write(GetResourceFish(position));
+                                mineral.Write(0);
+                                amount.Write(GetResourceFish(position));
                             }
                             else
                             {
-                                mapWriter.Value("resource.type").Write((int)GetResourceType(position));
-                                mapWriter.Value("resource.amount").Write(GetResourceAmount(position));
+                                mineral.Write((int)GetResourceType(position));
+                                amount.Write(GetResourceAmount(position));
                             }
                         }
                     }

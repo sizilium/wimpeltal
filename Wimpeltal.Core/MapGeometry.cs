@@ -542,22 +542,29 @@ namespace Wimpeltal
 
         MapPos SquareMove(MapPos position, Direction direction)
         {
-            if (position >= TileCount) position %= TileCount;
-            return direction switch
+            // The most frequent step of the whole engine: no calls in here.
+            uint count = TileCount, columns = Columns;
+            if (position >= count) position %= count;
+            switch (direction)
             {
-                Direction.Right => Right(position),
-                Direction.DownRight => Down(Right(position)),
-                Direction.Down => Down(position),
-                Direction.Left => Left(position),
-                Direction.UpLeft => Up(Left(position)),
-                Direction.Up => Up(position),
-                _ => throw new IndexOutOfRangeException()
-            };
-
-            MapPos Right(MapPos p) => SquareColumn(p) == Columns - 1 ? p + 1 - Columns : p + 1;
-            MapPos Left(MapPos p) => SquareColumn(p) == 0 ? p + Columns - 1 : p - 1;
-            MapPos Down(MapPos p) => p + Columns < TileCount ? p + Columns : p + Columns - TileCount;
-            MapPos Up(MapPos p) => p >= Columns ? p - Columns : p + TileCount - Columns;
+                case Direction.Right:
+                    return ++position % columns == 0 ? position - columns : position;
+                case Direction.DownRight:
+                    if (++position % columns == 0) position -= columns;
+                    goto case Direction.Down;
+                case Direction.Down:
+                    position += columns;
+                    return position < count ? position : position - count;
+                case Direction.Left:
+                    return position % columns == 0 ? position + columns - 1 : position - 1;
+                case Direction.UpLeft:
+                    position = position % columns == 0 ? position + columns - 1 : position - 1;
+                    goto case Direction.Up;
+                case Direction.Up:
+                    return position >= columns ? position - columns : position + count - columns;
+                default:
+                    throw new IndexOutOfRangeException();
+            }
         }
 
         /// <summary>

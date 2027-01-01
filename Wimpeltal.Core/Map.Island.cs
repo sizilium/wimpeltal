@@ -40,9 +40,17 @@ internal partial class Map
         int count = (int)TileCount;
         var bank = new int[count];
         var open = new Queue<uint>();
+        // The same answer as IsInWater, with every tile read once.
+        var wet = new byte[count];
+        for (int p = 0; p < count; p++)
+        {
+            var tile = landscapeTiles[p];
+            wet[p] = (byte)((tile.TypeUp <= Terrain.Water3 ? 1 : 0) | (tile.TypeDown <= Terrain.Water3 ? 2 : 0));
+        }
         for (uint p = 0; p < count; p++)
         {
-            bank[p] = IsInWater(p) ? int.MaxValue : 0;
+            bank[p] = wet[p] == 3 && wet[MoveUpLeft(p)] == 3 && (wet[MoveLeft(p)] & 2) != 0 && (wet[MoveUp(p)] & 1) != 0
+                ? int.MaxValue : 0;
             if (bank[p] == 0) open.Enqueue(p);
         }
         while (open.TryDequeue(out uint p))

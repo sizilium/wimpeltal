@@ -13,6 +13,9 @@ public partial class Game
             .MinBy(b => Map.Distance(b.Position, sites[0])) ?? fronts.MinBy(b => Map.Distance(b.Position, sites[0]));
         int best = int.MaxValue;
         uint choice = RulesV60 ? Global.INVALID_MAPPOS : sites[0];
+        // Up to 32 searches over the same country, which does not change meanwhile.
+        var ways = WagonGroundCache.For(Map);
+        using var unchanged = ways.Keep();
         foreach (uint site in sites)
         {
             // Check a real route before committing resources. A new road

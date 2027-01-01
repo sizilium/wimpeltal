@@ -100,15 +100,17 @@ namespace Wimpeltal
 
             while (true)
             {
-                var line = reader.ReadLine();
+                var text = reader.ReadLine();
 
-                if (line == null)
+                if (text == null)
                     break;
 
-                line = line.Trim();
+                // A large save has tens of thousands of lines, some of them
+                // long. Copy the key and the value, nothing in between.
+                var line = text.AsSpan().Trim();
                 ++lineNumber;
 
-                if (string.IsNullOrWhiteSpace(line))
+                if (line.IsEmpty)
                 {
                     continue;
                 }
@@ -123,7 +125,7 @@ namespace Wimpeltal
                         return false;
                     }
 
-                    string name = line.Substring(1, end - 1);
+                    string name = line[1..end].ToString();
 
                     if (string.IsNullOrWhiteSpace(name))
                     {
@@ -149,10 +151,10 @@ namespace Wimpeltal
                     {
                         int assignPosition = line.IndexOf('=');
                         if (assignPosition <= 0) return false;
-                        string name = line.Substring(0, assignPosition).Trim().ToLowerInvariant();
+                        string name = line[..assignPosition].Trim().ToString().ToLowerInvariant();
                         if (strict && section.ContainsKey(name))
                             throw new InvalidDataException($"Duplicate save property at line {lineNumber}.");
-                        string val = line.Substring(assignPosition + 1).Trim();
+                        string val = line[(assignPosition + 1)..].Trim().ToString();
                         section[name] = val;
                     }
                 }
@@ -181,6 +183,9 @@ namespace Wimpeltal
             return data.Keys.ToList();
         }
 
+        static readonly Values Nothing = new Values();
+        internal Values Section(string name) => data.GetValueOrDefault(name, Nothing);
+
         public List<string> GetValues(string section)
         {
             if (!data.ContainsKey(section))
@@ -199,12 +204,7 @@ namespace Wimpeltal
 
         public string Value(string section, string name, string defaultValue)
         {
-            if (!Contains(section, name))
-            {
-                return defaultValue;
-            }
-
-            return data[section][name];
+            return data.TryGetValue(section, out var values) && values.TryGetValue(name, out string value) ? value : defaultValue;
         }
 
         public T Value<T>(string section, string name, T defaultValue)

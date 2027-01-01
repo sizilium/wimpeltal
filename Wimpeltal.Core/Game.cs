@@ -2218,10 +2218,14 @@ namespace Wimpeltal
             {
                 if (building.IsMilitary())
                 {
-                    UpdateLandOwnership(building.Position);
+                    UpdateLandOwnership(building.Position, restoring: true);
                 }
             }
 
+            // Every border once, not again with each post.
+            if (renderView != null)
+                foreach (var tile in Map.Geometry)
+                    UpdateBorders(tile, fresh: true);
             UpdateBorders();
         }
 
@@ -2443,7 +2447,9 @@ namespace Wimpeltal
             return true;
         }
 
-        internal void UpdateLandOwnership(MapPos position, Action<Building> onFire = null)
+        // Restoring a saved world adds the borders at the end and keeps the
+        // saved threat levels.
+        internal void UpdateLandOwnership(MapPos position, Action<Building> onFire = null, bool restoring = false)
         {
             // The first knight to arrive or a returning assault can gain a post.
             if (AllMilitaryVictory) eliminated.Clear();
@@ -2482,6 +2488,7 @@ namespace Wimpeltal
                     }
                 }
             }
+            if (restoring) return;
 
             // Update borders of 18*18 square.
             if (renderView != null)
@@ -2515,16 +2522,17 @@ namespace Wimpeltal
             }
         }
 
-        void UpdateBorders(MapPos position)
+        void UpdateBorders(MapPos position, bool fresh = false)
         {
-            var cycle = new DirectionCycleCW(Direction.Right, 3);
+            bool owned = Map.HasOwner(position);
+            uint owner = Map.GetOwner(position);
 
-            foreach (var direction in cycle)
+            for (var direction = Direction.Right; direction <= Direction.Down; ++direction)
             {
                 long index = Render.RenderBorderSegment.CreateIndex(position, direction);
+                var next = Map.Move(position, direction);
 
-                if (Map.HasOwner(position) != Map.HasOwner(Map.Move(position, direction)) ||
-                    Map.GetOwner(position) != Map.GetOwner(Map.Move(position, direction)))
+                if (owned != Map.HasOwner(next) || owner != Map.GetOwner(next))
                 {
                     if (renderBorderSegments.TryGetValue(index, out var existingBorder))
                     {
@@ -2546,7 +2554,7 @@ namespace Wimpeltal
                             renderBorderSegment.Update(Map.RenderMap);
                     }
                 }
-                else
+                else if (!fresh)
                 {
                     if (renderBorderSegments.TryRemove(index, out var renderBorderSegment) && renderBorderSegment != null)
                         renderBorderSegment.Delete();

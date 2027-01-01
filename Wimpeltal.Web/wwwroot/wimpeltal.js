@@ -3292,8 +3292,8 @@ function placeMarker(pin, x, y, offset) {
     // Movement changes world coordinates. Resizing, fullscreen and graphics
     // changes replace markerView. Neither requires measuring the canvas per pin.
     const advisor = pin.classList.contains("advisor-arrow");
-    const view = advisor && markerView;
-    if (view && !pin.hidden && pin.lastView === view && pin.lastX === x &&
+    const view = markerView;
+    if (advisor && view && !pin.hidden && pin.lastView === view && pin.lastX === x &&
         pin.lastY === y && pin.lastMenu === menuVisible) return view.scale;
     const box = view ? view.box : canvas.getBoundingClientRect();
     const scale = view ? view.scale : worldScale(box);

@@ -26,6 +26,10 @@ internal sealed partial class BrowserView
     byte[] overview = [];
     uint overviewCenter;
     long nextOverviewUpdate;
+    Map overviewMap;
+    long overviewStart;
+    int overviewRow;
+    bool overviewChanged;
     long nextMarkerUpdate;
     float[] siegeMarkers = [];
     int markerLength;
@@ -82,6 +86,7 @@ internal sealed partial class BrowserView
         {
             if (lastCamera.Visible) BrowserInterop.MapCamera(false, 0, 0, 0, 0);
             lastCamera = default;
+            overviewMap = null;
             return;
         }
         var map = ui.Game.Map;
@@ -176,44 +181,53 @@ internal sealed partial class BrowserView
         return true;
     }
 
+    // The whole map when it opens, turns or a window closes. Afterwards a few
+    // rows per picture, so that a large world is read without a hitch.
     void RefreshOverview(Interface ui)
     {
-        if (Environment.TickCount64 < nextOverviewUpdate) return;
         var map = ui.Game.Map;
         int width = (int)map.Columns, height = (int)map.Rows;
+        long now = Environment.TickCount64;
         // Three RGB bytes per player, then four bytes per terrain sample.
         int palette = ui.Game.PlayerLimit * 3;
         int size = checked(palette + 4 * width * height);
+        bool whole = nextOverviewUpdate == 0 || overview.Length != size || !ReferenceEquals(overviewMap, map);
         if (overview.Length != size) overview = new byte[size];
-        for (uint i = 0; i < ui.Game.PlayerLimit; i++)
+        if (whole)
         {
-            var color = ui.Game.GetPlayer(i)?.Color;
-            overview[3 * i] = color?.Red ?? 0;
-            overview[3 * i + 1] = color?.Green ?? 0;
-            overview[3 * i + 2] = color?.Blue ?? 0;
+            overviewMap = map;
+            overviewStart = now;
+            overviewRow = 0;
+            nextOverviewUpdate = 1;
         }
-        int offset = palette;
-        for (int row = 0; row < height; row++)
+        long period = Math.Clamp(width * height / 64, 1000, 4000);
+        int until = whole ? height : (int)Math.Min(height, (now - overviewStart) * height / period);
+        if (until <= overviewRow) return;
+        if (overviewRow == 0)
         {
-            var pos = OverviewPosition(map, 0, row);
-            for (int col = 0; col < width; col++, pos = map.MoveRight(pos))
+            overviewChanged = whole;
+            for (uint i = 0; i < ui.Game.PlayerLimit; i++)
             {
-                var obj = map.GetObject(pos);
-                int shade = 8 + (int)map.GetHeight(map.MoveRight(pos)) - (int)map.GetHeight(map.MoveDown(pos));
-                overview[offset++] = (byte)((int)map.TypeUp(pos) | (Math.Clamp(shade, 0, 15) << 4));
-                overview[offset++] = map.HasOwner(pos) ? (byte)(map.GetOwner(pos) + 1) : (byte)0;
-                overview[offset++] = (byte)map.Paths(pos);
-                overview[offset++] = obj switch
-                {
-                    Map.Object.Flag => 255,
-                    >= Map.Object.SmallBuilding and <= Map.Object.Castle =>
-                        (byte)(ui.Game.GetBuildingAtPosition(pos)?.BuildingType ?? Building.Type.None),
-                    >= Map.Object.Tree0 and <= Map.Object.Palm3 => 254,
-                    _ => 0
-                };
+                var color = ui.Game.GetPlayer(i)?.Color;
+                Note((int)(3 * i), color?.Red ?? 0);
+                Note((int)(3 * i + 1), color?.Green ?? 0);
+                Note((int)(3 * i + 2), color?.Blue ?? 0);
             }
         }
-        BrowserInterop.MapOverview(width, height, overview, map.Island);
-        nextOverviewUpdate = Environment.TickCount64 + Math.Clamp(width * height / 64, 1000, 4000);
+        var tiles = MemoryMarshal.Cast<byte, uint>(overview.AsSpan(palette));
+        for (int row = overviewRow; row < until; row++)
+            overviewChanged |= map.ReadOverview(ui.Game, OverviewPosition(map, 0, row), tiles.Slice(row * width, width));
+        overviewRow = until;
+        if (until < height) return;
+        overviewRow = 0;
+        overviewStart = now;
+        if (overviewChanged) BrowserInterop.MapOverview(width, height, overview, map.Island);
+    }
+
+    void Note(int place, byte value)
+    {
+        if (overview[place] == value) return;
+        overview[place] = value;
+        overviewChanged = true;
     }
 }

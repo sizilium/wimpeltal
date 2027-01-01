@@ -65,15 +65,34 @@ export function installOverview(t, invoke) {
 
 export function mapOverview(w, h, bytes, island) {
     const data = bytes.slice();
-    if (world && w === world.w && h === world.h && data.every((v,i) => v === world.data[i])) return;
     const paletteBytes = data.length - 4*w*h;
+    // Rows whose ground has to be painted again. The border of a territory
+    // also depends on the rows above and below.
+    let stale = new Uint8Array(h).fill(1), ground;
+    if (world && w === world.w && h === world.h && data.length === world.data.length) {
+        const old = world.data;
+        let palette = false, any = false;
+        for (let i = 0; i < paletteBytes; ++i) if (data[i] !== old[i]) palette = any = true;
+        const rows = palette ? stale : world.stale;
+        for (let row = 0, i = paletteBytes; row < h; ++row) {
+            const end = i + 4*w;
+            while (i < end && data[i] === old[i]) ++i;
+            if (i === end) continue;
+            i = end;
+            any = true;
+            rows[Math.max(0, row-1)] = rows[row] = rows[Math.min(h-1, row+1)] = 1;
+        }
+        if (!any) return;
+        stale = rows;
+        ground = world.ground;
+    }
     const teams = Array.from({length: paletteBytes/3}, (_, i) => Array.from(data.subarray(i * 3, i * 3 + 3)));
     const colors = teams.map(rgb => "rgb(" + rgb.join(",") + ")");
     const centre = paletteBytes + 4*((h/2)*w + w/2);
     const castles = [];
     for (let i = 0; island && i < w * h; ++i)
         if (data[paletteBytes + 4*i + 3] === 24) castles.push({x: i % w, y: Math.floor(i / w)});
-    world = {w, h, island, castles, data, paletteBytes, teams, colors, home: !island && data[centre + 3] === 24};
+    world = {w, h, island, castles, data, stale, ground, paletteBytes, teams, colors, home: !island && data[centre + 3] === 24};
     // A tile is 32 by 20. New worlds are square, older ones up to three times
     // as wide. The frame takes the shape of the world, so the viewfinder looks
     // like the screen.
@@ -188,9 +207,57 @@ function drawCamera() {
     }
 }
 
+// Centre each terrain sample at the corresponding staggered map vertex.
+// A second, half-step horizontal sample keeps sloped roads aligned.
+function paintGround() {
+    const {w, h, data, paletteBytes, teams, stale} = world;
+    if (!world.ground) {
+        const sheet = document.createElement("canvas");
+        sheet.width = w * 2 + 2;
+        sheet.height = h + 1;
+        const geo = sheet.getContext("2d");
+        world.ground = {sheet, geo, field: geo.createImageData(sheet.width, sheet.height)};
+    }
+    const {sheet, geo, field} = world.ground;
+    const px = field.data, line = sheet.width * 4;
+    const ownerAt = i => data[paletteBytes + 4*i + 1];
+    let last = -1;
+    for (let row = 0; row < h; row++) {
+        if (!stale[row]) continue;
+        stale[row] = 0;
+        last = row;
+        for (let col = 0; col < w; col++) {
+            const p = paletteBytes + (row * w + col) * 4;
+            const elevation = data[p], team = teams[data[p+1] - 1];
+            const color = terrain[elevation & 15];
+            const tint = team ? territoryOpacity(ownerAt, data[p+1], col, row, w, h, true) : 0;
+            const shade = ((elevation >> 4) - 8) * 7;
+            const pos = (row * sheet.width + 2 * col + 1 - (row & 1)) * 4;
+            for (let channel = 0; channel < 3; channel++) {
+                let value = color[channel] + shade;
+                if (data[p+3] === 254) value = value * .48 + (channel === 1 ? 25 : 0);
+                if (team) value += (team[channel] - value) * tint;
+                px[pos + channel] = px[pos + channel + 4] = value;
+            }
+            px[pos + 3] = px[pos + 7] = 255;
+        }
+        const start = row * line, end = start + line;
+        if (row & 1) px.copyWithin(end - 8, start, start + 8);
+        else {
+            // Wrap both half-samples for bilinear filtering at the seam.
+            px.copyWithin(start, end - 8, end - 4);
+            px.copyWithin(end - 4, start + 4, start + 8);
+        }
+    }
+    if (last === h - 1) px.copyWithin(h * line, (h - 1) * line, h * line);
+    // All of it: a browser may drop the contents of a canvas in the background.
+    geo.putImageData(field, 0, 0);
+    return sheet;
+}
+
 function draw() {
     if (!world || panel.hidden || !canvas.clientWidth) return;
-    const {w, h, data, paletteBytes, teams} = world;
+    const {w, h, data, paletteBytes} = world;
     const density = Math.min(3, Math.max(1.5, devicePixelRatio));
     canvas.width = Math.round(canvas.clientWidth * density);
     canvas.height = Math.round(canvas.clientHeight * density);
@@ -199,33 +266,15 @@ function draw() {
     const tw = cw / w, th = ch / h;
     const offsetX = (cw - w * tw) / 2, offsetY = (ch - h * th) / 2;
 
-    // Centre each terrain sample at the corresponding staggered map vertex.
-    // A second, half-step horizontal sample keeps sloped roads aligned.
-    const ground = document.createElement("canvas");
-    ground.width = w * 2 + 2;
-    ground.height = h + 1;
-    const geo = ground.getContext("2d");
-    const field = geo.createImageData(ground.width, ground.height);
-    const px = field.data;
+    const ground = paintGround();
     const roads = new Path2D(), sites = [[],[],[],[]];
     const forest = new Path2D(), needles = new Path2D(), peaks = new Path2D();
-    const ownerAt = i => data[paletteBytes + 4*i + 1];
     const relief = tw > 3.6 * density, size = Math.min(tw * .32, 7 * density);
     for (let row = 0; row < h; row++) {
         for (let col = 0; col < w; col++) {
             const p = paletteBytes + (row * w + col) * 4;
-            const elevation = data[p], team = teams[data[p+1] - 1], path = data[p+2], type = data[p+3];
-            const color = terrain[elevation & 15];
-            const tint = team ? territoryOpacity(ownerAt, data[p+1], col, row, w, h, true) : 0;
-            const shade = ((elevation >> 4) - 8) * 7;
-            const pos = (row * ground.width + 2 * col + 1 - (row & 1)) * 4;
-            for (let channel = 0; channel < 3; channel++) {
-                let value = color[channel] + shade;
-                if (type === 254) value = value * .48 + (channel === 1 ? 25 : 0);
-                if (team) value += (team[channel] - value) * tint;
-                px[pos + channel] = px[pos + channel + 4] = value;
-            }
-            px[pos + 3] = px[pos + 7] = 255;
+            const elevation = data[p], path = data[p+2], type = data[p+3];
+            if (!relief && !path && (!type || type > 253)) continue;
             const x = offsetX + (col - (row & 1) * .5) * tw, y = offsetY + row * th;
             if (x < -tw || y < -th || x > cw + tw || y > ch + th) continue;
             if (relief) {
@@ -256,16 +305,7 @@ function draw() {
             if (type && type !== 254 && type !== 255)
                 sites[siteLayer(type)].push({x, y, color: world.colors[data[p+1] - 1] ?? "#efddbc", type});
         }
-        const start = row * ground.width * 4, end = start + ground.width * 4;
-        if (row & 1) px.copyWithin(end - 8, start, start + 8);
-        else {
-            // Wrap both half-samples for bilinear filtering at the seam.
-            px.copyWithin(start, end - 8, end - 4);
-            px.copyWithin(end - 4, start + 4, start + 8);
-        }
     }
-    px.copyWithin(h * ground.width * 4, (h - 1) * ground.width * 4, h * ground.width * 4);
-    geo.putImageData(field, 0, 0);
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(ground, offsetX - tw, offsetY - th / 2, ground.width * tw / 2, ground.height * th);
     if (relief) {

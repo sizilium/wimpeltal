@@ -94,6 +94,9 @@ namespace Wimpeltal
                 if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
                     return null;
 
+                // Asked for every ordinary game too. Do not read a whole world twice.
+                if (File.ReadAllBytes(path).AsSpan().IndexOf("[multiplayer "u8) < 0) return null;
+
                 using var stream = File.OpenRead(path);
                 using var reader = new StreamReader(stream, Encoding.ASCII);
                 var sections = new SaveReaderTextFile(reader, fullGame: true).GetSections(SectionName);
