@@ -43,7 +43,7 @@ export function coastField(columns, rows, level, tiles, q) {
     const size = columns * rows, rough = new Float32Array(size), dry = new Float32Array(size), land = new Float32Array(size);
     for (let i = 0; i < size; ++i) {
         const flags = tiles[2 * i + 1], type = flags >> 3 & 15;
-        if (flags & 131) continue;
+        if (flags & 3) continue;
         land[i] = 1;
         rough[i] = Math.min(1, Math.max(0, tiles[2 * i] - level) / 16) + (type > 10 ? .4 : 0);
         dry[i] = type > 7 && type < 11 ? 1 : 0;

@@ -327,7 +327,7 @@ internal static class MatchSnapshot
         "Game.Online", "Game.PendingVictorySeconds", "Game.RoundRoadCorners", "Game.lastScrollX", "Game.lastScrollY", "Game.mapScrolled",
         "Game.renderObjectArea", "Game.nextRenderObjectArea",
         "Map.changedObjects", "Map.changedPaths", "Map.changeHandlers", "Map.Geometry", "Map.spiralPosPattern",
-        "Map.RoadRevision", "Map.TerrainRevision", "Map.landscapeTiles", "Map.sea", "Map.gameTiles", "Map.WaterCrossings",
+        "Map.RoadRevision", "Map.TerrainRevision", "Map.landscapeTiles", "Map.sea", "Map.salt", "Map.gameTiles", "Map.WaterCrossings",
         "Flag.fallingUntil", "Flag.Tag", "StateData.ChangedVirtualDataMembers", "StateDataWalking.secondLoad", "Serf.SecondPickupSlot",
         "Player.notifications", "Player.siegeAlerts", "Player.nextSiegeLetter", "Player.HasNotifications", "Player.newStoredMail", "Player.selectedBuildingIndex",
         "Player.SelectedObjectIndex"

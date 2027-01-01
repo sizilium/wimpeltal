@@ -84,7 +84,7 @@ internal sealed class WebAmbience
 
     // Along the waterline only some corners of a water triangle lie in the sea.
     static bool Sea(Map map, uint pos) => map.Island &&
-        (map.IsSea(pos) || map.IsSea(map.MoveDown(pos)) || map.IsSea(map.MoveDownRight(pos)));
+        (map.IsSalt(pos) || map.IsSalt(map.MoveDown(pos)) || map.IsSalt(map.MoveDownRight(pos)));
 
     static bool NearLand(Map map, uint pos)
     {

@@ -297,7 +297,7 @@ namespace Wimpeltal.Render
             int sprite = ((int)(position ^ 5) + (tick >> 3)) & 0xf;
 
             // The open sea has a swell of its own, see sea.js.
-            if (map.IsSea(position))
+            if (map.IsSalt(position))
             {
                 waves[index].Visible = false;
             }

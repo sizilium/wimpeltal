@@ -40,7 +40,7 @@ internal sealed partial class BrowserView
                 for (int column = 0; column < columns; column++, pos = map.MoveRight(pos))
                 {
                     tiles[i++] = (byte)map.GetHeight(pos);
-                    tiles[i++] = (byte)((map.IsSea(pos) ? 128 : 0) | (int)map.TypeUp(pos) << 3 & 0x78 |
+                    tiles[i++] = (byte)((map.IsSalt(pos) ? 128 : 0) | (int)map.TypeUp(pos) << 3 & 0x78 |
                         (map.TypeUp(pos) <= Map.Terrain.Water3 ? 2 : 0) | (map.TypeDown(pos) <= Map.Terrain.Water3 ? 1 : 0));
                 }
             }

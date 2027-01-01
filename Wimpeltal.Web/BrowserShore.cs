@@ -65,7 +65,7 @@ internal sealed partial class BrowserView
                 bool above = Wet(map.TypeUp(map.MoveUp(pos)));
                 bool left = Wet(map.TypeDown(map.MoveLeft(pos)));
                 // Land meets land in the ground shader (landShares). The sea brings its own beaches and surf, see sea.js.
-                bool sea = map.IsSea(pos);
+                bool sea = map.IsSalt(pos);
                 if (rounded && !sea) Bends(pos, x, row * height, down, up, left, above);
                 if (rounded) continue;
                 if (down != above) Bank(pos, x, row * height, 0, down);
@@ -102,7 +102,7 @@ internal sealed partial class BrowserView
         {
             int dx = axis == 0 ? width : axis == 1 ? width / 2 : -width / 2;
             int dy = axis == 0 ? 0 : height;
-            if (map.IsSea(tile) || map.IsSea(map.Move(tile, (Direction)axis))) return;
+            if (map.IsSalt(tile) || map.IsSalt(map.Move(tile, (Direction)axis))) return;
             uint edge = 2 * axis + (wetSide ? 1u : 0u);
             Place(tile, x + dx / 2, y + dy / 2, axis,
                 WebAssets.ShoreStart + edge * WebAssets.ShoreVariants, WebAssets.ShoreVariants);

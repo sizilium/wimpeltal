@@ -297,8 +297,13 @@ export function installMultiplayer({sheets,limitedDevice,invoke,version,enter,ex
                 if (at > 0) {
                     // Everything up to this tick is part of the world.
                     tick = at;
-                    next.seq = world.seq;
-                    next.events = [];
+                    // Keep the orders given after it: the clock must not pass them
+                    // while they are fetched a second time.
+                    if (next.seq > world.seq) next.events = next.events.slice(next.events.length-(next.seq-world.seq));
+                    else {
+                        next.seq = world.seq;
+                        next.events = [];
+                    }
                     next.tick = Math.max(next.tick,at);
                 }
                 worlds.mark = Math.floor((next.restored ?? 0)/500)*500;
