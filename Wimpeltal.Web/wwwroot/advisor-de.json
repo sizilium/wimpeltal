@@ -76,6 +76,8 @@
   "welcome": "Grüss dich! Ich bin Jost. Ich hab selbst ein Dorf gegründet und helfe dir jetzt mit deinem.",
   "stock": "Für diese Mission fehlt uns noch ein Lager. Bau es hier und verbinde es mit unserem Wegenetz.",
   "tavern": "Das Bier ist da. Hier passt ein Wirtshaus hin. Nach einem Krug arbeiten unsere Leute schneller.",
+  "tribockGoods": "An dieser Fahne liegen noch Waren, darum steht sie rot im Weg. Über eine leere Fahne rollt der Tribock einfach hinweg. Warte, bis die Träger alles abgeholt haben.",
+  "tribockTrees": "Bäume versperren den Weg. Tipp beim Tribock auf die Axt und dann auf die roten Bäume. Einer seiner Ritter fällt sie, danach ist der Weg frei.",
   "tribockTip": "Stell den Tribock mit zwei Rittern auf. Tipp auf die Steinkugel, dann auf ein markiertes Ziel. Jeder Wurf kostet einen Stein.",
   "depotTip": "Öffne an dieser Fahne den Wegbau und tipp auf den Steinstapel. Dann bringen die Träger hierher Steine für deinen Tribock."
 }

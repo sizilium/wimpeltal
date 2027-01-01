@@ -11,6 +11,15 @@ let probeAt, sites, urgentUntil, battleCheck, bonusAt = 0;
 let mission, goalsAt = Infinity;
 let siegeStage = 0, siegeAt = 0, yardAt = 0;
 const intro = 1, depot = 2, yard = 4;
+// A red sign on the way of a trebuchet, explained while it is still in view.
+// The flag comes first: waiting a moment is often enough.
+const blockers = [["11","tribockGoods"],["0","tribockTrees"]];
+let blocked = null, blockedUntil = 0, blockedAt = 0;
+window.addEventListener("wimpeltal-siege-blocked", e => {
+    blocked = blockers.find(([kind,key]) => e.detail.includes(kind) && adviceAvailable(key))?.[1] ?? null;
+    blockedUntil = Date.now() + 40000;
+    blockedAt = 0;
+});
 const isBonus = key => key === "cursorTip" || key === "stockTip" || key === "balanceTip";
 const heard = new Map();
 const repetitions = new Map();
@@ -207,6 +216,12 @@ function check() {
     // then let the one-time introduction use its own visible-time clock.
     if (siegeStage && configured && !waiting && !document.hidden && !occupied()) {
         const free = !loading && !panel?.active() && now >= battleCheck;
+        if (now >= blockedUntil) blocked = null;
+        if (blocked && free && now >= blockedAt) {
+            blockedAt = now + 2000;
+            present({key:blocked, story:true});
+            return;
+        }
         if (free && (siegeStage & yard) && now >= yardAt && adviceAvailable("tribockTrapped")) {
             yardAt = now + 2000;
             const warning = environment.invoke("SiegeAdvice", yard, 0);
@@ -350,6 +365,7 @@ function present(hint) {
         };
         if (!(hint.markerOnly ? show() : await offerAdvice(lineKey(hint), show))) return;
         lastSpoken = Date.now();
+        if (hint.key === blocked) blocked = null;
         if (!anecdote && !hint.markerOnly) {
             const count = (repetitions.get(hint.key)?.count ?? 0) + 1;
             repetitions.set(hint.key, {count, time:lastSpoken, priority:hint.priority});
@@ -366,7 +382,7 @@ function present(hint) {
         if (isBonus(hint.key)) {
             bonusAt = lastSpoken + 10 * minute;
             storyAt = Math.max(storyAt, next);
-        } else if (hint.key === "tipSettings" || hint.key === "missionGoals") {
+        } else if (["tipSettings","missionGoals","tribockGoods","tribockTrees"].includes(hint.key)) {
             storyAt = Math.max(storyAt, next);
         } else if (anecdote) {
             storyAt = Date.now() + 15 * 60000;

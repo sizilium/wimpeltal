@@ -80,6 +80,7 @@ namespace Wimpeltal
         internal bool RulesV68 { get; set; } = true;
         internal bool RulesV69 { get; set; } = true;
         internal bool RulesV70 { get; set; } = true;
+        internal bool RulesV71 { get; set; } = true;
         public const int MAX_PLAYER_COUNT = 5;
         // Only online co-op can use four human seats and four computer realms.
         internal const int PlayerCapacity = 8;

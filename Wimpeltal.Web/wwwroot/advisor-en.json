@@ -76,6 +76,8 @@
   "welcome": "Hello there! I'm Jost. I founded a village once, and now I'm here to help you with yours.",
   "stock": "We still need a storehouse for this mission. Build one here and connect it to our roads.",
   "tavern": "We've got beer. Build a tavern here and our folk can get a little more done after a drink.",
+  "tribockGoods": "Goods are still lying at this flag, so it is marked red. The trebuchet simply rolls over an empty flag. Wait until the carriers have picked everything up.",
+  "tribockTrees": "Trees are blocking the way. Tap the axe next to the trebuchet, then the red trees. One of its knights fells them, and the way is clear.",
   "tribockTip": "Deploy the trebuchet with two knights. Tap the stone ball, then tap a marked target. Each shot costs one stone.",
   "depotTip": "Start a road at this flag and tap the stone pile. Your carriers will stock stones here for the trebuchet."
 }

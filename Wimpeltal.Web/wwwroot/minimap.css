@@ -2,7 +2,7 @@
     position: absolute;
     right: clamp(4px, 1cqw, 1rem);
     bottom: calc(clamp(3px, 1cqw, .8rem) + clamp(84px, 10.5cqw, 115px));
-    width: min(28cqw, 38dvh, 19rem);
+    width: min(21cqw, 29dvh, 14.5rem);
     aspect-ratio: 1.6;
     border: 2px solid #d3a467;
     border-radius: .8rem;
@@ -10,7 +10,7 @@
     box-shadow: 0 0 0 3px #142922, 0 .3rem 1rem #071a1799;
     overflow: hidden;
 }
-#minimap.wide { width: min(42cqw, 56dvh, 27rem); }
+#minimap.wide { width: min(32cqw, 43dvh, 20.5rem); }
 #stage #minimap canvas {
     position: absolute;
     inset: 0;
@@ -22,10 +22,10 @@
 #stage #minimap canvas + canvas { pointer-events: none; }
 #minimap i {
     position: absolute;
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 1.2rem;
+    height: 1.2rem;
     transform: translate(-50%, -50%);
-    border: 3px solid #ffe27a;
+    border: 2.5px solid #ffe27a;
     border-radius: 50%;
     box-shadow: 0 0 0 1.5px #11281d, inset 0 0 0 1.5px #11281d;
     pointer-events: none;

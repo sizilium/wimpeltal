@@ -76,6 +76,8 @@
   "welcome": "Witaj! Jestem Jost. Kiedyś założyłem własną osadę, a teraz pomogę ci z twoją.",
   "stock": "Do ukończenia tej misji brakuje nam jeszcze magazynu. Zbuduj go tutaj i połącz z naszą siecią dróg.",
   "tavern": "Piwo już mamy. Tu przydałaby się karczma. Po kuflu piwa praca idzie naszym ludziom sprawniej.",
+  "tribockGoods": "Przy tej fladze leżą jeszcze towary, dlatego jest czerwona. Przez pustą flagę trebusz po prostu przejedzie. Poczekaj, aż tragarze wszystko zabiorą.",
+  "tribockTrees": "Drzewa zagradzają drogę. Dotknij topora przy trebuszu, a potem czerwonych drzew. Jeden z jego rycerzy je zetnie i droga będzie wolna.",
   "tribockTip": "Rozstaw trebusz z dwoma rycerzami. Dotknij kamiennej kuli, a potem oznaczonego celu. Każdy strzał zużywa jeden kamień.",
   "depotTip": "Przy tej fladze otwórz budowę drogi i dotknij stosu kamieni. Tragarze złożą tu kamienie do trebusza."
 }

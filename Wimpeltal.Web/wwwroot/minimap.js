@@ -154,7 +154,7 @@ function drawCamera() {
     }
     // A marker may straddle either seam. Wrap the slanted lattice exactly
     // like the viewfinder, even while a wagon is between map vertices.
-    const radius = 4.8 * density, margin = 2 * radius;
+    const radius = 3.6 * density, margin = 2 * radius;
     for (let i = 0; i < siege.length; i += 3) {
         const color = world.colors[siege[i+2]];
         if (!color) continue;
@@ -166,7 +166,7 @@ function drawCamera() {
             for (let col = -1; col <= 1; ++col) {
                 const x = (wrapped + col * world.w) * tw;
                 if (x >= -margin && x <= overlay.width + margin)
-                    drawMapSite(ctx, x, y, 240, color, radius, density);
+                    drawMapSite(ctx, x, y, 240, color, radius, .8 * density);
             }
         }
     }
@@ -273,10 +273,10 @@ function draw() {
     ctx.strokeStyle = "#f3c47c";
     ctx.lineWidth = .85 * density;
     ctx.stroke(roads);
-    const radii = [Math.max(1, Math.min(2.2, 120 / w)), 3.8, 3.6, 5.2];
+    const radii = [Math.max(.9, Math.min(1.7, 95 / w)), 2.8, 2.7, 3.9];
     for (const [layer, group] of sites.entries())
         for (const {x,y,type,color} of group)
-            drawMapSite(ctx, x, y, type, color, radii[layer] * density, density);
+            drawMapSite(ctx, x, y, type, color, radii[layer] * density, .8 * density);
     overlay.width = canvas.width;
     overlay.height = canvas.height;
     drawCamera();

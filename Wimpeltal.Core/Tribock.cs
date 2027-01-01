@@ -185,7 +185,8 @@ internal sealed partial class Tribock
     }
 
     internal bool CanStand(uint tile, bool ignoreWagons = false) =>
-        game.WagonGround(tile, this, ignoreWagons: ignoreWagons) && game.Map.Paths(tile) == 0;
+        game.WagonGround(tile, this, ignoreWagons: ignoreWagons) && game.Map.Paths(tile) == 0 &&
+        !game.Map.HasFlag(tile);
     const int Pace = 3, DesertCost = 5;
     internal static readonly int MaxTravelTicks = Pace * DesertCost * Serf.WalkingDuration(3) + 4 * ExtraTurnTicks;
 
@@ -199,7 +200,8 @@ internal sealed partial class Tribock
         return Pace * scale * Serf.WalkingDuration((int)map.GetHeight(to) - (int)map.GetHeight(from));
     }
 
-    internal enum BarrierKind { Tree, Object, Ground }
+    // siege-ui.js draws and names these in the same order.
+    internal enum BarrierKind { Tree, Rock, House, Flag, Mountain, Water, Slope, Bridge, Plant, Road, Wagon, Goods }
 
     // One step over enemy land weighs as much as three at home. The choice of
     // targets by the AI has its own risk and stays as it is.
@@ -228,7 +230,7 @@ internal sealed partial class Tribock
     internal List<uint> SensibleRoute(uint end, List<(uint Tile, BarrierKind Kind)> barriers = null, List<uint> direct = null)
     {
         const int flat = Pace * Serf.FlatStepTicks;
-        uint start = Phase == SiegePhase.Moving && To != None ? To : Position;
+        uint start = RouteStart;
         if (CuttingTrees || end >= game.Map.TileCount || end == start) return Path(end);
         var path = Path(end);
         int cost = path == null ? int.MaxValue : RouteTicks(start, path);
@@ -267,13 +269,27 @@ internal sealed partial class Tribock
         var obj = map.GetObject(to);
         bool Open(uint tile) => !map.BridgeDecks.ContainsKey(tile) &&
             map.TypesWithin(tile, Map.Terrain.Grass0, Map.Terrain.Desert2);
-        if (!Open(to)) return (to, BarrierKind.Ground, Open(from) ? 20 : 3);
-        if (Math.Abs((int)map.GetHeight(to) - (int)map.GetHeight(from)) > 3 ||
-            map.BridgeEdges.ContainsKey((from, direction)) || map.RoadSegmentInWater(from, direction))
-            return (to, BarrierKind.Ground, 20);
+        if (!Open(to))
+            return (to, map.BridgeDecks.ContainsKey(to) ? BarrierKind.Bridge :
+                map.TypesWithin(to, Map.Terrain.Grass0, Map.Terrain.Snow1) ? BarrierKind.Mountain : BarrierKind.Water,
+                Open(from) ? 20 : 3);
+        if (map.BridgeEdges.ContainsKey((from, direction))) return (to, BarrierKind.Bridge, 20);
+        if (map.RoadSegmentInWater(from, direction)) return (to, BarrierKind.Water, 20);
+        if (Math.Abs((int)map.GetHeight(to) - (int)map.GetHeight(from)) > 3) return (to, BarrierKind.Slope, 20);
         uint wall = game.WagonWall(to, from);
-        if (wall != None) return (wall, BarrierKind.Object, 16);
-        return obj is >= Map.Object.Tree0 and <= Map.Object.Pine7 ? (to, BarrierKind.Tree, 1) : (to, BarrierKind.Object, 14);
+        if (wall != None) return (wall, BarrierKind.House, 16);
+        if (game.OccupiedByTribock(to, this)) return (to, BarrierKind.Wagon, 14);
+        return obj switch
+        {
+            >= Map.Object.Tree0 and <= Map.Object.Pine7 => (to, BarrierKind.Tree, 1),
+            // The goods are soon carried on, so this is hardly worth a detour.
+            Map.Object.Flag => game.RulesV71 ? (to, BarrierKind.Goods, 2) : (to, BarrierKind.Flag, 14),
+            >= Map.Object.LargeRock and <= Map.Object.Sandstone1 or Map.Object.Stone or Map.Object.Sandstone3
+                => (to, BarrierKind.Rock, 14),
+            >= Map.Object.Palm0 and <= Map.Object.Palm3 or >= Map.Object.FelledPine0 and <= Map.Object.NewTree or
+                Map.Object.DeadTree or Map.Object.Stub => (to, BarrierKind.Tree, 14),
+            _ => (to, BarrierKind.Plant, 14)
+        };
     }
 
     // The way the player had in mind, straight through whatever is in between.
@@ -300,21 +316,56 @@ internal sealed partial class Tribock
         var path = new List<uint>();
         for (uint at = end; at != start; at = back[at].from) path.Add(at);
         path.Reverse();
+        Obstacles(start, path, found);
+        return path;
+    }
+
+    // Everything in the way at this moment, and how many steps are free before it.
+    // The map asks again while it shows the way: a felled tree opens the next part.
+    internal int Obstacles(uint start, List<uint> path, List<(uint Tile, BarrierKind Kind)> found)
+    {
+        var map = game.Map;
+        int free = path.Count;
         uint previous = start;
-        foreach (uint tile in path)
+        for (int i = 0; i < path.Count; i++)
         {
+            uint tile = path[i];
             for (int d = 0; d < 6; d++)
             {
                 if (map.Move(previous, (Wimpeltal.Direction)d) != tile) continue;
                 var block = Barrier(previous, tile, (Wimpeltal.Direction)d);
-                if (block.Tile != None && !found.Contains((block.Tile, block.Kind))) found.Add((block.Tile, block.Kind));
+                if (block.Tile == None) break;
+                free = Math.Min(free, i);
+                if (!found.Contains((block.Tile, block.Kind))) found.Add((block.Tile, block.Kind));
                 break;
             }
             previous = tile;
         }
-        // A road is fine to cross but not to park on.
-        if (map.Paths(end) != 0 && !found.Exists(b => b.Item1 == end)) found.Add((end, BarrierKind.Object));
-        return path;
+        // A road or flag is fine to cross but not to park on.
+        if (path.Count != 0 && (map.Paths(path[^1]) != 0 || map.HasFlag(path[^1])) && !found.Exists(b => b.Tile == path[^1]))
+        {
+            found.Add((path[^1], map.HasFlag(path[^1]) ? BarrierKind.Flag : BarrierKind.Road));
+            free = Math.Min(free, path.Count - 1);
+        }
+        return free;
+    }
+
+    internal uint RouteStart => Phase == SiegePhase.Moving && To != None ? To : Position;
+
+    // Rule 71: nobody steps under a passing wagon. It holds the tile ahead and
+    // the one it is leaving until the cart has cleared it. A wagon that stands
+    // still on a road lets people past as before.
+    bool Passing => Phase == SiegePhase.Moving && !Fighting && !Leaderless;
+    internal bool RollsOver(uint tile) => Passing &&
+        (tile == To || tile == Position && Elapsed * 10 < TravelTicks * 7);
+
+    // No new goods on a flag the wagon reaches within its next two steps.
+    internal bool Nears(uint tile)
+    {
+        if (!Passing) return false;
+        for (int i = RouteStep; i < Route.Count && i < RouteStep + 2; i++)
+            if (Route[i] == tile) return true;
+        return false;
     }
 
     // Search all reachable firing positions together. A bounded search keeps
@@ -350,7 +401,7 @@ internal sealed partial class Tribock
             if (step.cost != back[cur].cost) continue;
             if (estimate.Item1 >= score) break;
             if (risk == null && cur == end) { best = cur; score = step.cost; break; }
-            if (risk != null && cur != start && map.Distance(cur,end) <= radius && CanStand(cur, ignoreWagons))
+            if (risk != null && cur != start && map.Distance(cur,end) <= radius && CanStand(cur, ignoreWagons) && cur != futureFlag)
             {
                 int penalty = risk(cur);
                 if (penalty >= 0 && step.cost + penalty < score)
@@ -363,7 +414,8 @@ internal sealed partial class Tribock
             {
                 var direction = (Wimpeltal.Direction)d;
                 uint next = map.Move(cur, direction);
-                if (next == futureFlag) continue;
+                // Without regard for other wagons this is a future tree, which always blocks.
+                if (next == futureFlag && (ignoreWagons || !game.RulesV71)) continue;
                 bool seen = back.TryGetValue(next, out var earlier);
                 if (seen && earlier.cost <= step.cost + Pace * Serf.FlatStepTicks) continue;
                 if (!game.WagonStep(cur, next, direction, this, ignoreWagons)) continue;
@@ -422,30 +474,67 @@ internal sealed partial class Tribock
             Halt();
             return;
         }
-        for (int retry=0;retry<2;retry++)
+        if (Drive()) return;
+        var detour = NextRoute();
+        if (detour.Count == 0 && GoodsAhead && !(WaitsForGoods && Elapsed >= GoodsWait))
         {
-            if (RouteStep < Route.Count)
-            {
-                uint next = Route[RouteStep];
-                for (int d=0;d<6;d++)
-                {
-                    var dir = (Wimpeltal.Direction)d;
-                    if (map.Move(Position,dir) != next || !game.WagonStep(Position,next,dir,this)) continue;
-                    TurnSteps = (d - Direction + 9) % 6 - 3;
-                    Direction = d;
-                    To = next;
-                    TravelTicks = StepTicks(Position, next, dir) + ExtraTurnTicks * TurnUnits;
-                    RouteStep++;
-                    Enter(SiegePhase.Moving);
-                    return;
-                }
-            }
-            Route = NextRoute();
-            RouteStep = 0;
-            if (Route.Count == 0) break;
+            // The carriers fetch the goods first. The order stays.
+            if (Phase != SiegePhase.Idle) Enter(SiegePhase.Idle);
+            return;
         }
+        Route = detour;
+        RouteStep = 0;
+        if (Drive()) return;
+        if (game.RulesV71 && map.HasFlag(Position))
+            for (int d = 0; d < 6; d++)
+            {
+                // The way closed while the wagon was on the flag. It clears the flag again.
+                uint aside = map.Move(Position, (Wimpeltal.Direction)d);
+                if (!CanStand(aside) || !game.WagonStep(Position, aside, (Wimpeltal.Direction)d, this)) continue;
+                Destination = aside;
+                Route = [aside];
+                RouteStep = 0;
+                if (Drive()) return;
+            }
         Halt();
     }
+
+    bool Drive()
+    {
+        if (RouteStep >= Route.Count) return false;
+        uint next = Route[RouteStep];
+        if (!LeavesFlag(next)) return false;
+        for (int d = 0; d < 6; d++)
+        {
+            var dir = (Wimpeltal.Direction)d;
+            if (game.Map.Move(Position, dir) != next || !game.WagonStep(Position, next, dir, this)) continue;
+            TurnSteps = (d - Direction + 9) % 6 - 3;
+            Direction = d;
+            To = next;
+            TravelTicks = StepTicks(Position, next, dir) + ExtraTurnTicks * TurnUnits;
+            RouteStep++;
+            Enter(SiegePhase.Moving);
+            return true;
+        }
+        return false;
+    }
+
+    // A flag is only crossed when the step behind it is open too.
+    bool LeavesFlag(uint flag)
+    {
+        if (!game.RulesV71 || !game.Map.HasFlag(flag)) return true;
+        if (RouteStep + 1 >= Route.Count) return false;
+        for (int d = 0; d < 6; d++)
+            if (game.Map.Move(flag, (Wimpeltal.Direction)d) == Route[RouteStep + 1])
+                return game.WagonStep(flag, Route[RouteStep + 1], (Wimpeltal.Direction)d, this);
+        return false;
+    }
+
+    const int GoodsWait = 2400;
+    bool GoodsAhead => game.RulesV71 && !StopRequested && RouteStep < Route.Count && !game.EmptyFlag(Route[RouteStep]) &&
+        CanStand(Position) && CanStand(Destination);
+    // Idle with a destination: the wagon stands in front of a flag with goods.
+    bool WaitsForGoods => game.RulesV71 && Phase == SiegePhase.Idle && Destination != None;
 
     // Something came into the way. Rule 70: a wagon of the player drives around
     // it, but not around half the valley. It stops there and the player decides.
@@ -581,6 +670,9 @@ internal sealed partial class Tribock
 
     void BeginDeployment()
     {
+        Destination = None;
+        Route.Clear();
+        RouteStep = 0;
         Enter(SiegePhase.Deploying);
         WarnInRange();
     }
@@ -626,6 +718,17 @@ internal sealed partial class Tribock
             else if (Stones > 0 && HasOperators && CanStand(Position) &&
                 !game.SiegeShots.Exists(s => s.Engine == Index && s.Age < s.Duration))
                 Enter(SiegePhase.Winding);
+            return;
+        }
+        if (WaitsForGoods && !Fighting && !Leaderless)
+        {
+            if (Elapsed < GoodsWait) Elapsed += ticks;
+            if (CuttingTrees) Halt();
+            else if (second && (Elapsed >= GoodsWait || !GoodsAhead))
+            {
+                CancelLoading();
+                Step();
+            }
             return;
         }
         if (Phase is SiegePhase.Ready or SiegePhase.Idle) return;

@@ -216,8 +216,8 @@
     }
     #game-hud .hud-clock { display:none; }
     #game-hud #hud-help { display:none; }
-    #minimap { bottom:calc(var(--bottom) + 68px); right:calc(6px + var(--right)); width:min(58vw,45vh,17rem); width:min(58vw,45dvh,17rem); }
-    #minimap.wide { width:min(76vw,75vh,22rem); width:min(76vw,75dvh,22rem); }
+    #minimap { bottom:calc(var(--bottom) + 68px); right:calc(6px + var(--right)); width:min(44vw,34vh,13rem); width:min(44vw,34dvh,13rem); }
+    #minimap.wide { width:min(58vw,57vh,16.5rem); width:min(58vw,57dvh,16.5rem); }
     #game-menus {
         padding:calc(5px + var(--top)) calc(5px + var(--right)) calc(5px + var(--bottom)) calc(5px + var(--left));
     }

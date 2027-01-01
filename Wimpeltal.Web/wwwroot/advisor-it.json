@@ -76,6 +76,8 @@
   "welcome": "Salve! Sono Jost. Ho fondato un villaggio e ora ti aiuterò a costruire il tuo.",
   "stock": "Per questa missione ci manca ancora un magazzino. Costruiscilo qui e collegalo alle nostre strade.",
   "tavern": "La birra c’è. Qui ci starebbe bene una taverna. Dopo un boccale, la nostra gente lavora meglio.",
+  "tribockGoods": "A questa bandiera ci sono ancora merci, perciò è segnata in rosso. Il trabucco passa senza problemi sopra una bandiera vuota. Aspetta che i portatori abbiano ritirato tutto.",
+  "tribockTrees": "Gli alberi sbarrano la strada. Tocca l’ascia del trabucco, poi gli alberi rossi. Uno dei suoi cavalieri li abbatte e la via è libera.",
   "tribockTip": "Schiera il trabucco con due cavalieri. Tocca la palla di pietra, poi un bersaglio evidenziato. Ogni lancio costa una pietra.",
   "depotTip": "Apri il menu delle strade a questa bandiera e tocca il mucchio di pietre. I portatori faranno scorta qui per il trabucco."
 }

@@ -26,7 +26,11 @@ internal sealed class TerrainLighting(Map map)
         int northH = (int)(map.GetHeight(north) + map.GetHeight(northWest));
         int southH = (int)(map.GetHeight(map.MoveDown(point)) + map.GetHeight(map.MoveDownRight(point)));
         int dx = eastH - westH, dy = northH - southH;
-        value = 1 + .017f * dx + .005f * dy;
+        int curvature = 6 * (int)map.GetHeight(point) - eastH - westH - northH - southH;
+        // Meadows follow the same sun as the mountains, only softer: bright where
+        // the ground faces it, clearly darker where it falls away.
+        value = Math.Clamp(1 + .034f * dx + .016f * dy - (dx * dx + .33f * dy * dy) * .0013f +
+            Math.Clamp(.011f * curvature, -.11f, .07f), .62f, 1.17f);
 
         // Weight the relief by the six incident faces so the rock/grass boundary
         // shares the same light. Convex ridges catch light, gullies stay cool.
@@ -36,7 +40,6 @@ internal sealed class TerrainLighting(Map map)
             Alpine(map.TypeUp(northWest)) + Alpine(map.TypeDown(northWest));
         if (rock > 0)
         {
-            int curvature = 6 * (int)map.GetHeight(point) - eastH - westH - northH - southH;
             float exposure = .045f * dx + .021f * dy;
             float incline = (dx * dx + .33f * dy * dy) * .0022f;
             float ridge = Math.Clamp(.017f * curvature, -.19f, .13f);

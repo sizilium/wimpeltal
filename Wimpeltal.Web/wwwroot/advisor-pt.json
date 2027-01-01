@@ -76,6 +76,8 @@
   "welcome": "Olá! Sou o Jost. Fundei a minha aldeia e agora vou ajudar-te com a tua.",
   "stock": "Ainda falta um armazém para esta missão. Construa um aqui e ligue-o às nossas estradas.",
   "tavern": "Já temos cerveja. Aqui seria um bom lugar para uma taverna. Depois de uma caneca, o trabalho rende mais.",
+  "tribockGoods": "Ainda há mercadorias nesta bandeira, por isso está a vermelho. O trabuco passa sem problemas por cima de uma bandeira vazia. Espera até os carregadores levarem tudo.",
+  "tribockTrees": "Há árvores a barrar o caminho. Toca no machado do trabuco e depois nas árvores vermelhas. Um dos seus cavaleiros abate-as e o caminho fica livre.",
   "tribockTip": "Monta o trabuco com dois cavaleiros. Toca na bola de pedra e depois num alvo marcado. Cada disparo custa uma pedra.",
   "depotTip": "Abre a construção de estradas nesta bandeira e toca no monte de pedras. Os carregadores vão trazer pedras para o trabuco."
 }

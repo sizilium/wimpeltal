@@ -76,6 +76,8 @@
   "welcome": "Bonjour ! Moi, c’est Jost. J’ai fondé mon propre village et je vais t’aider à bâtir le tien.",
   "stock": "Il nous manque un entrepôt pour cette mission. Construisez-le ici et reliez-le à nos routes.",
   "tavern": "Nous avons de la bière. Une taverne ici donnerait du cœur à l’ouvrage à nos gens.",
+  "tribockGoods": "Il reste des marchandises à ce drapeau, c’est pourquoi il est en rouge. Le trébuchet roule sans peine sur un drapeau vide. Attends que les porteurs aient tout emporté.",
+  "tribockTrees": "Des arbres barrent le chemin. Touche la hache du trébuchet, puis les arbres en rouge. Un de ses chevaliers les abat et la voie est libre.",
   "tribockTip": "Déploie le trébuchet avec deux chevaliers. Touche le boulet, puis une cible marquée. Chaque tir coûte une pierre.",
   "depotTip": "Ouvre le menu des routes à ce drapeau et touche le tas de pierres. Les porteurs y apporteront des pierres pour le trébuchet."
 }

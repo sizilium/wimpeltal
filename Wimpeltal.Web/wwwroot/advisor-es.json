@@ -76,6 +76,8 @@
   "welcome": "¡Hola! Soy Jost. Fundé mi propia aldea y ahora te ayudaré con la tuya.",
   "stock": "Para esta misión aún nos falta un almacén. Constrúyelo aquí y conéctalo a nuestros caminos.",
   "tavern": "Ya tenemos cerveza. Aquí vendría bien una taberna. Tras una jarra, los nuestros rinden más.",
+  "tribockGoods": "En esta bandera aún quedan mercancías, por eso está en rojo. El trabuquete pasa sin problema sobre una bandera vacía. Espera a que los porteadores lo recojan todo.",
+  "tribockTrees": "Los árboles cortan el paso. Toca el hacha del trabuquete y luego los árboles rojos. Uno de sus caballeros los tala y el camino queda libre.",
   "tribockTip": "Despliega el trabuquete con dos caballeros. Toca la bola de piedra y luego un blanco marcado. Cada disparo cuesta una piedra.",
   "depotTip": "En esta bandera, abre el menú de caminos y toca la pila de piedras. Los porteadores traerán piedras para el trabuquete."
 }

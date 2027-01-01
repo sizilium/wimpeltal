@@ -5143,6 +5143,9 @@ namespace Wimpeltal
             flag.PrioritizePickup(outgoing, Game.GetPlayer(Player), pickedUp: true);
         }
 
+        bool HeldByWagon(uint to) => Game.Tribocks.Count != 0 && Game.WaitsForWagon(Position, to,
+            SerfState == State.Transporting && stateData.Walking.Resource != Resource.Type.None);
+
         // Preconditon: serf is in WALKING or TRANSPORTING state 
         void ChangeDirection(Direction direction, bool altEnd)
         {
@@ -5153,6 +5156,13 @@ namespace Wimpeltal
             }
             var map = Game.Map;
             var newPosition = map.Move(Position, direction);
+            if (HeldByWagon(newPosition))
+            {
+                Animation = 81 + (int)direction;
+                Counter = CounterFromAnimation[Animation];
+                stateData.Walking.Direction = (int)direction - 6;
+                return;
+            }
             var newPositionInventory = map.HasFlag(newPosition) ? GetInventoryOfFlag(Game.GetFlagAtPosition(newPosition)) : null;
 
             if (!map.HasSerf(newPosition) && newPositionInventory != null && newPositionInventory.SerfExitRequested)
@@ -5202,6 +5212,7 @@ namespace Wimpeltal
                 }
                 else if (otherSerf.IsWaiting(ref otherDirection) &&
                     (otherDirection == direction.Reverse() || otherDirection == Direction.None) &&
+                    !otherSerf.HeldByWagon(Position) &&
                     otherSerf.SwitchWaiting(direction.Reverse()))
                 {
                     // Do the switch 
@@ -5758,6 +5769,7 @@ namespace Wimpeltal
                     return null;
                 if (Game.BridgeAt(worker.Position, direction) != null) return null;
                 uint target = map.Move(worker.Position, direction);
+                if (worker.HeldByWagon(target)) return null;
                 var blocker = Game.GetSerfAtPosition(target);
                 return blocker?.Position == target ? blocker : null;
             }
@@ -8146,6 +8158,7 @@ namespace Wimpeltal
 
                     if (otherSerf.IsWaiting(ref otherDirection) &&
                         (otherDirection == direction.Reverse() || otherDirection == Direction.None) &&
+                        !otherSerf.HeldByWagon(Position) &&
                         otherSerf.SwitchWaiting(direction.Reverse()))
                     {
                         // Do the switch 

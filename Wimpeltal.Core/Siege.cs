@@ -123,6 +123,21 @@ public partial class Game
         building.RepairProgress = -1;
         building.RepairWorker = false;
     }
+    // Rule 71: a wagon rolls over an empty flag as it does over a road. Goods
+    // lying there stop it, also the stones of a depot.
+    internal bool EmptyFlag(uint tile) => GetFlagAtPosition(tile) is not { } f ||
+        f.ResourceCount == 0 && !Depots.Exists(d => d.Position == tile && d.Stones > 0);
+
+    // People on the road wait until the wagon has gone by. Whoever already
+    // stands in its way may walk on.
+    internal bool WaitsForWagon(uint from, uint to, bool loaded)
+    {
+        if (!RulesV71) return false;
+        foreach (var t in Tribocks)
+            if (from != t.Position && from != t.To && (t.RollsOver(to) || loaded && Map.HasFlag(to) && t.Nears(to))) return true;
+        return false;
+    }
+
     internal bool OccupiedByTribock(uint tile, Tribock except = null)
     {
         foreach (var t in Tribocks)
@@ -167,7 +182,8 @@ public partial class Game
         Map.GetObject(tile) is not (Map.Object.Stone or Map.Object.Sandstone3) &&
         // Felling frames 0–3 are still occupied. The last frame already shows a stump.
         (RulesV63 || Map.GetObject(tile) is not (Map.Object.Stub or Map.Object.FelledPine4 or Map.Object.FelledTree4)) &&
-        Map.MapSpaceFromObject[(int)Map.GetObject(tile)] == Map.Space.Open &&
+        (Map.MapSpaceFromObject[(int)Map.GetObject(tile)] == Map.Space.Open ||
+            RulesV71 && Map.GetObject(tile) == Map.Object.Flag && (ignoreWagons || except?.To == tile || EmptyFlag(tile))) &&
         (ignoreWagons || !OccupiedByTribock(tile,except)) && WagonWall(tile, from) == Global.INVALID_MAPPOS;
 
     internal bool WagonStep(uint from,uint to, Direction d,Tribock t, bool ignoreWagons = false) =>

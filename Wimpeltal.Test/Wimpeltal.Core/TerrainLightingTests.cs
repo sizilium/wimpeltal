@@ -29,8 +29,12 @@ public class TerrainLightingTests
         }
 
         Assert.AreEqual(1f, Sample(Map.Terrain.Snow1, 4, 4), .0001f);
-        Assert.IsTrue(Sample(Map.Terrain.Tundra1, 1, 7) > Sample(Map.Terrain.Grass1, 1, 7) + .08f);
-        Assert.IsTrue(Sample(Map.Terrain.Snow1, 7, 1) < Sample(Map.Terrain.Grass1, 7, 1) - .1f);
+        Assert.IsTrue(Sample(Map.Terrain.Tundra1, 1, 7) > Sample(Map.Terrain.Grass1, 1, 7) + .02f);
+        Assert.IsTrue(Sample(Map.Terrain.Snow1, 7, 1) < Sample(Map.Terrain.Grass1, 7, 1) - .05f);
+        // Slopes in the meadow have to be seen as well.
+        Assert.AreEqual(1f, Sample(Map.Terrain.Grass1, 4, 4), .0001f);
+        Assert.IsTrue(Sample(Map.Terrain.Grass1, 1, 7) > 1.1f);
+        Assert.IsTrue(Sample(Map.Terrain.Grass1, 7, 1) < .82f);
     }
 
     [TestMethod, TestCategory("HeadlessSmoke")]

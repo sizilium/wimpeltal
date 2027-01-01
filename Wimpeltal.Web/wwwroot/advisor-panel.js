@@ -1,5 +1,8 @@
 import { localText } from "./locales.js";
 
+// Text only, not recorded yet. Publish-Web.ps1 has the same list.
+const silent = new Set(["megaJam","tribockGoods","tribockTrees"]);
+
 // Loaded on the first useful suggestion only. Never queue narration behind another clip.
 export function createAdvisor({stage,offerAdvice,adviceAvailable,invoke,placeMarker,sound,resourceIcon,rememberWelcome,acted}, lang, lines) {
     const card = document.createElement("aside"), arrow = document.createElement("button");
@@ -79,7 +82,7 @@ export function createAdvisor({stage,offerAdvice,adviceAvailable,invoke,placeMar
         }
     }
     async function speak(key) {
-        if (key === "megaJam") return; // Text only, not recorded yet.
+        if (silent.has(key)) return;
         // Fast menu navigation can overtake a spoken instruction. Finish the
         // sentence, then read the current step, skipping any obsolete ones.
         if (source || request) { nextLine = key; return; }

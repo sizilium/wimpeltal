@@ -15,6 +15,38 @@ const captions = {
  hi:"गुलेल|झंडे के पास|चलाएँ|तैनात करें|निशाना लगाएँ|रोकें|रक्षक|फिर भरें|समेटें|हटाएँ|हमला|मरम्मत|पत्थर भंडार|वापस बुलाएँ|बंद करें|पुष्टि करें|खींचने के लिए दो योद्धा चाहिए|लक्ष्य पहुँच से बाहर है|एक साथ हमला|मुख्य किले और हर गोदाम के लिए एक गुलेल|पेड़ काटें|कटाई रोकें|हर तैयार दुर्ग पर एक गुलेल|रास्ता बंद है",
  ar:"منجنيق|عند راية|تحريك|نصب|تصويب|توقف|الحرس|تلقيم|طي|إزالة|هجوم|إصلاح|مخزن حجارة|استدعاء|إغلاق|تأكيد|يلزم فارسان للشد|الهدف بعيد المنال|إطلاق جماعي|منجنيق واحد للقلعة الرئيسية وآخر لكل مخزن|قطع الأشجار|إيقاف قطع الأشجار|منجنيق واحد لكل حصن مكتمل|الطريق مسدود"
 };
+// What can stand in the way, in the order of Tribock.BarrierKind.
+const obstacles = {
+ de:"Bäume|Felsen|Gebäude|Fahne|Berg|Wasser|Steilhang|Brücke|Pflanzen|Strasse|Tribock|Waren an der Fahne",
+ en:"trees|rocks|building|flag|mountain|water|steep slope|bridge|plants|road|trebuchet|goods at the flag",
+ fr:"arbres|rochers|bâtiment|drapeau|montagne|eau|pente raide|pont|plantes|route|trébuchet|marchandises au drapeau",
+ it:"alberi|rocce|edificio|bandiera|montagna|acqua|pendio ripido|ponte|piante|strada|trabucco|merci alla bandiera",
+ es:"árboles|rocas|edificio|bandera|montaña|agua|pendiente pronunciada|puente|plantas|camino|trabuquete|mercancías en la bandera",
+ nl:"bomen|rotsen|gebouw|vlag|berg|water|steile helling|brug|planten|weg|blijde|goederen bij de vlag",
+ pt:"árvores|rochas|edifício|bandeira|montanha|água|encosta íngreme|ponte|plantas|estrada|trabuco|mercadorias na bandeira",
+ pl:"drzewa|skały|budynek|flaga|góra|woda|stromy stok|most|rośliny|droga|trebusz|towary przy fladze",
+ tr:"ağaçlar|kayalar|bina|bayrak|dağ|su|dik yamaç|köprü|bitkiler|yol|mancınık|bayraktaki mallar",
+ sv:"träd|klippor|byggnad|flagga|berg|vatten|brant sluttning|bro|växter|väg|blida|varor vid flaggan",
+ zh:"树木|岩石|建筑|旗帜|山地|水域|陡坡|桥梁|植物|道路|投石机|旗帜旁的货物",
+ hi:"पेड़|चट्टानें|इमारत|झंडा|पहाड़|पानी|खड़ी ढलान|पुल|पौधे|सड़क|गुलेल|झंडे पर सामान",
+ ar:"أشجار|صخور|مبنى|راية|جبل|ماء|منحدر حاد|جسر|نباتات|طريق|منجنيق|بضائع عند الراية"
+};
+const obstacleName = n => (obstacles[document.documentElement.lang] || obstacles.en).split("|")[n];
+const flagArt='<path fill="#c08a4a" d="M8 3h3v26H8z"/><path fill="#4fd0dc" d="M11 4l16 5-16 7z"/>';
+const obstacleArt = [
+    '<path fill="#8a4f28" d="M14 21h4v9h-4z"/><path fill="#6cc04c" d="M16 2l9 11h-4l7 10H4l7-10H7z"/>',
+    '<path fill="#9fb0ba" d="M3 27l4-14 9-7 9 7 4 14z"/><path fill="#e6eff2" d="M7 13l9-7 2 9-7 4z"/>',
+    '<path fill="#e3c08a" d="M7 15h18v13H7z"/><path fill="#d9533a" d="M2 16L16 4l14 12z"/><path fill="#5d3318" d="M13 20h6v8h-6z"/>',
+    flagArt,
+    '<path fill="#8b97a0" d="M1 28L13 6l6 11 3-4 9 15z"/><path fill="#fff" d="M13 6l6 11-6-3-5 2z"/>',
+    '<path fill="none" stroke="#6fd3f2" stroke-width="4" stroke-linecap="round" d="M4 11q4-5 8 0t8 0 8 0M4 21q4-5 8 0t8 0 8 0"/>',
+    '<path fill="#b08d58" d="M3 28L27 5v23z"/><path fill="none" stroke="#fff0c2" stroke-width="3" d="M3 22L20 5"/>',
+    '<path fill="none" stroke="#d99a55" stroke-width="4" d="M3 14q13-9 26 0M3 25q13-9 26 0M9 12v9M16 10v9M23 12v9"/>',
+    '<path fill="#8bc653" d="M14 29V16Q5 17 4 6q9 1 11 8 1-9 12-11-1 12-9 13v13z"/>',
+    '<path fill="#d8b06c" d="M12 3h8l8 26H4z"/><path stroke="#7a5427" stroke-width="2.5" stroke-dasharray="4 3" d="M16 4v25"/>',
+    '<path fill="none" stroke="#d99a55" stroke-width="3.5" d="M4 22h24M9 21L25 4M11 21l6-11 4 11"/><g fill="#8a4f28" stroke="#ffe0a0" stroke-width="2"><circle cx="9" cy="25" r="4"/><circle cx="23" cy="25" r="4"/></g>',
+    flagArt+'<path fill="#e0a860" stroke="#5d3318" stroke-width="1.5" d="M14 18h14v11H14z"/><path stroke="#5d3318" stroke-width="1.5" d="M14 23h14M21 18v11"/>'
+];
 const label = n => (captions[document.documentElement.lang] || captions.en).split("|")[n];
 export const siegeName=()=>label(0), siegePicture=()=>art(0), depotName=()=>label(12), depotPicture=()=>art(1);
 function el(tag, cls) {
@@ -137,14 +169,14 @@ export function previewSiegeRoute(point) {
     });
 }
 
-let dock,markers,place,send,good,knight,demolish,selected,mode=0,choice=null,timer,last="";
+let dock,markers,place,send,good,knight,demolish,selected,mode=0,choice=null,timer,last="",blockedWay=false;
 const clearAim=()=>send("SiegeTap",0,0,-1,0);
 function close(reset=true) {
     if(!dock)return;
     if(reset && mode)clearAim();
     if(reset && (selected?.kind==="own"))send("SelectSiege",0);
     cancelAnimationFrame(hoverFrame);hoverFrame=0;
-    selected=null; mode=0; choice=null; last="";
+    selected=null; mode=0; choice=null; last=""; blockedWay=false;
     clearInterval(timer);
     dock.hidden=true;
     dock.replaceChildren();
@@ -170,6 +202,9 @@ function refresh() {
     const data=send("SiegeInfo",selected.kind,selected.id);
     if(!data)return close();
     if(data!==last) draw(data);
+    if(!blockedWay || mode!==1 || choice!==null)return;
+    const tile=send("SiegeTap",0,0,18,selected.id);
+    if(tile){blockedWay=false;choice=+tile;draw(last);}
 }
 export function orderSelectedSiege(point) {
     if(selected?.kind!=="own")return false;
@@ -178,7 +213,8 @@ export function orderSelectedSiege(point) {
         (+info[2]===phase.idle || +info[2]===phase.drive) && !+info[7] && !+info[14] && +info[4] ? 1 : 0;
     if(!action || mode && mode!==action)return false;
     const tile=send("SiegeTap",...point,action,selected.id);
-    if(tile && action===1) {
+    if(tile?.[0]==="!"){mode=action;missed(action,tile);}
+    else if(tile && action===1) {
         if(!send("SiegeAction",action,selected.id,+tile))failure();
         else { mode=0;choice=null;clearAim();refresh(); }
     } else if(tile)command(action,+tile);
@@ -198,7 +234,7 @@ export function siegeTap(p,invoke) {
             return true;
         }
         if((mode===3 || mode===16) && data) { command(mode,+data); return true; }
-        if(!data) { missed(mode); return true; }
+        if(!data || data[0]==="!") { missed(mode,data); return true; }
         choice=+data;
         draw(last);
         return true;
@@ -210,20 +246,24 @@ export function siegeTap(p,invoke) {
     return true;
 }
 // A place out of reach only drops that choice. The order stays open for the next tap.
-function missed(action) {
+function missed(action,blocked="") {
     if(mode){choice=null;draw(last);}
     else if(action!==1)clearAim();
-    failure(action);
+    blockedWay=!!blocked;
+    failure(action,blocked);
+    const kinds=(blocked||"").slice(1).split(",").filter(Boolean);
+    if(kinds.length)window.dispatchEvent(new CustomEvent("wimpeltal-siege-blocked",{detail:kinds}));
 }
 let noteTimer;
 // Only a missed target needs words. Other refusals just flash.
-function failure(action=mode||1) {
+function failure(action=mode||1,blocked="") {
     clearTimeout(noteTimer);
     dock.querySelector(".siege-note")?.remove();
     const note=el("span","siege-note");
     note.setAttribute("role","status");
     dock.append(note);
-    note.textContent=action===1?label(23):[3,16].includes(action)?label(17):"";
+    const names=(blocked||"").slice(1).split(",").filter(Boolean).map(obstacleName).join(", ");
+    note.textContent=action===1?label(23)+(names && ": "+names):[3,16].includes(action)?label(17):"";
     noteTimer=setTimeout(()=>note.remove(),action===1?6500:2200);
     dock.animate([{outline:"2px solid #ff7944"},{outline:"2px solid transparent"}],460);
 }
@@ -241,7 +281,7 @@ function command(action,value=0,id=selected.id) {
 }
 function choose(action,value=null) {
     if(mode)clearAim();
-    mode=action; choice=value;
+    mode=action; choice=value; blockedWay=false;
     if(action===3 || action===16 || action===17)send("SiegeTap",-1,-1,action,selected.id);
     draw(last);
 }
@@ -365,6 +405,10 @@ export function siegePins(text,reset) {
             pin=el("i");
             pin.className="siege-pin pin-"+kind;
             if(kind==="l")pin.append(good(9));
+            if(kind[0]==="o") {
+                pin.className="siege-pin pin-o";
+                pin.innerHTML='<svg viewBox="0 0 32 32">'+obstacleArt[+kind.slice(1)]+"</svg>";
+            }
             dock.parentElement.append(pin);
             markers.set(key,pin);
         }
