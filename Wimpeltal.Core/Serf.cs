@@ -5813,6 +5813,8 @@ namespace Wimpeltal
                 {
                     // Serf has reached a flag.
                     // Search for a destination if none is known.
+                    if (Game.RulesV70 && GoesHome && TryNextRoad(sourceFlag) && SerfState != State.Walking) return;
+
                     if (stateData.Walking.Destination == 0)
                     {
                         int nearestInventory = sourceFlag.FindNearestInventoryForSerf();
@@ -5975,6 +5977,7 @@ namespace Wimpeltal
                     // Current position occupied by waiting transporter 
                     if (stateData.Walking.WaitCounter < 0)
                     {
+                        if (TryServeEmptyRoad(GetFlagAtPosition())) return;
                         if (stateData.Walking.Resource != Resource.Type.None)
                         {
                             var stop = GetFlagAtPosition();
@@ -6007,6 +6010,7 @@ namespace Wimpeltal
                         if (state.TrainingStage == CarrierStage.ResidentWorking)
                         {
                             ClearCarrierRoad();
+                            if (TryNextRoad(GetFlagAtPosition())) return;
                             BeginResidentReturn();
                             return;
                         }
@@ -6025,6 +6029,7 @@ namespace Wimpeltal
                     if (TryStartFlagDelivery(flag))
                         return;
 
+                    if (TryServeEmptyRoad(flag)) return;
                     if (!TryReturnResidentFromRoad(flag))
                         TransporterMoveToFlag(flag);
                 }

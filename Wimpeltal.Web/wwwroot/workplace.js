@@ -286,7 +286,6 @@ export function prepareWorkplace(menu, host, sheets, t, invoke) {
                     say("Für die Beförderung fehlt ein freies Wohnhaus im Wegenetz.","Promotion requires a free residence on the road network.","Per la promozione manca una casa libera nella rete stradale.","Il manque une maison libre sur le réseau pour la promotion.","Falta una casa libre en la red de caminos para el ascenso.","Voor promotie ontbreekt een vrij huis aan het wegennet."),
                     say("Ein Wohnhaus ist frei. Die Ausbildung belegt dort einen Platz.","Training uses one place in a vacant residence.","La formazione occupa un posto in una casa libera.","La formation occupe une place dans une maison libre.","La formación ocupa una plaza en una casa libre.","De opleiding gebruikt één plek in een vrij huis."),
                     say("Der Ausbildungsplatz ist reserviert.","A training place is reserved.","Posto riservato per la formazione.","Une place est réservée.","Plaza reservada para la formación.","Opleidingsplek gereserveerd."),
-                    say("Die Ausbildung ist abgeschlossen.","Training complete.","Formazione completata.","Formation terminée.","Formación completada.","Opleiding voltooid.")
                 ][state] ?? ""; // No housing advice while orders or road assignment are unavailable.
                 if (state === 1) {
                     action = "PromoteCarrier";

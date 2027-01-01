@@ -365,7 +365,7 @@ public partial class Game
                 Repairs.Find(r => r.House == b.Index) is { } repair)
                 b.RepairProgress = repair.Work = Math.Max(0, repair.Work -
                     (b.BuildingType == Building.Type.Castle ? 18 : 50));
-            if(GetPlayer(b.Player).IsAI) SiegeOrder(GetPlayer(b.Player),10,b.Index,b.Position);
+            if(GetPlayer(b.Player).IsAI && !WaitsWithRepairs(b)) SiegeOrder(GetPlayer(b.Player),10,b.Index,b.Position);
         }
         RecordTribockHit(s.Owner);
     }
@@ -393,10 +393,32 @@ public partial class Game
         b.RepairWorker = false;
     }
 
+    // A good commander does not carry boards and stones into the next hit.
+    internal bool WaitsWithRepairs(Building b) => RulesV70 && GetPlayer(b.Player) is { IsAI: true } p &&
+        (p.AISkill >= 30 || p.AI?.SiegePlanner == true) && (Tribocks.Exists(t => t.Built && !t.Burning &&
+            t.Guards > 0 && (t.Stones > 0 || t.LoadFlag < Map.TileCount || t.Phase == SiegePhase.Moving) && !AreAllies(t.Owner, b.Player) && (t.CanFireAt(b.Position) ||
+                t.Destination < Map.TileCount && t.CanFireFrom(t.Destination, b.Position))) ||
+            SiegeShots.Exists(s => s.Target == b.Position && s.Age < s.Duration));
+
+    // Once the wagons are gone the damage is repaired. Material already
+    // ordered when a wagon arrives goes back to the stores.
+    internal void PlanRepairs()
+    {
+        foreach (var b in Buildings.ToArray())
+        {
+            if (b.SiegeDamage == 0 || b.IsBurning || GetPlayer(b.Player) is not { IsAI: true } p) continue;
+            bool wait = WaitsWithRepairs(b);
+            if (b.RepairProgress < 0 && !wait) SiegeOrder(p, 10, b.Index, b.Position);
+            else if (wait && Repairs.Find(r => r.House == b.Index) is { Working: false, Work: 0 })
+                SiegeOrder(p, 13, b.Index, b.Position);
+        }
+    }
+
     void UpdateSiege(bool second)
     {
         if (second && FadingLogs.Count != 0) FadingLogs.RemoveAll(log => log.Opacity <= 0);
         if(second && GameTime%30==0 && TrebuchetUnlocked) SiegeStrategy();
+        if(RulesV70 && second && GameTime%30==0 && TrebuchetUnlocked) PlanRepairs();
         if(!HasSiege)return;
         if(HasStoneRuns) UpdateStoneRuns(tickDifference);
         for(int i=0;i<SiegeShots.Count;)

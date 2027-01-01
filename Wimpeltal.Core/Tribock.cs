@@ -199,42 +199,122 @@ internal sealed partial class Tribock
         return Pace * scale * Serf.WalkingDuration((int)map.GetHeight(to) - (int)map.GetHeight(from));
     }
 
-    // Only a confirmed move asks for an explanation. Collect it at the edge
-    // of the actual reachable region, without a second search on hover.
-    internal sealed class Obstruction
-    {
-        internal uint Tile { get; private set; } = None;
-        int best = int.MaxValue;
-        internal void Consider(Map map, uint from, uint tile, uint end)
-        {
-            int distance = map.Distance(tile, end);
-            if (distance >= map.Distance(from, end)) return;
-            var obj = map.GetObject(tile);
-            bool clearable = Map.IsRock(obj) || obj is >= Map.Object.Tree0 and <= Map.Object.Pine7;
-            int score = 2 * distance + (clearable ? 0 : 3);
-            if (score >= best) return;
-            best = score;
-            Tile = tile;
-        }
-    }
+    internal enum BarrierKind { Tree, Object, Ground }
 
-    internal List<uint> Path(uint end, Obstruction block = null)
+    // One step over enemy land weighs as much as three at home. The choice of
+    // targets by the AI has its own risk and stays as it is.
+    const int EnemyLand = 2 * Pace * Serf.FlatStepTicks;
+    int Danger(uint tile) => game.RulesV70 && game.Map.HasOwner(tile) && !game.AreAllies(Owner, game.Map.GetOwner(tile)) &&
+        !game.GetPlayer(Owner).IsAI ? EnemyLand : 0;
+
+    internal List<uint> Path(uint end)
     {
-        if (CuttingTrees || end >= game.Map.TileCount) return null;
-        if (!CanStand(end))
-        {
-            block?.Consider(game.Map, Position, end, end);
-            return null;
-        }
+        if (CuttingTrees || end >= game.Map.TileCount || !CanStand(end)) return null;
         if (Phase == SiegePhase.Moving && To != None)
         {
             // Finish only the reserved edge. Do not reset wheel rotation, position
             // or the crew's movement when the player gives a new destination.
-            var rest = SearchRoute(end, 0, null, int.MaxValue, To, None, false, out _, block);
+            var rest = SearchRoute(end, 0, null, int.MaxValue, To);
             rest?.Insert(0, To);
             return rest;
         }
-        return end == Position ? null : SearchRoute(end, 0, null, int.MaxValue, Position, None, false, out _, block);
+        return end == Position ? null : SearchRoute(end, 0, null, int.MaxValue, Position);
+    }
+
+    // The player's own choice of route: a trip around half the valley is refused
+    // like an unreachable place. The direct way and everything on it that has
+    // to go are shown instead: trees can be felled by the knights at once.
+    // Only a suggestion for the map, StartRoute still accepts any route.
+    internal List<uint> SensibleRoute(uint end, List<(uint Tile, BarrierKind Kind)> barriers = null, List<uint> direct = null)
+    {
+        const int flat = Pace * Serf.FlatStepTicks;
+        uint start = Phase == SiegePhase.Moving && To != None ? To : Position;
+        if (CuttingTrees || end >= game.Map.TileCount || end == start) return Path(end);
+        var path = Path(end);
+        int cost = path == null ? int.MaxValue : RouteTicks(start, path);
+        if (cost <= flat * (game.Map.Distance(start, end) * 3 / 2 + 6)) return path;
+        if (path == null && barriers == null) return null;
+        var found = new List<(uint, BarrierKind)>();
+        var way = ThroughBarriers(start, end, found);
+        if (path != null && (found.Count == 0 || cost <= 2 * RouteTicks(start, way) + 8 * flat)) return path;
+        barriers?.AddRange(found);
+        direct?.AddRange(way);
+        return null;
+    }
+
+    int RouteTicks(uint start, List<uint> path)
+    {
+        int ticks = 0;
+        foreach (uint tile in path)
+        {
+            for (int d = 0; d < 6 && tile != start; d++)
+                if (game.Map.Move(start, (Wimpeltal.Direction)d) == tile)
+                {
+                    ticks += StepTicks(start, tile, (Wimpeltal.Direction)d) + Danger(tile);
+                    break;
+                }
+            start = tile;
+        }
+        return ticks;
+    }
+
+    // What stops the wagon on this step, and how many flat steps of detour it is worth.
+    // A tree is quickly felled, a flag, rock or house can go too, a mountain never.
+    (uint Tile, BarrierKind Kind, int Steps) Barrier(uint from, uint to, Direction direction)
+    {
+        if (game.WagonStep(from, to, direction, this)) return (None, default, 0);
+        var map = game.Map;
+        var obj = map.GetObject(to);
+        bool Open(uint tile) => !map.BridgeDecks.ContainsKey(tile) &&
+            map.TypesWithin(tile, Map.Terrain.Grass0, Map.Terrain.Desert2);
+        if (!Open(to)) return (to, BarrierKind.Ground, Open(from) ? 20 : 3);
+        if (Math.Abs((int)map.GetHeight(to) - (int)map.GetHeight(from)) > 3 ||
+            map.BridgeEdges.ContainsKey((from, direction)) || map.RoadSegmentInWater(from, direction))
+            return (to, BarrierKind.Ground, 20);
+        uint wall = game.WagonWall(to, from);
+        if (wall != None) return (wall, BarrierKind.Object, 16);
+        return obj is >= Map.Object.Tree0 and <= Map.Object.Pine7 ? (to, BarrierKind.Tree, 1) : (to, BarrierKind.Object, 14);
+    }
+
+    // The way the player had in mind, straight through whatever is in between.
+    List<uint> ThroughBarriers(uint start, uint end, List<(uint, BarrierKind)> found)
+    {
+        const int flat = Pace * Serf.FlatStepTicks;
+        var map = game.Map;
+        var open = new PriorityQueue<(uint tile, int cost),(int,uint)>();
+        var back = new Dictionary<uint,(uint from, int cost)> { [start] = (start,0) };
+        open.Enqueue((start,0),(0,start));
+        while (open.TryDequeue(out var step, out _) && step.tile != end)
+        {
+            if (step.cost != back[step.tile].cost) continue;
+            for (int d = 0; d < 6; d++)
+            {
+                var direction = (Wimpeltal.Direction)d;
+                uint next = map.Move(step.tile, direction);
+                int cost = step.cost + StepTicks(step.tile, next, direction) + Danger(next) + flat * Barrier(step.tile, next, direction).Steps;
+                if (back.TryGetValue(next, out var earlier) && earlier.cost <= cost) continue;
+                back[next] = (step.tile, cost);
+                open.Enqueue((next, cost), (cost + flat * map.Distance(next, end), next));
+            }
+        }
+        var path = new List<uint>();
+        for (uint at = end; at != start; at = back[at].from) path.Add(at);
+        path.Reverse();
+        uint previous = start;
+        foreach (uint tile in path)
+        {
+            for (int d = 0; d < 6; d++)
+            {
+                if (map.Move(previous, (Wimpeltal.Direction)d) != tile) continue;
+                var block = Barrier(previous, tile, (Wimpeltal.Direction)d);
+                if (block.Tile != None && !found.Contains((block.Tile, block.Kind))) found.Add((block.Tile, block.Kind));
+                break;
+            }
+            previous = tile;
+        }
+        // A road is fine to cross but not to park on.
+        if (map.Paths(end) != 0 && !found.Exists(b => b.Item1 == end)) found.Add((end, BarrierKind.Object));
+        return path;
     }
 
     // Search all reachable firing positions together. A bounded search keeps
@@ -255,7 +335,7 @@ internal sealed partial class Tribock
         SearchRoute(end, radius, risk, budget, start, futureFlag, false, out _);
 
     List<uint> SearchRoute(uint end, int radius, Func<uint, int> risk, int budget, uint start, uint futureFlag,
-        bool ignoreWagons, out int score, Obstruction block = null)
+        bool ignoreWagons, out int score)
     {
         if (start == None) start = Position;
         var map = game.Map;
@@ -286,12 +366,8 @@ internal sealed partial class Tribock
                 if (next == futureFlag) continue;
                 bool seen = back.TryGetValue(next, out var earlier);
                 if (seen && earlier.cost <= step.cost + Pace * Serf.FlatStepTicks) continue;
-                if (!game.WagonStep(cur, next, direction, this, ignoreWagons))
-                {
-                    if (!seen) block?.Consider(map, cur, next, end);
-                    continue;
-                }
-                int cost = step.cost + StepTicks(cur, next, direction);
+                if (!game.WagonStep(cur, next, direction, this, ignoreWagons)) continue;
+                int cost = step.cost + StepTicks(cur, next, direction) + (risk == null ? Danger(next) : 0);
                 if (seen && earlier.cost <= cost) continue;
                 back[next] = (cur,cost);
                 int remaining = Math.Max(0, map.Distance(next,end) - radius);
@@ -364,10 +440,22 @@ internal sealed partial class Tribock
                     return;
                 }
             }
-            Route = Path(Destination) ?? [];
+            Route = NextRoute();
             RouteStep = 0;
+            if (Route.Count == 0) break;
         }
         Halt();
+    }
+
+    // Something came into the way. Rule 70: a wagon of the player drives around
+    // it, but not around half the valley. It stops there and the player decides.
+    List<uint> NextRoute()
+    {
+        var path = Path(Destination) ?? [];
+        if (!game.RulesV70 || path.Count == 0 || RouteStep >= Route.Count || game.GetPlayer(Owner).IsAI || !CanStand(Position))
+            return path;
+        int rest = RouteTicks(Position, Route.GetRange(RouteStep, Route.Count - RouteStep));
+        return RouteTicks(Position, path) <= 2 * rest + 8 * Pace * Serf.FlatStepTicks ? path : [];
     }
 
     internal void Halt()

@@ -699,7 +699,6 @@ const labels = new Map([
     ["Train knights", ["Treinar cavaleiros", "Wyszkol rycerzy", "Şövalyeleri eğit", "Träna riddare", "训练骑士", "योद्धाओं को प्रशिक्षित करें", "تدريب الفرسان"]],
     ["Trainee", ["Aprendiz", "Rekrut", "Acemi", "Rekryt","见习骑士", "प्रशिक्षु", "متدرّب"]],
     ["Training arena", ["Arena de treino", "Arena treningowa", "Eğitim alanı", "Träningsarena","训练场", "प्रशिक्षण अखाड़ा", "ساحة التدريب"]],
-    ["Training complete.", ["Treino completo.", "Trening zakończony.", "Eğitim tamamlandı.", "Träning komplett.","训练完成。", "प्रशिक्षण पूरा हुआ।", "اكتمل التدريب."]],
     ["Training paused", ["O treino parou", "Szkolenia wstrzymane", "Eğitim duraklatıldı", "Träning paused","训练暂停", "प्रशिक्षण रुका है", "توقّف التدريب مؤقتًا"]],
     ["Training uses one place in a vacant residence.", ["O treinamento utiliza um lugar em uma residência vazia.", "Trening wykorzystuje jedno miejsce w pustej rezydencji.", "Eğitim boş bir konutta tek bir yer kullanır.", "Utbildning använder ett ställe i en ledig bostad.","训练需要占用空置住宅中的一个名额。", "प्रशिक्षण के लिए खाली आवास की एक जगह लगती है।", "يحتاج التدريب إلى مكان واحد في مسكن شاغر."]],
     ["Trains two knights from different garrisons", ["Treina dois cavaleiros de guarnições diferentes", "Szkoli dwóch rycerzy z różnych garnizonów", "Farklı garnizonlardan iki şövalyeyi eğitir", "Tränar två riddare från olika garnisoner", "训练两名来自不同驻地的骑士", "अलग-अलग चौकियों के दो योद्धाओं को प्रशिक्षित करता है", "تدرّب فارسين من حاميتين مختلفتين"]],

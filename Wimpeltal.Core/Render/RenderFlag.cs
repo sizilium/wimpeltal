@@ -131,6 +131,17 @@ namespace Wimpeltal.Render
             }
         }
 
+        // The painted pole above the ground line of its tile.
+        internal const int PoleDepth = 5;
+
+        // Just in front of the near handrail. A level span sorts at its lower bank.
+        internal static int BankRaise(Map map, uint bank, Bridge span)
+        {
+            uint far = span.Start == bank ? span.End : span.Start;
+            int above = map.DistanceY(bank, far) == 0 ? 4 * ((int)map.GetHeight(bank) - (int)map.GetHeight(far)) : 0;
+            return RenderSerf.BridgeRailDepth + 1 - PoleDepth + Math.Max(0, above);
+        }
+
         static int GetResourceBaseLineOffset(int slot) => slot < 3 ? -2 : 2;
 
         protected override void Create(ISpriteFactory spriteFactory, DataSource dataSource)
@@ -202,7 +213,11 @@ namespace Wimpeltal.Render
                 for (var dir = Direction.Right; dir <= Direction.Up; ++dir)
                 {
                     if (dir is Direction.DownRight or Direction.Down) continue;
-                    if (flag.Game.BridgeAt(position, dir) != null) { bank = 128; break; }
+                    if (flag.Game.BridgeAt(position, dir) is { } span)
+                    {
+                        bank = waving == null ? 128 : Math.Max(bank, BankRaise(flag.Game.Map, position, span));
+                        if (waving == null) break;
+                    }
                 }
 
             sprite.BaseLineOffset = bank + flagBaseLine - spriteOffsets[(int)offset].Y - SpriteHeight;
@@ -278,7 +293,9 @@ namespace Wimpeltal.Render
 
                     resourceSprite.X = renderPosition.X + info.Position.X + ResPos[i * 2];
                     resourceSprite.Y = renderPosition.Y + info.Position.Y + ResPos[i * 2 + 1];
-                    resourceSprite.BaseLineOffset = bank + baselineOffset;
+                    // On a painted bank all wares sort with the pole: in front
+                    // of the rail, behind the trees of the next row.
+                    resourceSprite.BaseLineOffset = bank + baselineOffset + (bank != 0 && waving != null ? i < 3 ? 2 : -2 : 0);
                     resourceSprite.Visible = true;
                 }
                 else

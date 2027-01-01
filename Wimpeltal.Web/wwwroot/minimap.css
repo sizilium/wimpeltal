@@ -2,14 +2,15 @@
     position: absolute;
     right: clamp(4px, 1cqw, 1rem);
     bottom: calc(clamp(3px, 1cqw, .8rem) + clamp(84px, 10.5cqw, 115px));
-    width: min(25cqw, 31dvh, 17rem);
-    aspect-ratio: 1.25;
+    width: min(28cqw, 38dvh, 19rem);
+    aspect-ratio: 1.6;
     border: 2px solid #d3a467;
     border-radius: .8rem;
     background: #142922;
     box-shadow: 0 0 0 3px #142922, 0 .3rem 1rem #071a1799;
     overflow: hidden;
 }
+#minimap.wide { width: min(42cqw, 56dvh, 27rem); }
 #stage #minimap canvas {
     position: absolute;
     inset: 0;

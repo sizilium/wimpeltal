@@ -48,7 +48,7 @@ def run(browser, name, url, out):
         window.mount = (lang, sample) => {
             localize(lang);
             const data = {
-                carrier:[0,0,1,1], carrierFull:[0,0,1,0], carrierHelper:[0,0,1,4], carrierFastHelper:[0,0,1,5],
+                carrier:[0,0,1,1], carrierFull:[0,0,1,0], carrierAdvanced:[0,0,1,3], carrierHelper:[0,0,1,4], carrierFastHelper:[0,0,1,5],
                 home:[1,25,0,0], arena:[2,26,0,2,1,4,37,15],
                 tavern:[7,28,0,4,4,0,240,3,1,76,5,125,6,12,7,180],
                 attack:[1,3,6,1,202,51,30,-1,0,6,41,1,2,4,59,0,1,5,86,1],
@@ -106,7 +106,7 @@ def run(browser, name, url, out):
                 samples = ["siege"]
             else:
                 samples.extend("arena home carrier tavern attack directions flag rations game quit statistics".split())
-            samples.extend(["carrierFull", "carrierHelper", "carrierFastHelper"])
+            samples.extend(["carrierFull", "carrierAdvanced", "carrierHelper", "carrierFastHelper"])
             for sample in samples:
                 page.evaluate("args=>mount(...args)", [lang, sample])
                 if lang == "de" or (lang == "ar" and sample == "siege"):
@@ -116,8 +116,12 @@ def run(browser, name, url, out):
                 if sample.startswith("carrier"):
                     assert panel.locator("[data-action=PromoteCarrier]:visible").count() == int(sample == "carrier")
                     assert panel.locator(".workplace-bonus:visible").count() == int(sample != "carrierHelper")
+                    if sample == "carrierAdvanced":
+                        assert not panel.locator(".workplace-bonus ~ p").count()
                     if lang == "de":
                         content = panel.inner_text()
+                        if sample == "carrierAdvanced":
+                            assert "Fortgeschrittener Träger" in content
                         if sample.endswith("Helper"):
                             assert "Aushilfe" in content and "Wohnhaus" not in content and "ausbilden" not in content
                         if sample == "carrierFull":

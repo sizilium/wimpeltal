@@ -216,7 +216,8 @@
     }
     #game-hud .hud-clock { display:none; }
     #game-hud #hud-help { display:none; }
-    #minimap { bottom:calc(var(--bottom) + 68px); right:calc(6px + var(--right)); width:min(50vw,45vh,15rem); width:min(50vw,45dvh,15rem); }
+    #minimap { bottom:calc(var(--bottom) + 68px); right:calc(6px + var(--right)); width:min(58vw,45vh,17rem); width:min(58vw,45dvh,17rem); }
+    #minimap.wide { width:min(76vw,75vh,22rem); width:min(76vw,75dvh,22rem); }
     #game-menus {
         padding:calc(5px + var(--top)) calc(5px + var(--right)) calc(5px + var(--bottom)) calc(5px + var(--left));
     }
@@ -253,9 +254,10 @@
         #game-hud { right:calc(2 * var(--hud-shift)); }
         #minimap {
             bottom:calc(var(--bottom) + 5px);
-            box-sizing:border-box;
-            max-width:calc(var(--hud-side) + var(--hud-shift) - var(--right) - 16px);
+            max-width:calc(var(--hud-side) + var(--hud-shift) - var(--right) - 20px);
         }
+        /* A strip beside the bar would be too low to read. */
+        #minimap.wide { bottom:calc(var(--bottom) + 68px); max-width:none; }
         #tutorial-guide {
             width:min(25em,calc(47% - var(--left) - 8px));
             max-height:calc(100% - var(--top) - var(--bottom) - 130px);

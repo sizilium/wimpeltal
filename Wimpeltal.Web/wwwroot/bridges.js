@@ -223,9 +223,32 @@ function timbers(c, dx, dy, progress, nextLayer) {
     railings(1);
 }
 
+// Draw order above the ground line, shared with BridgeRaise in RenderSerf.
+const DECK=10, RAIL=24, STRIP=10, MAX_STRIPS=14;
+
+// The strips of a span as [top, height, ground], all from its first bank.
+// A level span is one quad at the lower bank. Across the rows every strip sorts
+// at the ground below it, so trees beside and in front of it stay in front.
+export function bridgeStrips(dy) {
+    const h=Math.abs(dy)+40, y=24-Math.min(0,dy);
+    if (Math.abs(dy)<=16) return [[0,h,Math.max(0,dy)]];
+    const n=Math.min(MAX_STRIPS,Math.ceil(h/STRIP)), strips=[];
+    for (let i=0;i<n;i++) {
+        const top=i*h/n, middle=top+h/n/2-y;
+        // The arch lifts the wood off its ground line, by the same curve as above.
+        let ground=middle;
+        for (let k=0;k<8;k++) {
+            const s=Math.sin(Math.PI*Math.max(0,Math.min(1,ground/dy)));
+            ground=middle+11*s*(.62+.38*s);
+        }
+        strips.push([top,h/n,Math.max(Math.min(0,dy),Math.min(Math.max(0,dy),ground))]);
+    }
+    return strips;
+}
+
 // Reuse slots when a build step changes. No texture per game object or tick.
 export function createBridges(texture,draw) {
-    const cache=new Map(), batch=new Float32Array(48);
+    const cache=new Map(), batch=new Float32Array(16*(1+2*MAX_STRIPS));
     function sheet(dx,dy,progress) {
         const key=dx+","+dy+","+progress;
         let item=cache.get(key);
@@ -245,21 +268,24 @@ export function createBridges(texture,draw) {
         timbers(c,dx,dy,progress,()=>c.translate(0,h));
         texture(id,image.width,image.height,density,c.getImageData(0,0,image.width,image.height).data);
         image.width=image.height=0;
-        item={id,w,h,x,y};
+        item={id,w,h,x,y,strips:bridgeStrips(dy)};
         cache.set(key,item);
         return item;
     }
     return (zoom,height,shadows,bytes)=>{
         const data=new Float32Array(bytes.slice().buffer);
         for (let i=0;i<data.length;i+=6) {
-            const {id,w,h,x,y}=sheet(data[i+2],data[i+3],data[i+5]);
-            const z=data[i+4];
-            for (let j=0;j<3;j++) {
-                const depth = j === 0 ? .037 : j === 1 ? z+.00015 : z+.00118;
-                batch.set([data[i]-x*zoom,data[i+1]-y*zoom,w*zoom,h*zoom,0,j*h,0,0,
-                    w,h,depth,0,1,1,1,1],16*j);
-            }
-            draw(id,shadows?3:2,height,shadows?batch:batch.subarray(16));
+            const {id,w,h,x,y,strips}=sheet(data[i+2],data[i+3],data[i+5]);
+            const z=data[i+4], base=Math.max(0,data[i+3]);
+            const quad=(k,layer,top,tall,depth)=>batch.set([data[i]-x*zoom,data[i+1]+(top-y)*zoom,
+                w*zoom,tall*zoom,0,layer*h+top,0,0,w,tall,depth,0,1,1,1,1],16*k);
+            quad(0,0,0,h,.037);
+            const n=strips.length;
+            strips.forEach(([top,tall,ground],k)=>{
+                quad(1+k,1,top,tall,z+(ground-base+DECK)*.00001);
+                quad(1+n+k,2,top,tall,z+(ground-base+RAIL)*.00001);
+            });
+            draw(id,2*n+(shadows?1:0),height,shadows?batch.subarray(0,16*(1+2*n)):batch.subarray(16,16*(1+2*n)));
         }
     };
 }

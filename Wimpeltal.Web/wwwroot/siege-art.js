@@ -410,11 +410,27 @@ export function createSiegeArt(upload,draw,play) {
         quad(x-w*.5*zoom,y-h*zoom,z,w,h,0,0,w,h);
         batch[n-5]=11; batch[n-4]=p;batch[n-3]=time;batch[n-2]=seed;batch[n-1]=0;
     }
+    // The breach smokes on: dark puffs rise from the hole, thinner and thinner.
+    function smoulder(id,x,y,z,life,quality) {
+        const puffs=quality===0?4:quality===1?8:12, rise=quality===0?3.2:3.8;
+        for(let j=0;j<puffs;j++) {
+            const run=life/rise+j/puffs, turn=Math.floor(run), u=run-turn;
+            const birth=life-u*rise;
+            if(birth<.3) continue;
+            const strength=clamp((46-birth)/24), seed=j+37*turn;
+            if(strength===0) continue;
+            const r=chip(id,seed+211), side=chip(id,seed+307)-.5;
+            const size=(13+11*r)*(.55+1.35*u);
+            tile(4,x+(side*9+u*u*17+sin(u*5+r*6)*2.5)*zoom,y-(2+u*(52+26*r))*zoom,z,size,size*.9,
+                .88*strength*sin(PI*u)**.7,.4+u*1.1+r);
+            batch[n-4]=batch[n-3]=batch[n-2]=.36+.32*u;
+        }
+    }
     return function render(scale,quality,w,h,gain,fast,time,elapsed,bytes) {
         const a=new Float32Array(bytes.slice().buffer);
         zoom=scale; height=h;
         frame++;
-        let cars=0,walls=0,shots=0,cutting=0;
+        let cars=0,walls=0,shots=0,fresh=0,cutting=0;
         const slowBefore=slowCars;
         slowCars=0;
         const density=quality===0?2:4;
@@ -575,7 +591,7 @@ export function createSiegeArt(upload,draw,play) {
                 flush(img);
                 if(job&&!fast&&passed(job.impact,0)) cue(id,"mallet",x,y,.72);
                 if(job&&!fast&&passed(job.cut,0)) cue(id,"saw",x,y,.67);
-            } else shots++;
+            } else { shots++; if(a[i+5]-a[i+6]<200) fresh++; }
         }
         if(shots) {
             const img=surface(textures,0,72,24,density,0,debrisSheet);
@@ -606,7 +622,9 @@ export function createSiegeArt(upload,draw,play) {
                 }
                 if(passed(age,duration)) cue(id,hit?material(kind):"ground",endX,endY,1.27);
                 const life=(age-duration)/50;
-                const chips=quality===0?7:quality===1?19:min(44,8+Math.floor(128/shots));
+                if(hit&&!a[i+14]) smoulder(id,endX,endY,z+23*depth,life,quality);
+                if(life>4) continue;
+                const chips=quality===0?7:quality===1?19:min(44,8+Math.floor(128/max(1,fresh)));
                 for(let j=0;j<chips;j++) {
                     const birth=j<7?0:.13*chip(id,j+83);
                     const u=life-birth;
@@ -645,7 +663,7 @@ export function createSiegeArt(upload,draw,play) {
                             z+22*depth,span,span*.9,.94*(1-k));
                     }
                 }
-                const smoke=quality===0?5:quality===1?11:min(24,6+Math.floor(72/shots));
+                const smoke=quality===0?5:quality===1?11:min(24,6+Math.floor(72/max(1,fresh)));
                 for(let j=0;j<smoke;j++) {
                     const u=clamp((life-.36*chip(id,j+173))/(1.1+chip(id,j+57)*1.21));
                     if(u<=0||u>=1) continue;

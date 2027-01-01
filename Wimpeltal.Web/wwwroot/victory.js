@@ -190,7 +190,10 @@ export function showReplay(host, replay, clock, sync) {
     row.className="realm-replay";
     const title=replayTitle();
     canvas.setAttribute("aria-label",title);
-    canvas.width=w*6; canvas.height=h*6;
+    // One sample is 3 high and as wide as the land needs.
+    const aspect=replay.aspect||w/h, cw=aspect*h*3/w, left=x=>Math.round(x*cw*2)/2;
+    canvas.width=Math.round(w*cw*2); canvas.height=h*6;
+    host.classList.toggle("wide",aspect>2);
     const c=canvas.getContext("2d");
     c.scale(2,2);
     range.type="range"; range.min=0; range.max=frames.length-1;
@@ -214,33 +217,33 @@ export function showReplay(host, replay, clock, sync) {
         const sites=[];
         for (let i=0;i<cells.length;i++) {
             const v=cells.charCodeAt(i), code=v&31, owner=code%9, kind=Math.floor(code/9);
-            const x=i%w*3, y=Math.floor(i/w)*3;
+            const x=left(i%w), wide=left(i%w+1)-x, y=Math.floor(i/w)*3;
             if (code>=27) {
                 const color=colors[1+(v>>5)];
                 c.fillStyle=color;
-                c.fillRect(x,y,3,3);
+                c.fillRect(x,y,wide,3);
                 sites.push({x,y,code,color});
                 continue;
             }
             c.fillStyle=land[v>>5];
-            c.fillRect(x,y,3,3);
+            c.fillRect(x,y,wide,3);
             if (owner) {
                 c.globalAlpha=territoryOpacity(ownerAt,owner,i%w,Math.floor(i/w),w,h);
                 c.fillStyle=colors[owner];
-                c.fillRect(x,y,3,3);
+                c.fillRect(x,y,wide,3);
                 c.globalAlpha=1;
             }
             if (kind) {
                 c.fillStyle=kind===2 ? "#fff0bc" : "#493a29";
-                c.fillRect(x+1,y+1,kind,kind);
+                c.fillRect(x+(wide-kind)/2,y+1,kind,kind);
             }
         }
         for (const {x,y,code,color} of sites.sort((a,b)=>a.code-b.code))
-            drawMapSite(c,x+1.5,y+1.5,types[code-27],color,code===31 ? 5 : 3.2,1);
+            drawMapSite(c,x+cw/2,y+1.5,types[code-27],color,code===31 ? 5 : 3.2,1);
         const mark=sync?.(current.seconds,entry);
         if (mark?.cell>=0) {
             c.beginPath();
-            c.arc((mark.cell%w+.5)*3,(Math.floor(mark.cell/w)+.5)*3,9,0,Math.PI*2);
+            c.arc((mark.cell%w+.5)*cw,(Math.floor(mark.cell/w)+.5)*3,9,0,Math.PI*2);
             c.strokeStyle="#11281d"; c.lineWidth=3.5; c.stroke();
             c.strokeStyle="#ffe27a"; c.lineWidth=1.8; c.stroke();
         }

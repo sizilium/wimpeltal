@@ -126,6 +126,9 @@ internal sealed partial class BrowserView
 
     readonly Dictionary<uint,Vector2> shotAims=[];
     Game shotGame;
+    // Drawing only: a breach goes on smoking long after its stone has left the game.
+    const int SmoulderTicks = 50 * Global.TICKS_PER_SEC;
+    readonly List<(SiegeShot Shot, Vector2 Aim, uint Tick)> smoulders = [];
 
     // Follow the logger's foot placements and contact times, including the
     // backsteps along the trunk. Interpolate the sword between sound phases.
@@ -171,7 +174,7 @@ internal sealed partial class BrowserView
         var now = RoadGame.SimulationTicks;
         var elapsed = unchecked(now-lastSiegeTick);
         lastSiegeTick = now;
-        if (RoadGame.Tribocks.Count + RoadGame.SiegeShots.Count + RoadGame.FadingLogs.Count + siegePoses.Count == 0) return;
+        if (RoadGame.Tribocks.Count + RoadGame.SiegeShots.Count + RoadGame.FadingLogs.Count + siegePoses.Count + smoulders.Count == 0) return;
         Vector2 Travel(uint a, uint b)
         {
             int dx=map.DistanceX(a,b), dy=map.DistanceY(a,b);
@@ -244,11 +247,19 @@ internal sealed partial class BrowserView
             }
         }
         if (RoadGame.SiegeShots.Count==0 || shotGame!=RoadGame) shotAims.Clear();
+        if (shotGame!=RoadGame) smoulders.Clear();
         shotGame=RoadGame;
         if (shotAims.Count>64)
             foreach (var old in shotAims.Keys.Where(k=>!RoadGame.SiegeShots.Any(s=>s.Index==k)).ToArray()) shotAims.Remove(old);
-        foreach (var shot in RoadGame.SiegeShots)
+        smoulders.RemoveAll(s => unchecked(now-s.Tick) >= SmoulderTicks || RoadGame.SiegeShots.Contains(s.Shot) ||
+            RoadGame.GetBuildingAtPosition(s.Shot.Target) is not { IsBurning:false, SiegeDamage:>0 } hurt || hurt.Index != s.Shot.Victim);
+        // While its stone is still in the game a breach is drawn once, from the stone.
+        int stones=RoadGame.SiegeShots.Count, past=smoulders.Count;
+        for (int k=0;k<stones+past;k++)
         {
+            int after=k-stones;
+            var shot=after<0 ? RoadGame.SiegeShots[k] : smoulders[after].Shot;
+            int age=after<0 ? shot.Age : shot.Duration+(int)unchecked(now-smoulders[after].Tick);
             var (x,y)=render.CoordinateSpace.ViewCoordinates(shot.Origin);
             var delta=Travel(shot.Origin,shot.Target);
             float angle=Angle(shot.Origin,shot.Target);
@@ -264,12 +275,15 @@ internal sealed partial class BrowserView
                 shotAims[shot.Index]=aim;
             }
             else if (!shot.Machine && shotAims.TryGetValue(shot.Index,out var thrown)) aim=thrown;
+            if (after>=0) aim=smoulders[after].Aim;
+            else if (!live && shot.Hit && !shot.Machine && smoulders.Count<past+12)
+                smoulders.Add((shot,aim,unchecked(now-(uint)(shot.Age-shot.Duration))));
             for(int n=-1;n<repeats.Count;n++)
             {
                 var middle=new Vector2(x,y)+delta*.5f;
                 if (!Project(middle,n,delta.Length()*.5f+220,out var p,out float z)) continue;
                 p-=zoom*delta*.5f;
-                siegePoses.AddRange([1,shot.Index,p.X,p.Y,z+delta.Y*.000005f,shot.Age,shot.Duration,delta.X,delta.Y,angle,
+                siegePoses.AddRange([1,shot.Index,p.X,p.Y,z+delta.Y*.000005f,age,shot.Duration,delta.X,delta.Y,angle,
                     (int)shot.Kind,aim.X,aim.Y,hits?1:0,shot.Machine?1:0]);
                 FillSiegeRecord();
             }

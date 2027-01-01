@@ -47,6 +47,9 @@
     #game-menus .endgame-panel:has(.chronicle-map) { width:min(100%,51rem); }
     .chronicle-view { grid-template-columns:minmax(0,4fr) minmax(0,5fr); gap:.8rem; }
     .chronicle-map + .chronicle { max-height:min(calc(35dvh + 3rem),24rem); }
+    /* A wide valley gets the full width, its events go below. */
+    .chronicle-view:has(.chronicle-map.wide) { grid-template-columns:minmax(0,1fr); }
+    .chronicle-map.wide + .chronicle { max-height:min(26dvh,16rem); }
 }
 @media (max-width:689px) {
     .game-menu .chronicle-map canvas { max-height:30dvh; }

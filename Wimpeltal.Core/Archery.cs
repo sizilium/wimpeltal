@@ -733,6 +733,8 @@ internal partial class Building
             BowBurnSeconds = 20;
         }
         else if (BowBurnSeconds > 0) BowBurnSeconds--;
+        if (Game.RulesV69 && Game.RulesV53 && BuildingType == Type.Castle && ignition == 0)
+            Game.GetPlayer(Player).PracticeCastleArchery(this);
         if (BowProgress >= 0) UpdateBowConstruction();
         if (Game.BowRulesV21 && BowCapacity > 0 && (Game.GameTime + Index) % 4 == 0)
             RequestStoredEquipment();

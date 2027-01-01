@@ -62,6 +62,10 @@ export function mapOverview(w, h, bytes) {
     const colors = teams.map(rgb => "rgb(" + rgb.join(",") + ")");
     const centre = paletteBytes + 4*((h/2)*w + w/2);
     world = {w, h, data, paletteBytes, teams, colors, home: data[centre + 3] === 24};
+    // A tile is 32 by 20 and every second map size is twice as wide. The frame
+    // takes the shape of the world, so the viewfinder looks like the screen.
+    panel.style.aspectRatio = String(w * 32 / (h * 20));
+    panel.classList.toggle("wide", w > h);
     draw();
 }
 

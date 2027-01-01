@@ -727,6 +727,22 @@ namespace Wimpeltal.Render
                 (x, left, 0, (local - 96) / 4);
         }
 
+        // The painted log and its stump sort at the foot line. A worker drawn further
+        // forward would stand in the crown of the next tree, which on a slope is
+        // only a few units lower.
+        internal static int LoggingBaseLine(bool painted) => painted ? 3 : 12;
+
+        // Draw order on a painted bridge, measured from the ground line below it:
+        // boats 0, deck and far rail 10, people 17 give or take a passing lane of 7,
+        // near rail 24, flag and goods of the near bank 25. A tree one row further down starts at 26, so the whole span
+        // stays behind it. bridges.js uses the same two numbers for the wood.
+        internal const int BridgeDeckDepth = 10, BridgeRailDepth = 24, BridgeWalkerDepth = 17;
+
+        // A level span is one quad at its lower bank. Across the rows the wood
+        // follows the ground in strips, and so do the people on it.
+        internal static int BridgeRaise(int dy, float t, int lift) => lift + BridgeWalkerDepth - PaintedFootDepth +
+            (Math.Abs(dy) > 16 ? 0 : (int)MathF.Round(Math.Max(0, dy) - dy * t));
+
         internal static float BridgeRise(float t)
         {
             float s = MathF.Sin(MathF.PI * Math.Clamp(t, 0, 1));
@@ -779,11 +795,50 @@ namespace Wimpeltal.Render
             SetBaseLineOffset(System.Math.Max(0, 1 + baseLine - (sprite.Y + sprite.Height)));
         }
 
-        void DrawFarmerInFrontOfFields(DataSource dataSource, Map map, uint position)
+        // Above the field, but one unit behind the first thing in front of the feet.
+        internal static int FarmerDepth(int own, int raised, int limit) =>
+            raised < limit ? raised : Math.Max(own, limit - 1);
+
+        void DrawFarmerInFrontOfFields(DataSource dataSource, Map map, uint position, float lift)
         {
+            int own = sprite.Y + sprite.Height + sprite.BaseLineOffset, raised = own, limit = int.MaxValue;
             RaiseAboveField(position);
             foreach (var direction in DirectionCycleCW.CreateDefault())
                 RaiseAboveField(map.Move(position, direction));
+            if (raised == own) return;
+
+            // The crops are flat. A tree, rock, flag or house between them that
+            // stands further forward than the farmer still covers the farmer.
+            if (dataSource is IBuildingMotion)
+            {
+                StayBehind(position);
+                foreach (var direction in DirectionCycleCW.CreateDefault())
+                    StayBehind(map.Move(position, direction));
+            }
+            raised = FarmerDepth(own, raised, limit);
+            if (raised > own) SetBaseLine(raised - 1);
+
+            void StayBehind(uint tile)
+            {
+                var thing = map.GetObject(tile);
+                var ground = map.RenderMap.CoordinateSpace.ViewCoordinates(tile);
+                if (thing is >= Map.Object.Tree0 and <= Map.Object.Pine7 or >= Map.Object.WaterTree0 and <= Map.Object.WaterTree3)
+                    Cover(13, 13, ground.Y + PaintedFootDepth);
+                else if (thing is >= Map.Object.LargeRock and <= Map.Object.Stone7)
+                    Cover(16, 16, ground.Y + 4);
+                else if (thing == Map.Object.Flag)
+                    Cover(2, 14, ground.Y + RenderFlag.PoleDepth);
+                else if (map.HasBuilding(tile))
+                    Cover(24, 24, GetBuildingBaseLine(tile, serf.Game, dataSource, map));
+
+                void Cover(int left, int right, int depth)
+                {
+                    // The slope of a step is added to the farmer's depth afterwards.
+                    depth -= (int)MathF.Ceiling(lift);
+                    if (depth > own && sprite.X < ground.X + right && ground.X - left < sprite.X + sprite.Width)
+                        limit = Math.Min(limit, depth);
+                }
+            }
 
             void RaiseAboveField(uint tile)
             {
@@ -798,7 +853,7 @@ namespace Wimpeltal.Render
                 int y = origin.Y + info.OffsetY + dy;
 
                 if (Overlaps(sprite) || (headSprite?.Visible == true && Overlaps(headSprite)))
-                    SetBaseLine(y + info.Height);
+                    raised = Math.Max(raised, y + info.Height + 1);
 
                 bool Overlaps(ISprite part) => part.X < x + info.Width && x < part.X + part.Width &&
                     part.Y < y + info.Height && y < part.Y + part.Height;
@@ -1360,7 +1415,8 @@ namespace Wimpeltal.Render
                         x = renderPosition.X + (int)MathF.Round(dx);
                         y = renderPosition.Y + (int)MathF.Round(dy);
                         subpixel = new(dx - MathF.Round(dx), dy - MathF.Round(dy));
-                        baseLineOffset += 100;
+                        baseLineOffset += dataSource is IBuildingMotion
+                            ? BridgeRaise(20 * rows - 4 * rise, t, (int)MathF.Round(BridgeRise(t))) : 100;
                     }
 
                     if (dataSource.AnimateIdleWorkers && serf.SerfState == Serf.State.Building &&
@@ -1638,7 +1694,8 @@ namespace Wimpeltal.Render
                     int dy = (int)MathF.Round(lift);
                     y -= dy;
                     subpixel.Y += dy - lift;
-                    baseLineOffset += 100;
+                    baseLineOffset += dataSource is IBuildingMotion ? BridgeRaise(20 * map.DistanceY(bridge.Start, bridge.End) -
+                        4 * ((int)map.GetHeight(bridge.End) - (int)map.GetHeight(bridge.Start)), t, dy) : 100;
                 }
             }
             bool resting = serf.SerfState is Serf.State.IdleOnPath or Serf.State.WaitIdleOnPath;
@@ -2144,7 +2201,7 @@ namespace Wimpeltal.Render
                 }
                 else if (serf.SerfState == Serf.State.Logging)
                 {
-                    SetBaseLineOffset(12);
+                    SetBaseLineOffset(LoggingBaseLine(dataSource is IBuildingMotion));
                 }
                 else if (serf.SerfState == Serf.State.Mining && serf.MiningSubstate == 1)
                 {
@@ -2190,7 +2247,7 @@ namespace Wimpeltal.Render
                 }
 
                 if (serf.SerfType == Serf.Type.Farmer)
-                    DrawFarmerInFrontOfFields(dataSource, map, position);
+                    DrawFarmerInFrontOfFields(dataSource, map, position, stepLift);
 
                 if (fightingFlash != null)
                     fightingFlash.BaseLineOffset = 5 + sprite.Y + sprite.Height + sprite.BaseLineOffset - fightingFlash.Y - fightingFlash.Height;

@@ -77,6 +77,86 @@ public partial class MilitaryPatrolTests
     }
 
     [TestMethod, TestCategory("HeadlessSmoke")]
+    [DataRow(true)]
+    [DataRow(false)]
+    public void CastleArcheryPracticeTrainsReserveAndWatchWithoutCombat(bool current)
+    {
+        var s = new Scenario();
+        try
+        {
+            s.Game.RulesV69 = current;
+            s.AddCastleGarrison(3);
+            ArmCastle(s, 4);
+            EquipReserve(s, 3);
+            s.Defender.SetBowReserveTarget(0);
+            uint bundles = s.Castle.Inventory.GetCountOf(Good.ArrowBundle);
+            s.Advance(24 * 60);
+            int[] ranks = new int[3];
+            s.Castle.CountArchersHere(ranks);
+            CollectionAssert.AreEqual(current ? new[] { 0, 7, 0 } : new[] { 7, 0, 0 }, ranks);
+            s.Advance(24 * 60);
+            int[] reserve = new int[3];
+            s.Defender.CountReserve(reserve);
+            CollectionAssert.AreEqual(current ? new[] { 0, 0, 3 } : new[] { 3, 0, 0 }, reserve);
+            Assert.IsTrue(s.Castle.AllArchers.All(a => a.Rank == (current ? 1 : 0)));
+            s.Advance(24 * 60);
+            int[] final = new int[3];
+            s.Castle.CountArchersHere(final);
+            CollectionAssert.AreEqual(current ? new[] { 0, 0, 7 } : new[] { 7, 0, 0 }, final);
+            Assert.IsTrue(s.Castle.AllArchers.All(a => a.Ammo == 6));
+            Assert.AreEqual(bundles, s.Castle.Inventory.GetCountOf(Good.ArrowBundle));
+        }
+        finally { s.Game.Close(); }
+    }
+
+    [TestMethod, TestCategory("HeadlessSmoke")]
+    public void CastleArcheryPracticeFollowsTheReplacementToTheFront()
+    {
+        var s = new Scenario();
+        try
+        {
+            var post = Watch(s, s.Castle, 30, Building.Front, default);
+            s.Castle.Inventory.SetCountOf(Good.ArrowBundle, 20);
+            s.Castle.Inventory.SetCountOf(Good.Bow, 1);
+            s.Defender.SetBowReserveTarget(1);
+            s.Advance(240, () => s.Defender.BowReserveCount == 1);
+            Assert.AreEqual(1, s.Defender.BowReserveCount);
+            s.Defender.SetBowReserveTarget(0);
+            s.Advance(16 * 60);
+            Assert.AreEqual(0, post.Archers.Single().Rank);
+            Assert.AreEqual(1, s.Defender.returnedBows.Single().Rank(s.Game));
+            Assert.IsTrue(s.Defender.SwapArchers());
+            s.Advance(180, () => post.Archers.Single().Rank == 1);
+            Assert.AreEqual(1, post.Archers.Single().Rank);
+            Assert.AreEqual(6, post.Archers.Single().Ammo);
+        }
+        finally { s.Game.Close(); }
+    }
+
+    [TestMethod, TestCategory("HeadlessSmoke")]
+    public void CastleArcheryPracticeKeepsPartialProgressAndSpentArrowsOnReload()
+    {
+        var s = new Scenario();
+        Game resumed = null;
+        try
+        {
+            s.Defender.ReturnGuard(new(2, 3));
+            s.Defender.ReturnGuard(default);
+            s.Advance(479 - s.Game.GameTime);
+            resumed = ReloadGame(s.Game);
+            resumed.SetSpeed(10);
+            foreach (var game in new[] { s.Game, resumed })
+            {
+                while (game.GameTime < 481) game.Update();
+                var p = game.GetPlayer(0);
+                Assert.AreEqual(new BowKit(4, 3), p.DrawReserve());
+                Assert.AreEqual(new BowKit(2, 0), p.DrawReserve());
+            }
+        }
+        finally { resumed?.Close(); s.Game.Close(); }
+    }
+
+    [TestMethod, TestCategory("HeadlessSmoke")]
     public void BowReserveCastleShowsWatchAndReserveSeparately()
     {
         var s = new Scenario();

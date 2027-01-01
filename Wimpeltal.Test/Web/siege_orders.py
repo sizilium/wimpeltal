@@ -156,6 +156,8 @@ with harness.package_url(args.web) as url, sync_playwright() as pw:
                 cmd("Bestätigen")
                 def orders(x,y):
                     tap(x,y)
+                    # Tapping the selected engine again closes its bar.
+                    if dock.is_hidden(): tap(x,y)
                     assert dock.is_visible()
                 def fire_at_castle(right=False):
                     pins=page.locator(".pin-v" if right else ".pin-a")
@@ -167,7 +169,8 @@ with harness.package_url(args.web) as url, sync_playwright() as pw:
                         page.mouse.click(x,y,button="right")
                         page.wait_for_timeout(300)
                     else: tap(x,y)
-                    assert dock.is_hidden()
+                    # The engine stays selected after an order.
+                    assert dock.is_visible()
                 for y in (307,443):
                     orders(876,y)
                     assert page.locator(".pin-v").count()>=4
@@ -276,7 +279,7 @@ with harness.package_url(args.web) as url, sync_playwright() as pw:
                 cmd("Bewegen")
                 # Water: a note only. The next tap can name another place at once.
                 tap(1039,542)
-                assert "nicht erreichbar" in page.locator(".siege-note").inner_text()
+                assert "versperrt" in page.locator(".siege-note").inner_text()
                 assert not dock.locator('[data-tip="Bewegen"]').count() and not page.locator(".pin-t").count()
                 assert dock.locator('[data-tip="Bestätigen"]').is_disabled()
                 snap("Unerreichbar")
@@ -301,8 +304,7 @@ with harness.package_url(args.web) as url, sync_playwright() as pw:
                 assert dock.locator('[data-tip="Bestätigen"]').count()==0
                 rect=page.locator(".pin-a").first.bounding_box()
                 tap(rect['x']+rect['width']/2,rect['y']+rect['height']/2)
-                assert dock.is_hidden()
-                tap(883,345)
+                assert dock.is_visible()
                 adjust_crew(operating=True)
                 snap("Geraet")
                 assert dock.is_visible() and not dock.locator("progress").count()
@@ -316,10 +318,10 @@ with harness.package_url(args.web) as url, sync_playwright() as pw:
                 assert dock.is_hidden()
                 tap(883,345)
                 cmd("Anhalten")
-                tap(883,345)
+                assert dock.is_visible()
                 cmd("Abbauen")
+                assert dock.is_visible()
                 page.locator("[data-hud=fast]").tap()
-                tap(883,345)
                 dock.locator('[data-tip="Bewegen"]').wait_for(timeout=30000)
                 page.locator("[data-hud=pause]").tap()
                 if not dock.is_visible():

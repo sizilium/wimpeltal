@@ -366,6 +366,7 @@ namespace Wimpeltal.Test.Core
         {
             var scenario = new Scenario();
             scenario.Game.RulesV39 = rules;
+            scenario.Game.RulesV70 = rules;
             scenario.FinishResidence();
             scenario.AddCarrier(1, idle: true);
             var reserve = scenario.RecruitResident();

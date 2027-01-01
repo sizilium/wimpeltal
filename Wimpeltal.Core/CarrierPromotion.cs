@@ -26,7 +26,7 @@ namespace Wimpeltal
         const int CarrierTrainingTicks = 80;
         internal const int OverloadedRoadBacklog = 3;
         // One additional step leads from the door to the house flag.
-        const int MaxResidentApproachRoadLength = 9;
+        internal const int MaxResidentApproachRoadLength = 9;
 
         internal bool ReservesResidence(uint buildingIndex) =>
             state.TrainingHouse == buildingIndex && buildingIndex != 0 && SerfType == Type.Transporter &&
@@ -705,7 +705,8 @@ namespace Wimpeltal
                     return true;
                 case CarrierStage.ResidentReady:
                     var roadEnd = GetReservedCarrierRoad(out var direction, out _);
-                    if (roadEnd == null || roadEnd.GetRoadBacklog(direction) == 0 ||
+                    if (roadEnd == null || roadEnd.GetRoadBacklog(direction) == 0 &&
+                        !(Game.RulesV70 && roadEnd.FreeTransporterCount(direction) == 0) ||
                         !TryFindResidentApproach(Game.GetFlag(ResidentHouse.FlagIndex), roadEnd, out _))
                     {
                         ReleaseResidentRoad();
@@ -769,8 +770,10 @@ namespace Wimpeltal
             if (state.TrainingStage == CarrierStage.ResidentToRoad)
             {
                 var flag = GetReservedCarrierRoad(out var direction, out var otherEnd);
+                // Rule 70: he may also be called to a road nobody serves yet.
+                bool only = Game.RulesV70 && flag?.FreeTransporterCount(direction) == 0;
                 if (flag == null || flag.Position != Position || !HasResidentHouse ||
-                    flag.GetRoadBacklog(direction) == 0 || flag.FreeTransporterCount(direction) == 0)
+                    !only && (flag.GetRoadBacklog(direction) == 0 || flag.FreeTransporterCount(direction) == 0))
                 {
                     BeginResidentReturn();
                     return true;
@@ -785,6 +788,7 @@ namespace Wimpeltal
                 stateData.Walking.Direction = (int)direction;
                 stateData.Walking.Direction1 = 0;
                 stateData.Walking.WaitCounter = 0;
+                if (only) TakeOverCarrierRoad();
                 TransporterMoveToFlag(flag);
                 return true;
             }
@@ -833,6 +837,11 @@ namespace Wimpeltal
             else
                 ClearCarrierRoad();
 
+            if (Game.RulesV70)
+            {
+                ReleaseResidentRoad();
+                if (TryNextRoad(flag)) return true;
+            }
             BeginResidentReturn();
             return true;
         }

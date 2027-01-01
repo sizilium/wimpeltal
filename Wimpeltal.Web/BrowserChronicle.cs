@@ -297,6 +297,8 @@ internal sealed partial class BrowserView
         if (game.WinningPlayer < 0 && game.GameTime > territory[^1].Time)
             frames.Add(new { seconds = game.GameTime, data = Convert.ToBase64String(TerritoryCells(game)) });
         return new { width = replayWidth, height = replayHeight,
+            // The samples are square, the land is not: a tile is 32 by 20.
+            aspect = game.Map.Columns * 32.0 / (game.Map.Rows * 20),
             players = game.Players.Select(p => new { slot = (int)p.Index, color = Rgb(p) }).ToArray(), frames };
     }
 

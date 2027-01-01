@@ -1471,6 +1471,7 @@ public partial class MilitaryPatrolTests
             var attack = s.AddAttacker(s.Castle,s.Map.Position(31,25),owner:s.Invader);
             source.EscortAttack(attack,0);
             s.Advance(160,()=>defense.ShotAge < 50 || !attack.IsKnight);
+            uint beforeImpact = defense.Kit.Experience;
             if (defense.FireArrow && bow.FireArrow) exchanged++;
             Assert.IsTrue(bow.FireArrow && defense.FireArrow,
                 $"attacker {attack.SerfState} at {attack.Position}, bow {bow.Position} away {bow.Away}, defender ammo {defense.Ammo}, target {defense.Target}");
@@ -1495,7 +1496,7 @@ public partial class MilitaryPatrolTests
             Assert.IsTrue(bow.ShotAge >= Bowman.ThirdImpact);
             Assert.IsFalse(bow.PendingSalvo);
             Assert.IsFalse(defense.PendingSalvo);
-            Assert.AreEqual(1u, defense.State[7]);
+            Assert.AreEqual(beforeImpact + 1, defense.Kit.Experience);
             bool ignited = !s.Castle.FireReady;
             s.Advance(3, () => s.Castle.BowBurnSeconds > 0 || bow.Drawing);
             Assert.AreEqual(ignited, s.Castle.BowBurnSeconds > 0);

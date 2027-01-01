@@ -126,7 +126,9 @@ internal sealed partial class BrowserView
     }
 
     uint selectedSiege;
-    uint siegeBarrier = Global.INVALID_MAPPOS;
+    readonly List<(uint Tile, Tribock.BarrierKind Kind)> siegeBarriers = [];
+    readonly List<uint> siegeDirect = [];
+    void ForgetBarriers() { siegeBarriers.Clear(); siegeDirect.Clear(); }
     long barrierUntil;
     uint hoveredSiegeTile=Global.INVALID_MAPPOS;
 
@@ -135,7 +137,7 @@ internal sealed partial class BrowserView
         siegeTrail.Clear();
         siegeAim=0;
         selectedSiege=id;
-        siegeBarrier=Global.INVALID_MAPPOS;
+        ForgetBarriers();
         selectingTrees=false;
         lastTargetCheck=0;
         hoveredSiegeTile=Global.INVALID_MAPPOS;
@@ -186,8 +188,13 @@ internal sealed partial class BrowserView
             {
                 // While a route is being planned, mark what could be hit from its end.
                 bool plan=siegeTrail.Count!=0;
-                if (!plan && siegeBarrier < RoadGame.Map.TileCount && Environment.TickCount64 < barrierUntil)
-                    Pin('b',siegeBarrier,2);
+                if (!plan && Environment.TickCount64 < barrierUntil)
+                {
+                    foreach (var at in siegeDirect) Pin(at==siegeDirect[^1] && !siegeBarriers.Exists(b=>b.Tile==at) ? 't' : 'w', at, 0);
+                    foreach (var (at, kind) in siegeBarriers)
+                        if (kind!=Tribock.BarrierKind.Tree) Pin(kind==Tribock.BarrierKind.Ground ? 'g' : 'b',at,2);
+                        else if (RoadGame.Map.GetObject(at) is >=Map.Object.Tree0 and <=Map.Object.Pine7) Pin('c',at,14);
+                }
                 uint from=plan ? siegeTrail[^1] : wagon.Position;
                 // Keep the radius independent of the map's short build-site spiral.
                 if(lastTargetCheck==0 || from!=targetsFrom || unchecked(RoadGame.ConstTick-lastTargetCheck)>=25)
@@ -269,7 +276,8 @@ internal sealed partial class BrowserView
     {
         bool hover=mode==15;
         if(!hover) {
-            siegeBarrier=Global.INVALID_MAPPOS;
+            // Still useful for felling exactly these trees.
+            if(mode>=0 && mode!=17)ForgetBarriers();
             hoveredSiegeTile=Global.INVALID_MAPPOS;
             siegeTrail.Clear();
             if(siegeAim!=0 || selectingTrees)lastTargetCheck=0;
@@ -289,22 +297,12 @@ internal sealed partial class BrowserView
             siegeTrail.Clear();
             var cart=game.Tribocks.Find(w=>w.Index==id && w.Owner==ui.Player.Index);
             if(cart is not {Phase:SiegePhase.Idle or SiegePhase.Moving,Fighting:false})return "";
-            var block=hover ? null : new Tribock.Obstruction();
-            if(cart.Path(tile,block) is not {} path)
+            // Pointing at a place shows a usable route only. The tap also shows the direct way and what blocks it.
+            if(cart.SensibleRoute(tile,hover ? null : siegeBarriers,hover ? null : siegeDirect) is not {} path)
             {
-                if(block!=null)
-                {
-                    siegeBarrier=block.Tile;
-                    if (block.Tile < game.Map.TileCount && game.Map.GetObject(block.Tile) == Map.Object.None)
-                    {
-                        var wall=game.WagonWall(block.Tile,Global.INVALID_MAPPOS);
-                        if(wall<game.Map.TileCount)siegeBarrier=wall;
-                    }
-                    barrierUntil=Environment.TickCount64+3200;
-                }
+                if(!hover)barrierUntil=Environment.TickCount64+20000;
                 return "";
             }
-            siegeBarrier=Global.INVALID_MAPPOS;
             siegeTrail.AddRange(path);
             return tile.ToString();
         }

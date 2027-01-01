@@ -84,6 +84,8 @@ public class MatchSnapshotTests
     [DataRow(66)]
     [DataRow(67)]
     [DataRow(68)]
+    [DataRow(69)]
+    [DataRow(70)]
     public void GallerySupportFollowsTheOriginalRoom(int ruleset)
     {
         OnlineMatch Create(int seat) => OnlineMatch.Create(seat, "8667715887436237", null, null, ruleset: ruleset);
@@ -115,6 +117,8 @@ public class MatchSnapshotTests
         Assert.AreEqual(ruleset >= 66, guest.Game.RulesV66);
         Assert.AreEqual(ruleset >= 67, guest.Game.RulesV67);
         Assert.AreEqual(ruleset >= 68, guest.Game.RulesV68);
+        Assert.AreEqual(ruleset >= 69, guest.Game.RulesV69);
+        Assert.AreEqual(ruleset >= 70, guest.Game.RulesV70);
         foreach (var match in new[] { host, guest })
         {
             Assert.IsTrue(match.Apply(0, [1, match.Sites[0]]));
@@ -205,10 +209,10 @@ public class MatchSnapshotTests
         finally { host.Game.Close(); guest.Game.Close(); }
     }
 
-    [TestMethod]
-    public void ReserveTrainingSurvivesJoiningFromAnotherSeat()
+    [TestMethod, DataRow(53), DataRow(68), DataRow(69), DataRow(70)]
+    public void ReserveTrainingSurvivesJoiningFromAnotherSeat(int ruleset)
     {
-        OnlineMatch Create(int seat) => OnlineMatch.Create(seat, "8667715887436237", null, null, ruleset: 53);
+        OnlineMatch Create(int seat) => OnlineMatch.Create(seat, "8667715887436237", null, null, ruleset: ruleset);
         var host = Create(0);
         var guest = Create(1);
         try
@@ -236,6 +240,17 @@ public class MatchSnapshotTests
             guest.Advance(5000);
             Assert.AreEqual(2, resumed.BowReserveCount);
             Assert.AreEqual(host.Checksum(), guest.Checksum());
+            if (ruleset >= 68)
+            {
+                host.Advance(14000);
+                var trained = MatchSnapshot.Write(host);
+                guest.Game.Close();
+                guest = Create(1);
+                Assert.IsTrue(MatchSnapshot.Restore(guest, trained));
+                Assert.AreEqual(ruleset >= 69 ? 2 : 0, guest.Game.GetPlayer(0).returnedBows.Count);
+                Assert.AreEqual(host.Checksum(), guest.Checksum());
+                CollectionAssert.AreEqual(trained, MatchSnapshot.Write(guest));
+            }
         }
         finally { host.Game.Close(); guest.Game.Close(); }
     }

@@ -1313,7 +1313,7 @@ namespace Wimpeltal
             return 0;
         }
 
-        public void RestorePathSerfInfo(Direction direction, SerfPathInfo data)
+        public void RestorePathSerfInfo(Direction direction, SerfPathInfo data, bool shareOne = false)
         {
             var maxPathSerfs = new int[] { 1, 2, 3, 4, 6, 8, 11, 15 };
             var otherFlag = Game.GetFlag((uint)data.FlagIndex);
@@ -1343,12 +1343,15 @@ namespace Wimpeltal
 
             if (SerfRequested(direction))
                 --maxSerfs;
+            // Rule 70: the other half has nobody. One of them goes there from the next flag.
+            if (shareOne) maxSerfs = Math.Min(maxSerfs, data.SerfCount - 1);
 
             if (data.SerfCount > maxSerfs)
             {
                 // Retain carriers already bringing a delivery whenever possible.
                 foreach (var serf in data.Serfs.Take(data.SerfCount).Select(id => Game.GetSerf((uint)id))
-                    .OrderBy(s => s.SerfState == Serf.State.Transporting && s.TransportedResource != Resource.Type.None)
+                    .OrderBy(s => shareOne && s.IsTrainedCarrier)
+                    .ThenBy(s => s.SerfState == Serf.State.Transporting && s.TransportedResource != Resource.Type.None)
                     .Take(data.SerfCount - maxSerfs))
                     serf.RestorePathSerfInfo();
             }
@@ -2134,9 +2137,10 @@ namespace Wimpeltal
             return false;
         }
 
-        bool TryDispatchResidenceCarrier(Direction direction, Flag otherEnd, Direction reverse)
+        internal const uint MaxResidenceDistance = 12;
+
+        bool TryDispatchResidenceCarrier(Direction direction, Flag otherEnd, Direction reverse, uint maxDistance = MaxResidenceDistance)
         {
-            const uint maxDistance = 12;
             const int maxFlagHops = 4;
             var pending = new Queue<(Flag Flag, int Hops, bool FromOtherEnd)>();
             var visited = new HashSet<uint> { Index, otherEnd.Index };
@@ -2189,6 +2193,9 @@ namespace Wimpeltal
                 TryDispatchResidenceCarrier(direction, sourceFlag, sourceDirection))
                 return true;
 
+            bool unserved = Game.RulesV70 && !water && FreeTransporterCount(direction) == 0;
+            if (unserved && ReleasedCarrierIsNear(direction, sourceFlag)) return true;
+
             state.SearchDirection = Direction.Right;
             sourceFlag.state.SearchDirection = Direction.DownRight;
 
@@ -2205,6 +2212,17 @@ namespace Wimpeltal
             search.Execute(SendSerfToRoadSearchCallback, true, false, data, ferries: true);
 
             var inventory = data.Inventory;
+
+            // Rule 70: a helper whose house is nearer than the store takes the road
+            // for good, and his house calls a new one.
+            if (unserved)
+            {
+                uint nearer = MaxResidenceDistance;
+                if (inventory != null && Game.GetFlag(inventory.Flag) is { } store)
+                    nearer = (uint)Math.Min(nearer, Math.Min(Game.Map.Distance(store.Position, Position),
+                        Game.Map.Distance(store.Position, sourceFlag.Position)));
+                if (nearer > 1 && TryDispatchResidenceCarrier(direction, sourceFlag, sourceDirection, nearer - 1)) return true;
+            }
 
             if (inventory == null)
             {

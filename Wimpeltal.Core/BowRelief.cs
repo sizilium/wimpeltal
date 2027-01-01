@@ -6,7 +6,7 @@ namespace Wimpeltal;
 // Default is a freshly trained archer. A relief never creates ammunition.
 internal readonly record struct BowKit(uint Experience, int Spent)
 {
-    // Saves keep the actual salvo count. Only the match rules determine rank.
+    // Old saves contain only combat experience. Rule 69 also counts practice.
     internal int Rank(Game game)
     {
         if (!game.RulesV57) return Experience >= 24 ? 2 : Experience >= 8 ? 1 : 0;
@@ -21,6 +21,11 @@ internal sealed partial class Bowman
         ShotAge >= 15 * Global.TICKS_PER_SEC;
     internal BowKit Kit => new(experience, 6 - Ammo);
 
+    internal void Practice()
+    {
+        if (CanLeaveWatch && Rank < 2) ++experience;
+    }
+
     internal Bowman(Game game, Building home, BowKit kit) : this(game, home)
     {
         experience = kit.Experience;
@@ -33,7 +38,7 @@ internal sealed partial class Bowman
 internal partial class Player
 {
     // bowReserveCount includes the unnamed graduates. Keep extra data only
-    // for guards who have already seen combat.
+    // for guards with experience or spent ammunition.
     internal readonly List<BowKit> returnedBows = new();
     // Derived from the travelling serfs on load. Never scan the population
     // in the bowyer's supply calculation or for each waiting outpost.

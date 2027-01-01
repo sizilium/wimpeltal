@@ -6,8 +6,8 @@ namespace Wimpeltal;
 
 internal partial class Player
 {
-    // No combat or rank changes in the reserve. Each graduate starts with
-    // a full quiver and becomes a regular Bowman on taking up a post.
+    // Graduates start with a full quiver. Practice uses the same saved
+    // experience as combat, including when a guard changes posts.
     internal int bowReserveTarget, bowReserveCount, bowReserveSeconds;
     internal int BowReserveTarget => bowReserveTarget;
     internal int BowReserveCount => bowReserveCount;
@@ -29,6 +29,30 @@ internal partial class Player
             stock.PushResource(Good.Bow);
             stock.PushResource(Good.ArrowBundle);
         }
+    }
+
+    // Group lessons follow the simulation clock, so reloading or switching
+    // the reserve target neither restarts nor awards a lesson. No live arrows.
+    internal void PracticeCastleArchery(Building castle)
+    {
+        uint now = Game.GameTime;
+        bool reserve = now % 240 == 0 && bowReserveCount > 0;
+        bool watch = now % 360 == 0 && castle.BowCapacity > 0 && castle.BowGuardEnabled;
+        if (now == 0 || (!reserve && !watch) || FightingAtGate(castle.Position)) return;
+        if (reserve)
+        {
+            for (int i = 0; i < returnedBows.Count; i++)
+            {
+                var kit = returnedBows[i];
+                if (kit.Rank(Game) < 2)
+                    returnedBows[i] = kit with { Experience = kit.Experience + 1 };
+            }
+            // Before their first lesson, unused recruits only occupy a counter.
+            if (bowReserveCount <= Game.Map.TileCount)
+                while (returnedBows.Count < bowReserveCount) returnedBows.Add(new BowKit(1, 0));
+        }
+        if (watch)
+            foreach (var guard in castle.AllArchers) guard.Practice();
     }
 
     internal void UpdateBowReserve(Building castle)

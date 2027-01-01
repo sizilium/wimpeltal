@@ -78,6 +78,8 @@ namespace Wimpeltal
         internal bool RoadReliefRulesV13 { get; set; } = true;
         internal bool RulesV67 { get; set; } = true;
         internal bool RulesV68 { get; set; } = true;
+        internal bool RulesV69 { get; set; } = true;
+        internal bool RulesV70 { get; set; } = true;
         public const int MAX_PLAYER_COUNT = 5;
         // Only online co-op can use four human seats and four computer realms.
         internal const int PlayerCapacity = 8;
@@ -4508,12 +4510,15 @@ namespace Wimpeltal
                 var pathData = (select == 0) ? path2Data : path1Data;
                 var selectedFlag = Flags[(uint)pathData.FlagIndex];
                 selectedFlag.CancelSerfRequest(pathData.FlagDirection);
+                // Rule 70: a house helper on his way turns back, so both halves call anew.
+                if (RulesV70 && select < 0) flag2.CancelSerfRequest(direction2);
             }
 
             var flag = Flags[Map.GetObjectIndex(position)];
 
-            flag.RestorePathSerfInfo(path1Direction, path1Data);
-            flag.RestorePathSerfInfo(path2Direction, path2Data);
+            bool share = RulesV70 && !flag2.IsWaterPath(direction2);
+            flag.RestorePathSerfInfo(path1Direction, path1Data, share && path1Data.SerfCount > 1 && path2Data.SerfCount == 0);
+            flag.RestorePathSerfInfo(path2Direction, path2Data, share && path2Data.SerfCount > 1 && path1Data.SerfCount == 0);
         }
 
         bool MapTypesWithin(MapPos position, Map.Terrain low, Map.Terrain high)

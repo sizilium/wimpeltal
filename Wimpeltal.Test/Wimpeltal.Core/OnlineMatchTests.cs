@@ -171,7 +171,11 @@ public class OnlineMatchTests
         Assert.IsTrue(OnlineMatch.Create(0, seed, null, null, ruleset: 67).Game.RulesV67);
         Assert.IsFalse(OnlineMatch.Create(0, seed, null, null, ruleset: 67).Game.RulesV68);
         Assert.IsTrue(OnlineMatch.Create(0, seed, null, null, ruleset: 68).Game.RulesV68);
-        Assert.IsNull(OnlineMatch.Create(0, seed, null, null, ruleset: 69));
+        Assert.IsFalse(OnlineMatch.Create(0, seed, null, null, ruleset: 68).Game.RulesV69);
+        Assert.IsTrue(OnlineMatch.Create(0, seed, null, null, ruleset: 69).Game.RulesV69);
+        Assert.IsFalse(OnlineMatch.Create(0, seed, null, null, ruleset: 69).Game.RulesV70);
+        Assert.IsTrue(OnlineMatch.Create(0, seed, null, null, ruleset: 70).Game.RulesV70);
+        Assert.IsNull(OnlineMatch.Create(0, seed, null, null, ruleset: 71));
     }
 
     [TestMethod, TestCategory("HeadlessSmoke")]
