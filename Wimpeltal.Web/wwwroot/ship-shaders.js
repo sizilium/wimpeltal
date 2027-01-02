@@ -391,6 +391,7 @@ uniform vec2 used;
 uniform float ink;         // width of the line, in points of the picture
 uniform float anchor;      // depth of the anchor in the scene
 uniform float afloat;      // 1 in the water, 0 on land
+uniform vec4 land;         // rising ground: slope along x and y, what it starts from, its height
 uniform float time;
 uniform sampler2D grain;
 out vec4 color;
@@ -443,7 +444,9 @@ void main() {
     color = sum * .25;
     if (color.a < .004) discard;
     if (front < -9e3) front = 0.;
-    gl_FragDepth = clamp(1. - (anchor + .625 * front * .00001), 0., 1.);
+    // Everything else in the world is sorted by its place on the screen, which the height of the ground lifts.
+    float high = clamp(dot(land.xy, vec2(frame.x + at.x / used.x * frame.z, front)) - land.z, 0., land.w);
+    gl_FragDepth = clamp(1. - (anchor + (.625 * front - high) * .00001), 0., 1.);
 }`;
 
 // Shadow and mirror image on the water, before the ship.

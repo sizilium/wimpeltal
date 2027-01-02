@@ -4669,6 +4669,7 @@ namespace Wimpeltal
         bool DemolishBuilding(MapPos position, Action<Building> onFire = null, bool immediate = false)
         {
             var building = Buildings[Map.GetObjectIndex(position)];
+            bool founded = RulesV74 && immediate && SeaPlaceOf(building.Index) is { Founded: true };
 
             if (building.Dismantle(immediate, onFire))
             {
@@ -4691,6 +4692,7 @@ namespace Wimpeltal
                 }
 
                 if (immediate) DeleteBuilding(building);
+                if (founded) UpdateLandOwnership(position);
                 return true;
             }
 

@@ -9,7 +9,7 @@ import { assembleHarbour, forgetHarbours } from "./harbour.js";
 import { chosen, readRecords } from "./sea-records.js";
 import { watchWounds, listing, damage, sinking, burst } from "./ship-damage.js";
 import { plank, splash, crate } from "./ship-landing.js";
-import { paintPeople, CELL, FOOT, COLUMNS, ROWS, POSE, BARE, bareCell } from "./ship-people.js";
+import { PLAIN, plainCell, paintPeople, CELL, FOOT, COLUMNS, ROWS, POSE, BARE, bareCell } from "./ship-people.js";
 
 const { sin, cos, PI, max, min, abs, hypot, floor, ceil, round, exp } = Math;
 const clamp = (t, a = 0, b = 1) => max(a, min(b, t));
@@ -481,8 +481,11 @@ export function createShips(host) {
 
     // Which painted view shows somebody looking in a direction.
     api.look = (a, pose, row = 0) => {
-        const y = sin(a), side = abs(y) < .62;
+        // Who walks shows the side as long as the way on the screen runs more across than up or down.
+        const strides = pose >= POSE.walk && pose < POSE.walk + 4 || pose >= POSE.carry && pose < POSE.carry + 4;
+        const y = sin(a), side = abs(y) < (strides ? .85 : .62);
         const view = side ? 0 : y > 0 ? 1 : 2, flip = side && cos(a) < 0;
+        if (row === PLAIN) return { ...plainCell(pose, view), flip };
         return row === BARE ? { ...bareCell(pose, view), flip } : { column: pose, row: row + view, flip };
     };
 
@@ -722,6 +725,7 @@ export function createShips(host) {
             gl.uniform1f(e.at.ink, clamp(.34 * px * fine, 1, 5)); gl.uniform1f(e.at.time, time);
             gl.uniform1f(e.at.anchor, .05 + (s.record.y - y + 6) * .00001);
             gl.uniform1f(e.at.afloat, s.afloat);
+            gl.uniform4f(e.at.land, ...(s.land ?? [0, 0, 0, 0]));
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
             api.drawn++;
         }

@@ -44,15 +44,15 @@ public class LandingTests
     }
 
     // Both castles stand.
-    internal static OnlineMatch Ready()
+    internal static OnlineMatch Ready(int? rules = null)
     {
-        var match = Match();
+        var match = Match(rules: rules);
         Assert.IsTrue(Until(match, 3000, () => Castle(match.Game, 0).IsDone && Castle(match.Game, 1).IsDone));
         return match;
     }
 
     // Another device that has not begun yet.
-    internal static OnlineMatch Guest() => OnlineMatch.Create(1, Seed, null, null, 2, 0, 3, [40, 40], [], 73, archipelago: true);
+    internal static OnlineMatch Guest(int? ruleset = null) => OnlineMatch.Create(1, Seed, null, null, 2, 0, 3, [40, 40], [], ruleset ?? SeafaringTests.Rules, archipelago: true);
 
     internal static uint HomeWater(Game game) => game.SeaFront(Coast(game, Isle(game, 0), 1, near: Castle(game, 0).Position)[0], null);
 
@@ -222,6 +222,104 @@ public class LandingTests
             guest.Game.Close();
         }
         Note($"after all parts: post {post.Player}, {ship.Troops.Count} aboard, {ship.Party.Count} ashore");
+        game.Close();
+    }
+
+    // A ship of player 1 that has just begun a harbour on a free island.
+    static (OnlineMatch Match, Building Site, Ship Founder) Colony(int knights, Serf.Type rank)
+    {
+        var match = Ready(74);
+        var game = match.Game;
+        uint at = Coast(game, FreeIsle(game), 60, 1).First(p => game.PlanFounding(p, game.GetPlayer(1)) != null);
+        var plan = game.PlanFounding(at, game.GetPlayer(1));
+        var founder = Launch(game, plan.Water, plan.Course, 1);
+        Embark(game, founder, knights, rank);
+        founder.Cargo[(int)Good.Plank] = Game.FoundingPlanks;
+        founder.Cargo[(int)Good.Stone] = Game.FoundingStones;
+        founder.Landfall = at;
+        game.Found(founder);
+        var site = game.GetBuildingAtPosition(at);
+        Assert.IsTrue(site is { Founded: true });
+        return (match, site, founder);
+    }
+
+    // Rule 74: the knights walk round the site in full view until the harbour stands, then they go in.
+    [TestMethod]
+    public void KnightsPatrolRoundTheSiteOfANewHarbour()
+    {
+        var (match, site, founder) = Colony(6, Serf.Type.Knight1);
+        var game = match.Game;
+        var seen = new HashSet<uint>();
+        int most = 0;
+        // A wish for a harbour that has no store yet. Rivals give this order as well.
+        Assert.IsTrue(match.Apply(1, [40, 7, site.Index, (uint)Good.Plank, 4]));
+        for (int t = 0; t < 2000 && site.Founded; t++)
+        {
+            match.Advance(50);
+            most = Math.Max(most, site.SiteGuards);
+            foreach (var guard in game.Serfs.Where(s => s.Index != 0 && s.PatrolHome == site.Index))
+            {
+                seen.Add(guard.Position);
+                Assert.IsLessThanOrEqualTo(Building.SitePatrolRadius + 2, game.Map.Distance(guard.Position, site.Position));
+                Assert.AreNotEqual(game.Map.MoveDownRight(site.Position), guard.Position, "The gate stays free.");
+            }
+            if (t % 60 != 30) continue;
+            var guest = Guest(74);
+            Assert.IsTrue(MatchSnapshot.Restore(guest, MatchSnapshot.Write(match)));
+            guest.Advance(400);
+            using var save = new MemoryStream();
+            GameSave.Write(save, game);
+            var copy = HeadlessGame.Load(new MemoryStream(save.ToArray()));
+            CollectionAssert.AreEqual(game.SeaData(), copy.SeaData());
+            Assert.AreEqual(site.SiteGuards, copy.GetBuilding(site.Index).SiteGuards);
+            copy.Close();
+            match.Advance(400);
+            Assert.AreEqual(match.Checksum(), guest.Checksum(), $"{t}");
+            guest.Game.Close();
+        }
+        Note($"{most} guards, {seen.Count} fields");
+        Assert.AreEqual(Building.MostSiteGuards, most);
+        Assert.IsGreaterThan(8, seen.Count);
+        Assert.IsTrue(Until(match, 300, () => game.StoredKnights(site).Count() == 6), $"{game.StoredKnights(site).Count()} inside, {founder.Troops.Count} aboard, {site.SiteGuards} outside");
+        game.Close();
+    }
+
+    // The guards meet the landing party. Without them the site burns down.
+    [TestMethod]
+    [DataRow(6, 4, 2, 0, true)]
+    [DataRow(1, 0, 4, 4, false)]
+    [DataRow(3, 0, 0, 0, true)]
+    public void TheSiteOfANewHarbourCanBeAttacked(int men, int rank, int guards, int guardRank, bool falls)
+    {
+        var (match, site, founder) = Colony(Math.Max(1, guards), (Serf.Type)((int)Serf.Type.Knight0 + guardRank));
+        var game = match.Game;
+        uint at = site.Position;
+        Assert.IsTrue(Until(match, 200, () => site.SiteGuards == Math.Max(1, guards)));
+        if (guards == 0)
+            foreach (var guard in game.Serfs.Where(s => s.Index != 0 && s.PatrolHome == site.Index).ToArray())
+            {
+                game.Map.SetSerfIndex(guard.Position, 0);
+                guard.Vanish();
+            }
+        var ship = Launch(game, HomeWater(game));
+        Embark(game, ship, men, (Serf.Type)((int)Serf.Type.Knight0 + rank));
+        Assert.IsTrue(match.Apply(0, [40, 13, ship.Index, at, 0]));
+        bool fought = false;
+        Until(match, 900, () =>
+        {
+            fought |= game.Serfs.Any(s => s.Index != 0 && s.Player == 1 && s.SerfState is Serf.State.KnightAttackingFree or Serf.State.KnightDefendingFree);
+            return site.IsBurning || !site.Founded || ship.Troops.Count + ship.Party.Count == 0;
+        });
+        Note($"burning {site.IsBurning}, founded {site.Founded}, done {site.IsDone}, guards {site.SiteGuards}, {ship.Troops.Count} aboard, ashore {Where(game, ship.Party)}");
+        Assert.AreEqual(guards > 0, fought);
+        Assert.AreEqual(falls, site.IsBurning);
+        Assert.IsTrue(Until(match, 300, () => ship.Party.Count == 0), Where(game, ship.Party));
+        if (falls)
+        {
+            Assert.IsGreaterThan(0, ship.Troops.Count);
+            Assert.IsFalse(game.Map.HasOwner(at));
+        }
+        else Assert.IsTrue(Until(match, 1500, () => site.IsOpenHarbour));
         game.Close();
     }
 }

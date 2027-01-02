@@ -53,7 +53,7 @@ public class SeaFuzzTests
         var loaded = HeadlessGame.Load(new MemoryStream(save.ToArray()));
         CollectionAssert.AreEqual(match.Game.SeaData(), loaded.SeaData(), $"{when}: save");
         loaded.Close();
-        var guest = (device ?? Guest)();
+        var guest = (device ?? (() => Guest()))();
         Assert.IsTrue(MatchSnapshot.Restore(guest, MatchSnapshot.Write(match)), $"{when}: world");
         Assert.AreEqual(match.Checksum(), guest.Checksum(), $"{when}: checksum");
         return guest;
@@ -232,7 +232,7 @@ public class SeaFuzzTests
     public void TheShipsOfAFallenRealmHarmNobody()
     {
         // With a third realm the match goes on.
-        static OnlineMatch Device(int seat) => OnlineMatch.Create(seat, Seed, null, null, 2, 1, 5, [40, 40, 40], [40], 73, archipelago: true);
+        static OnlineMatch Device(int seat) => OnlineMatch.Create(seat, Seed, null, null, 2, 1, 5, [40, 40, 40], [40], SeafaringTests.Rules, archipelago: true);
         var match = Device(0);
         var game = match.Game;
         for (uint i = 0; i < 2; i++) Assert.IsTrue(match.Apply((int)i, [1, game.HomeSite(game.GetPlayer(i))]));
@@ -279,7 +279,7 @@ public class SeaFuzzTests
     public void AGoalAtTheSeaIsFoundBehindManyInland()
     {
         // One large island: among the many of an island world every house lies near a beach.
-        var match = OnlineMatch.Create(0, "8667715887436371", null, null, 2, 2, 7, [40, 40, 40, 40], [40, 40], 73, island: true);
+        var match = OnlineMatch.Create(0, "8667715887436371", null, null, 2, 2, 7, [40, 40, 40, 40], [40, 40], SeafaringTests.Rules, island: true);
         Assert.IsNotNull(match);
         var game = match.Game;
         var map = game.Map;

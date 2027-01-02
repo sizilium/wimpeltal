@@ -154,7 +154,8 @@ export function assembleYard(r, { api, assemble, track, time, step = 0, calm }) 
         ...(front ? [plane(W([0, 10.4 * front, 0]), W([50, 10.4 * front, 0]), W([0, 10.4 * front, 9]))] : []),
         ...(end !== null ? [plane(W([end, 0, 0]), W([end, 9, 0]), W([end, 0, 9]))] : [])],
         { clip: laid < 1 ? plane(...deck, [0, 50, 0].map(at => 400 * (mix(BOW, -36, laid) - at))) : plane(W([0, 0, -.6]), W([50, 0, 50 * rise - .6]), W([0, 9, -.6])), near: -.4 });
-    art.house("shed", [shed[0], shed[1] + 9, shed[2]], { raise, burning: r.burning, base: shed[2] });
+    // The shed may stand higher or lower than the ground beside the slip (see `land` in ship-shaders.js).
+    art.house("shed", [shed[0], shed[1] + 9, shed[2]], { raise, burning: r.burning, base: shed[2], near: 2.225 * (max(0, rise * (along + 9 * d)) - shed[2]) });
     // Where the far side is open water there is no room for the trestles and the kettle.
     const saws = firm(r, 30, -39, 10, 4), tar = firm(r, ...KETTLE, 8, 4);
     if (raise > .94) {
@@ -349,7 +350,7 @@ export function assembleYard(r, { api, assemble, track, time, step = 0, calm }) 
     const sea = launching ? -50 - reach : -44;
     const edge = [[sea, -45], [sea, 45], [BOW + 20, -45], [BOW + 20, 45]].map(([x, y]) => W([x, y, 0])).concat([[shed[0] - 30, shed[1] - 20], [shed[0] + 30, shed[1] + 22]]);
     const left = min(...edge.map(p => p[0])) - 12, right = max(...edge.map(p => p[0])) + 12, top = min(...edge.map(p => p[1])) * TILT - 112, low = max(...edge.map(p => p[1])) * TILT + 12;
-    return { parts, figures, soft, team, cards: art.sheets, afloat: 1, mirror: s.parts, mirrored: ship ? hull.afloat : 0, rings, ship: hull, name: r.name, shape: s.shape, k: s.k, box: [left, top, right - left, low - top] };
+    return { parts, figures, soft, team, land: [c * rise, d * rise, 0, max(0, shed[2], rise * 80)], cards: art.sheets, afloat: 1, mirror: s.parts, mirrored: ship ? hull.afloat : 0, rings, ship: hull, name: r.name, shape: s.shape, k: s.k, box: [left, top, right - left, low - top] };
 }
 
 const merry = (t, i) => (t * 2.3 + i * .37) % 1 < .5 ? POSE.cheer : i % 3 ? POSE.hail + (floor(t * 5 + i) & 1) : POSE.stand;

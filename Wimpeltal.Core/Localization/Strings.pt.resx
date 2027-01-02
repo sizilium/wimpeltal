@@ -170,7 +170,7 @@
   </data>
   <data name="Notification_NewHarbour" xml:space="preserve"><value>Um novo porto foi construído.</value></data>
   <data name="Notification_ShipLost" xml:space="preserve"><value>Um navio afundou. A tripulação está a salvo.</value></data>
-  <data name="Notification_ShipLaunched" xml:space="preserve"><value>O seu novo navio foi lançado ao mar.</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Um navio está prestes a ser lançado ao mar.</value></data>
   <data name="Notification_ShipEquipped" xml:space="preserve"><value>Tudo a bordo! O navio pode povoar uma nova ilha.</value></data>
   <data name="Notification_SeaGift" xml:space="preserve"><value>O navio de um aliado trouxe-lhe mercadorias</value></data>
   <data name="Notification_NewStock" xml:space="preserve">

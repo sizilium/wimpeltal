@@ -6,7 +6,7 @@ import { grip } from "./work-arm.js";
 
 const { sin, cos, PI, abs } = Math;
 export const CELL = 22, FOOT = [11, 19];
-export const COLUMNS = 20, ROWS = 8;
+export const COLUMNS = 20, ROWS = 17;
 const bearings = [0, PI / 2, -PI / 2];   // to the right, to the viewer, away
 
 // Hands are map units from the feet, in the direction of the face for the side view.
@@ -14,6 +14,22 @@ const both = (x, y, w = 2.2) => [[x, y], [x, y], w];
 export const POSE = { stand: 0, walk: 1, wheel: 5, hail: 7, cheer: 9, up: 10, down: 11, point: 12, climb: 13, stoop: 15, carry: 16 };
 // Rows of the shipwrights, of the crew, and of somebody whose hat is in the air.
 export const CREW = 3, BARE = 7;
+// Below them everybody who only walks, as on the roads: eight steps, one round of them on nine units of the way.
+const STEPS = 8, STRIDE = 9, KNIGHTS = 3 * 2 * STEPS;
+const stepCell = n => ({ column: n % COLUMNS, row: 8 + Math.floor(n / COLUMNS) });
+const stepOf = way => Math.floor(way * STEPS / STRIDE) & (STEPS - 1);
+export const carrierCell = (view, loaded, way) => stepCell((2 * view + (loaded ? 1 : 0)) * STEPS + stepOf(way));
+export const knightCell = (view, rank, way) => stepCell(KNIGHTS + (5 * view + rank) * STEPS + stepOf(way));
+// Carriers who do not walk: three views of each side by side, in the last places of the sheet.
+const AT_EASE = [POSE.stand, POSE.point, POSE.hail, POSE.hail + 1];
+export const PLAIN = -1;
+export const plainCell = (pose, view) => stepCell(KNIGHTS + 15 * STEPS + 3 * Math.max(0, AT_EASE.indexOf(pose)) + view);
+// Where a boot is after a part of the round: on the ground it moves back with the way, then it swings forward.
+function boot(part, view) {
+    const t = part % 1, swing = (t - .54) / .46;
+    const on = t < .54 ? STRIDE * (.27 - t) : -STRIDE * .27 * cos(PI * swing), lift = t < .54 ? 0 : 1.1 * sin(PI * swing);
+    return view ? [0, ((view === 1 ? .55 : -.55) * on * .7 - lift) / scale] : [on / scale * .8, -lift / scale];
+}
 // Bareheaded is only who cheers, stoops for the hat or stands: three views of each side by side.
 const WITHOUT_HAT = [POSE.stand, POSE.hail, POSE.hail + 1, POSE.cheer, POSE.stoop];
 export const bareCell = (pose, view) => ({ column: 3 * Math.max(0, WITHOUT_HAT.indexOf(pose)) + view, row: BARE });
@@ -60,13 +76,15 @@ function cap(c, view, x, y, colour) {
     g.addColorStop(0, colour[0]); g.addColorStop(.55, colour[1]); g.addColorStop(1, colour[2]);
     c.beginPath();
     c.moveTo(-2.25, .75); c.quadraticCurveTo(-2.4, -1.9, 0, -2.25); c.quadraticCurveTo(2.4, -2, 2.25, .75); c.closePath();
-    c.fillStyle = g; c.fill(); c.strokeStyle = "#3a1a16"; c.lineWidth = .38; c.stroke();
-    c.beginPath(); c.moveTo(-2.3, .7); c.quadraticCurveTo(0, 1.25, 2.3, .7);
-    c.strokeStyle = "#3a1a16"; c.lineWidth = 1.25; c.stroke(); c.strokeStyle = colour[3]; c.lineWidth = .72; c.stroke();
-    c.beginPath(); c.arc(view ? 0 : -.5, -2.35, .62, 0, 7); c.fillStyle = colour[3]; c.fill(); c.lineWidth = .28; c.strokeStyle = "#3a1a16"; c.stroke();
+    c.fillStyle = g; c.fill(); c.strokeStyle = "#141c28"; c.lineWidth = .38; c.stroke();
+    // Ribs of the wool and a rolled edge. No bobble and nothing white: that was Father Christmas.
+    c.strokeStyle = colour[2]; c.lineWidth = .2;
+    for (const rib of [-1.1, 0, 1.1]) { c.beginPath(); c.moveTo(rib * .35, -2); c.quadraticCurveTo(rib * 1.15, -1, rib * 1.1, .6); c.stroke(); }
+    c.beginPath(); c.moveTo(-2.3, .6); c.quadraticCurveTo(0, 1.15, 2.3, .6);
+    c.strokeStyle = "#141c28"; c.lineWidth = 1.45; c.stroke(); c.strokeStyle = colour[3]; c.lineWidth = .9; c.stroke();
     c.restore();
 }
-const caps = [["#f3755c", "#c83a2c", "#7c1e1c", "#ffe1b0"], ["#7fb4d8", "#3e74a4", "#20405f", "#f6ead0"], ["#f7d476", "#d79a32", "#8b5a1c", "#fff0c9"]];
+const caps = [["#5b7fae", "#2f4f7c", "#1a2c49", "#456a9b"], ["#6d8290", "#40525f", "#242f38", "#5a707e"], ["#4f6fa0", "#27436d", "#15253f", "#3b5f92"]];
 
 // Shipwrights at rest: seated with a mug, drinking, arms crossed, a hand above the eyes.
 function resting(c, team, name) {
@@ -96,7 +114,7 @@ function resting(c, team, name) {
     c.restore();
 }
 
-// Rows 0 to 2: shipwrights by view. Rows 3 to 5: sailors. Row 6: small things. Row 7: without a hat, and at rest.
+// Rows 0 to 2: shipwrights by view. Rows 3 to 5: sailors. Row 6: small things. Row 7: without a hat, and at rest. Then carriers and knights.
 export function paintPeople(team, density) {
     const canvas = document.createElement("canvas");
     canvas.width = COLUMNS * CELL * density; canvas.height = ROWS * CELL * density;
@@ -116,6 +134,30 @@ export function paintPeople(team, density) {
         if (crew && pose !== 9) cap(c, view, (2.22 * bend * (view ? 0 : 1) + (view ? 0 : .35)) * scale, (-18.9 + 2.15 * bend) * scale + .1, caps[team % 3]);
     });
 
+    // The porters of a harbour: they walk and carry like those on the roads, under the cap of the crew.
+    const sailorCap = (view, up = 0) => cap(c, view, (view ? 0 : .35) * scale, -18.9 * scale + .1 + up, caps[team % 3]);
+    for (let view = 0; view < 3; ++view) for (const pose of AT_EASE) {
+        const { column, row } = plainCell(pose, view);
+        cell(column, row, () => {
+            operator(c, [0, 0], bearings[view], 0, team, 0, hands(pose, view), 0, true);
+            sailorCap(view);
+        });
+    }
+    for (let view = 0; view < 3; ++view) for (let step = 0; step < STEPS; ++step) {
+        const way = (step + .01) * STRIDE / STEPS, part = way / STRIDE, boots = [boot(part, view), boot(part + .5, view)], swing = 1.5 * cos(2 * PI * part) * (view ? 0 : 1);
+        for (const loaded of [0, 1]) {
+            const { column, row } = carrierCell(view, loaded, way), h = loaded ? hands(POSE.carry, view) : [[(view ? -3 : -.4) - swing, -3.7], [(view ? 3 : 1) + swing, -3.7]];
+            cell(column, row, () => {
+                const up = -.25 * abs(sin(2 * PI * part));
+                operator(c, [0, up], bearings[view], 0, team, 0, h, 0, true, false, boots);
+                sailorCap(view, up);
+            });
+        }
+        for (let rank = 0; rank < 5; ++rank) {
+            const { column, row } = knightCell(view, rank, way);
+            cell(column, row, () => operator(c, [0, -.25 * abs(sin(2 * PI * part))], bearings[view], rank, team, 0, null, 0, false, false, boots));
+        }
+    }
     for (const [name, { column, row }] of Object.entries(REST)) cell(column, row, () => resting(c, team, name));
 
     // Small things: drop, splash, cap in the air, shard, bottle, chip, dog (4), gull (3), flag bundle.

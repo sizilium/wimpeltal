@@ -273,8 +273,8 @@ internal partial class Building
             !stock.Blocks(item) && FreightCount(item) == 0;
         bool bow = !arrowsOnly && NeedsKitPart(Resource.Type.Bow), arrows = NeedsKitPart(Resource.Type.ArrowBundle);
         if (!bow && !arrows || !Game.Inventories.Any(i => i.Player == Player && i != stock &&
-            i.ResourceMode != Inventory.Mode.Stop && (bow && i.GetCountOf(Resource.Type.Bow) != 0 ||
-            arrows && i.GetCountOf(Resource.Type.ArrowBundle) != 0))) return;
+            i.ResourceMode != Inventory.Mode.Stop && (bow && Game.ForSites(i, Resource.Type.Bow) != 0 ||
+            arrows && Game.ForSites(i, Resource.Type.ArrowBundle) != 0))) return;
         foreach (var store in Game.SupplyStores(this, out _, out _, connectedOnly: true))
         {
             if (store == stock || store.ResourceMode == Inventory.Mode.Stop) continue;
@@ -284,7 +284,7 @@ internal partial class Building
 
             bool Send(Resource.Type item)
             {
-                if (store.GetCountOf(item) == 0 || store.IsQueueFull()) return false;
+                if (Game.ForSites(store, item) == 0 || store.IsQueueFull()) return false;
                 store.AddToQueue(item, FlagIndex);
                 TrackFreight(item, 1);
                 return true;
@@ -294,7 +294,7 @@ internal partial class Building
 
     void RequestFromStore(Resource.Type load, bool transfer = false)
     {
-        if (!Game.Inventories.Any(i => i.Player == Player && i.GetCountOf(load) > 0)) return;
+        if (!Game.Inventories.Any(i => i.Player == Player && Game.ForSites(i, load) > 0)) return;
         if (Game.RulesV27 && BuildingType == Type.Castle && load == Resource.Type.ArrowBundle)
         {
             // The castle can take local stock instantly. Give eligible posts in
@@ -314,7 +314,7 @@ internal partial class Building
         }
         foreach (var stock in Game.SupplyStores(this,out _,out _,connectedOnly:true))
         {
-            if (stock.GetCountOf(load) == 0 || stock.ResourceMode == Inventory.Mode.Stop) continue;
+            if (Game.ForSites(stock, load) == 0 || stock.ResourceMode == Inventory.Mode.Stop) continue;
             if (stock.Building == Index)
             {
                 if (transfer) continue;

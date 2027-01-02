@@ -119,7 +119,7 @@
   <data name="Notification_MineEmpty" xml:space="preserve"><value>इस खान से अब खनिज नहीं निकलते।</value></data>
   <data name="Notification_NewHarbour" xml:space="preserve"><value>नया बंदरगाह बन गया।</value></data>
   <data name="Notification_ShipLost" xml:space="preserve"><value>एक जहाज़ डूब गया। चालक दल तट पर पहुँच गया।</value></data>
-  <data name="Notification_ShipLaunched" xml:space="preserve"><value>आपका नया जहाज़ पानी में उतर गया है।</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>एक जहाज़ अभी पानी में उतरने वाला है।</value></data>
   <data name="Notification_ShipEquipped" xml:space="preserve"><value>सब कुछ जहाज़ पर है! जहाज़ नए द्वीप को बसा सकता है।</value></data>
   <data name="Notification_SeaGift" xml:space="preserve"><value>सहयोगी का जहाज़ आपके लिए सामान लाया है।</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>नया गोदाम बन गया।</value></data>

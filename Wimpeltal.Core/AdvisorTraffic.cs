@@ -15,7 +15,7 @@ internal sealed partial class SettlementAdvisor
     {
         if (!game.Unlocked(3) || carrier.IsAdvancedCarrier || carrier.IsWaitingForTraining) return;
         int load = carrier.GetCarrierRoadBacklog(out var endpoint);
-        if (endpoint == null || !land.Contains(endpoint.Index)) return;
+        if (endpoint == null || !land.Contains(endpoint.Index) || carrier.FeedsAJam) return;
         if (load >= Serf.OverloadedRoadBacklog && load > congestion)
         {
             congestion = load;

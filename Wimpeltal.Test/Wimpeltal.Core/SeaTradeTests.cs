@@ -33,7 +33,7 @@ public class SeaTradeTests
 
     static OnlineMatch Copy(OnlineMatch match)
     {
-        var guest = OnlineMatch.Create(1, Seed, null, null, 2, 2, 5, [40, 40, 30, 30], [30, 30], 73, true, archipelago: true);
+        var guest = OnlineMatch.Create(1, Seed, null, null, 2, 2, 5, [40, 40, 30, 30], [30, 30], SeafaringTests.Rules, true, archipelago: true);
         Assert.IsTrue(MatchSnapshot.Restore(guest, MatchSnapshot.Write(match)));
         return guest;
     }

@@ -852,8 +852,8 @@ namespace Wimpeltal
 
         internal bool CanAttackBuilding(Building building)
         {
-            if (building == null || Game.AreAllies(building.Player, Index) || !building.IsDone || building.IsBurning ||
-                (building.IsMilitary() ? !building.IsActive || building.ThreatLevel != Building.Front : !building.IsOpenHarbour) ||
+            if (building == null || Game.AreAllies(building.Player, Index) || building.IsBurning || !building.IsDone && !building.IsColonySite ||
+                (building.IsMilitary() ? !building.IsActive || building.ThreatLevel != Building.Front : !building.IsOpenHarbour && !building.IsColonySite) ||
                 !Game.TakesOrders(this))
                 return false;
 

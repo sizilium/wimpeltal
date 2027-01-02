@@ -68,7 +68,7 @@ internal sealed partial class Bridge
         {
             var stock = bank.Building.Inventory;
             uint reserve = stock.Index == game.GetPlayer(bank.Player).CastleInventoryIndex ? Player.SawmillPlankReserve : 0;
-            return (uint)Math.Clamp((long)stock.GetCountOf(Good.Plank) - reserve, 0, missing);
+            return (uint)Math.Clamp((long)game.ForSites(stock, Good.Plank) - reserve, 0, missing);
         }
         return (uint)Math.Max(0, missing - Math.Max(0, Incoming(game, bank)));
     }
@@ -82,7 +82,7 @@ internal sealed partial class Bridge
             if (other.Start == Start && other.Progress < 100 && other.planks < other.PlankCost) return;
         }
         uint castle = game.GetPlayer(Owner).CastleInventoryIndex;
-        long Available(Inventory stock) => Math.Max(0L, (long)stock.GetCountOf(Good.Plank) -
+        long Available(Inventory stock) => Math.Max(0L, (long)game.ForSites(stock, Good.Plank) -
             (stock.Index == castle ? Player.SawmillPlankReserve : 0));
         if (stores.Sum(Available) <= reserved) return;
         foreach (var stock in stores)

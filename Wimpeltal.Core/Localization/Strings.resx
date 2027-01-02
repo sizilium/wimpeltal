@@ -170,7 +170,7 @@
   </data>
   <data name="Notification_NewHarbour" xml:space="preserve"><value>A new harbour has been built</value></data>
   <data name="Notification_ShipLost" xml:space="preserve"><value>A ship has sunk. The crew reached the shore</value></data>
-  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Your new ship has been launched</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>A ship is about to be launched</value></data>
   <data name="Notification_ShipEquipped" xml:space="preserve"><value>All aboard! The ship is ready to settle a new island</value></data>
   <data name="Notification_SeaGift" xml:space="preserve"><value>An ally's ship has brought you goods</value></data>
   <data name="Notification_NewStock" xml:space="preserve">

@@ -195,6 +195,7 @@ internal partial class Serf
     // with the good instead of carrying it to where it came from.
     bool WaitForFlagSlot(Direction direction)
     {
+        if (YieldToHouse(direction)) return true;
         if (!Game.SupplyRules || stateData.Walking.Resource == Resource.Type.None || stateData.Walking.WaitCounter < 0) return false;
         var next = Game.Map.Move(Position, direction);
         if (!Game.Map.HasFlag(next)) return false;
@@ -212,6 +213,20 @@ internal partial class Serf
             flag.HasEmptySlot() && !flag.HouseNext || flag.IsScheduled(back) || flag.HasPassenger(back) ||
             flag.GetOtherEndFlag(back) is not { } origin || origin.NeedsCarrier(flag.GetOtherEndDirection(back), flag)) return false;
         stateData.Walking.WaitCounter = checks + 1;
+        stateData.Walking.Direction = (int)direction - 6;
+        Animation = 81 + (int)direction;
+        Counter = CounterFromAnimation[Animation];
+        return true;
+    }
+
+    // Rule 74: the flag has room for the good of the house, but one carrier after the other
+    // steps onto it. The next one lets the house out first, never longer than at a full flag.
+    bool YieldToHouse(Direction direction)
+    {
+        if (!Game.RulesV74 || stateData.Walking.WaitCounter is < 0 or >= MostFlagChecks || stateData.Walking.FerryPeer != 0) return false;
+        var next = Game.Map.Move(Position, direction);
+        if (!Game.Map.HasFlag(next) || Game.GetFlagAtPosition(next) is not { HouseFirst: true } flag || !flag.HasEmptySlot()) return false;
+        stateData.Walking.WaitCounter++;
         stateData.Walking.Direction = (int)direction - 6;
         Animation = 81 + (int)direction;
         Counter = CounterFromAnimation[Animation];

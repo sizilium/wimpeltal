@@ -32,7 +32,7 @@ internal static partial class SeaStrategy
 
     static int Defenders(Game game, Building house)
     {
-        int inside = house.BuildingType == Building.Type.Harbour ? game.StoredDefender(house) == null ? 0 : 2 : house.AvailablePatrolKnights;
+        int inside = house.BuildingType == Building.Type.Harbour && !house.IsColonySite ? game.StoredDefender(house) == null ? 0 : 2 : house.AvailablePatrolKnights;
         // The neighbours come to help.
         foreach (var b in game.Buildings)
             if (b.Index != 0 && b != house && b.Player == house.Player && b.IsDone && !b.IsBurning && b.IsMilitary() && game.Map.Distance(b.Position, house.Position) <= 8)

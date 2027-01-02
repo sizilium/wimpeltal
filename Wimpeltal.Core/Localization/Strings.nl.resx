@@ -119,7 +119,7 @@
   <data name="Notification_MineEmpty" xml:space="preserve"><value>Deze mijn is uitgeput</value></data>
   <data name="Notification_NewHarbour" xml:space="preserve"><value>Er is een nieuwe haven gebouwd</value></data>
   <data name="Notification_ShipLost" xml:space="preserve"><value>Een schip is gezonken. De bemanning is aan land</value></data>
-  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Je nieuwe schip is te water gelaten</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Er wordt zo een schip te water gelaten</value></data>
   <data name="Notification_ShipEquipped" xml:space="preserve"><value>Alles aan boord! Het schip kan een nieuw eiland bevolken</value></data>
   <data name="Notification_SeaGift" xml:space="preserve"><value>Het schip van een bondgenoot heeft je goederen gebracht</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>Er is een nieuw pakhuis gebouwd</value><comment>Stock means a warehouse building.</comment></data>

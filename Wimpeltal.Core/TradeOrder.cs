@@ -114,7 +114,7 @@ public partial class Game
         uint count = store.GetCountOf(good);
         // Waiting for the next ship.
         if (count != 0 && SeaPlaces.Count != 0 && SeaPlaceOf(store.Building) is { } quay)
-            count -= Math.Min(count, (uint)quay.Freight[(int)good]);
+            count -= Math.Min(count, (uint)KeptForShips(quay, store, good));
         if (count == 0 || !PreferMerchant(good)) return count;
         int demand = 0;
         Inventory[] connected = null;

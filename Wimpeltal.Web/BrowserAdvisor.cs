@@ -45,9 +45,6 @@ public static partial class BrowserGame
     public static bool AdvisorUnderAttack() => view?.AdviceBlocked() != false;
 
     [JSInvokable]
-    public static void SeaRefused() => view?.SeaRefused();
-
-    [JSInvokable]
     public static void AdvisorSpeaking() => view?.AdvisorSpeaking();
 
     [JSInvokable]
@@ -78,26 +75,7 @@ internal sealed partial class BrowserView
     {
         var ui = gui.ActiveViewer.MainInterface;
         return ui is { Ingame: true, AccessRights: Viewer.Access.Player, Game: { } game } &&
-            game == RoadGame && !ui.IsBuildingRoad ? RefusedCoast(ui, SettlementAdvisor.Evaluate(game, ui.Player, firstStockAt)) : [];
-    }
-
-    Building.Type refusedSeaHouse;
-    long refusedUntil;
-
-    // The tab for seafaring was opened where neither harbour nor yard can stand.
-    internal void SeaRefused()
-    {
-        if (SeaUI is not { } ui) return;
-        bool harbour = ui.Game.SeaPlaces.Exists(p => p.Kind == Building.Type.Harbour && ui.Game.GetBuilding(p.House).Player == ui.Player.Index);
-        refusedSeaHouse = harbour ? Building.Type.Shipyard : Building.Type.Harbour;
-        refusedUntil = Environment.TickCount64 + 60000;
-    }
-
-    IReadOnlyList<AdvisorHint> RefusedCoast(Interface ui, IReadOnlyList<AdvisorHint> hints)
-    {
-        if (refusedSeaHouse == Building.Type.None || Environment.TickCount64 > refusedUntil ||
-            !ui.Game.SeafaringUnlocked || SettlementAdvisor.Coast(ui.Game, ui.Player, refusedSeaHouse, ui.MapCursorPosition) is not { } place) return hints;
-        return [new AdvisorHint("seaSite", place, 95, BuildType: refusedSeaHouse), .. hints];
+            game == RoadGame && !ui.IsBuildingRoad ? SettlementAdvisor.Evaluate(game, ui.Player, firstStockAt) : [];
     }
 
     internal bool AdviceBlocked() => gui.ActiveViewer.MainInterface?.Player?.UnderAttackForAdvice() != false;
@@ -116,10 +94,9 @@ internal sealed partial class BrowserView
         foreach (var b in game.GetPlayerBuildings(player))
             if (!b.IsDone && !b.IsBurning)
                 stamp = unchecked(stamp * 31 + (int)b.Position + 1);
-        // A launch and a refused place on the coast do not wait for the next ordinary slot.
+        // A launch does not wait for the next ordinary slot.
         foreach (var ship in game.Ships)
             if (ship.Owner == player.Index && ship.Works is { Missing: 0, Work: >= 80 }) stamp = unchecked(stamp * 31 + 7);
-        if (Environment.TickCount64 < refusedUntil) stamp = unchecked(stamp + (int)refusedSeaHouse);
         return stamp;
     }
 

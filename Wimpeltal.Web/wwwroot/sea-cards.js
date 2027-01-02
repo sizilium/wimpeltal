@@ -37,12 +37,12 @@ export function createCards(stages) {
     return {
         sheets: { "art/sea-works.webp": list, "art/sea-stages.webp": rare }, flat: add,
         // A house as it grows, stands and falls: the frame, walls and rafters, the tiles.
-        house(name, foot, { raise, burning, hurt = 0, base }) {
-            const grow = (n, from, to, near) => raise > from && this.stand(n, foot, { base, near, warm: burning ? 2 : 0, shown: Math.min(1, (raise - from) / (to - from)) });
-            if (raise >= 1 && !burning && !hurt) return this.stand(name, foot, { base });
+        house(name, foot, { raise, burning, hurt = 0, base, near: by = 0 }) {
+            const grow = (n, from, to, near) => raise > from && this.stand(n, foot, { base, near: near + by, warm: burning ? 2 : 0, shown: Math.min(1, (raise - from) / (to - from)) });
+            if (raise >= 1 && !burning && !hurt) return this.stand(name, foot, { base, near: by });
             if (!stages()) return grow(name, 0, .9, 0);
             if (burning) return grow(name + (raise > .72 ? "1x" : "2x"), 0, .5, 0);
-            if (raise >= 1) return this.stand(name + hurt + "x", foot, { base });
+            if (raise >= 1) return this.stand(name + hurt + "x", foot, { base, near: by });
             grow(name + "1b", 0, .36, 0); grow(name + "2b", .36, .68, .2); grow(name, .68, .98, .4);
         },
         // Upright at its foot, always towards the viewer.

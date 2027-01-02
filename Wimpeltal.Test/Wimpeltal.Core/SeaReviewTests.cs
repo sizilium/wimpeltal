@@ -20,7 +20,7 @@ public class SeaReviewTests
 
     static OnlineMatch Guest(OnlineMatch match)
     {
-        var guest = OnlineMatch.Create(1, Seed, null, null, 2, 0, 3, [40, 40], [], 73, archipelago: true);
+        var guest = OnlineMatch.Create(1, Seed, null, null, 2, 0, 3, [40, 40], [], SeafaringTests.Rules, archipelago: true);
         Assert.IsTrue(MatchSnapshot.Restore(guest, MatchSnapshot.Write(match)));
         return guest;
     }
@@ -296,7 +296,7 @@ public class SeaReviewTests
         double worst = 0;
         foreach (int size in new[] { 3, 5 })
         {
-            var game = OnlineMatch.Create(0, Seed, null, null, 2, 0, size, [40, 40], [], 73, archipelago: true).Game;
+            var game = OnlineMatch.Create(0, Seed, null, null, 2, 0, size, [40, 40], [], SeafaringTests.Rules, archipelago: true).Game;
             var map = game.Map;
             var deep = map.Geometry.Where(p => map.IsDeep(p) && map.WatersAt(p) == map.LargestWaters).ToArray();
             foreach (uint p in map.Geometry)

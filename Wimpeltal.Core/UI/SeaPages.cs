@@ -26,19 +26,24 @@ internal partial class PopupBox
             return [10, kind, portrait, staff, SeaOrders ? (int)house.Index : -1, game.ShipObstacle(interf.Player),
                 (int)(ship?.Index ?? 0), ship == null ? 0 : ship.Works?.Work ?? 100,
                 boards, ship?.Works?.Boards ?? 0, steel, ship?.Works?.Steel ?? 0, ship?.Works?.Priority == true ? 1 : 0,
-                game.SeaPlaces.Exists(p => game.OpenHarbour(p.House, interf.Player.Index)) ? 1 : 0,
+                // A harbour that is still being built counts too: no advice to build one.
+                game.SeaPlaces.Exists(p => game.OpenHarbour(p.House, interf.Player.Index) || p.Kind == Building.Type.Harbour &&
+                    game.GetBuilding(p.House) is { IsBurning: false } own && own.Player == interf.Player.Index) ? 1 : 0,
                 game.Ships.Count(s => s.Owner == interf.Player.Index && s.Built && s.Phase != ShipPhase.Sinking),
                 game.Ships.Count(s => s.Owner == interf.Player.Index && !s.Built && s.Phase != ShipPhase.Sinking), game.ShipLimit(interf.Player),
                 .. game.Ships.Where(s => s.Owner == interf.Player.Index && s.Built && s.Phase != ShipPhase.Sinking).Select(s => (int)s.Index)];
         }
         var store = house.HasInventory() ? house.Inventory : null;
-        var data = new List<int> { 11, kind, portrait, staff, SeaOrders ? (int)house.Index : -1, 0, Game.HarbourSpace, Game.HarbourPile };
+        var data = new List<int> { 11, kind, portrait, staff, SeaOrders ? (int)house.Index : -1, 0, Game.HarbourSpace, Game.HarbourPile, 0, 0, 0, 0, 0 };
+        // The knights who wait inside and defend the harbour, by rank.
+        foreach (var knight in game.StoredKnights(house)) data[8 + (int)knight.SerfType - (int)Serf.Type.Knight0]++;
         for (int i = 0; i < Ship.Goods; i++)
         {
             if (!Inventory.CanBlock((Good)i)) continue;
             int count = (int)(store?.GetCountOf((Good)i) ?? 0);
             data[5] += count;
-            data.AddRange([i, count, place.Wanted[i]]);
+            // Accept, refuse or send, as in the castle. An older online match and a harbour still being built know no choice here.
+            data.AddRange([i, count, place.Wanted[i], !game.RulesV74 || store == null ? -1 : store.Blocks((Good)i) ? 1 : store.Shares((Good)i) ? 2 : 0]);
         }
         return data.ToArray();
     }

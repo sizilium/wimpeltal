@@ -201,7 +201,7 @@ public class MooringTests
             phases[phase] = true;
             match.Advance(30);
             while (match.Tick % 500 != 0) match.Advance(1);
-            var copy = OnlineMatch.Create(1, Seed, null, null, 2, 0, 3, [40, 40], [], 73, archipelago: true);
+            var copy = OnlineMatch.Create(1, Seed, null, null, 2, 0, 3, [40, 40], [], SeafaringTests.Rules, archipelago: true);
             Assert.IsTrue(MatchSnapshot.Restore(copy, MatchSnapshot.Write(match)));
             Assert.AreEqual(match.Checksum(), copy.Checksum());
             CollectionAssert.AreEqual(game.SeaData(), copy.Game.SeaData());

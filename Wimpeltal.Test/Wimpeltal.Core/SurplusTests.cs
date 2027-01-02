@@ -74,6 +74,83 @@ public class SurplusTests
         Assert.IsLessThan(made, log.Voyages, "Several goods at once.");
     }
 
+    // His save of 2027-01-02: the quay at home wished for ten boards, so those of the new island lay there
+    // for a ship that did not want them, and the sites beside them got none.
+    [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public void TheSitesOfAColonyGetWhatTheShipWillNotTake(bool rules)
+    {
+        var match = Match();
+        var game = match.Game;
+        game.RulesV74 = rules;
+        var (home, away) = TwoHarbours(game);
+        match.Advance(5);
+        foreach (var port in new[] { home, away }) Assert.IsTrue(match.Apply(0, [40, 7, port.Index, (uint)Good.Plank, 10]));
+        home.Inventory.SetCountOf(Good.Plank, 0);
+        away.Inventory.SetCountOf(Good.Plank, 4);
+        Launch(game, game.SeaPlaceOf(home.Index).Water);
+        match.Advance(200);
+        Assert.AreEqual(0, game.SpareGoods(away.Index, home.Index)[(int)Good.Plank]);
+        Assert.AreEqual(rules ? 4u : 0u, game.LocalStock(away.Inventory, Good.Plank));
+        if (rules)
+        {
+            away.Inventory.SetCountOf(Good.Plank, 9);
+            Assert.IsTrue(match.Apply(0, [40, 7, away.Index, (uint)Good.Plank, 4]));
+            match.Advance(200);
+            Assert.AreEqual(9u, game.LocalStock(away.Inventory, Good.Plank), "Sites come first where goods are accepted.");
+        }
+        game.Close();
+    }
+
+    // His words: what a harbour sends is not for the sites beside it, what it accepts is for them first.
+    [TestMethod]
+    public void AHarbourSendsAcceptsOrRefusesEveryGood()
+    {
+        var match = Match(rules: 74);
+        var game = match.Game;
+        var (home, away) = TwoHarbours(game);
+        match.Advance(5);
+        var quay = game.SeaPlaceOf(home.Index);
+        bool Rule(Building port, Good good, uint mode) => match.Apply(0, [34, port.Inventory.Index, (uint)good, mode]);
+
+        Assert.IsTrue(match.Apply(0, [40, 7, home.Index, (uint)Good.Plank, 6]));
+        home.Inventory.SetCountOf(Good.Plank, 6);
+        match.Advance(200);
+        Assert.AreEqual(home.Inventory.GetCountOf(Good.Plank), game.LocalStock(home.Inventory, Good.Plank), "Accepted: the sites come first.");
+
+        Assert.IsTrue(Rule(home, Good.Plank, 2));
+        Assert.AreEqual(0, quay.Wanted[(int)Good.Plank]);
+        Assert.AreEqual(0u, game.LocalStock(home.Inventory, Good.Plank), "Sent: nothing for the sites here.");
+        uint boards = home.Inventory.GetCountOf(Good.Plank);
+        Assert.IsFalse(game.SendSiegeGood(game.GetFlag(home.FlagIndex), Good.Plank, 1, first: true), "Nor for a Tribock.");
+        Assert.AreEqual(boards, home.Inventory.GetCountOf(Good.Plank));
+        foreach (var food in new[] { Good.Fish, Good.Meat, Good.Bread }) home.Inventory.SetCountOf(food, 0);
+        home.Inventory.SetCountOf(Good.Fish, 3);
+        Assert.IsTrue(home.Inventory.HasFood());
+        Assert.IsTrue(Rule(home, Good.Fish, 2));
+        Assert.IsFalse(home.Inventory.HasFood(), "Nor for the mines.");
+
+        // The ship takes it across although nobody over there asked for it.
+        Launch(game, quay.Water);
+        uint before = away.Inventory.GetCountOf(Good.Fish);
+        for (int t = 0; t < 1500 && (away.Inventory.GetCountOf(Good.Fish) < before + 3 || away.Inventory.GetCountOf(Good.Plank) == 0); t++) match.Advance(50);
+        Assert.AreEqual(before + 3, away.Inventory.GetCountOf(Good.Fish));
+        Assert.IsGreaterThan(0u, away.Inventory.GetCountOf(Good.Plank));
+
+        // A refused good stays where it is, and a wish ends both other rules.
+        Assert.IsTrue(Rule(away, Good.Stone, 1));
+        Assert.IsTrue(Rule(home, Good.Stone, 2));
+        Assert.AreEqual(0, game.Ships[0].Wishes(away.Index)[(int)Good.Stone]);
+        Assert.IsTrue(match.Apply(0, [40, 7, away.Index, (uint)Good.Stone, 2]));
+        Assert.IsFalse(away.Inventory.Blocks(Good.Stone));
+        Assert.IsGreaterThan(0, game.Ships[0].Wishes(away.Index)[(int)Good.Stone]);
+        // Both ends send: nothing goes to and fro.
+        Assert.IsTrue(Rule(away, Good.Fish, 2));
+        Assert.AreEqual(0, game.Ships[0].Wishes(away.Index)[(int)Good.Fish] + game.Ships[0].Wishes(home.Index)[(int)Good.Fish]);
+        game.Close();
+    }
+
     [TestMethod]
     public void AWorkshopOverThereKeepsItsGoodsAndNothingGoesToAndFro()
     {
@@ -177,7 +254,7 @@ public class SurplusTests
             // Leaves, and comes back while a ship is under way with goods aboard.
             if (ships.Any(s => s.Phase == ShipPhase.Sailing && s.Loaded > 0) && t % 20 == 0)
             {
-                guest = OnlineMatch.Create(1, Seed, null, null, 2, 2, 5, [40, 40, 30, 30], [30, 30], 73, true, archipelago: true);
+                guest = OnlineMatch.Create(1, Seed, null, null, 2, 2, 5, [40, 40, 30, 30], [30, 30], SeafaringTests.Rules, true, archipelago: true);
                 Assert.IsTrue(MatchSnapshot.Restore(guest, MatchSnapshot.Write(match)));
                 returns++;
             }

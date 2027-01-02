@@ -68,7 +68,9 @@ internal sealed partial class BrowserView
             if (house.IsBurning) raise = Math.Min(raise, Math.Clamp(house.BurningCounter / 2047f * 1.4f - .2f, 0, 1));
             bool yard = place.Kind == Building.Type.Shipyard;
             Begin(yard ? 2 : 3);
-            list.AddRange([house.Index, house.Player, water.X, water.Y, hx, hy, 4 * ((int)map.GetHeight(house.Position) - level),
+            // On a short drop to the flag the house moves up, as every other does (RoadCurve.FoundationY).
+            float front = (RoadCurve.FoundationY(house) - RoadCurve.FoundationY(place.Kind)) / .625f;
+            list.AddRange([house.Index, house.Player, water.X, water.Y, hx, hy + front, 4 * ((int)map.GetHeight(house.Position) - level),
                 raise, house.IsDone && !house.IsBurning ? (house.HasSerf ? 1 : 0) + (!yard && house.RepairWorker ? 2 : 0) : house.IsBurning ? 4 : 0, dx, dy]);
             if (yard)
             {
@@ -101,7 +103,9 @@ internal sealed partial class BrowserView
                 var (sx, sy) = map.GroundStep(place.Water, shore);
                 list.AddRange([sx, sy, 4 * ((int)map.GetHeight(shore) - level)]);
                 list.AddRange([ship?.Index ?? 0, ship?.Lift ?? -1, ship == null ? 0 : ship.LiftTicks / (float)ship.CraneTime, ship?.LiftAboard == true ? 1 : 0,
-                    house.SiegeDamage, house.RepairProgress < 0 ? 0 : house.RepairProgress / 100f]);
+                    house.SiegeDamage, house.RepairProgress < 0 ? 0 : house.RepairProgress / 100f,
+                    // Whoever keeps guard inside shows himself on the tower: the best of them.
+                    game.StoredDefender(house) is { } guard ? guard.SerfType - Serf.Type.Knight0 + 1 : 0]);
                 if (house.IsDone && house.HasInventory() && house.Inventory is { } store)
                     foreach (int good in Ship.Urgency)
                         if (store.GetCountOf((Resource.Type)good) is var count and > 0) { list.Add(good); list.Add(count); }
@@ -115,6 +119,10 @@ internal sealed partial class BrowserView
             var at = SeaPoint(map, ship.Position) + offset * new Vector2(1, .625f);
             Begin(1);
             list.AddRange([ship.Index, ship.Owner, at.X, at.Y, heading, speed, (int)ship.Phase, ship.Loaded, ship.Settlers,
+                // How many knights are aboard, and the rank of the last one.
+                ship.Troops.Count, ship.Troops.Count != 0 && game.GetSerf(ship.Troops[^1]) is { IsKnight: true } knight ? knight.SerfType - Serf.Type.Knight0 : 0,
+                // On a new coast: how far the knight or the builder (-1) has come over the plank.
+                ship.OnPlank(out int who), who,
                 Wound(0), Wound(1), Wound(2), ship.Phase != ShipPhase.Docked ? 0 : ship.Mend / (float)Ship.MendTime,
                 ship.Phase == ShipPhase.Sinking ? Math.Min(1, ship.Elapsed / (float)Ship.SinkTicks) : 0,
                 ship.Phase != ShipPhase.Sailing || ship.Stopping || ship.SlideTo != Ship.None ? 0 : ship.Helm ? Math.Min(1, ship.Sails * .25f + .25f) * Math.Sign(ship.Sails) : 1]);

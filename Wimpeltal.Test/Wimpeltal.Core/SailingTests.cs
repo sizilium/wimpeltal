@@ -415,7 +415,7 @@ public class SailingTests
         void Same(string when)
         {
             CollectionAssert.AreEqual(host.Game.SeaData(), guest.Game.SeaData(), when);
-            var later = OnlineMatch.Create(1, Seed, null, null, 2, 0, 3, [40, 40], [], 73, archipelago: true);
+            var later = OnlineMatch.Create(1, Seed, null, null, 2, 0, 3, [40, 40], [], SeafaringTests.Rules, archipelago: true);
             Assert.IsTrue(MatchSnapshot.Restore(later, MatchSnapshot.Write(host)), when);
             CollectionAssert.AreEqual(host.Game.SeaData(), later.Game.SeaData(), when);
             guest = later;

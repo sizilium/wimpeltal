@@ -170,7 +170,7 @@
   </data>
   <data name="Notification_NewHarbour" xml:space="preserve"><value>Zbudowano nowy port.</value></data>
   <data name="Notification_ShipLost" xml:space="preserve"><value>Statek zatonął. Załoga jest na lądzie.</value></data>
-  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Twój nowy statek został zwodowany.</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Za chwilę wodowanie statku.</value></data>
   <data name="Notification_ShipEquipped" xml:space="preserve"><value>Wszystko na pokładzie! Statek może zasiedlić nową wyspę.</value></data>
   <data name="Notification_SeaGift" xml:space="preserve"><value>Statek sojusznika przywiózł ci towary.</value></data>
   <data name="Notification_NewStock" xml:space="preserve">

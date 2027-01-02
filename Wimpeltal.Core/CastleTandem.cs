@@ -70,14 +70,14 @@ internal partial class Serf
 
 internal static class CastleTandem
 {
-    // Separate the two paths most at the midpoint. Both end exactly at
+    // Close beside each other, farthest apart at the midpoint. Both end exactly at
     // the same doorstep and flag used by a single porter.
     internal static void Pass(Serf serf, Building site, float t, bool entering, ref float x, ref float y)
     {
         if (site.BuildingType != Building.Type.Castle || site.Inventory is not { GateTrip: >= 2 } ||
             serf.SerfState == Serf.State.Delivering) return;
         float arc = 4 * t * (1 - t) * (entering ? 1 : -1);
-        x += 5 * arc;
-        y -= 3 * arc;
+        x += 3 * arc;
+        y -= 1.8f * arc;
     }
 }

@@ -488,6 +488,7 @@ public partial class Game
             // A guest leaves what the ally wants to keep, and what it has just brought.
             if (guest != null && (count = guest.Gift[good] > 0 ? 0 : Math.Max(0, count - here.Wanted[good])) == 0) continue;
             if (!colony) { spare[good] = count; continue; }
+            if (Sends(store, (Good)good)) { spare[good] = inland ? Math.Min(HarbourPile, IsleStock(from, (Good)good)) : count; continue; }
             bool wish = wanted != null && there != null && wanted[good] > there.GetCountOf((Good)good);
             int left = IsleStock(from, (Good)good) - here.Wanted[good] - (wish ? least : keep)[good];
             spare[good] = Math.Clamp(left, 0, inland ? HarbourPile : count);
@@ -549,7 +550,7 @@ public partial class Game
             int wish = Math.Min(HarbourPile, place.Wanted[good] + Math.Max(0, (needs?[good] ?? 0) - inland)) - coming;
             if (pass == 1) wish = Math.Max(wish, Math.Min(HarbourPile - coming, surplus[good])) - demand[good];
             wish = Math.Min(wish, IsHarbourStaple((Good)good) ? space : Math.Min(space, bulky));
-            if (wish <= 0 || store.Blocks((Good)good)) continue;
+            if (wish <= 0 || store.Blocks((Good)good) || Sends(store, (Good)good)) continue;
             demand[good] += wish;
             space -= wish;
             if (!IsHarbourStaple((Good)good)) bulky -= wish;
@@ -609,6 +610,19 @@ public partial class Game
         return false;
     }
 
+    // Rule 74: what shall be sent belongs to the ships alone. What is accepted goes to the sites, workshops and
+    // stone depots first, and only what a ship is being loaded with by hand, or mended with, stays for it.
+    int KeptForShips(SeaPlace quay, Inventory store, Good good)
+    {
+        if (!RulesV74 || GetPlayer(store.Player).IsAI) return quay.Freight[(int)good];
+        if (Sends(store, good)) return int.MaxValue;
+        int kept = LoadingAt(quay, store.Player) is { } ship ? Math.Max(0, ship.Plan[(int)good] - ship.Cargo[(int)good]) : 0;
+        if (good is Good.Plank or Good.Steel)
+            foreach (var hull in Ships)
+                if (hull.Owner == store.Player && hull.MendsAt(quay.House)) kept += good == Good.Plank ? Ship.MendBoards : Ship.MendSteel;
+        return kept;
+    }
+
     // Goods on the way to a quay where a ship waits for them, or to a yard whose ship was given priority.
     internal bool ShipCargo(uint owner, Good good, uint destination)
     {
@@ -620,7 +634,7 @@ public partial class Game
         // Boards and steel for its hull are on no loading list. Without this the bar turned round for a smith at the next flag.
         if (LoadingAt(place, owner) is { } ship && !(ship.WaitsForCarpenter && good is (Good.Plank or Good.Steel))) return ship.Plan[(int)good] > ship.Cargo[(int)good];
         // Building materials for the sites on another island, which a ship on its route fetches here.
-        return good is Good.Plank or Good.Stone or Good.Steel && house.Inventory is { } quay && place.Freight[(int)good] > quay.GetCountOf(good);
+        return good is Good.Plank or Good.Stone or Good.Steel && house.Inventory is { } quay && (!RulesV74 || GetPlayer(owner).IsAI || Sends(quay, good)) && place.Freight[(int)good] > quay.GetCountOf(good);
     }
 
     // Fresh bars go straight from the smelter to a smith and never see a store. A ship needs three
@@ -642,6 +656,7 @@ public partial class Game
     void ServeHarbours()
     {
         if (!HasSeafaring) return;
+        if (RulesV74) CallOutHiddenGuards();
         foreach (var ship in Ships)
             if (ship.Works is { } works && GetBuilding(ship.House) is { } yard && GetFlag(yard.FlagIndex) is { } slip) works.Request(this, slip);
         foreach (var place in SeaPlaces)
@@ -656,8 +671,16 @@ public partial class Game
                 uint other = ship.Home == place.House ? ship.Partner : ship.Home;
                 if (!OpenHarbour(other, ship.Owner)) continue;
                 var demand = ship.Wishes(other);
-                for (int good = 0; good < Ship.Goods; good++) place.Freight[good] = Math.Max(place.Freight[good], demand[good] - ship.Cargo[good]);
+                // Rule 74: a colony sets aside only what the ship will really take. Before, boards that
+                // the castle wished for lay on the quay, and the sites beside it waited for them.
+                var spare = RulesV74 && IsColony(place.House) ? SpareGoods(place.House, other, inland: true) : null;
+                for (int good = 0; good < Ship.Goods; good++)
+                    place.Freight[good] = Math.Max(place.Freight[good], Math.Min(demand[good] - ship.Cargo[good], spare?[good] ?? int.MaxValue));
             }
+            // What shall be sent lies ready for the next ship.
+            if (RulesV74 && store.Shared != 0)
+                for (int good = 0; good < Ship.Goods; good++)
+                    if (Sends(store, (Good)good)) place.Freight[good] = HarbourPile;
             bool outpost = IsOutpost(place.House);
             if (outpost) continue;
             // A stock that the owner wishes for on this quay is fetched as well.

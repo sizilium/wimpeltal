@@ -194,6 +194,12 @@ namespace Wimpeltal
         internal int GetCarrierRoadBacklog(out Flag endpoint) => TryGetCarrierRoad(out endpoint, out var direction)
             ? endpoint.GetRoadBacklog(direction) : 0;
 
+        // An end of his road is full and nothing there is for him to fetch: faster legs only add to the jam.
+        internal bool FeedsAJam => TryGetCarrierRoad(out var end, out var road) &&
+            (Stuck(end, road) || Stuck(end.GetOtherEndFlag(road), end.GetOtherEndDirection(road)));
+
+        static bool Stuck(Flag end, Direction road) => end is { FreeSlots: 0 } && !end.HasOutgoingPickup(road);
+
         internal Building FindTrainingResidence() => FindTrainingResidence(out _);
 
         internal Building FindTrainingResidence(out bool onRoad)

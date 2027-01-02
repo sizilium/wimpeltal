@@ -119,7 +119,7 @@
   <data name="Notification_MineEmpty" xml:space="preserve"><value>نفدت موارد هذا المنجم.</value></data>
   <data name="Notification_NewHarbour" xml:space="preserve"><value>اكتمل بناء ميناء جديد.</value></data>
   <data name="Notification_ShipLost" xml:space="preserve"><value>غرقت سفينة. وصل الطاقم إلى الشاطئ.</value></data>
-  <data name="Notification_ShipLaunched" xml:space="preserve"><value>أُنزلت سفينتك الجديدة إلى الماء.</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>سفينة على وشك النزول إلى الماء.</value></data>
   <data name="Notification_ShipEquipped" xml:space="preserve"><value>كل شيء على متن السفينة! يمكنها الآن إعمار جزيرة جديدة.</value></data>
   <data name="Notification_SeaGift" xml:space="preserve"><value>أحضرت لك سفينة حليف بضائع.</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>اكتمل بناء مخزن جديد.</value></data>

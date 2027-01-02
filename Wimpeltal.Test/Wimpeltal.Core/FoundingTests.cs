@@ -38,9 +38,11 @@ public class FoundingTests
     static int Knights(Game game) => game.Serfs.Count(s => s.Index != 0 && s.Player == 0 && s.IsKnight);
 
     [TestMethod]
-    public void AShipFoundsAHarbourOnAFreeIsland()
+    [DataRow(73)]
+    [DataRow(74)]
+    public void AShipFoundsAHarbourOnAFreeIsland(int ruleset)
     {
-        var match = Match();
+        var match = Match(rules: ruleset);
         var game = match.Game;
         var player = game.GetPlayer(0);
         var (ship, home) = Colonists(match);
@@ -56,7 +58,7 @@ public class FoundingTests
         int boards = ship.Cargo[(int)Good.Plank];
         OnlineMatch guest = null;
         Building harbour = null;
-        int t = 0;
+        int t = 0, knightOnPlank = 0, builderOnPlank = 0;
         for (; t < 2000; t++)
         {
             match.Advance(50);
@@ -67,6 +69,8 @@ public class FoundingTests
                 Assert.IsTrue(ship.Supplying);
                 Assert.IsFalse(match.Apply(0, [40, 1, ship.Index, game.SeaPlaceOf(home.Index).Water, 0]), "Not before the goods are ashore.");
             }
+            // Rule 74: the knight and the builder are seen on the plank before they stand on the beach.
+            if (harbour is { Founded: true } && ship.OnPlank(out int who) is >= 0 and < 1) (who >= 0 ? ref knightOnPlank : ref builderOnPlank)++;
             if (guest != null)
             {
                 guest.Advance(50);
@@ -81,13 +85,16 @@ public class FoundingTests
                 foreach (uint tile in game.Map.Geometry)
                     Assert.AreEqual(game.Map.HasOwner(tile) ? (int)game.Map.GetOwner(tile) : -1, copy.Map.HasOwner(tile) ? (int)copy.Map.GetOwner(tile) : -1, $"land {t} {tile}");
                 Assert.AreEqual(game.GetPlayer(0).LandArea, copy.GetPlayer(0).LandArea, $"land {t}");
-                guest = OnlineMatch.Create(1, Seed, null, null, 2, 0, 3, [40, 40], [], 73, archipelago: true);
+                guest = OnlineMatch.Create(1, Seed, null, null, 2, 0, 3, [40, 40], [], ruleset, archipelago: true);
                 Assert.IsTrue(MatchSnapshot.Restore(guest, MatchSnapshot.Write(match)), $"world {t}");
             }
             if (harbour is { Founded: false, Inventory: not null }) break;
         }
         Note($"harbour after {t} s, {(harbour == null ? "-" : $"{harbour.IsDone} {harbour.Progress} {game.SeaPlaceOf(harbour.Index).Guard} {game.SeaPlaceOf(harbour.Index).Manned}")}");
         Assert.IsTrue(harbour is { IsDone: true, Founded: false });
+        Note($"on the plank: knight {knightOnPlank} s, builder {builderOnPlank} s");
+        Assert.AreEqual(ruleset >= 74, knightOnPlank > 1);
+        Assert.AreEqual(ruleset >= 74, builderOnPlank > 1);
         Assert.IsTrue(game.OpenHarbour(harbour.Index, 0));
         match.Advance(4000);
         var store = harbour.Inventory;
@@ -126,9 +133,11 @@ public class FoundingTests
     }
 
     [TestMethod]
-    public void AFoundingThatIsGivenUpLosesNobody()
+    [DataRow(73)]
+    [DataRow(74)]
+    public void AFoundingThatIsGivenUpLosesNobody(int ruleset)
     {
-        var match = Match();
+        var match = Match(rules: ruleset);
         var game = match.Game;
         var (ship, _) = Colonists(match);
         uint site = game.FoundingSites(ship).First(s => game.Map.IsleAt(s) != Isle(game, 0) && game.Map.IsleAt(s) != Isle(game, 1));

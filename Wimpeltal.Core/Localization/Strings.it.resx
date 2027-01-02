@@ -119,7 +119,7 @@
   <data name="Notification_MineEmpty" xml:space="preserve"><value>Questa miniera è esaurita</value></data>
   <data name="Notification_NewHarbour" xml:space="preserve"><value>Un nuovo porto è pronto</value></data>
   <data name="Notification_ShipLost" xml:space="preserve"><value>Una nave è affondata. L'equipaggio è in salvo</value></data>
-  <data name="Notification_ShipLaunched" xml:space="preserve"><value>La tua nuova nave è stata varata</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Una nave sta per essere varata</value></data>
   <data name="Notification_ShipEquipped" xml:space="preserve"><value>Tutto a bordo! La nave può colonizzare una nuova isola</value></data>
   <data name="Notification_SeaGift" xml:space="preserve"><value>La nave di un alleato ti ha portato delle merci</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>Nuovo magazzino completato</value><comment>Stock means a warehouse building.</comment></data>

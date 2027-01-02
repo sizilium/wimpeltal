@@ -48,8 +48,8 @@ internal partial class PopupBox
     {
         var player = interf.Player;
         var target = player.BuildingToAttack <= 0 ? null : interf.Game.GetBuilding((uint)player.BuildingToAttack);
-        if (target != null && !interf.Game.AreAllies(target.Player, player.Index) && target.IsDone && !target.IsBurning &&
-            (target.IsOpenHarbour || target.IsActive && target.IsMilitary() && target.ThreatLevel == Building.Front))
+        if (target != null && !interf.Game.AreAllies(target.Player, player.Index) && !target.IsBurning &&
+            (target.IsColonySite || target.IsOpenHarbour || target.IsDone && target.IsActive && target.IsMilitary() && target.ThreatLevel == Building.Front))
             return target;
         interf.ClosePopup();
         return null;

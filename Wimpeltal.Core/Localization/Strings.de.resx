@@ -125,7 +125,7 @@
   <data name="Notification_MineEmpty" xml:space="preserve"><value>Dieses Bergwerk liefert keine Rohstoffe mehr</value></data>
   <data name="Notification_NewHarbour" xml:space="preserve"><value>Ein neuer Hafen ist fertig</value></data>
   <data name="Notification_ShipLost" xml:space="preserve"><value>Ein Schiff ist gesunken. Die Mannschaft ist an Land</value></data>
-  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Dein neues Schiff ist vom Stapel gelaufen</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Ein Schiff läuft gleich vom Stapel</value></data>
   <data name="Notification_ShipEquipped" xml:space="preserve"><value>Alles an Bord! Das Schiff kann eine neue Insel besiedeln</value></data>
   <data name="Notification_SeaGift" xml:space="preserve"><value>Das Schiff eines Verbündeten hat dir Waren gebracht</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>Eine neue Lagerhalle ist fertig</value><comment>Stock means a warehouse building.</comment></data>

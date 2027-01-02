@@ -12,13 +12,14 @@ namespace Wimpeltal.Test.Core;
 [TestClass]
 public class SeaStrategyTests
 {
-    static Game World(string seed, uint size = 3, bool isles = true, bool island = true, uint skill = 40, int realms = 2, int rule = 73)
+    static Game World(string seed, uint size = 3, bool isles = true, bool island = true, uint skill = 40, int realms = 2, int? rules = null)
     {
         var faces = new[] { PlayerFace.LadyAmalie, PlayerFace.Kallina, PlayerFace.Balduin };
         var roster = Enumerable.Range(0, realms).Select(i => new PlayerInfo(faces[i], PlayerInfo.PlayerColors[i], skill, 20)).ToArray();
         var random = new Random(seed);
         var game = new GameInfo(random, size, roster) { Island = island, Archipelago = isles }.Instantiate(null, null, random);
-        if (rule < 73) game.RulesV73 = false;
+        game.RulesV73 = (rules ?? SeafaringTests.Rules) >= 73;
+        game.RulesV74 = (rules ?? SeafaringTests.Rules) >= 74;
         return game;
     }
 
@@ -107,7 +108,7 @@ public class SeaStrategyTests
     [TestMethod]
     public void AnOlderMatchKnowsNoPlansForTheSea()
     {
-        var game = World(Seed, rule: 72);
+        var game = World(Seed, rules: 72);
         Run(game, 30);
         Assert.IsEmpty(game.SeaPlans);
         Assert.IsFalse(game.HasSeafaring);
@@ -184,7 +185,7 @@ public class SeaStrategyTests
         match.Advance(50 * 60 * 50);
         Assert.IsTrue(match.Game.SeaPlans.Exists(p => p.Called));
         Assert.IsTrue(match.Game.SeaPlaces.Exists(p => match.Game.GetPlayer(match.Game.GetBuilding(p.House).Player).IsAI));
-        var guest = OnlineMatch.Create(1, Seed, null, null, 2, 2, 5, [40, 40, 30, 30], [30, 30], 73, true, archipelago: true);
+        var guest = OnlineMatch.Create(1, Seed, null, null, 2, 2, 5, [40, 40, 30, 30], [30, 30], SeafaringTests.Rules, true, archipelago: true);
         Assert.IsTrue(MatchSnapshot.Restore(guest, MatchSnapshot.Write(match)));
         Assert.AreEqual(match.Checksum(), guest.Checksum());
         for (int i = 0; i < 30; i++)

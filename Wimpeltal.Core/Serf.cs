@@ -5308,7 +5308,8 @@ namespace Wimpeltal
                 ChangeDirection(direction, true);
                 return;
             }
-            bool pickedUp = flag.IsScheduled(direction) && !flag.PickupInProgress(direction);
+            bool pickedUp = flag.IsScheduled(direction) && !flag.PickupInProgress(direction) &&
+                !flag.LeavesGoodFor(direction, stateData.Walking.Resource == Resource.Type.None);
             if (pickedUp)
             {
                 // Fetch resource from flag 
@@ -7184,6 +7185,7 @@ namespace Wimpeltal
             {
                 // Somebody filled the last place while the door was open. Waiting
                 // on the flag would block the road, so the load goes back inside.
+                flag.HouseGoodTurnedBack();
                 Game.CancelTransportedResource(resource, stateData.MoveResourceOut.ResourceDestination);
                 if (flag.Building?.Inventory is { } inventory) inventory.PushResource(resource);
                 else Game.LoseResource(resource);
@@ -8357,6 +8359,11 @@ namespace Wimpeltal
 
             while (Counter < 0)
             {
+                if (Game.GetFlagAtPosition(Game.Map.MoveDownRight(Position))?.LogsPileUp() == true)
+                {
+                    Counter += 400;
+                    continue;
+                }
                 int distance = FindHarvestSite((Game.RandomInt() & 0x7f) + 1, true);
                 if (distance != 0)
                 {
@@ -9738,7 +9745,8 @@ namespace Wimpeltal
                     // still called its old garrison out, and the attacker fought the air.
                     bool deserted = Game.RulesV61 && building.IsBurning;
 
-                    if (!deserted && !Game.AreAllies(building.Player, Player) && building.HasActiveDefensivePatrol)
+                    if (!deserted && !Game.AreAllies(building.Player, Player) &&
+                        (building.HasActiveDefensivePatrol || building.IsColonySite && building.SiteGuards > 0))
                     {
                         Counter = 32;
                         return;

@@ -22,6 +22,8 @@ internal sealed class SeaPlace
     // whether the builder has gone ashore.
     internal bool Founded, Manned;
     internal uint Guard;
+    // Since rule 74 the guards walk round the site and are known by their PatrolHome.
+    internal const uint Posted = uint.MaxValue;
     // The fields under the jetty or beside the slip. Levelling changes the heights, so they are never worked out again.
     internal List<uint> Ground = [];
     // Stock that ships shall bring here, by good. The needs of building sites come on top.
@@ -37,6 +39,8 @@ internal sealed class ShipWork
     internal const int Total = Ship.Boards + Ship.Steel;
     internal int Missing => Boards + Steel;
     internal int Limit => 100 * (Total - Missing) / Total;
+    // The last piece has come and is being built in: a few seconds are left until the launch.
+    internal const int LastPiece = 100 * (Total - 1) / Total + 1;
     internal bool Priority;
 
     internal bool Receive(Good good)
@@ -248,7 +252,6 @@ internal sealed partial class Ship
                     Elapsed = 0;
                     RunOut();
                     game.RecordLaunch(this);
-                    game.GetPlayer(Owner).AddNotification(Notification.Type.NewStock, Position, 3);
                 }
                 break;
             case ShipPhase.Docked when Landing: Supply(ticks); break;
@@ -282,6 +285,7 @@ internal sealed partial class Ship
     {
         House = house;
         Phase = ShipPhase.Docked;
+        if (game.RulesV74) Elapsed = 0;
         KeepCargo();
         Lift = -1;
         LiftTicks = 0;
@@ -293,6 +297,7 @@ internal sealed partial class Ship
 public partial class Game
 {
     internal bool RulesV73 { get; set; } = true;
+    internal bool RulesV74 { get; set; } = true;
     internal readonly List<Ship> Ships = [];
     internal readonly List<SeaPlace> SeaPlaces = [];
     uint shipSerial;
@@ -333,7 +338,7 @@ public partial class Game
     }
 
     // Burnt down, torn down or conquered together with the land.
-    internal void CloseSeaPlace(Building house)
+    internal void CloseSeaPlace(Building house, bool removed = false)
     {
         if (SeaPlaceOf(house.Index) is not { } place) return;
         for (int i = Ships.Count - 1; i >= 0; i--)
@@ -345,9 +350,10 @@ public partial class Game
         }
         foreach (uint at in Map.Quays.Where(q => q.Value == house.Index).Select(q => q.Key).ToArray()) Map.Quays.Remove(at);
         SeaPlaces.Remove(place);
-        if (GetSerf(place.Guard) is { SerfState: Serf.State.Aboard } guard) guard.LeaveSite(Map.MoveDownRight(house.Position));
+        if (HiddenGuard(place) is { } guard) guard.LeaveSite(Map.MoveDownRight(house.Position));
         // His flag claimed the land from the first day on.
-        if (place.Founded) UpdateLandOwnership(house.Position);
+        // A site that vanishes at once still stands on the map here: its land follows when it is gone.
+        if (place.Founded && !(removed && RulesV74)) UpdateLandOwnership(house.Position);
     }
 
     // A finished ship, for tests and for the start of a mission.
@@ -399,6 +405,8 @@ public partial class Game
                 value >= Ship.Goods || !Inventory.CanBlock((Good)value) || extra > HarbourPile) return false;
             // Always an even number, for everybody.
             harbour.Wanted[value] = (int)(extra + 1) & ~1;
+            // Whoever wants it here neither refuses it nor sends it away.
+            if (RulesV74 && extra > 0) GetBuilding(id).Inventory?.Block((Good)value, false);
             return true;
         }
         ship = Ships.Find(s => s.Index == id);
@@ -502,7 +510,8 @@ public partial class Game
             {
                 if (!second || GetBuilding(ship.House) is not { } yard) continue;
                 // Every piece takes the shipwright about seven seconds.
-                if (yard.HasSerf && ship.Works.Work < ship.Works.Limit) ship.Works.Work++;
+                if (yard.HasSerf && ship.Works.Work < ship.Works.Limit && ++ship.Works.Work == ShipWork.LastPiece)
+                    GetPlayer(ship.Owner).AddNotification(Notification.Type.NewStock, ship.Position, 3);
                 if (ship.Works.Missing == 0 && ship.Works.Work >= 100)
                 {
                     ship.Works = null;

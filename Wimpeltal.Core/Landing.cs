@@ -153,8 +153,8 @@ public partial class Game
     internal const int LandingMarch = 24;
 
     // A house that men from a ship can take: a post, a castle or a harbour of the enemy.
-    internal Building HostileHouse(uint index, uint owner) => index != 0 && GetBuilding(index) is { IsDone: true, IsBurning: false } house &&
-        !AreAllies(house.Player, owner) && (house.IsMilitary() || house.IsOpenHarbour) ? house : null;
+    internal Building HostileHouse(uint index, uint owner) => index != 0 && GetBuilding(index) is { IsBurning: false } house &&
+        !AreAllies(house.Player, owner) && (house.IsDone && (house.IsMilitary() || house.IsOpenHarbour) || house.IsColonySite) ? house : null;
 
     // Steps on foot from one field to those around it.
     Dictionary<uint, int> OnFoot(uint from, uint player, int most)
@@ -321,7 +321,8 @@ public partial class Game
     {
         var lord = GetPlayer(by);
         uint old = harbour.Player, gate = harbour.Position;
-        if (SeaPlaceOf(harbour.Index) is not { } place)
+        // A site without its store is worth nothing to others: it burns, and the coast is free again.
+        if (SeaPlaceOf(harbour.Index) is not { } place || harbour.IsColonySite)
         {
             GetPlayer(old).AddNotification(Notification.Type.LoseFight, gate, by);
             lord.AddNotification(Notification.Type.WinFight, gate, old);
@@ -363,6 +364,7 @@ internal partial class Inventory
             PushResource(good);
         }
         state.QueueYielded = false;
+        if (Game.RulesV74) { RestoreBlocked(0); RestoreShared(0); }
         for (var type = Serf.Type.Transporter; type < Serf.Type.Dead; ++type) state.Serfs[type] = 0;
         state.GenericCount = state.SerfsOut = 0;
         state.ExitState = (byte)ExitState.None;
@@ -573,6 +575,15 @@ internal partial class Serf
     // At the gate of a harbour, which is taken like a post.
     bool EnterHarbour(Building harbour)
     {
+        if (harbour.IsColonySite)
+        {
+            if (Game.AreAllies(harbour.Player, Player)) return false;
+            if (harbour.SiteGuards > 0) { Counter = 32; return true; }
+            Game.TakeHarbour(harbour, Player);
+            Counter = 0;
+            SetLostState();
+            return true;
+        }
         if (harbour is not { BuildingType: Building.Type.Harbour, IsDone: true, IsBurning: false } || !harbour.HasInventory()) return false;
         if (harbour.Player != Player)
         {

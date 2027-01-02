@@ -14,8 +14,8 @@ export function readRecords(f) {
     for (let i = 0; i < f.length; i += f[i + 1]) {
         const r = f.subarray(i + 2, i + f[i + 1]);
         if (f[i] === 1) {
-            const [id, team, x, y, heading, speed, phase, loaded, settlers, a, b, c, mend, sunk, set, beach, sx, sy, sz] = r;
-            const ship = { id, team, x, y, heading, speed: speed * 26 / 31, kind: "carrack", figurehead: id % 3, name: shipName(id), crew: true, settlers,
+            const [id, team, x, y, heading, speed, phase, loaded, settlers, knights, rank, founder, who, a, b, c, mend, sunk, set, beach, sx, sy, sz] = r;
+            const ship = { id, team, x, y, heading, speed: speed * 26 / 31, kind: "carrack", figurehead: id % 3, name: shipName(id), crew: true, settlers, knights, rank, founder, who,
                 // Twelve places, eight pieces in the picture of the hold.
                 cargo: loaded && Math.max(1, Math.round(loaded * 8 / 12)), set,
                 // Aground, 2 while men go over the plank: the beach from the middle of the ship.
@@ -43,14 +43,18 @@ export function readRecords(f) {
                 raise, staffed: !!(staffed & 1), burning: staffed > 3, ship: ship || undefined, figurehead: ship % 3, name: shipName(ship), build: ship ? work / 100 : undefined, boards, steel, working: !!working, land: Array.from(r.subarray(18, 26)),
                 launch: launch >= 0 ? launch * 14 : undefined });
         } else {
-            const [sx, sy, sz, ship, lift, way, aboard, damage, mend] = r.subarray(11), stock = new Array(32).fill(0);
-            for (let j = 20; j < r.length; j += 2) stock[r[j]] = r[j + 1];
-            harbours.push({ id, team, x, y, heading, house: [hx, hy, hz], shore: [sx, sy, sz], raise, staffed: !!(staffed & 1), mending: !!(staffed & 2), burning: staffed > 3, ship, lift, way, aboard: !!aboard, damage, mend, stock });
+            const [sx, sy, sz, ship, lift, way, aboard, damage, mend, guard] = r.subarray(11), stock = new Array(32).fill(0);
+            for (let j = 21; j < r.length; j += 2) stock[r[j]] = r[j + 1];
+            harbours.push({ id, team, x, y, heading, house: [hx, hy, hz], shore: [sx, sy, sz], raise, staffed: !!(staffed & 1), mending: !!(staffed & 2), burning: staffed > 3, ship, lift, way, aboard: !!aboard, damage, mend, guard, stock });
         }
     }
     for (const h of harbours) {
         const ship = byId.get(h.ship);
         h.settlers = ship?.settlers ?? 0;
+        h.knights = ship?.knights ?? 0;
+        h.rank = ship?.rank ?? 0;
+        h.founder = ship?.founder ?? -1;
+        h.who = ship?.who ?? -1;
         // A ship lies with either side at the jetty. The jetty does not care, its ropes do.
         h.turned = !!ship && Math.cos(ship.heading - h.heading) < 0;
     }

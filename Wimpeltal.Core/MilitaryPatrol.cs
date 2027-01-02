@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Wimpeltal;
 
@@ -70,7 +71,7 @@ internal partial class Serf
     Building GetAssaultTarget()
     {
         var target = state.AssaultTarget == 0 ? null : Game.GetBuilding(state.AssaultTarget);
-        return target is { IsDone: true, IsBurning: false } && !Game.AreAllies(target.Player, Player) &&
+        return target is { IsBurning: false } && (target.IsDone || target.IsColonySite) && !Game.AreAllies(target.Player, Player) &&
             (target.IsMilitary() || target.BuildingType == Building.Type.Harbour) ? target : null;
     }
 
@@ -242,22 +243,38 @@ internal partial class Serf
             return;
         }
 
+        // On guard at a new harbour, or on the way into it now that it stands.
+        bool site = !IsManualPatrol && home is { BuildingType: Building.Type.Harbour } && Game.RulesV74;
+        if (site && (home.Player != Player || !home.IsColonySite && !home.IsOpenHarbour))
+        {
+            state.PatrolHome = 0;
+            LeaveSite(Position);
+            return;
+        }
+
         if (home is not { IsBurning: false } || home.Player != Player ||
-            !(IsManualPatrol ? home.SupportsManualPatrols : home.SupportsPatrols))
+            !site && !(IsManualPatrol ? home.SupportsManualPatrols : home.SupportsPatrols))
         {
             CancelMilitaryPatrol();
-            FindInventory();
+            // The site was pulled down while he fought for it: the ship takes him, for there is no store on this island.
+            if (home == null && Game.RulesV74 && Game.SeaPlaces.Count != 0 &&
+                !Game.Inventories.Any(s => s.Player == Player && Game.Map.IsleAt(Game.GetBuilding(s.Building).Position) == Game.Map.IsleAt(Position)))
+                LeaveSite(Position);
+            else FindInventory();
             return;
         }
 
         var map = Game.Map;
-        bool returning = !IsManualPatrol && !home.DefensivePatrolActive;
-        int radius = IsManualPatrol ? Building.ManualPatrolRadius : home.DefensivePatrolRadius;
+        bool returning = site ? !home.IsColonySite : !IsManualPatrol && !home.DefensivePatrolActive;
+        int radius = site ? Math.Max(Building.SitePatrolRadius, map.Distance(Position, home.Position)) : IsManualPatrol ? Building.ManualPatrolRadius : home.DefensivePatrolRadius;
         uint entrance = map.MoveDownRight(home.Position);
         if (returning && Position == entrance)
         {
             if (!map.HasSerf(home.Position))
-                EnterBuilding(-1, false);
+            {
+                if (site) state.PatrolHome = 0;
+                EnterBuilding(site ? -2 : -1, false);
+            }
             else
             {
                 Animation = 85;
@@ -270,7 +287,7 @@ internal partial class Serf
         // The local search keeps them within their patrol area, even when walking around obstacles.
         var sector = (Direction)state.PatrolSector;
         uint waypoint = home.Position;
-        int patrolDistance = IsManualPatrol ? radius - 2 : radius - 1;
+        int patrolDistance = site ? Building.SitePatrolRadius - 1 : IsManualPatrol ? radius - 2 : radius - 1;
         for (int step = 0; step < patrolDistance; ++step)
             waypoint = map.Move(waypoint, sector);
 
@@ -307,7 +324,8 @@ internal partial class Serf
                     continue;
                 }
 
-                if (!visited.Add(next))
+                // The gate and the jetty belong to the builder and the crew.
+                if (!visited.Add(next) || site && !returning && (next == entrance || map.IsQuay(next) && !map.IsQuay(node.Position)))
                     continue;
 
                 var first = node.First == Direction.None ? direction : node.First;

@@ -119,7 +119,7 @@
   <data name="Notification_MineEmpty" xml:space="preserve"><value>这座矿井已经枯竭。</value></data>
   <data name="Notification_NewHarbour" xml:space="preserve"><value>新港口已建成。</value></data>
   <data name="Notification_ShipLost" xml:space="preserve"><value>一艘船沉没了，船员已安全上岸。</value></data>
-  <data name="Notification_ShipLaunched" xml:space="preserve"><value>你的新船已经下水。</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>一艘船即将下水。</value></data>
   <data name="Notification_ShipEquipped" xml:space="preserve"><value>一切都已装船！船只可以去开拓新岛屿了。</value></data>
   <data name="Notification_SeaGift" xml:space="preserve"><value>盟友的船给你送来了货物。</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>新仓库已建成。</value></data>

@@ -3,7 +3,7 @@ import { sea, obstacle } from "./sea-words.js";
 import { showShip } from "./ship-ui.js";
 import { shipName } from "./sea-records.js";
 import { goods } from "./distribution.js";
-import { goodIcon, stockRow, menuGlyph, constructionPriority } from "./construction.js";
+import { goodIcon, stockRow, menuGlyph, constructionPriority, describeKnight, sprite } from "./construction.js";
 import { localText } from "./locales.js";
 
 const PLANK = 7, STEEL = 11, BOARDS = 12, BARS = 3;
@@ -106,17 +106,30 @@ function yard(store, sheets, t, invoke, [, , , staff, house, why, ship, work, bo
     return head;
 }
 
-let picked = -1, pending = null;
-function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ...rows]) {
+// Accept with a number, refuse, or send to the other end of the route: the words of the castle.
+const modes = () => [localText("Aufnehmen","Accept","Accetta","Accepter","Aceptar","Ontvangen"),
+    localText("Sperren","Stop","Blocca","Bloquer","Bloquear","Stoppen"),
+    localText("Aussenden","Send out","Invia","Expédier","Enviar","Versturen")];
+const MARKS = ["", '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="8" cy="8" r="5.6"/><path d="M4.2 11.8 11.8 4.2"/></svg>',
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 12.5 3.5M6 3.2h6.8V10"/></svg>'];
+let picked = -1, pending = null, chosen = null;
+function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ...values]) {
+    const knights = values.slice(0, 5), rows = values.slice(5);
     const stock = new Map();
-    for (let i = 0; i < rows.length; i += 3) stock.set(rows[i], [rows[i + 1], rows[i + 2]]);
+    for (let i = 0; i < rows.length; i += 4) stock.set(rows[i], [rows[i + 1], rows[i + 2], rows[i + 3]]);
     // What was set here counts at once. Another harbour shows its own number.
     if (pending?.house === house) {
         if (Date.now() > pending.until || stock.get(pending.good)[1] === pending.value) pending = null;
         else stock.get(pending.good)[1] = pending.value;
     }
+    if (chosen?.house === house) {
+        const row = stock.get(chosen.good);
+        if (Date.now() > chosen.until || row[2] === chosen.mode) chosen = null;
+        else { row[2] = chosen.mode; if (chosen.mode) row[1] = 0; }
+    }
+    const mode = stock.get(picked)?.[2] ?? -1;
     const head = `${sea("quay")} · ${used}/${space}`;
-    const key = [house, picked, document.documentElement.lang].join();
+    const key = [house, picked, mode, document.documentElement.lang, knights].join();
     if (store.dataset.sea !== key) {
         store.dataset.sea = key;
         const body = el("div", "sea-page");
@@ -130,13 +143,47 @@ function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ..
             tile.dataset.tip = t(...goods[good]);
             const number = el("span");
             number.append(el("strong"), el("small"));
-            tile.append(goodIcon(sheets, good), number);
+            tile.append(goodIcon(sheets, good), number, el("i", "quay-mark"));
             tile.onclick = () => { picked = picked === good ? -1 : good; delete store.dataset.sea; harbour(store, sheets, t, invoke, invoke("DistributionValues", "workplace")); store.querySelector(`[data-good="${good}"]`)?.focus({ preventScroll: true }); };
             tile.setAttribute("aria-pressed", String(picked === good));
             grid.append(tile);
         }
-        body.append(bar, grid);
-        if (stock.has(picked) && house >= 0) {
+        // Who waits inside and defends the harbour, as in the castle.
+        const guard = el("div", "quay-knights"), ranks = el("div", "guard-ranks");
+        guard.append(el("strong", "", sea("knights")), ranks);
+        knights.forEach((n, rank) => {
+            if (!n) return;
+            const item = el("span");
+            describeKnight(item, t, rank);
+            item.setAttribute("aria-label", n + " " + item.dataset.tip);
+            item.append(sprite(sheets, 15, 20 + rank), el("strong", "", String(n)));
+            ranks.append(item);
+        });
+        if (!ranks.firstChild) ranks.append(el("strong", "", "0"));
+        body.append(bar, guard, grid);
+        if (mode >= 0 && house >= 0) {
+            const row = el("div", "quay-modes"), good = picked;
+            row.setAttribute("role", "group");
+            row.setAttribute("aria-label", t(...goods[good]));
+            modes().forEach((name, i) => {
+                const b = el("button");
+                b.type = "button";
+                b.innerHTML = MARKS[i];
+                b.append(el("span", "", name));
+                b.setAttribute("aria-pressed", String(mode === i));
+                b.onclick = () => {
+                    if (mode === i) return;
+                    pending = null;
+                    if (!invoke("SeaAction", 34, house, good, i)) return;
+                    chosen = { house, good, mode: i, until: Date.now() + 2500 };
+                    harbour(store, sheets, t, invoke, invoke("DistributionValues", "workplace"));
+                    store.querySelectorAll(".quay-modes button")[i]?.focus({ preventScroll: true });
+                };
+                row.append(b);
+            });
+            body.append(row);
+        }
+        if (stock.has(picked) && house >= 0 && mode <= 0) {
             const row = el("div", "quay-keep"), count = el("strong");
             const of = picked;
             let later = 0;
@@ -169,17 +216,18 @@ function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ..
             adjust.append(step("−", -1), count, step("+", 1));
             row.append(text, adjust);
             body.append(row);
-        } else if (house >= 0) body.append(el("p", "quay-hint", sea("pickGood")));
+        } else if (house >= 0 && mode < 0) body.append(el("p", "quay-hint", sea("pickGood")));
         store.replaceChildren(body);
     }
     store.querySelector(".quay-room").style.setProperty("--done", 100 * used / space + "%");
     for (const tile of store.querySelectorAll(".quay-goods button")) {
-        const [count, wanted] = stock.get(+tile.dataset.good);
-        tile.classList.toggle("none", !count && !wanted);
+        const [count, wanted, rule] = stock.get(+tile.dataset.good);
+        if (tile.dataset.mode !== String(rule)) { tile.dataset.mode = rule; tile.lastChild.innerHTML = MARKS[rule] ?? ""; }
+        tile.classList.toggle("none", !count && !wanted && rule !== 2);
         // "2 / 10": there, and how many shall lie here.
         tile.querySelector("strong").textContent = count;
         tile.querySelector("small").textContent = wanted ? " / " + wanted : "";
-        tile.setAttribute("aria-label", tile.dataset.tip + " · " + count + (wanted ? " · " + sea("keep") + " " + wanted : ""));
+        tile.setAttribute("aria-label", tile.dataset.tip + " · " + count + (rule > 0 ? " · " + modes()[rule] : "") + (wanted ? " · " + sea("keep") + " " + wanted : ""));
     }
     const keep = store.querySelector(".quay-adjust strong");
     if (keep) {

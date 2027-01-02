@@ -119,7 +119,7 @@
   <data name="Notification_MineEmpty" xml:space="preserve"><value>Cette mine est épuisée</value></data>
   <data name="Notification_NewHarbour" xml:space="preserve"><value>Un nouveau port est prêt</value></data>
   <data name="Notification_ShipLost" xml:space="preserve"><value>Un navire a sombré. L'équipage est à terre</value></data>
-  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Votre nouveau navire est à l'eau</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Un navire va être mis à l'eau</value></data>
   <data name="Notification_ShipEquipped" xml:space="preserve"><value>Tout est à bord ! Le navire peut aller peupler une nouvelle île</value></data>
   <data name="Notification_SeaGift" xml:space="preserve"><value>Le navire d'un allié vous a apporté des marchandises</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>Un nouvel entrepôt est prêt</value><comment>Stock means a warehouse building.</comment></data>

@@ -175,7 +175,7 @@ public partial class Game
         var stores=SupplyStores(bank,out var boards,out var stones,reserveBridges:true);
         long reserve=first?0:good==Good.Plank?boards:good==Good.Stone && !ammunition?stones:0;
         uint castle=GetPlayer(bank.Player).CastleInventoryIndex;
-        long Available(Inventory inv)=>Math.Max(0L,(long)inv.GetCountOf(good)-
+        long Available(Inventory inv)=>Math.Max(0L,(long)ForSites(inv,good)-
             (good==Good.Plank && inv.Index==castle?Player.SawmillPlankReserve:0));
         if(stores.Sum(Available)<=reserve)return false;
         if(bank.HasInventory())
@@ -315,7 +315,7 @@ public partial class Game
         if (!RulesV61 || OpenYard(d.Owner, d.Position) is not { } works) return false;
         if (!RulesV62 || GetFlagAtPosition(d.Position) is not { } bank) return true;
         bool Waits(Good good, int missing) => missing > 0 && Bridge.Incoming(this, bank, good) < missing &&
-            Inventories.Any(store => store.Player == d.Owner && store.GetCountOf(good) > (good == Good.Plank ? Player.SawmillPlankReserve : 0));
+            Inventories.Any(store => store.Player == d.Owner && ForSites(store, good) > (good == Good.Plank ? Player.SawmillPlankReserve : 0));
         return Waits(Good.Plank, works.Boards) || Waits(Good.Steel, works.Steel);
     }
 

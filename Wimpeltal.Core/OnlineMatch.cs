@@ -241,6 +241,7 @@ internal sealed class OnlineMatch
         game.RulesV70 = ruleset >= 70;
         game.RulesV71 = ruleset >= 71;
         game.RulesV73 = ruleset >= 73;
+        game.RulesV74 = ruleset >= 74;
         game.RoadReliefRulesV13 = ruleset >= 13;
         game.BowRules = ruleset >= 15;
         game.BowFireRulesV16 = ruleset >= 16;
@@ -268,7 +269,7 @@ internal sealed class OnlineMatch
     // one tick onwards: mines can rest, merchants reserve goods still to come. Only
     // from rule 31 on. Rules 41 and later (including bridge priority)
     // follow the original room even after a snapshot is restored.
-    const int CurrentRuleset = 73;
+    const int CurrentRuleset = 74;
     const int LatestLiveRules = 40;
     bool CanModernize => Game.BridgeApproaches && !Game.RulesV40;
     int nextModernize;

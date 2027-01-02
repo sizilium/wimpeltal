@@ -335,7 +335,7 @@ namespace Wimpeltal
         internal int AvailablePatrolKnights => BuildingType switch
         {
             Type.Castle => (int)Game.GetPlayer(Player).CastleKnights,
-            Type.Harbour => Game.StoredKnights(this).Count(),
+            Type.Harbour => IsColonySite ? SiteGuards : Game.StoredKnights(this).Count(),
             _ => (int)KnightCount
         };
 
@@ -733,7 +733,7 @@ namespace Wimpeltal
 
             // Remove stock from building.
             RemoveStock();
-            Game.CloseSeaPlace(this);
+            Game.CloseSeaPlace(this, immediate);
 
             StopPlayingSfx();
 
@@ -923,6 +923,9 @@ namespace Wimpeltal
             get
             {
                 if (state.Inventory == word.MaxValue)
+                    return null;
+                // As long as a harbour is being built the same number is the height of its ground, not a store.
+                if (BuildingType == Type.Harbour && Game.RulesV74 && !HasInventory())
                     return null;
 
                 return Game.GetInventory(state.Inventory);

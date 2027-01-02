@@ -255,7 +255,10 @@ internal readonly record struct RoadCurve(float Start, float End, float Bow, int
         Building.Type.Hut => (-4, 5),
         Building.Type.TrainingArena => (3, 7),
         Building.Type.Residence => (-8, 3),
-        Building.Type.Stock or Building.Type.Harbour or Building.Type.Shipyard => (-15, 4),
+        Building.Type.Stock => (-15, 4),
+        // Their doors stand where sea-art.js paints them.
+        Building.Type.Harbour => (-5, 4),
+        Building.Type.Shipyard => (-1, 4),
         Building.Type.Fisher => (-6, 0),
         Building.Type.Lumberjack => (-8, 4),
         Building.Type.Boatbuilder => (-3, 4),

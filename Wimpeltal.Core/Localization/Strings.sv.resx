@@ -170,7 +170,7 @@
   </data>
   <data name="Notification_NewHarbour" xml:space="preserve"><value>En ny hamn har byggts.</value></data>
   <data name="Notification_ShipLost" xml:space="preserve"><value>Ett skepp har sjunkit. Besättningen är i land.</value></data>
-  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Ditt nya skepp har sjösatts.</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Ett skepp sjösätts strax.</value></data>
   <data name="Notification_ShipEquipped" xml:space="preserve"><value>Allt ombord! Skeppet kan bosätta en ny ö.</value></data>
   <data name="Notification_SeaGift" xml:space="preserve"><value>En allierads skepp har kommit med varor till dig.</value></data>
   <data name="Notification_NewStock" xml:space="preserve">

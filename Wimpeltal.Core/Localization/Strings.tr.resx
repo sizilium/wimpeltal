@@ -170,7 +170,7 @@
   </data>
   <data name="Notification_NewHarbour" xml:space="preserve"><value>Yeni bir liman inşa edildi.</value></data>
   <data name="Notification_ShipLost" xml:space="preserve"><value>Bir gemi battı. Mürettebat kıyıya ulaştı.</value></data>
-  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Yeni gemin denize indirildi.</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Bir gemi birazdan denize indirilecek.</value></data>
   <data name="Notification_ShipEquipped" xml:space="preserve"><value>Her şey gemide! Gemi yeni bir adaya yerleşebilir.</value></data>
   <data name="Notification_SeaGift" xml:space="preserve"><value>Bir müttefikin gemisi sana mal getirdi.</value></data>
   <data name="Notification_NewStock" xml:space="preserve">

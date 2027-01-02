@@ -266,3 +266,14 @@ ONE toolbar icon for a medieval strategy game: AUTOMATIC TRADE ROUTE of a ship. 
 ```text
 ONE toolbar icon for a medieval strategy game: a small HARBOUR. Left and behind: one small half-timbered harbour house with a blue slate roof, taking less than half of the picture. From it a long broad wooden jetty on five thick round piles runs towards the lower right over bright blue water with white wave curls, a big iron and wood mooring bollard with rope at its end. The jetty is the dominant form.\n Image 1 is the STYLE reference: existing toolbar icons of the same game. Match it exactly: hand-painted storybook comic rendering, warm oak with chunky grouped highlights, blue-grey iron, crisp dark brown ink contours of the same strong weight, warm light from the top left. The icon is shown only 40 pixels large on a phone: one bold simple motif, big chunky forms, few details. Square image, the motif centred and filling about 80 percent. Fully transparent background, no frame, no button, no text, no shadow on the ground.
 ```
+
+### sea-works.webp: Ausguck am Hafen (`tower`, `parapet`)
+
+Gemalt mit Codex Astra, Vorlagen: das Lagerhaus und ein Wachposten des Spiels. `parapet` ist die vordere Brüstung desselben Bildes, sie wird vor den Ritter gezeichnet.
+
+```text
+Use your built-in image generation tool (imagegen skill, built-in mode) to make ONE image with a real transparent background, then copy it into the current folder as tower.png. Do nothing else, read no other folders.
+Style references, attached: store.png is the harbour storehouse of a medieval village builder game, watch-hut.png shows its military posts. Match store.png exactly: elevated 3/4 orthographic view showing front and right side, same angle, same warm sun from top left, same hand-painted storybook comic rendering, same dark brown ink outline weight, same honey-brown oak, same grey field stones, same blue-grey slate, same level of detail.
+Object: the HARBOUR LOOKOUT TOWER that will stand directly beside this storehouse. It must say at first sight: knights keep guard here, this is a defended post. A slim square watchtower, about 2.3 times as high as wide: a solid base of grey field stones with a small iron-bound closed door, above it a strong braced oak timber frame with plaster panels and a narrow arrow slit, on top an OPEN projecting guard platform with a sturdy chest-high parapet of thick oak planks with battlements. On the front parapet hang two round blue steel-rimmed knight's shields, and crossed spears are fixed below them. The platform has NO roof and is completely EMPTY, its wooden floor can be seen a little behind the front parapet, so that the game can place its own animated knight there. A small iron fire basket (unlit) on the rear corner.
+Transparent background, no ground, no water, no shadow on the ground, no people, no flag, no text. One single tower, centred, complete, with a small margin.
+```

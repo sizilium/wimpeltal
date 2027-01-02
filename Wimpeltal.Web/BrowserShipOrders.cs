@@ -21,7 +21,6 @@ public static partial class BrowserGame
     [JSInvokable] public static bool SeaAction(uint action, uint id, uint value, uint extra) => view?.SeaAction(action, id, value, extra) == true;
     [JSInvokable] public static string ShipInfo(uint id) => view?.ShipInfo(id) ?? "";
     [JSInvokable] public static bool ShowShip(uint id) => view?.ShowShip(id) == true;
-    [JSInvokable] public static bool LayShip(uint yard) => view?.LayShip(yard) == true;
 }
 
 // Selecting and steering a ship by hand, in the manner of the trebuchet. The map owns
@@ -36,19 +35,11 @@ internal sealed partial class BrowserView
     {
         if (SeaUI is not { } ui) return false;
         if (action == 12) followShip = true;
+        // The rule for one good at a harbour is the order that the castle and the warehouses know.
+        if (action == 34)
+            return ui.Game.RulesV74 && ui.Game.GetBuilding(id) is { IsOpenHarbour: true } harbour && harbour.Player == ui.Player.Index && value < 32 && extra <= 2 &&
+                (ui.Game.Online?.Queue(34, harbour.Inventory.Index, value, extra) ?? ui.Game.SetGoodMode(harbour.Inventory, (Resource.Type)value, (int)extra));
         return ui.Game.Online is { } online ? online.Queue(40, action, id, value, extra) : ui.Game.SeaOrder(ui.Player, action, id, value, extra);
-    }
-
-    // From the build menu: show the yard that begins the ship.
-    internal bool LayShip(uint yard)
-    {
-        if (SeaUI is not { } ui || ui.Game.GetBuilding(yard) is not { } house || !SeaAction(0, yard, 0, 0)) return false;
-        ui.ClosePopup();
-        ui.Viewport.MoveToMapPosition(house.Position, true);
-        ui.UpdateMapCursorPosition(house.Position);
-        ui.Player.SelectedObjectIndex = house.Index;
-        ui.OpenPopup(PopupBox.Type.BuildingStock);
-        return true;
     }
 
     // From the page of a yard: go to this ship.

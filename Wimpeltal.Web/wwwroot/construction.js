@@ -286,7 +286,8 @@ export function prepareConstruction(menus, sheets, t, invoke) {
             [t("Grundbau","Basics"),"Hut Stonecutter Lumberjack Forester Fisher Mill Residence Merchant Flag"],
             ...(large ? [[t("Produktion","Production"),"Stock Farm PigFarm Butcher Baker Brewery Tavern Sawmill SteelSmelter WeaponSmith GoldSmelter"]] : []),
             [t("Militär","Military"),"Hut Tower TrainingArena Fortress Bowyer"],
-            ...(available.has("seafaring") ? [[t("Nautik","Seafaring"),"Harbour Shipyard"]] : [])
+            // Only where a harbour or a yard can stand, not inland.
+            ...(available.has("seafaring") && (available.has("Harbour") || available.has("Shipyard")) ? [[t("Nautik","Seafaring"),"Harbour Shipyard"]] : [])
         ];
         function open(active) {
             grid.replaceChildren();
@@ -295,7 +296,7 @@ export function prepareConstruction(menus, sheets, t, invoke) {
             const nautic = active.dataset.choices.startsWith("Harbour");
             grid.scrollTop = 0;
             for (const tab of tabs.children) tab.setAttribute("aria-pressed",String(tab === active));
-            const notices = new Set(), refused = [];
+            const notices = new Set();
             for (const key of groups[Array.from(tabs.children).indexOf(active)][1].split(" ")) {
                 const enabled = available.has(key);
                 if (available.has("locked:" + key) || (key === "Flag" || key === "Merchant") && !enabled) continue;
@@ -318,7 +319,6 @@ export function prepareConstruction(menus, sheets, t, invoke) {
                     button.dataset.tip = name + " · " + reason;
                     button.setAttribute("aria-label",button.dataset.tip);
                     notices.add(reason);
-                    refused.push([name, reason]);
                 }
                 const project = projects.get(key);
                 const cost = project ? [project.wood,project.stone] : costs.get(key);
@@ -353,6 +353,7 @@ export function prepareConstruction(menus, sheets, t, invoke) {
                 if (mine && key === "Flag" && available.has("StoneFlag")) grid.append(stoneFlagButton());
             }
             if(grid.classList.contains("military"))siegeBuild(grid,available,invoke);
+            // A ship is laid down in the yard itself. Here it only shows what the yard is for.
             if (nautic) {
                 const yard = [...available].find(c => c.startsWith("ship:")).slice(5), why = yard[0] === "!" ? obstacle(+yard[1]) : "";
                 const button = element("button");
@@ -361,14 +362,12 @@ export function prepareConstruction(menus, sheets, t, invoke) {
                 button.dataset.cost = "12,0,3";
                 button.dataset.tip = sea("ship") + " · " + (why || sea("about"));
                 button.setAttribute("aria-label",button.dataset.tip);
-                if (why) button.setAttribute("aria-disabled","true");
-                button.onclick = () => { if (!why) invoke("LayShip",+yard); };
+                button.setAttribute("aria-disabled","true");
                 button.append(sprite(sheets,26,2), element("span",sea("ship")));
                 grid.append(button);
-                if (why) { notices.add(why); refused.push([sea("ship"), why]); }
             }
-            // Different reasons side by side need the names of the buildings.
-            info.textContent = nautic && notices.size > 1 ? refused.map(([name, reason]) => name + ": " + reason).join(" · ") : [...notices].join(" · ");
+            // At sea the grey buttons say enough; the reason is in their hint.
+            info.textContent = nautic ? "" : [...notices].join(" · ");
             info.setAttribute("aria-live","polite");
             if (grid.dataset.advice) grid.querySelector(".jost-target")?.scrollIntoView({block:"nearest",inline:"nearest"});
         }
@@ -383,10 +382,7 @@ export function prepareConstruction(menus, sheets, t, invoke) {
                 tab.classList.add("sea-tab");
                 tab.prepend(seaIcon("anchor"));
             }
-            tab.onclick = () => {
-                open(tab);
-                if (choices.startsWith("Harbour") && !available.has("Harbour") && !available.has("Shipyard")) invoke("SeaRefused");
-            };
+            tab.onclick = () => open(tab);
             tabs.append(tab);
         }
         tabs.hidden = mine;

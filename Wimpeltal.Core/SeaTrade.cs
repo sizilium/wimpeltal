@@ -59,7 +59,16 @@ internal sealed partial class Ship
     {
         var demand = game.SeaDemand(to, this);
         uint from = to == Home ? Partner : Home;
-        if (game.GetBuilding(from) is not { } giver || game.GetBuilding(to) is not { Inventory: { } store } taker || giver.Player == taker.Player) return demand;
+        if (game.GetBuilding(from) is not { } giver || game.GetBuilding(to) is not { Inventory: { } store } taker) return demand;
+        if (giver.Player == taker.Player)
+        {
+            // The other end sends it: as much as finds room here, after everything that is needed.
+            if (game.RulesV74 && giver.IsOpenHarbour && giver.Inventory.Shared != 0)
+                foreach (int good in Urgency)
+                    if (game.Sends(giver.Inventory, (Good)good) && !store.Blocks((Good)good) && !game.Sends(store, (Good)good))
+                        demand[good] += game.HarbourRoom(store, (Good)good, demand);
+            return demand;
+        }
         foreach (int good in Urgency)
         {
             int load = 0;

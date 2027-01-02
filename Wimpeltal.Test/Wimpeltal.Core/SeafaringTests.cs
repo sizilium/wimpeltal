@@ -19,8 +19,12 @@ public class SeafaringTests
 
     internal const string Seed = "4518273645182736";
 
-    internal static OnlineMatch Match(int seat = 0, int ruleset = 73, bool coop = false, string seed = Seed, int[] faces = null)
+    // The sea is tested with the newest rules. SEA_RULES=73 runs the same tests with older ones.
+    internal static readonly int Rules = int.TryParse(Environment.GetEnvironmentVariable("SEA_RULES"), out int rules) ? rules : 74;
+
+    internal static OnlineMatch Match(int seat = 0, int? rules = null, bool coop = false, string seed = Seed, int[] faces = null)
     {
+        int ruleset = rules ?? Rules;
         var match = OnlineMatch.Create(seat, seed, null, null, 2, coop ? 2 : 0, coop ? 5 : 3, coop ? [40, 40, 30, 30] : [40, 40], coop ? [30, 30] : [], ruleset, coop,
             characters: faces == null ? null : new int[faces.Length], faces: faces, archipelago: true);
         Assert.IsNotNull(match);
@@ -338,6 +342,8 @@ public class SeafaringTests
             var ship = game.Ships[0];
             var said = new List<string>();
             void Listen() { foreach (var h in SettlementAdvisor.Evaluate(game, game.GetPlayer(0))) if (SettlementAdvisor.IsSeaHint(h.Key) && !said.Contains(h.Key)) { said.Add(h.Key); Assert.IsFalse(SettlementAdvisor.SeaHintDone(game, game.GetPlayer(0), h), h.Key); } }
+            int Letters() { int n = 0; while (game.GetPlayer(0).HasAnyNotification) if (game.GetPlayer(0).PopNotification() is { NotificationType: Notification.Type.NewStock, Data: 3 }) n++; return n; }
+            Letters();
             for (t = 0; ship.Phase == ShipPhase.Building && t < 3000; t++)
             {
                 match.Advance(50);
@@ -346,6 +352,8 @@ public class SeafaringTests
             }
             Note($"ship after {t} s");
             Assert.AreEqual(ShipPhase.Launching, ship.Phase);
+            // The letter came while the last piece was being built in, in time to watch.
+            Assert.IsTrue(Letters() is 1);
             Assert.AreEqual(boards - 12, game.GetResourceAmountInInventories(player, Good.Plank));
             Assert.AreEqual(steel - 3, game.GetResourceAmountInInventories(player, Good.Steel));
             for (t = 0; ship.Phase == ShipPhase.Launching && t < 60; t++) { match.Advance(50); if (t % 5 == 0) Listen(); }

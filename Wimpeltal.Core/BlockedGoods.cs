@@ -31,8 +31,21 @@ public partial class Game
             warehouse.Inventory == other);
     }
 
+    // Rule 74: at a harbour the third choice sends the good to the other end of the route.
+    internal bool Sends(Inventory store, Good good) => RulesV74 && store?.Shares(good) == true && IsHarbour(store);
+
+    // What the sites, posts and depots beside a store may take. A harbour that sends a good gives them nothing.
+    internal uint ForSites(Inventory store, Good good) => Sends(store, good) ? 0 : store.GetCountOf(good);
+
     internal bool SetGoodMode(Inventory store, Good good, int mode)
     {
+        if (RulesV74 && IsHarbour(store))
+        {
+            if (mode is < 0 or > 2 || !store.Block(good, mode == 1)) return false;
+            if (mode == 2) store.RestoreShared(store.Shared | (1u << (int)good));
+            if (mode != 0 && (int)good < Ship.Goods && SeaPlaceOf(store.Building) is { } place) place.Wanted[(int)good] = 0;
+            return true;
+        }
         if (mode is 0 or 1) return store.Block(good, mode == 1);
         if (mode != 2 || !CanShareGoods(store) || !store.Block(good, false)) return false;
         store.RestoreShared(store.Shared | (1u << (int)good));
@@ -40,7 +53,7 @@ public partial class Game
     }
 
     internal bool OpenForSharing(Inventory store) =>
-        store.ResourceMode == Inventory.Mode.In && GetFlag(store.Flag).AcceptsResources();
+        !(RulesV74 && IsHarbour(store)) && store.ResourceMode == Inventory.Mode.In && GetFlag(store.Flag).AcceptsResources();
 
     internal bool CanSpare(Inventory store, Good good) =>
         !(good == Good.Plank && GetPlayer(store.Player).HasOnlyReservePlanks(store)) &&
@@ -55,7 +68,7 @@ public partial class Game
         HashSet<uint> handled = null;
         foreach (var origin in Inventories)
         {
-            if (origin.Shared == 0 || handled?.Contains(origin.Index) == true) continue;
+            if (origin.Shared == 0 || RulesV74 && IsHarbour(origin) || handled?.Contains(origin.Index) == true) continue;
             if (!CanShareGoods(origin))
             {
                 origin.RestoreShared(0);

@@ -61,11 +61,11 @@ internal partial class Building
         var stores = Game.SupplyStores(this, out uint boards, out uint stones, connectedOnly: true, reserveBridges: true);
         if (boards != 0 && Game.HasPendingBridge(Player) && !BowMaterialAvailable(stores, Good.Plank, boards, BowPlanks))
             return null;
-        if (stores.Sum(i => (long)i.GetCountOf(Good.Plank)) < boards + BowPlanks ||
-            stores.Sum(i => (long)i.GetCountOf(Good.Stone)) < stones + BowStones) return null;
-        return stores.FirstOrDefault(i => i.GetCountOf(Good.Plank) >= BowPlanks +
+        if (stores.Sum(i => (long)Game.ForSites(i, Good.Plank)) < boards + BowPlanks ||
+            stores.Sum(i => (long)Game.ForSites(i, Good.Stone)) < stones + BowStones) return null;
+        return stores.FirstOrDefault(i => Game.ForSites(i, Good.Plank) >= BowPlanks +
             (i.Index == Game.GetPlayer(Player).CastleInventoryIndex ? Wimpeltal.Player.SawmillPlankReserve : 0)
-            && i.GetCountOf(Good.Stone) >= BowStones);
+            && Game.ForSites(i, Good.Stone) >= BowStones);
     }
 
     internal bool CanBuildBowTower => Game.AnnexOrdersV19 ? BowSiteAvailable : BowWorkshop() != null;
@@ -138,7 +138,7 @@ internal partial class Building
             var castle = stores.FirstOrDefault(s => s.Index == Game.GetPlayer(Player).CastleInventoryIndex);
             if (castle != null) reserved += Math.Min(castle.GetCountOf(good), Wimpeltal.Player.SawmillPlankReserve);
         }
-        return stores.Sum(s => (long)s.GetCountOf(good)) >= reserved + amount;
+        return stores.Sum(s => (long)Game.ForSites(s, good)) >= reserved + amount;
     }
 
     // The warehouse dispatch search can only see roads with carriers.
@@ -167,7 +167,7 @@ internal partial class Building
             {
                 uint reserve = good == Good.Plank && store.Index == Game.GetPlayer(Player).CastleInventoryIndex
                     ? Wimpeltal.Player.SawmillPlankReserve : 0;
-                if (store.GetCountOf(good) <= reserve) continue;
+                if (Game.ForSites(store, good) <= reserve) continue;
                 if (store.Building == Index)
                 {
                     store.PopResource(good);

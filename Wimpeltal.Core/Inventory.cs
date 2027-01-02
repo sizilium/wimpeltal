@@ -439,11 +439,12 @@ namespace Wimpeltal
             }
         }
 
+        // Food that a harbour sends away is not for the mines beside it.
+        uint Food(Resource.Type good) => Game.Sends(this, good) ? 0 : state.Resources[good];
+
         public bool HasFood()
         {
-            return state.Resources[Resource.Type.Fish] != 0 ||
-                   state.Resources[Resource.Type.Meat] != 0 ||
-                   state.Resources[Resource.Type.Bread] != 0;
+            return Food(Resource.Type.Fish) != 0 || Food(Resource.Type.Meat) != 0 || Food(Resource.Type.Bread) != 0;
         }
 
         // Take resource from inventory and put in out queue.
@@ -453,9 +454,9 @@ namespace Wimpeltal
             if (type == Resource.Type.GroupFood)
             {
                 // Select the food resource with highest amount available
-                if (state.Resources[Resource.Type.Meat] > state.Resources[Resource.Type.Bread])
+                if (Food(Resource.Type.Meat) > Food(Resource.Type.Bread))
                 {
-                    if (state.Resources[Resource.Type.Meat] > state.Resources[Resource.Type.Fish])
+                    if (Food(Resource.Type.Meat) > Food(Resource.Type.Fish))
                     {
                         type = Resource.Type.Meat;
                     }
@@ -464,7 +465,7 @@ namespace Wimpeltal
                         type = Resource.Type.Fish;
                     }
                 }
-                else if (state.Resources[Resource.Type.Bread] > state.Resources[Resource.Type.Fish])
+                else if (Food(Resource.Type.Bread) > Food(Resource.Type.Fish))
                 {
                     type = Resource.Type.Bread;
                 }

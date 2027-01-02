@@ -5,7 +5,7 @@
 // v from the ship to the land. The storehouse always faces the viewer.
 import { Mesh, M } from "./ship-model.js";
 import { mat } from "./ship.js";
-import { POSE, CREW, REST } from "./ship-people.js";
+import { POSE, CREW, PLAIN, REST, carrierCell, knightCell } from "./ship-people.js";
 import { createCards, plane } from "./sea-cards.js";
 import { ART } from "./sea-art.js";
 
@@ -18,6 +18,7 @@ const CRANE = [14, 27], PIVOT = DECK + 21, JIB = 27, SHORE = [14, 41], GATE = [1
 // Where a ship breaks into the jetty: along the edge between the bollards, clear of stacks and people.
 const BREAKS = [[-32.5, -15.5], [28, 38.5]], PILES = Array.from({ length: 7 }, (_, i) => -45 + 14.8 * i);
 // Places for the goods: three rows on both sides of the lane to the crane.
+const TOWER = [-13, -9], FLOOR = 53;
 const PLACES = [-16, -22, 31, -28, 37, -34, 43, -40].flatMap(u => [46, 40, 34].map(v => [u, v])), LAYER = 4.8;
 
 
@@ -51,6 +52,18 @@ function buildWay(length, rise) {
     return m.pack();
 }
 
+// Two who meet on a narrow way pass close beside each other: each steps to his right in time, and back into the middle.
+const MEET = 17;
+function makeRoom(people, wide, step) {
+    for (const { w, at, to } of people) {
+        const a = atan2(to[1] - at[1], to[0] - at[0]);
+        const meets = people.some(o => o.w !== w && hypot(o.at[0] - at[0], o.at[1] - at[1]) < MEET && cos(atan2(o.to[1] - o.at[1], o.to[0] - o.at[0]) - a) < .2);
+        const goal = meets ? [-wide * sin(a), wide * cos(a)] : [0, 0], off = w.off ??= [0, 0], gap = hypot(goal[0] - off[0], goal[1] - off[1]), part = gap > 0 ? min(1, 9 * step / gap) : 0;
+        w.off = off.map((v, i) => v + (goal[i] - v) * part);
+    }
+}
+const beside = (at, off) => [at[0] + off[0], at[1] + off[1], at[2]];
+
 // Planks from a to b, `wide` across, with the thickness of their edge.
 function board(art, a, b, wide) {
     const dx = b[0] - a[0], dy = b[1] - a[1], l = hypot(dx, dy) || 1, n = [-dy / l * wide / 2, dx / l * wide / 2], d = b.map((v, i) => v - a[i]), f = n[1] < 0 ? -1 : 1, part = [.02, min(1, .02 + l / 46)];
@@ -60,7 +73,7 @@ function board(art, a, b, wide) {
 
 // ---- What moves ----
 const places = new Map();
-const SPEED = 13;       // of somebody walking, in units per second
+const SPEED = 6.5;      // of somebody walking, in units per second
 
 function open(id, stock) {
     const s = { stacks: PLACES.map(() => []), walkers: [], crane: 0, luff: 0, hook: DECK + 15, wheel: 0, lift: -1, seen: 0, gulls: [0, 0], left: -99, tick: -9 };
@@ -68,28 +81,69 @@ function open(id, stock) {
     places.set(id, s);
     return s;
 }
-// The next free place for a good: beside its like, never on top of another kind if possible.
-function spot(s, good) {
+// Where the man at the crane stands. The crane itself reaches these piles, all others are carried over.
+const HAND = [SHORE[0] - 4, SHORE[1] - 1, DECK];
+const NEAR = PLACES.map((q, i) => i).filter(i => PLACES[i][0] > 20 && hypot(PLACES[i][0] - CRANE[0], PLACES[i][1] - CRANE[1]) < 26.5), close = i => NEAR.includes(i);
+const before = i => [PLACES[i][0], PLACES[i][1] - 3.5, DECK];
+// Between the rows of goods: along his row, over at the end of the goods, along the other row.
+function route(a, b) {
+    const u = max(a[0], b[0]) < -10 ? -11 : min(a[0], b[0]) > 26 ? 26 : HAND[0];
+    return [a, [u, a[1], DECK], [u, b[1], DECK], b];
+}
+const length = way => way.reduce((n, q, i) => i ? n + hypot(q[0] - way[i - 1][0], q[1] - way[i - 1][1]) : 0, 0);
+// The place on the way after so many units, and where it leads next.
+function along(way, far) {
+    for (let i = 0; i + 1 < way.length; ++i) {
+        const l = hypot(way[i + 1][0] - way[i][0], way[i + 1][1] - way[i][1]);
+        if (far < l) return { at: way[i].map((q, k) => mix(q, way[i + 1][k], far / l)), to: way[i + 1] };
+        far -= l;
+    }
+    return { at: way.at(-1) };
+}
+// The next free place for a good: beside its like, never on top of another kind if possible. near: 1 at the crane, -1 away from it.
+function spot(s, good, near = 0) {
     let best = -1, most = -1e9;
     s.stacks.forEach((stack, i) => {
+        if (near && close(i) !== near > 0) return;
         const held = s.kept?.place === i ? 1 : 0, high = stack.length + held;
-        if (high > 2) return;
-        const near = PLACES.reduce((n, [u, v], j) => n + (j !== i && abs(u - PLACES[i][0]) < 7 && abs(v - PLACES[i][1]) < 7 && s.stacks[j].includes(good) ? 1 : 0), 0);
-        const score = (high === 2 ? -50 : 0) + (high === 1 ? stack[0] === good ? 20 : -14 : 0) + 5 * near - .3 * i;
+        if (high > 2 && near < 1) return;
+        const like = PLACES.reduce((n, [u, v], j) => n + (j !== i && abs(u - PLACES[i][0]) < 7 && abs(v - PLACES[i][1]) < 7 && s.stacks[j].includes(good) ? 1 : 0), 0);
+        const score = (high > 2 ? -200 * high : high === 2 ? -50 : 0) + (high === 1 ? stack[0] === good ? 20 : -14 : 0) + 5 * like + (close(i) ? 8 : 0) - .3 * i;
         if (score > most) { most = score; best = i; }
     });
-    return max(0, best);
+    return max(near > 0 ? NEAR[0] : 0, best);
 }
 const spotAt = (s, i, high = s.stacks[i].length) => [...PLACES[i], DECK + LAYER * high];
 function put(s, good, i = spot(s, good)) { s.stacks[i].push(good); return i; }
-// The topmost piece of a good, nearest to the lane.
-function take(s, good) {
+// The pile with a good, the topmost piece first.
+function find(s, good, near = 0) {
     let best = -1, top = -1;
-    s.stacks.forEach((stack, i) => { const at = stack.lastIndexOf(good); if (at >= 0 && (at === stack.length - 1 ? 10 : 0) + stack.length > top) { top = (at === stack.length - 1 ? 10 : 0) + stack.length; best = i; } });
-    if (best < 0) return null;
-    const at = spotAt(s, best, s.stacks[best].lastIndexOf(good));
-    s.stacks[best].splice(s.stacks[best].lastIndexOf(good), 1);
-    return at;
+    s.stacks.forEach((stack, i) => {
+        if (near && close(i) !== near > 0) return;
+        const at = stack.lastIndexOf(good), score = (at >= 0 && at === stack.length - 1 ? 10 : 0) + stack.length;
+        if (at >= 0 && score > top) { top = score; best = i; }
+    });
+    return best;
+}
+function take(s, good, i = find(s, good)) {
+    const at = i < 0 ? -1 : s.stacks[i].lastIndexOf(good);
+    if (at < 0) return null;
+    s.stacks[i].splice(at, 1);
+    return spotAt(s, i, at);
+}
+// For the crane. What lies too far away trades places with a piece within reach.
+function hoist(s, good) {
+    let i = find(s, good, 1);
+    if (i < 0) {
+        const far = find(s, good, -1);
+        i = NEAR.reduce((a, b) => s.stacks[b].length > s.stacks[a].length ? b : a);
+        if (far >= 0) {
+            const pile = s.stacks[far], at = pile.lastIndexOf(good), other = s.stacks[i].pop();
+            if (other === undefined) pile.splice(at, 1); else pile[at] = other;
+        } else s.stacks[i].pop();
+        s.stacks[i].push(good);
+    }
+    return take(s, good, i);
 }
 const count = (s, good) => s.stacks.reduce((n, stack) => n + stack.filter(g => g === good).length, 0);
 
@@ -109,6 +163,17 @@ export function assembleHarbour(r, { api, time, step, calm }) {
     const hurt = done ? min(2, r.damage ?? 0) : 0, mend = hurt ? r.mend ?? 0 : 0, worn = (hurt || r.burning) && !!api.painted("art/sea-stages.webp");
     art.house("store", [house[0], house[1] + 11, house[2]], { raise, burning: r.burning, hurt: hurt > 1 && mend < .9 ? 1 : 0, base: house[2] });
     if (done && !r.burning) part("flag", buildFlag, { body: mat.turn(house[0] - 1.6, house[1] + 11, house[2] + 45.5), wave: true, wind: [.93, .36, .75] });
+    // The lookout behind the storehouse. Somebody stands on it as long as knights keep guard inside,
+    // in the armour of the best of them, and looks along the coast or out to sea.
+    const tower = [house[0] + TOWER[0], house[1] + 11 + TOWER[1], house[2]], built = r.burning ? raise : done ? 1 : clamp((raise - .55) / .4);
+    if (built > 0) {
+        art.stand("tower", tower, { base: house[2], shown: built, warm: r.burning ? 2 : 0 });
+        if (done && !r.burning && r.guard) {
+            art.stand("parapet", tower, { near: 3, base: house[2], cast: false });
+            const turn = calm * floor(time / 7 + r.id) % 4, gaze = [.5, 1.1, .5, 2.2][turn] * PI / 1.4, { row: view, flip } = api.look(gaze, POSE.stand);
+            figures.push({ at: [tower[0] + 2 * calm * sin(floor(time / 7 + r.id) * 2.4), tower[1], tower[2] + FLOOR], near: 1.6, flip, ...knightCell(view, r.guard - 1, 0) });
+        }
+    }
     const laid = r.burning ? raise / .6 : done ? 1 : (raise - .55) / .4;
     const quay = laid > .5 ? part("quay", buildQuay, { ghost: true }) : null;
     // Piles first, then the beams on them, then the planks from one end to the other.
@@ -177,33 +242,33 @@ export function assembleHarbour(r, { api, time, step, calm }) {
         if (s.lift >= 0) { if (!s.aboard && s.kept) { put(s, s.lift, s.kept.place); } s.tick = time; }
         s.kept = null;
         if (lift >= 0) {
-            if (r.aboard) s.from = take(s, lift) ?? [...SHORE, DECK];
-            else s.kept = { place: spot(s, lift) };
+            if (r.aboard) s.from = hoist(s, lift);
+            else { s.kept = { place: spot(s, lift, 1) }; s.from = spotAt(s, s.kept.place); }
         }
     }
     s.lift = lift; s.aboard = r.aboard; s.way = p;
-    if (r.ship !== s.ship) { if (s.ship && !r.ship) s.left = time; s.docked = time; s.ship = r.ship; s.settlers = r.settlers; }
+    if (r.ship !== s.ship) { if (s.ship && !r.ship) s.left = time; s.docked = time; s.ship = r.ship; s.settlers = r.settlers; s.knights = r.knights; s.rank = r.rank; }
 
     const man = (at, a, pose, row = 0, more = {}) => figures.push({ at: W(at), ...api.look(h + a * side, pose, row), ...more });
     const carry = (what, at, a, lowered = 0) => art.stand(good(what), W([at[0] + 3.4 * cos(a), at[1] + 3.4 * sin(a), at[2] + 5.4 - lowered]), { size: .8, near: 1.4 });
-    const walk = (at, to, good, more) => {
-        const a = atan2(to[1] - at[1], to[0] - at[0]);
-        man(at, a, (good >= 0 ? POSE.carry : POSE.walk) + (floor(time * 7) & 3), 0, more);
+    // On foot like everybody on the roads, in step with the way behind him. rank: a knight.
+    const walk = (at, to, good, way, rank = -1) => {
+        const a = atan2(to[1] - at[1], to[0] - at[0]), { row: view, flip } = api.look(h + a * side, POSE.walk);
+        figures.push({ at: W(at), flip, ...(rank < 0 ? carrierCell(view, good >= 0, way) : knightCell(view, rank, way)) });
         if (good >= 0) carry(good, at, a);
-        return a;
     };
 
     // ---- Landing on a free shore: everything goes over planks to the site ----
-    if (!done && r.ship && r.shore && (raise < .35 || landing >= 0 || s.porters?.length)) {
+    if (!done && r.ship && r.shore && (raise < .35 || landing >= 0 || r.founder >= 0 || s.porters?.length)) {
         const local = ([x, y, z]) => [c * x + d * y, (-d * x + c * y) * side, z], shore = local(r.shore), site = local(house), from = [clamp(shore[0], -12, 22), 14.5, 11];
         const a = atan2(shore[1] - from[1], shore[0] - from[0]), long = max(12, round(hypot(shore[0] - from[0], shore[1] - from[1]) / 6) * 6);
         const out = calm ? ease((time - (s.docked ?? -9)) / 1.6) : 1, foot = [from[0] + long * out * cos(a), from[1] + long * out * sin(a), mix(from[2], shore[2] + 1, out)];
         const pitch = atan2(shore[2] + 1 - from[2], long);
-        board(art, W([foot[0] - long * cos(pitch) * cos(a), foot[1] - long * cos(pitch) * sin(a), foot[2] - long * sin(pitch)]), W(foot), 5);
+        board(art, W([foot[0] - long * cos(pitch) * cos(a), foot[1] - long * cos(pitch) * sin(a), foot[2] - long * sin(pitch)]), W(foot), 7);
         for (let i = 1; out === 1 && i * 15 < long - 6; ++i) {
             const t = i * 15 / long, tall = round(mix(from[2], shore[2], t));
             const top = between(from, foot, t), b = s => [top[0] - s * sin(a), top[1] + s * cos(a), top[2]];
-            for (const s of [-1, 1]) art.strip("beam", W([...b(2.2 * s).slice(0, 2), top[2] - .6]), W([...b(3.4 * s).slice(0, 2), top[2] - tall - 2]), 1.3, { crop: [0, .3], near: -.6 });
+            for (const s of [-1, 1]) art.strip("beam", W([...b(3 * s).slice(0, 2), top[2] - .6]), W([...b(4.2 * s).slice(0, 2), top[2] - tall - 2]), 1.3, { crop: [0, .3], near: -.6 });
         }
         // Two stakes in the sand hold the ship.
         for (const [e, u] of [[-1, -28], [1, 38]]) {
@@ -215,72 +280,138 @@ export function assembleHarbour(r, { api, time, step, calm }) {
         if (landing >= 0 && (landing !== s.landing || (r.way ?? 0) < s.landed - .2) && calm && s.porters.length < 5) s.porters.push({ good: landing, go: 0 });
         s.landing = landing; s.landed = r.way ?? 0;
         const near = atan2(shore[1] - site[1], shore[0] - site[0]), way = [[from[0], 4, 6.5], from, [...foot.slice(0, 2), shore[2] + 1.2], [site[0] + 15 * cos(near), site[1] + 15 * sin(near), site[2]]];
+        const people = [];
         for (const w of s.porters) {
-            w.go += step * 19;
+            w.go += step * SPEED;
             const path = w.home ? way.slice().reverse() : way;
             let left = w.go, i = 0, l = 0;
             for (; i < 3; ++i) { l = hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]); if (left < l) break; left -= l; }
             if (i > 2) { if (w.home) w.done = true; else { w.home = true; w.go = 0; } continue; }
-            walk([0, 1, 2].map(k => mix(path[i][k], path[i + 1][k], left / l)), path[i + 1], w.home ? -1 : w.good);
+            people.push({ w, at: [0, 1, 2].map(k => mix(path[i][k], path[i + 1][k], left / l)), to: path[i + 1], good: w.home ? -1 : w.good, way: w.go });
         }
         s.porters = s.porters.filter(w => !w.done);
+        // The knight and then the builder come over the same plank.
+        if (r.founder >= 0) {
+            const path = [...way.slice(0, 3), shore], far = length(path) * min(.999, r.founder), { at, to } = along(path, far);
+            if (to) people.push({ w: s.founder ??= {}, at, to, good: -1, way: far, rank: r.who });
+        }
+        makeRoom(people, 3, step);
+        for (const { w, at, to, good, way, rank } of people) walk(beside(at, w.off), beside(to, w.off), good, way, rank);
     }
 
     // ---- What the carriers of the island bring and fetch goes on foot ----
-    for (let good = 0; good < 32; ++good) {
-        const want = stock[good] - (lift === good && r.aboard ? 1 : 0), coming = s.walkers.filter(w => w.good === good && w.put).length;
-        for (let more = want - count(s, good) - coming; more > 0; --more) {
-            if (s.walkers.length > 3 || !calm || !step) put(s, good);
-            else s.walkers.push({ good, put: true, path: [door, [...GATE, DECK]], go: 0, wait: .8 * s.walkers.length });
+    // Everybody comes out of the storehouse and goes back into it: over the way, then straight
+    // across the jetty and along between the rows of goods.
+    const flat = ([x, y, z]) => [c * x + d * y, (-d * x + c * y) * side, z], ahead = W(door)[1] > house[1] + 11;
+    const inland = [flat(ahead ? [house[0], house[1] + 12, house[2]] : [mix(W(door)[0], house[0], .6), mix(W(door)[1], house[1], .6), house[2]]),
+        ...[1, .75, .5, .25, 0].map(q => flat(on(reach * q, 0, .3)))];
+    const lane = ([u, v]) => { const row = v > 42 ? 43 : 37; return [...inland, [GATE[0], row, DECK], [u, row, DECK]]; };
+    // One after the other through the door and over the plank, never on each other's heels.
+    const queue = gate => { const at = max(time, s[gate] ?? 0); s[gate] = at + 1.9; return at - time; };
+    // At the crane they keep a store of what it needs, and room when it unloads.
+    const moving = s.walkers.filter(w => w.goal >= 0).length;
+    if (done && lift >= 0 && calm && step && moving < 2 && time > (s.moved ?? 0)) {
+        const room = NEAR.reduce((n, i) => n + 3 - s.stacks[i].length, 0) - moving;
+        const from = r.aboard ? room > 1 ? s.stacks.findIndex((stack, i) => !close(i) && stack.length && find(s, stack.at(-1), 1) < 0) : -1 : room < 7 ? NEAR.find(i => s.stacks[i].length > 1) ?? -1 : -1;
+        if (from >= 0) {
+            const what = s.stacks[from].at(-1), goal = spot(s, what, r.aboard ? 1 : -1);
+            s.walkers.push({ good: what, place: from, goal, path: [...inland, [GATE[0], before(from)[1], DECK], before(from)], go: 0, wait: queue("house") });
+            s.moved = time + 3;
         }
-        for (let less = count(s, good) - want; less > 0; --less) {
-            const from = take(s, good);
-            if (from && s.walkers.length < 4 && calm && step) s.walkers.push({ good, path: [from, [...GATE, DECK], door], go: 0, wait: 0 });
+    }
+    for (let good = 0; good < 32; ++good) {
+        const want = stock[good] - (lift === good && r.aboard ? 1 : 0), sent = s.walkers.filter(w => w.good === good && !w.back);
+        const due = want - count(s, good) - sent.reduce((n, w) => n + (w.put ? 1 : w.goal >= 0 ? 0 : -1), 0), many = s.walkers.length > 5 || !calm || !step;
+        for (let more = due; more > 0; --more) {
+            if (many) put(s, good);
+            else s.walkers.push({ good, put: true, go: 0, wait: queue("house") });
+        }
+        for (let less = -due; less > 0; --less) {
+            if (many) { take(s, good); continue; }
+            const place = s.stacks.findLastIndex(stack => stack.includes(good));
+            if (place >= 0) s.walkers.push({ good, place, path: lane(PLACES[place]), go: 0, wait: queue("house") });
         }
     }
     // Settlers go over the plank, one after the other.
     const plank = [-9, FRONT - 1, DECK], deck = [-9, 12, DECK - 1];
-    if (r.ship && s.settlers !== r.settlers && calm) {
-        const into = r.settlers > s.settlers;
-        s.walkers.push({ settler: true, path: into ? [door, [...GATE, DECK], [-9, 30, DECK], plank, deck] : [deck, plank, [-9, 30, DECK], [...GATE, DECK], door], go: 0, wait: 0 });
+    if (done && r.ship && s.settlers !== r.settlers && calm) {
+        const into = r.settlers > s.settlers, path = [...lane([-9, 46]), plank, deck];
+        s.walkers.push({ settler: true, into, back: true, path: into ? path : path.reverse(), go: 0, wait: queue(into ? "house" : "plank") });
         s.settlers = r.settlers;
     }
+    // The knights as well, each in the armour of his rank.
+    if (done && r.ship && s.knights !== r.knights) {
+        const into = r.knights > s.knights, path = [...lane([-9, 46]), plank, deck];
+        if (calm && s.walkers.length < 9) s.walkers.push({ rank: into ? r.rank : s.rank, into, back: true, path: into ? path : path.reverse(), go: 0, wait: queue(into ? "house" : "plank") });
+        s.knights = r.knights;
+    }
+    s.rank = r.rank;
+    // The ship has left: who is still on the jetty goes home.
+    if (!r.ship) for (const w of s.walkers) if (w.into) {
+        const all = length(w.path), dry = all - length([w.path.at(-3), plank, deck]);
+        w.into = false;
+        if (w.go > dry) w.done = true;
+        else { w.path = w.path.slice().reverse(); w.go = all - w.go; }
+    }
 
+    const people = [];
     for (const w of s.walkers) {
+        if (w.done) continue;
         if (w.wait > 0) { w.wait -= step; continue; }
-        if (w.put && !w.place) { w.place = { i: spot(s, w.good) }; const q = PLACES[w.place.i]; w.path.push([q[0], q[1] - 3.5, DECK]); w.path[1] = [...GATE, DECK]; }
-        w.go += step * SPEED * (w.settler ? .9 : 1);
+        if (!w.path) { w.place = spot(s, w.good); w.path = lane(PLACES[w.place]); }
+        w.go += step * SPEED;
         let left = w.go, i = 0, l = 0;
         for (; i + 1 < w.path.length; ++i) { const a = w.path[i], b = w.path[i + 1]; l = hypot(b[0] - a[0], b[1] - a[1]); if (left < l) break; left -= l; }
-        if (i + 1 >= w.path.length) { w.done = true; if (w.put) put(s, w.good, w.place.i); continue; }
-        const a = w.path[i], b = w.path[i + 1], t = left / l, at = [0, 1].map(k => mix(a[k], b[k], t)).concat(mix(a[2] > DECK + 1 && w.path.length === 3 && i === 0 ? DECK : a[2], b[2], t));
-        walk(at, b, w.settler ? -1 : w.good);
+        if (i + 1 >= w.path.length) {
+            if (w.back) { w.done = true; continue; }
+            // Sets the good down or takes one up, and goes home.
+            if (w.put) put(s, w.good, s.stacks[w.place].length > 2 ? undefined : w.place);
+            else { const stack = s.stacks[w.place], at = stack.lastIndexOf(w.good); w.load = !!(at >= 0 ? stack.splice(at, 1) : take(s, w.good)); }
+            if (w.goal >= 0) {
+                // From the far pile to the crane or the other way round, and then home.
+                if (w.load && !w.put) { w.put = true; w.path = route(before(w.place), before(w.goal)); w.place = w.goal; }
+                else { w.back = true; w.load = false; w.path = [before(w.place), [GATE[0], before(w.place)[1], DECK], ...inland.slice().reverse()]; }
+                w.go = 0;
+                continue;
+            }
+            w.back = true; w.go = 0; w.path = w.path.slice().reverse();
+            continue;
+        }
+        const a = w.path[i], b = w.path[i + 1], t = left / l;
+        people.push({ w, at: [0, 1, 2].map(k => mix(a[k], b[k], t)), to: b, good: !w.settler && !(w.rank >= 0) && (w.back ? w.load : w.put) ? w.good : -1 });
     }
+    makeRoom(people, 3.5, step);
+    for (const { w, at, to, good } of people) walk(beside(at, w.off), beside(to, w.off), good, w.go, w.rank);
     s.walkers = s.walkers.filter(w => !w.done);
 
     // ---- The crane ----
     // Share of the way from the land (0) to the ship (1), height of the hook.
     let swing = .18, hook = PIVOT - 4, load = -1;
-    const low = DECK + 9.5, hold = 15.5, high = PIVOT + 1, leg = (a, b) => ease((p - a) / (b - a));
+    const over = lift >= 0 ? s.from : s.over ?? [...SHORE, DECK], aim = [atan2(over[1] - CRANE[1], over[0] - CRANE[0]), hypot(over[0] - CRANE[0], over[1] - CRANE[1])];
+    s.over = over; s.turn = calm && s.turn ? s.turn.map((q, i) => q + clamp(aim[i] - q, -[1.8, 14][i] * step, [1.8, 14][i] * step)) : aim;
+    const high = PIVOT + 1, low = min(high - 2, over[2] + 9.5), hold = 15.5, leg = (a, b) => ease((p - a) / (b - a));
     if (lift >= 0) {
+        const lies = W([over[0], over[1], over[2] + .2]);
         if (r.aboard) {
             swing = leg(.36, .6) * (1 - leg(.8, 1));
-            hook = p < .6 ? mix(mix(high, low, leg(0, .2)), high, leg(.27, .42)) : mix(high, mix(hold, high, leg(.74, .85)), leg(.58, .72));
+            hook = p < .6 ? mix(mix(high, low, leg(.06, .22)), high, leg(.27, .42)) : mix(high, mix(hold, high, leg(.74, .85)), leg(.58, .72));
             if (p > .26 && p < .74) load = lift;
+            else if (p < .5) art.stand(good(lift), lies, { near: .2 });
         } else {
             swing = p < .5 ? leg(0, .14) * (1 - leg(.34, .56)) : 1 - leg(.34, .56);
             hook = p < .36 ? mix(mix(high, hold, leg(.08, .2)), high, leg(.24, .37)) : mix(high, mix(low, high, leg(.68, .8)), leg(.52, .65));
             if (p > .22 && p < .67) load = lift;
+            else if (p > .5) art.stand(good(lift), lies, { near: .2 });
         }
     }
     const rate = calm ? 5 * step : 1;
     s.crane += clamp(swing - s.crane, -rate, rate); s.hook += clamp(hook - s.hook, -60 * step - (calm ? 0 : 99), 60 * step + (calm ? 0 : 99));
-    const phi = PI / 2 - (PI + (r.turned ? -.3 : 0)) * s.crane, arm = mix(14, 24, s.crane), lean = acos(arm / JIB);
+    const phi = mix(s.turn[0], -PI / 2 + (r.turned ? .3 : 0), s.crane), arm = mix(s.turn[1], 24, s.crane), lean = acos(min(.985, arm / JIB));
     const tip = [CRANE[0] + arm * cos(phi), CRANE[1] + arm * sin(phi), PIVOT + JIB * sin(lean) + 1], wheel = [CRANE[0] - 11.5, CRANE[1] + 1, DECK + 8.6];
     if (wreck) {
         art.stand("broken", W([wheel[0] - 1, wheel[1], DECK]));
         // Whoever walked in the wheel stands beside it and looks up.
-        if (r.staffed) man([wheel[0] - 3, wheel[1] + 9, DECK], -PI / 2, sin(time * .7) > 0 ? POSE.point : POSE.stand);
+        if (r.staffed) man([wheel[0] - 3, wheel[1] + 9, DECK], -PI / 2, sin(time * .7) > 0 ? POSE.point : POSE.stand, PLAIN);
     } else if (up > .93) {
         const reachOut = t => W([CRANE[0] + t * cos(lean) * cos(phi), CRANE[1] + t * cos(lean) * sin(phi), PIVOT + t * sin(lean) + .6]);
         art.strip("jib", reachOut(-6), reachOut(JIB + 1.5), 4.1, { near: 1.5, warm: fresh });
@@ -304,7 +435,11 @@ export function assembleHarbour(r, { api, time, step, calm }) {
         face(2.4 * back, .74);
         for (let i = 0; i < 16; ++i) { const a = turned + PI * i / 8; art.strip("beam", rim(a, -2.4, R - .9), rim(a, 2.4, R - .9), 1.7, { crop: [.06 + .01 * i, .16 + .01 * i], shade: sin(a) * back > 0 ? .78 : .92 }); }
         face(-2.4 * back, 1);
-        if (r.staffed) man([wheel[0], wheel[1], DECK + 1.6], pull < 0 ? PI : 0, abs(pull) > .01 ? POSE.walk + (floor(abs(s.wheel) * 5) & 3) : POSE.stand, 0, { near: .2 });
+        if (r.staffed) {
+            // He treads the wheel in step with it.
+            const a = pull < 0 ? PI : 0, { row: view } = api.look(h + a * side, POSE.walk);
+            man([wheel[0], wheel[1], DECK + 1.6], a, POSE.stand, PLAIN, { near: .2, ...(abs(pull) > .01 ? carrierCell(view, false, abs(s.wheel) * R) : {}) });
+        }
     }
 
     // ---- The stacks, as they really lie there ----
@@ -345,21 +480,8 @@ export function assembleHarbour(r, { api, time, step, calm }) {
 
     // ---- People who belong to the jetty ----
     if (done && r.staffed) {
-        // Two carriers between the stacks and the crane, in turns.
-        if (lift >= 0) {
-            const at = r.aboard ? s.from : spotAt(s, s.kept?.place ?? 0), stack = [at[0], at[1] - 3.5, DECK], hand = [SHORE[0] - 4, SHORE[1] - 1, DECK];
-            if (r.aboard) {
-                const t = clamp(p / .25), back = clamp((p - .34) / .5);
-                if (t < 1) walk([0, 1].map(k => mix(stack[k], hand[k], t)).concat(DECK), hand, lift);
-                else if (back > 0 && back < 1) walk([0, 1].map(k => mix(hand[k], stack[k], back)).concat(DECK), stack, -1);
-                else man(hand, 0, p < .34 ? POSE.up : POSE.stand);
-                if (p >= .25 && p < .27) carry(lift, hand, 0, 3);
-            } else {
-                const t = clamp((p - .68) / .3);
-                if (t <= 0) man(hand, 0, p > .5 ? POSE.point : POSE.stand);
-                else walk([0, 1].map(k => mix(hand[k], stack[k], t)).concat(DECK), stack, lift);
-            }
-        }
+        // The man at the crane shows where the hook has to go.
+        if (!wreck) man(HAND, 0, lift >= 0 && (r.aboard ? p < .26 : p > .5 && p < .68) ? POSE.point : POSE.stand, PLAIN);
         // The harbour master ticks every good off.
         // He steps aside where the lantern would hide his face.
         const hidden = abs(W([26, 38, 0])[0] - W([RIGHT - 2.2, BACK - 3, 0])[0]) < 4;
@@ -370,7 +492,7 @@ export function assembleHarbour(r, { api, time, step, calm }) {
         const gone = time - s.left < 9, come = time - s.docked < 5 && r.ship;
         for (const i of [0, 1]) {
             const wave = (gone || come) && calm, hop = wave ? 1.6 * abs(sin(time * 5 + 2 * i)) : 0;
-            man([40 + 5 * i, 27.5 + 1.5 * i, DECK + hop], -PI / 2 + .5 * (i - .5), wave ? POSE.hail + (floor(time * 5 + i) & 1) : sin(time * .6 + 3 * i) > .8 ? POSE.point : POSE.stand, 0, { size: .7 });
+            man([40 + 5 * i, 27.5 + 1.5 * i, DECK + hop], -PI / 2 + .5 * (i - .5), wave ? POSE.hail + (floor(time * 5 + i) & 1) : sin(time * .6 + 3 * i) > .8 ? POSE.point : POSE.stand, PLAIN, { size: .7 });
         }
         // A cat keeps an eye on the fish.
         const fish = s.stacks.findIndex(stack => stack.includes(0)), cat = fish >= 0 ? [PLACES[fish][0] + 1, PLACES[fish][1] - 5.5] : [-44, 27];
@@ -380,7 +502,7 @@ export function assembleHarbour(r, { api, time, step, calm }) {
         // Gulls on the bollards take off when somebody comes near, and return.
         const busy = s.walkers.concat();
         [-41, 41].forEach((u, i) => {
-            const near = time - s.docked < 1.5 || time - s.left < 1 || i && gone || busy.some(w => w.path.length && abs((w.path.at(-1)[0]) - u) < 4 && w.go > 20);
+            const near = time - s.docked < 1.5 || time - s.left < 1 || i && gone || busy.some(w => w.path?.length && abs((w.path.at(-1)[0]) - u) < 4 && w.go > 20);
             if (near && !s.gulls[i]) s.gulls[i] = time;
             const t = s.gulls[i] ? time - s.gulls[i] : 0, back = clamp((t - 7) / 3);
             if (t > 10) s.gulls[i] = 0;
@@ -391,13 +513,15 @@ export function assembleHarbour(r, { api, time, step, calm }) {
 
     // ---- The ship lies fast ----
     if (r.ship && done) {
-        board(art, W([-9, FRONT + 2.2, DECK + .3]), W([-9, 10.2, DECK + 1.8]), 5);
+        board(art, W([-9, FRONT + 2.2, DECK + .3]), W([-9, 10.2, DECK + 1.8]), 7.5);
         const ends = r.turned ? [[-38, 8, 17], [9, 14, 11], [41, 11, 15]] : [[-41, 11, 15], [-28, 14, 13], [38, 8, 17]];
         for (const [a, b] of [-41, -9, 41].map((u, i) => [[u, FRONT + 3, DECK + 3.4], ends[i]]))
             figures.push({ rope: Array.from({ length: 7 }, (_, i) => { const t = i / 6; return W([mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t) - (7 + .8 * sin(time * 1.1)) * t * (1 - t)]); }) });
     }
     const edge = [[LEFT - 4, 0], [LEFT - 4, BACK + 4], [RIGHT + 4, 0], [RIGHT + 4, BACK + 4]].map(([u, v]) => W([u, v, 0])).concat([[house[0] - 29, house[1] - 22], [house[0] + 36, house[1] + 26]]);
     const left = min(...edge.map(q => q[0])) - 8, right = max(...edge.map(q => q[0])) + 8, top = min(...edge.map(q => q[1])) * TILT - 66 - max(0, house[2]), bottom = max(...edge.map(q => q[1])) * TILT + 10;
-    return { parts, figures, soft, team, cards: art.sheets, afloat: 1, mirror: quay ? [quay] : [], mirrored: 1, name: "", box: [left, top, right - left, bottom - top] };
+    // The shore rises from half way to the house.
+    const far = hypot(house[0], house[1]) || 1, slopeUp = house[2] / max(6, far / 2 - 24);
+    return { parts, figures, soft, team, land: [house[0] / far * slopeUp, house[1] / far * slopeUp, far / 2 * slopeUp, max(0, house[2])], cards: art.sheets, afloat: 1, mirror: quay ? [quay] : [], mirrored: 1, name: "", box: [left, top, right - left, bottom - top] };
 }
 export function forgetHarbours(time) { for (const [id, s] of places) if (time - s.seen > 30) places.delete(id); }

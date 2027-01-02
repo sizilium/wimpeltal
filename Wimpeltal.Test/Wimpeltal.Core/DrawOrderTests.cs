@@ -85,6 +85,20 @@ public class DrawOrderTests
         int Number(string name) => int.Parse(Regex.Match(script, @"\b" + name + @"=(\d+)").Groups[1].Value);
     }
 
+    // Houses end seven units below their tile, and the ground lifts both them and the people.
+    [TestMethod, TestCategory("HeadlessSmoke")]
+    public void NobodyVanishesBehindTheHouseInFrontOfItsDoor()
+    {
+        foreach (var type in Enum.GetValues<Building.Type>())
+            if (type != Building.Type.None && Building.IsAvailable(type))
+                Assert.IsTrue(RoadCurve.PaintedDoor(type).Y + Tree >= (type == Building.Type.Castle ? 2 : 6), type.ToString());
+        // Harbour and yard are painted in depth: there the slope of the shore has to be taken off.
+        string web = Path.GetDirectoryName(Script());
+        StringAssert.Contains(File.ReadAllText(Path.Combine(web, "ship-shaders.js")), ".625 * front - high");
+        foreach (string file in new[] { "harbour.js", "shipyard.js" })
+            StringAssert.Contains(File.ReadAllText(Path.Combine(web, file)), " land: [");
+    }
+
     static string Script([CallerFilePath] string source = "") =>
         Path.GetFullPath(Path.Combine(Path.GetDirectoryName(source), "../../Wimpeltal.Web/wwwroot/bridges.js"));
 }

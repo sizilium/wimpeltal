@@ -125,7 +125,7 @@ export function stance(feet,bearing,hands,bend,gait) {
 }
 
 // Both boots, face and sleeve mail come from the march and duel paintings.
-export function operator(c,feet,bearing,role,team,gait,hands,bend=0,builder=false,carry=false) {
+export function operator(c,feet,bearing,role,team,gait,hands,bend=0,builder=false,carry=false,boots=null) {
     const side=cos(bearing)<0?-1:1, y=sin(bearing);
     const view=abs(y)<.34?0:y>0?1:2, female=role>=5, rank=role%5;
     const guard=uniform(view+6,team,female), plain=hands?uniform(view+(female?3:0),team):null;
@@ -143,10 +143,11 @@ export function operator(c,feet,bearing,role,team,gait,hands,bend=0,builder=fals
         c.save(); c.translate(-13,-21);
         const start=view?(s<0?24:52):24;
         const w=view?28:56;
-        const step=gait*s*1.88;
+        // A walker may bring the place of each boot himself.
+        const [step,rise]=boots?boots[s<0?0:1]:[gait*s*1.88,0];
         const shear=(step-lean)/(5-dip);
         c.transform(1,0,shear,1,step-21*shear,0);
-        c.drawImage(working?plain:figure,start,64,w,20,start*.25,16+dip,w*.25,5-dip);
+        c.drawImage(working?plain:figure,start,64,w,20,start*.25,16+dip,w*.25,5-dip+rise);
         c.restore();
     }
     function arm(far) {
@@ -189,7 +190,9 @@ export function operator(c,feet,bearing,role,team,gait,hands,bend=0,builder=fals
         c.drawImage(figure,0,0,104,36,-13,0,26,9);
     }
     if(builder==="bare") bareHead(c,view);
-    if(builder) {
+    // An ordinary carrier wears nothing over his tunic.
+    if(builder==="plain");
+    else if(builder) {
         // Without the hat only the part below the chin is worn.
         const top=builder==="bare"?34:0;
         c.drawImage(apron([0,1,5][view]),0,top,64,64-top,-8,-2+top/4,16,16-top/4);

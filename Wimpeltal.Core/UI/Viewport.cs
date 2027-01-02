@@ -946,7 +946,7 @@ namespace Wimpeltal.UI
             if (access == Viewer.Access.Player && building.Player != player.Index)
             {
                 // Preparing the selection never sends knights. The menu confirms the order.
-                return building.IsDone && (building.IsMilitary() || building.IsOpenHarbour) && player.PrepareAttack(building.Position)
+                return (building.IsColonySite || building.IsDone && (building.IsMilitary() || building.IsOpenHarbour)) && player.PrepareAttack(building.Position)
                     ? PopupBox.Type.StartAttack : PopupBox.Type.None;
             }
 

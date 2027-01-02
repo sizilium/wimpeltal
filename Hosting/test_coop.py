@@ -309,7 +309,7 @@ class CoopTests(unittest.TestCase):
 
     def test_capabilities_and_limits(self):
         _, features = self.service.handle(dict(REQUEST_METHOD="GET", QUERY_STRING="providers"))
-        self.assertEqual((features["multiSeats"], features["coopSeats"], features["maxRuleset"]), (4, 8, 73))
+        self.assertEqual((features["multiSeats"], features["coopSeats"], features["maxRuleset"]), (4, 8, save_sync.rooms.RULESET))
         for bad in [dict(coop=1), dict(coop="true"), dict(coop=None), dict(humans=1),
                     dict(humans=5), dict(humans=4, mapSize=6), dict(humans=4, ai=3), dict(ai=1), dict(ai=3), dict(mapSize=4), dict(mapSize=7),
                     dict(humans=3, mapSize=5), dict(humans=3, ai=2),

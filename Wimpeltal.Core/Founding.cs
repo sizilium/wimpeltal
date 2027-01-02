@@ -19,8 +19,27 @@ internal sealed partial class Ship
 
     // Lies at the site of its own new harbour.
     internal bool Landing => Phase == ShipPhase.Docked && game.SeaPlaceOf(House) is { Founded: true };
-    // The goods are still being set ashore. Until then the ship stays.
-    internal bool Supplying => Landing && Needed(game.GetBuilding(House)) >= 0;
+    // The goods are still being set ashore. Until then the ship stays, since rule 74 also until the builder is on land.
+    internal bool Supplying => Landing && (Needed(game.GetBuilding(House)) >= 0 || game.RulesV74 && !game.SeaPlaceOf(House).Manned);
+
+    // Rule 74: everybody walks over the plank before he stands on the beach.
+    // One knight first, then the builder, then the other knights.
+    bool LandsKnight(SeaPlace place) => Troops.Count != 0 && (place.Guard == 0 || place.Manned && game.GetBuilding(House).SiteGuards < Building.MostSiteGuards);
+    bool LandsSomebody(SeaPlace place) => LandsKnight(place) || place.Guard != 0 && !place.Manned;
+    int WayAshore(SeaPlace place, Building site)
+    {
+        var (x, y) = game.Map.GroundStep(place.Water, game.ShoreOf(site));
+        return (int)Math.Sqrt((long)x * x + (long)y * y) * Serf.FlatStepTicks / 32;
+    }
+
+    // For the picture: the share of the plank behind the one who is on it, and the rank of a knight.
+    internal float OnPlank(out int rank)
+    {
+        rank = -1;
+        if (!game.RulesV74 || !Landing || game.SeaPlaceOf(House) is not { } place || !LandsSomebody(place)) return -1;
+        if (LandsKnight(place) && game.GetSerf(Troops[0]) is { IsKnight: true } guard) rank = guard.SerfType - Serf.Type.Knight0;
+        return Math.Min(1, Elapsed / (float)WayAshore(place, game.GetBuilding(House)));
+    }
 
     static int Needed(Building site) => site.Outstanding(0) > 0 ? (int)Good.Plank : site.Outstanding(1) > 0 ? (int)Good.Stone : -1;
 
@@ -29,17 +48,24 @@ internal sealed partial class Ship
         var place = game.SeaPlaceOf(House);
         var site = game.GetBuilding(House);
         // The knight first, then the builder, and meanwhile the goods.
-        if (place.Guard == 0)
+        if (game.RulesV74 && LandsSomebody(place))
+            Elapsed = Math.Min(Elapsed + ticks, WayAshore(place, site));
+        if (game.RulesV74 && Elapsed < WayAshore(place, site)) { }
+        else if (game.RulesV74 ? LandsKnight(place) : place.Guard == 0)
         {
             if (Troops.Count != 0 && game.GetSerf(Troops[0]) is { } guard && guard.GoAshore(site))
             {
-                place.Guard = guard.Index;
+                place.Guard = game.RulesV74 ? SeaPlace.Posted : guard.Index;
+                Elapsed = 0;
                 Troops.RemoveAt(0);
                 KnightsWanted = Math.Min(KnightsWanted, Troops.Count);
             }
         }
-        else if (!place.Manned && game.GetSerf(place.Guard)?.SerfState == Serf.State.Aboard)
+        else if (!place.Manned && (game.RulesV74 ? place.Guard != 0 : game.GetSerf(place.Guard)?.SerfState == Serf.State.Aboard))
+        {
             place.Manned = game.LandBuilder(site);
+            if (place.Manned) Elapsed = 0;
+        }
         Lift = Needed(site);
         LiftAboard = false;
         if (Lift < 0) return;
@@ -226,11 +252,23 @@ public partial class Game
         return settler.GoAshore(site);
     }
 
+    // Before rule 74 the knight kept watch inside the site, where nobody saw him.
+    Serf HiddenGuard(SeaPlace place) => place.Guard is 0 or SeaPlace.Posted ? null :
+        GetSerf(place.Guard) is { SerfState: Serf.State.Aboard } guard ? guard : null;
+
+    // A site from an older save: its knight steps out and walks his round like the others.
+    void CallOutHiddenGuards()
+    {
+        foreach (var place in SeaPlaces)
+            if (place.Founded && HiddenGuard(place) is { } guard && GetBuilding(place.House) is { IsBurning: false } site && guard.GoAshore(site))
+                place.Guard = SeaPlace.Posted;
+    }
+
     // The store stands: the builder runs it from now on, and his knight guards it.
     internal void FinishFounding(SeaPlace place, Inventory store)
     {
         place.Founded = false;
-        if (GetSerf(place.Guard) is { SerfState: Serf.State.Aboard } guard) guard.Muster(store, GetBuilding(place.House).Position);
+        if (HiddenGuard(place) is { } guard) guard.Muster(store, GetBuilding(place.House).Position);
         place.Guard = 0;
         if (Ships.Find(s => s.House == place.House && s.Phase == ShipPhase.Docked) is not { } ship) return;
         // Everything aboard was meant for this coast. Afterwards the ship supplies it.
@@ -249,6 +287,11 @@ internal partial class Building
     internal void LandMaterial(int stock) => ++state.Stock[stock].Available;
 
     internal bool Founded => BuildingType == Type.Harbour && Game.SeaPlaces.Count != 0 && Game.SeaPlaceOf(Index)?.Founded == true;
+
+    // Rule 74: knights from the ship walk round the site until the harbour stands. Until then it can be attacked.
+    internal const int MostSiteGuards = 4, SitePatrolRadius = 4;
+    internal bool IsColonySite => Game.RulesV74 && !IsBurning && Founded;
+    internal int SiteGuards => (int)Game.CountPatrolKnights(this);
 }
 
 internal partial class Serf
@@ -279,6 +322,20 @@ internal partial class Serf
     internal bool GoAshore(Building site)
     {
         if (!StepOut(Game.ShoreOf(site))) return false;
+        if (IsKnight && Game.RulesV74)
+        {
+            int others = site.SiteGuards;
+            state.PatrolHome = site.Index;
+            state.PatrolSector = (byte)((others * 2 + others / 3) % 6);
+            state.ManualPatrol = state.ReturningPatrol = false;
+            state.AssaultTarget = 0;
+            AssaultOrder = 0;
+            SetState(State.KnightFreeWalking);
+            stateData.FreeWalking.DistanceX = stateData.FreeWalking.DistanceY = 0;
+            stateData.FreeWalking.NegDistance1 = stateData.FreeWalking.NegDistance2 = stateData.FreeWalking.Flags = 0;
+            Game.AddSerfForDrawing(this, Position);
+            return true;
+        }
         SetState(State.Ashore);
         stateData.Walking.Resource = Resource.Type.None;
         stateData.Walking.Destination = site.Index;

@@ -961,10 +961,10 @@ namespace Wimpeltal.Render
         }
 
         // Harbour and yard are solids like the ships, see ship.js. Only the goods of the
-        // site and the fire are painted here.
+        // site, its cross or corner stone and the fire are painted here.
         void LeaveToShips()
         {
-            foreach (var part in new[] { sprite, frameSprite, crossOrStoneSprite })
+            foreach (var part in new[] { sprite, frameSprite })
                 if (part is ISceneEffect effect) effect.Opacity = 0;
             shadowSprite.Visible = false;
             if (frameShadowSprite != null) frameShadowSprite.Visible = false;
