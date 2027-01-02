@@ -452,7 +452,8 @@ if __name__ == "__main__":
     labels = json.loads((WEB / f"advisor-{lang}.json").read_text(encoding="utf-8-sig"))
     for control in ("close", "show"):
         del labels[control]
-    wanted = (set(cases) - set(SWAPS)) | {"rotate", "welcome", "tipSettings", "cursorTip", "stockTip", "balanceTip", "tribockTip", "depotTip", "tribockGoods", "tribockTrees", *MENU, *STORIES, *BRIDGES}
+    wanted = (set(cases) - set(SWAPS)) | {"rotate", "welcome", "tipSettings", "cursorTip", "stockTip", "balanceTip", "tribockTip", "depotTip", "tribockGoods", "tribockTrees",
+        "seaHarbour", "seaCoast", "seaSite", "seaYard", "seaOrder", "seaWaitBoards", "seaWaitSteel", "seaLaunch", "seaFirst", "seaVoyage", "seaVoyageShip", "seaVoyageStone", "seaBump", "seaBeyond", "seaFull", "seaEmpty", "seaQueue", "seaAlly", "seaStranded", "seaLand", "seaTribock", *MENU, *STORIES, *BRIDGES}
     assert wanted == labels.keys() and set(SWAPS) <= cases.keys(), wanted ^ labels.keys()
     out.mkdir(exist_ok=True, parents=True)
     with harness.serve(WEB) as base, sync_playwright() as pw, harness.browser(pw, "chrome") as browser:

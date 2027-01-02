@@ -93,8 +93,9 @@ public static partial class BrowserGame
         }
         if (action == "island")
         {
-            if (slot != 0 || value is < 0 or > 1) return false;
-            game.Island = value == 1;
+            if (slot != 0 || value is < 0 or > 2) return false;
+            game.Island = value != 0;
+            game.Archipelago = value == 2;
             return true;
         }
         if (action == "character")
@@ -129,7 +130,7 @@ public static partial class BrowserGame
     // Mission list of the selection (numbers count from 1). Static data: it does not depend on
     // the open dialog, so the in-game views may use it too.
     [JSInvokable]
-    public static object[] MissionCatalog() => Enumerable.Range(0, (int)GameInfo.GetMissionCount() + 1)
+    public static object[] MissionCatalog() => Enumerable.Range(0, GameInfo.CampaignLength)
         .Select(index => MissionSummary((uint)GameInfo.StepMission(1, index) - 1, false)).ToArray();
 
     // One mission with briefing, epilogue and opponent profiles; null when out of range.
@@ -197,7 +198,7 @@ internal sealed partial class BrowserView
         portrait = (int)player.Face - 1,
         color = $"rgb({player.Color.Red},{player.Color.Green},{player.Color.Blue})",
         character = (int)player.Strategy,
-        island = game.Island ? 1 : 0,
+        island = game.Archipelago ? 2 : game.Island ? 1 : 0,
         rivers = (int)game.Rivers,
         victory = (int)game.CustomVictory.GetValueOrDefault(),
         tribock = game.CustomTribock.GetValueOrDefault(),

@@ -30,7 +30,8 @@ internal sealed partial class BrowserView
         Building.Type.PigFarm, Building.Type.Butcher, Building.Type.StoneMine, Building.Type.CoalMine,
         Building.Type.IronMine, Building.Type.GoldMine, Building.Type.SteelSmelter, Building.Type.GoldSmelter,
         Building.Type.WeaponSmith, Building.Type.TrainingArena, Building.Type.Residence,
-        Building.Type.Brewery, Building.Type.Tavern, Building.Type.Merchant, Building.Type.Bowyer
+        Building.Type.Brewery, Building.Type.Tavern, Building.Type.Merchant, Building.Type.Bowyer,
+        Building.Type.Harbour, Building.Type.Shipyard
     ];
 
     // Id stays with the entry: old ones are dropped while the list is on screen.
@@ -272,7 +273,7 @@ internal sealed partial class BrowserView
         {
             int code = building.BuildingType switch
             {
-                Building.Type.Stock => 27,
+                Building.Type.Stock or Building.Type.Harbour => 27,
                 Building.Type.Hut => 28,
                 Building.Type.Tower => 29,
                 Building.Type.Fortress => 30,

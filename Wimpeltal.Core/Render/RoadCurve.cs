@@ -202,7 +202,7 @@ internal readonly record struct RoadCurve(float Start, float End, float Bow, int
         Building.Type.Brewery => 9,
         Building.Type.Fortress => 20,
         Building.Type.PigFarm => 9,
-        Building.Type.Farm or Building.Type.Stock => 8,
+        Building.Type.Farm or Building.Type.Stock or Building.Type.Harbour or Building.Type.Shipyard => 8,
         // The diagonal passes only 24 pixels from the centre at the
         // front wall. Allow for the road edge and a carrier's load.
         Building.Type.Hut or Building.Type.Mill or Building.Type.Baker
@@ -216,7 +216,7 @@ internal readonly record struct RoadCurve(float Start, float End, float Bow, int
     // The same anchor applies from first scaffold to finished workshop.
     internal static int FoundationX(Building.Type type) => type switch
     {
-        Building.Type.Stock or Building.Type.WeaponSmith or Building.Type.Farm => 5,
+        Building.Type.Stock or Building.Type.Harbour or Building.Type.Shipyard or Building.Type.WeaponSmith or Building.Type.Farm => 5,
         _ => Math.Clamp(-PaintedDoor(type).X / 3, 0, 3)
     };
 
@@ -255,7 +255,7 @@ internal readonly record struct RoadCurve(float Start, float End, float Bow, int
         Building.Type.Hut => (-4, 5),
         Building.Type.TrainingArena => (3, 7),
         Building.Type.Residence => (-8, 3),
-        Building.Type.Stock => (-15, 4),
+        Building.Type.Stock or Building.Type.Harbour or Building.Type.Shipyard => (-15, 4),
         Building.Type.Fisher => (-6, 0),
         Building.Type.Lumberjack => (-8, 4),
         Building.Type.Boatbuilder => (-3, 4),

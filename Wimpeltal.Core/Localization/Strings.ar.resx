@@ -117,6 +117,11 @@
   <data name="Notification_LostLand" xml:space="preserve"><value>فقدت جزءًا من أراضيك بسبب هذا المبنى المعادي.</value></data>
   <data name="Notification_LostLandWithFire" xml:space="preserve"><value>فقدت الأرض واشتعل مبناك.</value></data>
   <data name="Notification_MineEmpty" xml:space="preserve"><value>نفدت موارد هذا المنجم.</value></data>
+  <data name="Notification_NewHarbour" xml:space="preserve"><value>اكتمل بناء ميناء جديد.</value></data>
+  <data name="Notification_ShipLost" xml:space="preserve"><value>غرقت سفينة. وصل الطاقم إلى الشاطئ.</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>أُنزلت سفينتك الجديدة إلى الماء.</value></data>
+  <data name="Notification_ShipEquipped" xml:space="preserve"><value>كل شيء على متن السفينة! يمكنها الآن إعمار جزيرة جديدة.</value></data>
+  <data name="Notification_SeaGift" xml:space="preserve"><value>أحضرت لك سفينة حليف بضائع.</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>اكتمل بناء مخزن جديد.</value></data>
   <data name="Notification_OneHourSinceSave" xml:space="preserve"><value>مرّت ساعة على آخر حفظ.</value></data>
   <data name="Notification_PlayerLeft" xml:space="preserve"><value>غادر هذا اللاعب اللعبة.</value></data>
@@ -638,4 +643,10 @@
   <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>أتسمع العجلات؟ تجارتي بالحجارة مزدهرة.</value></data>
   <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>من موقعي الجديد أرى مكان البناء التالي.</value></data>
   <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>الموقع الجيد قريب من المحجر.</value></data>
+  <data name="MissionText_Voyage_Subtitle" xml:space="preserve"><value>الرحلة الأولى</value></data>
+  <data name="MissionText_Voyage_Briefing" xml:space="preserve"><value>لا يكاد يوجد حجر في جزيرتك، لكنه وافر في الجزيرة الصخرية المقابلة. ابنِ ميناءً وحوضًا لبناء السفن وسفينة، وأسّس ميناءً هناك، وأحضر اثني عشر حجرًا إلى الوطن. جارك Balduin لا يخوض الحرب.</value></data>
+  <data name="MissionText_Voyage_Epilogue" xml:space="preserve"><value>الأحجار الأولى على رصيفك. ومن الجزيرة الأخرى يلوّح Balduin بقبعته.</value></data>
+  <data name="MissionGoal_ShipLaunched" xml:space="preserve"><value>سفن أُنزلت إلى الماء</value></data>
+  <data name="MissionGoal_HarbourFounded" xml:space="preserve"><value>موانئ في جزيرة أخرى</value></data>
+  <data name="MissionGoal_StoneShipped" xml:space="preserve"><value>أحجار جُلبت عبر البحر</value></data>
 </root>

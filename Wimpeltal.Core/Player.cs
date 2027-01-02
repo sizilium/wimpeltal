@@ -853,7 +853,7 @@ namespace Wimpeltal
         internal bool CanAttackBuilding(Building building)
         {
             if (building == null || Game.AreAllies(building.Player, Index) || !building.IsDone || building.IsBurning ||
-                !building.IsMilitary() || !building.IsActive || building.ThreatLevel != Building.Front ||
+                (building.IsMilitary() ? !building.IsActive || building.ThreatLevel != Building.Front : !building.IsOpenHarbour) ||
                 !Game.TakesOrders(this))
                 return false;
 
@@ -887,6 +887,7 @@ namespace Wimpeltal
                     Building.Type.Tower => 6,
                     Building.Type.Fortress => 12,
                     Building.Type.Castle => 20,
+                    Building.Type.Harbour => 6,
                     _ => throw new InvalidOperationException()
                 };
 
@@ -1028,7 +1029,7 @@ namespace Wimpeltal
 
                     var defendingSerf = building.CallAttackerOut(bestIndex);
 
-                    target.SetUnderAttack();
+                    if (target.IsMilitary()) target.SetUnderAttack();
                     Game.GetPlayer(target.Player).WarnOfAttack(target.Position, Index);
 
                     // Calculate distance to target. 
@@ -2668,9 +2669,10 @@ namespace Wimpeltal
             }
 
             // Keep the historic record length until a bowyer actually exists.
-            int savedTypes = state.CompletedBuildingCount[Building.Type.Bowyer] != 0 ||
-                state.IncompleteBuildingCount[Building.Type.Bowyer] != 0
-                ? Global.NUM_BUILDING_TYPES : Global.NUM_SAVED_BUILDING_TYPES;
+            int savedTypes = Global.NUM_SAVED_BUILDING_TYPES;
+            for (int i = (int)Building.Type.Bowyer; i < Global.NUM_BUILDING_TYPES; ++i)
+                if (state.CompletedBuildingCount[i] != 0 || state.IncompleteBuildingCount[i] != 0)
+                    savedTypes = i == (int)Building.Type.Bowyer ? i + 1 : Global.NUM_BUILDING_TYPES;
             for (int i = 0; i < savedTypes; ++i)
             {
                 writer.Value("completed_building_count").Write(state.CompletedBuildingCount[i]);

@@ -54,8 +54,12 @@ internal static class CoopStrategy
         return ratings;
     }
 
-    static bool Partner(Game game, Player self, Player other) =>
+    internal static bool Partner(Game game, Player self, Player other) =>
         other != self && other.IsAI && game.AreAllies(self.Index, other.Index) && game.StandingCastle(other) != null;
+
+    // No donkey crosses the sea. Partners on another island trade by ship, see SeaGift.cs.
+    static bool ByLand(Game game, Player self, Player other) => !SeaStrategy.Sails(game) ||
+        SeaStrategy.HomeIsle(self) == SeaStrategy.HomeIsle(other);
 
     internal static bool PlanPost(Game game, Player p, int skill)
     {
@@ -63,7 +67,7 @@ internal static class CoopStrategy
             game.StandingCastle(p) == null || p.EmergencyProgramActive || p.FightingAtGate(p.CastlePosition) ||
             p.GetTotalBuildingCount(Kind.Merchant) != 0 || p.GetCompletedBuildingCount(Kind.Lumberjack) == 0 ||
             p.GetCompletedBuildingCount(Kind.Sawmill) == 0 || p.GetCompletedBuildingCount(Kind.Hut) == 0 ||
-            !game.Players.Any(other => Partner(game, p, other))) return false;
+            !game.Players.Any(other => Partner(game, p, other) && ByLand(game, p, other))) return false;
         var (wood, stone) = Commitments(game, p);
         return p.AI.HasResourcesForBuilding(Kind.Merchant, wood + 6, stone + 3);
     }
@@ -89,6 +93,9 @@ internal static class CoopStrategy
         foreach (var trip in game.Caravans)
             if (trip.Recipient == p.Index && !trip.Returning || trip.Backhaul && trip.Owner == p.Index)
                 foreach (var good in trip.Load) ++stock[(int)good];
+        foreach (var ship in game.Ships)
+            if (ship.Gives && game.GetBuilding(ship.Partner).Player == p.Index)
+                for (int good = 0; good < stock.Length; good++) stock[good] += ship.Cargo[good];
         return stock;
     }
 
@@ -174,7 +181,7 @@ internal static class CoopStrategy
         foreach (var post in posts)
         {
             var ally = game.GetPlayer(post.Player);
-            if (!Partner(game, self, ally)) continue;
+            if (!Partner(game, self, ally) || !ByLand(game, self, ally)) continue;
             var (score, load) = Pack(game, self, ally, skill, stock);
             // Only a partner in need is worth the risk of losing everything.
             if (load.Length == 0 || score < 130 && game.TradeExposed(source, post)) continue;

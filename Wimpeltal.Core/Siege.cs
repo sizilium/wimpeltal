@@ -25,7 +25,7 @@ internal partial class Building
         if (SiegeDamage == 0)
         {
             FirstSiegeEngine = SecondSiegeEngine = 0;
-            SiegeLimit = BuildingType == Type.Castle ? 7 + (Game.RandomInt() & 1) :
+            SiegeLimit = Game.IsSeaHouse(BuildingType) ? Ship.Wrecked : BuildingType == Type.Castle ? 7 + (Game.RandomInt() & 1) :
                 BuildingType == Type.Fortress ? 4 + (Game.RandomInt() & 1) :
                 IsMilitary() ? 2+(Game.RandomInt()&1) :
                 Plan.MapObject == Map.Object.LargeBuilding ? 1+(Game.RandomInt()&1) : 1;
@@ -103,7 +103,8 @@ public partial class Game
     uint siegeSerial;
     internal bool HasSiege => Tribocks.Count + SiegeShots.Count + Depots.Count + Repairs.Count > 0 || HasStoneRuns;
     // Damage, detached knights and the next serial survive the last engine.
-    internal bool HasSiegeHistory => siegeSerial != 0 || HasSiege;
+    internal bool HasSiegeHistory => siegeSerial != 0 || HasSiege ||
+        SeaPlaces.Exists(p => GetBuilding(p.House) is { SiegeDamage: > 0, IsBurning: false }); // rammed by a ship
 
     internal void EndSiegeAt(Building building)
     {
@@ -177,7 +178,7 @@ public partial class Game
     }
 
     internal bool WagonGround(uint tile, Tribock except, uint from = Global.INVALID_MAPPOS, bool ignoreWagons = false) =>
-        tile < Map.TileCount && !Map.BridgeDecks.ContainsKey(tile) &&
+        tile < Map.TileCount && !Map.BridgeDecks.ContainsKey(tile) && !Map.IsQuay(tile) &&
         Map.TypesWithin(tile, Map.Terrain.Grass0, Map.Terrain.Desert2) &&
         Map.GetObject(tile) is not (Map.Object.Stone or Map.Object.Sandstone3) &&
         // Felling frames 0–3 are still occupied. The last frame already shows a stump.
@@ -252,14 +253,15 @@ public partial class Game
 
     internal bool SiegeOrder(Player p,uint action,uint id,uint value,uint[] escorts=null)
     {
-        if (!RulesV58 || !TrebuchetUnlocked || !TakesOrders(p)) return false;
+        // A harbour that was rammed can be repaired even where nobody builds Tribocks.
+        if (!RulesV58 || !TrebuchetUnlocked && !(SeafaringUnlocked && action is 10 or 13) || !TakesOrders(p)) return false;
         if (action == 0)
         {
             if (!CanBuildTribock(p,id)) return false;
             uint foot=Map.MoveDownRight(id);
             if (!Map.HasFlag(foot) && !BuildFlag(foot,p)) return false;
             Tribocks.Add(new Tribock(this,++siegeSerial,p.Index,id)
-                {Works = new SiegeWork(p.Index,foot,Tribock.YardBoards,0,Tribock.YardSteel)});
+                {Works = new SiegeWork(p.Index,foot,Tribock.YardBoards,0,Tribock.YardSteel), AutoWatch = RulesV73 && !p.IsAI});
             // The flag at the yard becomes its stone depot. Stones follow as soon as the building material is on its way.
             if (DepotYards(p) && CanDepot(p,foot))
                 Depots.Add(new StoneDepot {Owner=p.Index,Position=foot,Flag=GetFlagAtPosition(foot).Index});
@@ -313,9 +315,12 @@ public partial class Game
             case 17: return t.QueueTree(value);
             case 18: return value == 0 && t.StopCutting();
             case 3: return t.Aim(value);
+            case 19: return t.AimAt(Ships.Find(ship => ship.Index == value));
             case 4: return t.Stop();
             case 5 when value<=6 && (value>0 || t.Phase!=SiegePhase.Moving || !RulesV61) && (value>=2 || !t.WaitingToFire && t.Phase is not (SiegePhase.Deploying or SiegePhase.Winding or SiegePhase.Releasing)):
-                t.GuardTarget=(int)value; return true;
+                t.GuardTarget=(int)value; t.AutoWatch=false; return true;
+            case 20 when RulesV73 && value<=1:
+                t.SetAutoWatch(value==1); return true;
             case 6 when t.Phase is SiegePhase.Idle or SiegePhase.Ready:
                 if (t.Stones>=Tribock.Capacity || FindLoadingFlag(t) is not { } bank) return false;
                 if (bank.Position != t.LoadFlag) t.CancelLoading();
@@ -352,11 +357,13 @@ public partial class Game
         FirstTribockShots[t.Owner]=Math.Max(1u,FirstTribockShots[t.Owner]==0 ? GameTime : FirstTribockShots[t.Owner]);
         SiegeShots.Add(new SiegeShot {Index=++siegeSerial,Engine=t.Index,Owner=t.Owner,Origin=t.Position, Target=t.Target,
             Victim=t.Victim,Enemy=t.Enemy,Machine=t.Machine,Duration=50+Map.Distance(t.Position,t.Target)*12,
-            Kind=GetBuildingAtPosition(t.Target)?.BuildingType ?? Building.Type.None});
+            Kind=t.Prey != 0 ? Building.Type.None : GetBuildingAtPosition(t.Target)?.BuildingType ?? Building.Type.None});
+        if (t.PreyShip is { } ship) AimAhead(SiegeShots[^1], ship);
     }
 
     void Impact(SiegeShot s)
     {
+        if(s.Prey != 0) { ImpactAtSea(s); return; }
         if(AreAllies(s.Owner,s.Enemy))return;
         if(s.Machine)
         {
@@ -496,7 +503,7 @@ public partial class Game
             {
                 int spare = GetFreeKnightCount(p);
                 foreach (var t in group)
-                    if (t.Built && spare >= 8 && t.GuardTarget < 5)
+                    if (t.Built && spare >= 8 && t.GuardTarget < 5 && !(t.AutoWatch && SeaStrategy.OnWatch(t)))
                     {
                         int wanted = p.AISkill >= 36 && spare >= 12 ? 6 : 5;
                         spare -= wanted - t.GuardTarget;

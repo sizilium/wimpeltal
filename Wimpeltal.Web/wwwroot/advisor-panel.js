@@ -1,7 +1,8 @@
 import { localText } from "./locales.js";
 
 // Text only, not recorded yet. Publish-Web.ps1 has the same list.
-const silent = new Set(["megaJam","tribockGoods","tribockTrees"]);
+const silent = new Set(["megaJam","tribockGoods","tribockTrees",
+    "seaHarbour","seaCoast","seaSite","seaYard","seaOrder","seaWaitBoards","seaWaitSteel","seaLaunch","seaFirst","seaVoyage","seaVoyageShip","seaVoyageStone","seaBump","seaBeyond","seaFull","seaEmpty","seaQueue","seaAlly","seaStranded","seaLand","seaTribock"]);
 
 // Loaded on the first useful suggestion only. Never queue narration behind another clip.
 export function createAdvisor({stage,offerAdvice,adviceAvailable,invoke,placeMarker,sound,resourceIcon,rememberWelcome,acted}, lang, lines) {
@@ -142,7 +143,7 @@ export function createAdvisor({stage,offerAdvice,adviceAvailable,invoke,placeMar
         expires = Math.max(expires, deadline(buffer.duration+7));
         card.classList.add("speaking");
         clip.start();
-        hushMusic(clip);
+        hushMusic(clip, hint?.priority >= 95);
     }
     function present(key) {
         card.dataset.key = key;
@@ -376,7 +377,11 @@ export function createAdvisor({stage,offerAdvice,adviceAvailable,invoke,placeMar
 
         stage.addEventListener("click",()=>requestAnimationFrame(()=>update(Date.now())),options);
     };
-    closeButton.onclick = dismiss;
+    closeButton.onclick = () => {
+        // The mark stays at the place for a moment, but a sign at the edge of the screen has to go.
+        arrow.classList.add("closed");
+        dismiss();
+    };
     function show(item) {
         if (!item.caption && !lines[item.key]) return false;
         if (!card.isConnected) {
@@ -388,6 +393,7 @@ export function createAdvisor({stage,offerAdvice,adviceAvailable,invoke,placeMar
             stage.insertBefore(finish, card);
         }
         hint = item;
+        arrow.classList.remove("closed");
         tracked = !item.story;
         card.classList.remove("actions","compact");
         card.classList.toggle("marker-only", !!item.markerOnly);

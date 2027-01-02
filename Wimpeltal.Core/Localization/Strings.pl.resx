@@ -168,6 +168,11 @@
   <data name="Notification_MineEmpty" xml:space="preserve">
     <value>Złoże w tej kopalni się wyczerpało.</value>
   </data>
+  <data name="Notification_NewHarbour" xml:space="preserve"><value>Zbudowano nowy port.</value></data>
+  <data name="Notification_ShipLost" xml:space="preserve"><value>Statek zatonął. Załoga jest na lądzie.</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Twój nowy statek został zwodowany.</value></data>
+  <data name="Notification_ShipEquipped" xml:space="preserve"><value>Wszystko na pokładzie! Statek może zasiedlić nową wyspę.</value></data>
+  <data name="Notification_SeaGift" xml:space="preserve"><value>Statek sojusznika przywiózł ci towary.</value></data>
   <data name="Notification_NewStock" xml:space="preserve">
     <value>Zbudowano nowy magazyn.</value>
     <comment>Stock means a warehouse building.</comment>
@@ -894,4 +899,10 @@
   <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>Słyszysz koła? Mój kamieniarz dobrze zarabia.</value></data>
   <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>Z nowego posterunku widzę już kolejny plac budowy.</value></data>
   <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>Dobra pozycja leży blisko kamieniołomu.</value></data>
+  <data name="MissionText_Voyage_Subtitle" xml:space="preserve"><value>Pierwszy rejs</value></data>
+  <data name="MissionText_Voyage_Briefing" xml:space="preserve"><value>Na twojej wyspie prawie nie ma kamienia, za to na skalistej wyspie naprzeciwko jest go aż nadto. Zbuduj port, stocznię i statek, załóż tam port i przywieź do domu dwanaście kamieni. Twój sąsiad Balduin nie prowadzi wojny.</value></data>
+  <data name="MissionText_Voyage_Epilogue" xml:space="preserve"><value>Pierwsze kamienie leżą na twoim nabrzeżu. Z drugiej wyspy Balduin macha kapeluszem.</value></data>
+  <data name="MissionGoal_ShipLaunched" xml:space="preserve"><value>Zwodowane statki</value></data>
+  <data name="MissionGoal_HarbourFounded" xml:space="preserve"><value>Porty na innej wyspie</value></data>
+  <data name="MissionGoal_StoneShipped" xml:space="preserve"><value>Kamienie przywiezione morzem</value></data>
 </root>

@@ -117,6 +117,11 @@
   <data name="Notification_LostLand" xml:space="preserve"><value>Door dit vijandige gebouw verloor je land</value></data>
   <data name="Notification_LostLandWithFire" xml:space="preserve"><value>Land verloren. Je gebouw staat in brand.</value></data>
   <data name="Notification_MineEmpty" xml:space="preserve"><value>Deze mijn is uitgeput</value></data>
+  <data name="Notification_NewHarbour" xml:space="preserve"><value>Er is een nieuwe haven gebouwd</value></data>
+  <data name="Notification_ShipLost" xml:space="preserve"><value>Een schip is gezonken. De bemanning is aan land</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Je nieuwe schip is te water gelaten</value></data>
+  <data name="Notification_ShipEquipped" xml:space="preserve"><value>Alles aan boord! Het schip kan een nieuw eiland bevolken</value></data>
+  <data name="Notification_SeaGift" xml:space="preserve"><value>Het schip van een bondgenoot heeft je goederen gebracht</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>Er is een nieuw pakhuis gebouwd</value><comment>Stock means a warehouse building.</comment></data>
   <data name="Notification_OneHourSinceSave" xml:space="preserve"><value>Een uur geleden voor het laatst opgeslagen</value></data>
   <data name="Notification_PlayerLeft" xml:space="preserve"><value>Deze speler heeft het spel verlaten</value></data>
@@ -638,4 +643,10 @@
   <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>Hoor je de wielen? Mijn steenhouwer doet goede zaken.</value></data>
   <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>Vanaf mijn nieuwe post zie ik de volgende bouwplaats al.</value></data>
   <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>Een goede stelling ligt dicht bij de groeve.</value></data>
+  <data name="MissionText_Voyage_Subtitle" xml:space="preserve"><value>De eerste vaart</value></data>
+  <data name="MissionText_Voyage_Briefing" xml:space="preserve"><value>Op je eiland ligt nauwelijks steen, op het rotseiland aan de overkant meer dan genoeg. Bouw een haven, een werf en een schip, sticht daar een haven en haal twaalf stenen naar huis. Je buurman Balduin voert geen oorlog.</value></data>
+  <data name="MissionText_Voyage_Epilogue" xml:space="preserve"><value>De eerste stenen liggen op je eigen kade. Vanaf het andere eiland zwaait Balduin met zijn hoed.</value></data>
+  <data name="MissionGoal_ShipLaunched" xml:space="preserve"><value>Schepen te water gelaten</value></data>
+  <data name="MissionGoal_HarbourFounded" xml:space="preserve"><value>Havens op een ander eiland</value></data>
+  <data name="MissionGoal_StoneShipped" xml:space="preserve"><value>Stenen over zee thuisgebracht</value></data>
 </root>

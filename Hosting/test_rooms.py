@@ -75,6 +75,25 @@ class RoomTests(unittest.TestCase):
             self.assertTrue(valid_command(order, ruleset=63))
         self.assertFalse(valid_command("[39,16,2,341]", ruleset=63))
 
+    def test_sea_commands(self):
+        from Hosting.rooms import valid_command
+        good = ("0,7,0,0", "1,7,3000,0", "2,7,0,0", "3,7,4,9", "4,7,0,0", "5,7,31,12", "5,7,32,8", "5,7,33,12", "5,7,34,12",
+                "6,7,0,0", "7,4,31,16", "8,7,1,0", "9,7,4,0", "10,7,3000,0", "11,7,0,0", "12,7,3,127", "13,7,3000,0", "14,7,0,0")
+        for order in good:
+            self.assertTrue(valid_command(f"[40,{order}]", ruleset=73), order)
+            self.assertTrue(valid_command(f"[40,{order}]", True, 73), order)
+            self.assertFalse(valid_command(f"[40,{order}]", ruleset=72), order)
+        for order in ("0,7,0", "0,7,0,0,0", "15,7,0,0", "13,7,3000,1", "14,7,1,0", "0,0,0,0", "1,7,3000,1", "2,7,1,0", "3,7,4,4", "3,7,0,4", "3,7,4,0",
+                      "5,7,31,13", "5,7,32,9", "5,7,35,1", "7,4,32,1", "7,4,1,17", "8,7,2,0", "9,7,0,0", "10,7,4294967295,0",
+                      "12,7,4,0", "12,7,3,128"):
+            self.assertFalse(valid_command(f"[40,{order}]", ruleset=73), order)
+        # A trebuchet that lies in wait for a ship.
+        self.assertTrue(valid_command("[39,19,3,2]", ruleset=73))
+        self.assertFalse(valid_command("[39,19,3,2]", ruleset=72))
+        self.assertTrue(valid_command("[39,20,3,1]", ruleset=73))
+        self.assertFalse(valid_command("[39,20,3,1]", ruleset=72))
+        self.assertFalse(valid_command("[39,21,3,1]", ruleset=73))
+
     def test_profile_and_access(self):
         status, response = self.service.handle(dict(REQUEST_METHOD="GET", QUERY_STRING="providers"))
         self.assertEqual((status, response["multiplayer"]), (200, 1))

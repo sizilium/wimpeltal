@@ -1,3 +1,4 @@
+import { shipTap, orderShip, previewVoyage } from "./ship-ui.js";
 import { siegeTap, previewSiegeRoute, orderSelectedSiege } from "./siege-ui.js";
 import { targeting, setSurvey, dispatchSurvey, coopKey } from "./hud.js";
 // A secondary click invokes a context action only after release, never during a pan.
@@ -110,7 +111,10 @@ export function installGameInput(canvas, point, input, invoke, resumeAudio, full
             else setSurvey(false);
             return true;
         }
-        if (!targeting()) return siegeTap(p,invoke);
+        if (!targeting()) {
+            if (shipTap(p,invoke)) { siegeTap(null,invoke); return true; }
+            return siegeTap(p,invoke);
+        }
         if (p) dispatchSurvey(invoke("SurveyAt", p[0], p[1]));
         else setSurvey(false);
         return true;
@@ -158,9 +162,9 @@ export function installGameInput(canvas, point, input, invoke, resumeAudio, full
         } else left = {origin:p, target:event.target, x:event.clientX, y:event.clientY};
     });
     canvas.addEventListener("pointermove", event => {
-        if(event.pointerType==="mouse" && !event.buttons)previewSiegeRoute(()=>point(event));
+        if(event.pointerType==="mouse" && !event.buttons){ previewSiegeRoute(()=>point(event)); previewVoyage(()=>point(event)); }
     });
-    canvas.addEventListener("pointerleave",()=>previewSiegeRoute(null));
+    canvas.addEventListener("pointerleave",()=>{ previewSiegeRoute(null); previewVoyage(null); });
     window.addEventListener("mousemove", event => {
         if (left?.carry) {
             if (event.buttons & 1) invoke("CursorDrag", ...point(event), false);
@@ -188,7 +192,7 @@ export function installGameInput(canvas, point, input, invoke, resumeAudio, full
             input(7);
             if (!right.moved && event.target === canvas &&
                 Math.hypot(event.clientX - right.x, event.clientY - right.y) < 3) {
-                if ((targeting() || !orderSelectedSiege(right.origin)) && !useWorldTools()) input(3,right.origin,0,0,1);
+                if ((targeting() || !orderShip(right.origin) && !orderSelectedSiege(right.origin)) && !useWorldTools()) input(3,right.origin,0,0,1);
             }
             right = null;
         } else if (event.button === 0 && left) {

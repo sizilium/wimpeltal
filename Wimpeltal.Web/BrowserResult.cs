@@ -205,6 +205,7 @@ internal sealed partial class BrowserView
         return new
         {
             mission,
+            sea = game.SeafaringUnlocked,
             victory = (int)game.CustomVictory.GetValueOrDefault(),
             title = mission > 0 ? GameInfo.GetMission((uint)(mission - 1))?.Name ?? "" : "",
             self = new { name = Name(you, you), portrait = Portrait(you, you), color = Rgb(you), slot = (int)you.Index },

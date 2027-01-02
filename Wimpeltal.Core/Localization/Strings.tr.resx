@@ -168,6 +168,11 @@
   <data name="Notification_MineEmpty" xml:space="preserve">
     <value>Bu madendeki kaynak tükendi.</value>
   </data>
+  <data name="Notification_NewHarbour" xml:space="preserve"><value>Yeni bir liman inşa edildi.</value></data>
+  <data name="Notification_ShipLost" xml:space="preserve"><value>Bir gemi battı. Mürettebat kıyıya ulaştı.</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Yeni gemin denize indirildi.</value></data>
+  <data name="Notification_ShipEquipped" xml:space="preserve"><value>Her şey gemide! Gemi yeni bir adaya yerleşebilir.</value></data>
+  <data name="Notification_SeaGift" xml:space="preserve"><value>Bir müttefikin gemisi sana mal getirdi.</value></data>
   <data name="Notification_NewStock" xml:space="preserve">
     <value>Yeni bir depo inşa edildi.</value>
     <comment>Stock means a warehouse building.</comment>
@@ -894,4 +899,10 @@
   <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>Tekerlekleri duyuyor musun? Taşçımın işleri iyi.</value></data>
   <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>Yeni karakolumdan bir sonraki inşaat yerini görüyorum.</value></data>
   <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>İyi bir mevzi taş ocağına yakındır.</value></data>
+  <data name="MissionText_Voyage_Subtitle" xml:space="preserve"><value>İlk sefer</value></data>
+  <data name="MissionText_Voyage_Briefing" xml:space="preserve"><value>Adanızda neredeyse hiç taş yok, karşıdaki kayalık adada ise fazlasıyla var. Bir liman, bir tersane ve bir gemi yapın, karşı kıyıda bir liman kurun ve eve on iki taş getirin. Komşunuz Balduin savaşmaz.</value></data>
+  <data name="MissionText_Voyage_Epilogue" xml:space="preserve"><value>İlk taşlar kendi rıhtımınızda. Balduin öteki adadan şapkasını sallıyor.</value></data>
+  <data name="MissionGoal_ShipLaunched" xml:space="preserve"><value>Denize indirilen gemiler</value></data>
+  <data name="MissionGoal_HarbourFounded" xml:space="preserve"><value>Başka bir adadaki limanlar</value></data>
+  <data name="MissionGoal_StoneShipped" xml:space="preserve"><value>Deniz yoluyla getirilen taşlar</value></data>
 </root>

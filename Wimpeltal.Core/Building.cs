@@ -96,10 +96,12 @@ namespace Wimpeltal
             Brewery,
             Tavern,
             Merchant,
-            Bowyer
+            Bowyer,
+            Harbour,
+            Shipyard
         }
 
-        public static bool IsAvailable(Type type) => type is Type.Bowyer or
+        public static bool IsAvailable(Type type) => type is Type.Bowyer or Type.Harbour or Type.Shipyard or
             > Type.None and <= Type.Tavern and not (Type.ToolMaker or Type.Boatbuilder);
 
         // Max number of different types of resources accepted by buildings.
@@ -241,6 +243,8 @@ namespace Wimpeltal
             new(Map.Object.LargeBuilding, "PPP", "SPS"),         // Tavern
             new(Map.Object.SmallBuilding, "PS", "PP"),           // Merchant
             new(Map.Object.SmallBuilding, "P", "SP"),            // Bowyer
+            new(Map.Object.LargeBuilding, "PPP", "SSSSP"),       // Harbour
+            new(Map.Object.LargeBuilding, "PPP", "SSSP"),        // Shipyard
         ];
 
         [Data]
@@ -328,7 +332,15 @@ namespace Wimpeltal
 
         internal bool ManualPatrolActive => IsDone && !IsBurning && Game.GameTime < state.ManualPatrolDeadline;
 
-        internal int AvailablePatrolKnights => BuildingType == Type.Castle ? (int)Game.GetPlayer(Player).CastleKnights : (int)KnightCount;
+        internal int AvailablePatrolKnights => BuildingType switch
+        {
+            Type.Castle => (int)Game.GetPlayer(Player).CastleKnights,
+            Type.Harbour => Game.StoredKnights(this).Count(),
+            _ => (int)KnightCount
+        };
+
+        // Taken like a post, from a ship or over land, see Landing.cs.
+        internal bool IsOpenHarbour => BuildingType == Type.Harbour && IsDone && !IsBurning && HasInventory();
 
         // A player-ordered patrol must leave a guard in its outpost.
         int PatrolReserve => BuildingType == Type.Castle ? 0 : 1;
@@ -689,12 +701,12 @@ namespace Wimpeltal
             }
 
             // Update land owner ship if the building is military.
-            if (!state.Constructing && state.Active && IsMilitary())
+            if (!state.Constructing && state.Active && (IsMilitary() || BuildingType == Type.Harbour))
             {
                 Game.UpdateLandOwnership(Position, onFire);
             }
 
-            if (!state.Constructing && (BuildingType == Type.Castle || BuildingType == Type.Stock))
+            if (!state.Constructing && (BuildingType == Type.Castle || IsStore(BuildingType)))
             {
                 // Cancel resources in the out queue and remove gold from map total.
                 if (state.Active)
@@ -721,6 +733,7 @@ namespace Wimpeltal
 
             // Remove stock from building.
             RemoveStock();
+            Game.CloseSeaPlace(this);
 
             StopPlayingSfx();
 
@@ -776,7 +789,7 @@ namespace Wimpeltal
                     var serf = Game.GetSerfAtPosition(Position);
 
                     if (serf == null)
-                        serf = Game.GetPlayerSerfs(Game.GetPlayer(Player)).FirstOrDefault(serfToCheck => serfToCheck.Position == Position);
+                        serf = Game.GetPlayerSerfs(Game.GetPlayer(Player)).FirstOrDefault(serfToCheck => serfToCheck.Position == Position && serfToCheck.SerfState != Serf.State.Aboard);
 
                     if (serf != null)
                     {
@@ -883,6 +896,9 @@ namespace Wimpeltal
             }
         }
 
+        // A finished house with a store of its own.
+        internal static bool IsStore(Type type) => type is Type.Stock or Type.Harbour;
+
         // Building has inventory and the inventory pointer is valid.
         public bool HasInventory()
         {
@@ -890,7 +906,7 @@ namespace Wimpeltal
             // value 0xff. Other buildings use the same counter for requested resources or
             // knights, so it must not be the only check (issue #156).
             return BuildingType == Type.Castle // workaround for save games where the castle inventory marker is corrupt because of a bug
-                   || (BuildingType == Type.Stock && state.Stock[0].Requested == 0xff);
+                   || (IsStore(BuildingType) && state.Stock[0].Requested == 0xff);
         }
 
         // The requested counters must not get below 0. Otherwise they would wrap to 0xff.
@@ -1113,6 +1129,25 @@ namespace Wimpeltal
         {
             return state.Stock[stockNumber].Type > 0;
         }
+
+        // What the worker will need who is still on his way. His shelves open when he arrives.
+        internal Resource.Type LaterGood(int stockNumber) => (BuildingType, stockNumber) switch
+        {
+            (Type.Sawmill or Type.Bowyer, 0) => Resource.Type.Lumber,
+            (Type.StoneMine or Type.CoalMine or Type.IronMine or Type.GoldMine, 0) => Resource.Type.GroupFood,
+            (Type.SteelSmelter or Type.GoldSmelter or Type.WeaponSmith, 0) => Resource.Type.Coal,
+            (Type.SteelSmelter, 1) => Resource.Type.IronOre,
+            (Type.GoldSmelter, 1) => Resource.Type.GoldOre,
+            (Type.WeaponSmith or Type.ToolMaker or Type.Bowyer, 1) => Resource.Type.Steel,
+            (Type.ToolMaker, 0) => Resource.Type.Plank,
+            (Type.PigFarm or Type.Mill or Type.Brewery, 0) => Resource.Type.Wheat,
+            (Type.Butcher, 0) => Resource.Type.Pig,
+            (Type.Baker, 0) => Resource.Type.Flour,
+            _ => Resource.Type.None
+        };
+
+        internal Resource.Type GoodInStock(int stockNumber) =>
+            state.Stock[stockNumber].Maximum > 0 ? state.Stock[stockNumber].Type : Resource.Type.None;
 
         public uint GetResourceCountInStock(int stockNumber)
         {
@@ -1945,7 +1980,7 @@ namespace Wimpeltal
             // Load various values that depend on the building type.
             if (!state.Burning && (IsDone || BuildingType == Type.Castle))
             {
-                if (BuildingType == Type.Stock || BuildingType == Type.Castle)
+                if (IsStore(BuildingType) || BuildingType == Type.Castle)
                 {
                     state.Inventory = (word)reader.Value("inventory").ReadInt();
                     Game.CreateInventory(state.Inventory);
@@ -2031,7 +2066,7 @@ namespace Wimpeltal
 
             if (!IsBurning && (IsDone || BuildingType == Type.Castle))
             {
-                if (BuildingType == Type.Stock ||
+                if (IsStore(BuildingType) ||
                     BuildingType == Type.Castle)
                 {
                     writer.Value("inventory").Write((uint)state.Inventory);
@@ -2203,6 +2238,7 @@ namespace Wimpeltal
                         }
                         break;
                     case Type.Stock:
+                    case Type.Harbour:
                         if (!IsActive)
                         {
                             var inventory = Game.CreateInventory();
@@ -2220,8 +2256,9 @@ namespace Wimpeltal
                             state.Stock[1].Requested = 0xff;
                             state.Stock[1].Available = 0xff;
                             state.Active = true;
+                            if (BuildingType == Type.Harbour) Game.UpdateLandOwnership(Position);
 
-                            Game.GetPlayer(Player).AddNotification(Notification.Type.NewStock, Position, 0);
+                            Game.GetPlayer(Player).AddNotification(Notification.Type.NewStock, Position, BuildingType == Type.Harbour ? 1u : 0);
                         }
                         else
                         {
@@ -2335,6 +2372,8 @@ namespace Wimpeltal
                     case Type.Bowyer:
                         UpdateUnfinished();
                         break;
+                    case Type.Harbour:
+                    case Type.Shipyard:
                     case Type.Stock:
                     case Type.Farm:
                     case Type.Butcher:
@@ -2421,6 +2460,7 @@ namespace Wimpeltal
 
         void UpdateUnfinishedAdvanced()
         {
+            if (Founded) return;
             if (state.Progress > 0)
             {
                 UpdateUnfinished();
@@ -2792,6 +2832,8 @@ namespace Wimpeltal
             new(Serf.Type.None),
             new(Serf.Type.None), // Merchant travels with its own pack animal.
             new(Serf.Type.WeaponSmith), // Bowyer
+            new(Serf.Type.None),
+            new(Serf.Type.Sawmiller), // The shipwright is a carpenter.
         };
 
         void RequestSerfIfNeeded()
@@ -2822,7 +2864,8 @@ namespace Wimpeltal
         {
             2, 2, 2, 2, 5, 5, 5, 5, 2, 10,
             3, 6, 4, 6, 5, 4, 7, 7, 9, 4,
-            8, 15, 6, 20, 4, 15, 6, 7, 4, 4
+            8, 15, 6, 20, 4, 15, 6, 7, 4, 4,
+            9, 8
         };
 
         internal static uint BuildingGetScoreFromType(Type type)

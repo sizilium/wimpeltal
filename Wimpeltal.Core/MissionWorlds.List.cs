@@ -20,7 +20,7 @@ internal sealed partial record MissionWorld
         // 2 Station: one large lake between two villages, a second behind the hills.
         new("3571145853242552", 3, false)
         {
-            Base = 90, Relief = .65, Starts = [(20, 32), (80, 68)],
+            Hilly = .8, Base = 90, Relief = .65, Starts = [(20, 32), (80, 68)],
             Features =
             [
                 Lake(50, 50, 20, 19), Lake(2, 92, 11, 8), Mountain(18, 9, 13, 9), Mountain(82, 90, 12, 8),
@@ -30,7 +30,7 @@ internal sealed partial record MissionWorld
         // 3 Unity: open corn country, bare and almost level, with two quarry hills.
         new("5255183871528368", 3, false)
         {
-            Base = 80, Relief = .31, Trees = .45, Starts = [(25, 36), (75, 62)],
+            Hilly = 1, Base = 80, Relief = .31, Trees = .45, Starts = [(25, 36), (75, 62)],
             Features =
             [
                 Mountain(52, 14, 14, 9), Mountain(48, 84, 14, 9), Lake(50, 49, 6, 5), Lake(24, 54, 7, 6), Lake(76, 43, 7, 6),
@@ -40,7 +40,7 @@ internal sealed partial record MissionWorld
         // 4 Wave: forest from edge to edge and one clearing in the middle.
         new("2148837876542462", 3, false)
         {
-            Base = 90, Relief = .65, Starts = [(24, 28), (76, 72)],
+            Hilly = .8, Base = 90, Relief = .65, Starts = [(24, 28), (76, 72)],
             Features =
             [
                 Mountain(76, 24, 12, 10), Mountain(24, 78, 12, 10), Mountain(84, 92, 10, 8), Lake(4, 52, 7, 7), Meadow(50, 50, 16, 14, 70),
@@ -50,7 +50,7 @@ internal sealed partial record MissionWorld
         // 5 Export: a mine range between two farm valleys, crossed by one pass.
         new("7481174511656141", 4, false)
         {
-            Base = 88, Relief = .52, Starts = [(25, 42), (77, 58)],
+            Hilly = 1, Base = 88, Relief = .52, Starts = [(25, 42), (77, 58)],
             Features =
             [
                 Ridge(11, 178, (50, -6), (46, 20), (55, 42), (47, 74), (51, 106)), Meadow(51, 52, 9, 6, 88),
@@ -71,7 +71,7 @@ internal sealed partial record MissionWorld
         // 7 Record: the river winds through the whole world, the fiddler waits beyond it.
         new("8741522265745558", 4, false)
         {
-            Base = 88, Relief = .62, Starts = [(25, 48), (77, 54)],
+            Hilly = 1.1, Base = 88, Relief = .62, Starts = [(25, 48), (77, 54)],
             Features =
             [
                 River(RiverEnd.LoopDown, (50, 0), (41, 18), (57, 38), (45, 58), (59, 78)),
@@ -82,7 +82,7 @@ internal sealed partial record MissionWorld
         // 8 Scale: a rock wall from side to side. The only way north is the gate.
         new("3466712254821231", 4, false)
         {
-            Base = 90, Relief = .57, Starts = [(44, 64), (56, 37)],
+            Hilly = 1, Base = 90, Relief = .57, Starts = [(44, 64), (56, 37)],
             Features =
             [
                 Ridge(7, 196, (-4, 47), (20, 52), (40, 48), (62, 52), (82, 47), (104, 50)),
@@ -129,7 +129,7 @@ internal sealed partial record MissionWorld
         // 12 Gate: three valleys side by side. Frollin sits in the one with both passes.
         new("4682144832344481", 4, false)
         {
-            Base = 88, Relief = .52, Starts = [(16, 38), (84, 72), (50, 54)],
+            Hilly = .5, Base = 88, Relief = .52, Starts = [(16, 38), (84, 72), (50, 54)],
             Features =
             [
                 Ridge(6.5, 182, (33, -6), (31, 22), (35, 50), (31, 78), (34, 106)),
@@ -153,7 +153,7 @@ internal sealed partial record MissionWorld
         // 14 Legion: a round plain like an arena. Wooded hills are the stands.
         new("7516388234147731", 4, false)
         {
-            Base = 92, Relief = .62, Starts = [(50, 67), (31, 40), (69, 40)],
+            Hilly = .8, Base = 92, Relief = .62, Starts = [(50, 67), (31, 40), (69, 40)],
             Features =
             [
                 Ring(50, 50, 42, 40, 8, 172), Forest(50, 50, 52, 50, .5, .3), Meadow(50, 50, 30, 28, 58), Bare(50, 50, 31, 29, 1),
@@ -164,7 +164,7 @@ internal sealed partial record MissionWorld
         // 15 Piece: a broad border river. The hill both sides claim stands on its bank.
         new("8888577587531661", 5, false)
         {
-            Base = 88, Relief = .62, Valley = 8, Starts = [(38, 51), (60, 42), (64, 66)],
+            Hilly = .7, Base = 88, Relief = .62, Valley = 8, Starts = [(38, 51), (60, 42), (64, 66)],
             Features =
             [
                 River(RiverEnd.LoopDown, (50, 0), (55, 14), (45, 30), (51, 46), (47, 62), (54, 82)),
@@ -186,7 +186,7 @@ internal sealed partial record MissionWorld
         // 17 Savage: desert, and one river with green banks.
         new("1626428424375742", 5, false)
         {
-            Base = 88, Relief = .42, Trees = .7, Starts = [(20, 60), (51, 39), (85, 60)],
+            Hilly = 1.1, Base = 88, Relief = .42, Trees = .7, Starts = [(20, 60), (51, 39), (85, 60)],
             Features =
             [
                 River(RiverEnd.LoopRight, (0, 51), (18, 48), (36, 53), (52, 49), (68, 53), (85, 48)),
@@ -198,7 +198,7 @@ internal sealed partial record MissionWorld
         // 18 Xaver: a flat tidal island, hardly higher than the flood.
         new("2554648721588814", 4, true)
         {
-            Base = 60, Relief = .44, Trees = .7, Starts = [(34, 39), (64, 42), (48, 69)],
+            Hilly = .7, Base = 60, Relief = .44, Trees = .7, Starts = [(34, 39), (64, 42), (48, 69)],
             Features =
             [
                 Bay(4, (-2, 62), (14, 60), (24, 64)), Bay(4, (102, 30), (86, 34)), Bay(5, (70, 104), (74, 88)), Bay(5, (36, -2), (33, 14)), Lake(50, 52, 8, 6), Lake(36, 62, 6, 5), Lake(71, 55, 6, 5), Lake(50, 20, 6, 4), Desert(22, 72, 11, 11), Desert(82, 72, 11, 12), Desert(78, 22, 11, 8), Desert(40, 84, 12, 6),
@@ -209,7 +209,7 @@ internal sealed partial record MissionWorld
         // 19 Blade: snow highlands around the mountain with the singing ore.
         new("4611377881351255", 4, false)
         {
-            Base = 154, Relief = .94, Trees = .9, Starts = [(23, 62), (50, 20), (78, 62)],
+            Hilly = 1.2, Base = 154, Relief = .94, Trees = .9, Starts = [(23, 62), (50, 20), (78, 62)],
             Features =
             [
                 Mountain(50, 50, 20, 17, 190), Mountain(50, 50, 11, 9, 234), Ore(44, 46, Minerals.Iron), Ore(57, 52, Minerals.Iron), Ore(50, 60, Minerals.Iron),
@@ -231,7 +231,7 @@ internal sealed partial record MissionWorld
         // 21 Pasture: a high, open alp between two snow ranges, with a brook.
         new("8264176523346364", 5, false)
         {
-            Base = 120, Relief = .52, Trees = .55, Starts = [(34, 52), (60, 41), (65, 66)],
+            Hilly = 1, Base = 120, Relief = .52, Trees = .55, Starts = [(34, 52), (60, 41), (65, 66)],
             Features =
             [
                 Ridge(8, 210, (-4, 16), (20, 20), (48, 15), (76, 20), (104, 16)), Ridge(8, 210, (-4, 88), (26, 84), (52, 89), (78, 85), (104, 88)),
@@ -243,7 +243,7 @@ internal sealed partial record MissionWorld
         // 22 Omnus: four walled basins, like a map cut into quarters.
         new("5824768177786551", 4, false)
         {
-            Base = 86, Relief = .57, Starts = [(25, 31), (75, 33), (29, 69), (79, 69)],
+            Hilly = 1.2, Base = 86, Relief = .57, Starts = [(25, 31), (75, 33), (29, 69), (79, 69)],
             Features =
             [
                 Ridge(6, 180, (-4, 50), (25, 48), (50, 51), (75, 49), (104, 51)), Ridge(6, 180, (50, -4), (52, 25), (50, 50), (54, 75), (52, 104)),
@@ -269,7 +269,7 @@ internal sealed partial record MissionWorld
         // 24 Fountain: the spring in the north feeds a chain of lakes.
         new("7246255846154152", 5, false)
         {
-            Base = 90, Relief = .62, Starts = [(31, 60), (69, 62), (71, 34), (29, 40)],
+            Hilly = 1.4, Base = 90, Relief = .62, Starts = [(31, 60), (69, 62), (71, 34), (29, 40)],
             Features =
             [
                 Mountain(50, 12, 13, 8, 214), Lake(50, 32, 7, 4), Lake(47, 52, 8, 6), Lake(53, 76, 10, 7),
@@ -281,7 +281,7 @@ internal sealed partial record MissionWorld
         // 25 Chude: our castle holds a corridor between two ranges, open to the west and the east.
         new("8848182118675726", 5, false)
         {
-            Base = 90, Relief = .57, Starts = [(49, 50), (20, 45), (83, 40), (80, 70)],
+            Hilly = 1.5, Base = 90, Relief = .57, Starts = [(49, 50), (20, 45), (83, 40), (80, 70)],
             Features =
             [
                 Ridge(6, 190, (24, 32), (40, 35), (58, 33), (72, 24)), Ridge(6, 190, (28, 70), (42, 66), (58, 68), (66, 80)),
@@ -292,7 +292,7 @@ internal sealed partial record MissionWorld
         // 26 Trailer: caravan country. Sand between the oases, a gate of rock in the middle.
         new("6415765782868162", 5, false)
         {
-            Base = 90, Relief = .36, Trees = .6, Starts = [(28, 60), (24, 40), (72, 32), (73, 66)],
+            Hilly = 1.4, Base = 90, Relief = .36, Trees = .6, Starts = [(28, 60), (24, 40), (72, 32), (73, 66)],
             Features =
             [
                 Ridge(4.5, 184, (50, 26), (49, 44)), Ridge(4.5, 184, (50, 56), (52, 74)),
@@ -305,7 +305,7 @@ internal sealed partial record MissionWorld
         // 27 Canyon: a steep gorge through the whole world. Five realms look down into it.
         new("6778312251133471", 5, false)
         {
-            Base = 98, Relief = .62, Valley = 5, Starts = [(42, 70), (20, 29), (52, 27), (84, 30), (77, 70)],
+            Hilly = 1.4, Base = 98, Relief = .62, Valley = 5, Starts = [(42, 70), (20, 29), (52, 27), (84, 30), (77, 70)],
             Features =
             [
                 Ridge(10, 204, (-4, 50), (20, 47), (40, 52), (62, 46), (82, 51), (104, 49)),
@@ -319,7 +319,7 @@ internal sealed partial record MissionWorld
         // 28 Repress: one black massif in the sea. The villages cling to its foot.
         new("6474687882256538", 5, true)
         {
-            Base = 92, Relief = .57, Starts = [(50, 73), (31, 64), (37, 30), (63, 30), (70, 62)],
+            Hilly = 1, Base = 92, Relief = .57, Starts = [(50, 73), (31, 64), (37, 30), (63, 30), (70, 62)],
             Features =
             [
                 Bay(3, (4, 14), (18, 24)), Bay(3, (96, 12), (84, 24)), Bay(3, (-2, 76), (14, 72)), Bay(3, (102, 78), (86, 74)), Bay(4, (36, 104), (40, 90)), Mountain(50, 50, 15, 14, 206), Mountain(50, 50, 7, 6, 250),
@@ -332,7 +332,7 @@ internal sealed partial record MissionWorld
         // 29 Yoki: bright land between two rivers, with golden hills at both ends.
         new("7538524342484531", 5, false)
         {
-            Base = 84, Relief = .47, Trees = .65, Starts = [(50, 52), (14, 36), (84, 31), (19, 70), (79, 62)],
+            Hilly = 1.8, Base = 84, Relief = .47, Trees = .65, Starts = [(50, 52), (14, 36), (84, 31), (19, 70), (79, 62)],
             Features =
             [
                 River(RiverEnd.Pools, (34, 14), (28, 26), (34, 38), (28, 52), (35, 68), (30, 84)),
@@ -345,7 +345,7 @@ internal sealed partial record MissionWorld
         // 30 Passive: more lakes than roads, and forest in between.
         new("7776454683513662", 5, false)
         {
-            Base = 72, Relief = .95, Starts = [(50, 52), (20, 31), (79, 29), (22, 74), (72, 68)],
+            Hilly = .7, Base = 72, Relief = .95, Starts = [(50, 52), (20, 31), (79, 29), (22, 74), (72, 68)],
             Features =
             [
                 Lake(36, 46, 7, 6), Lake(64, 54, 7, 6), Lake(50, 32, 8, 5), Lake(48, 74, 9, 6), Lake(6, 52, 7, 7), Lake(91, 38, 6, 5), Lake(50, 4, 8, 5),
@@ -356,7 +356,7 @@ internal sealed partial record MissionWorld
         // 31 Pyrdacor: a round table. Five realms around the inland lake, snow ranges between them.
         new("5263784753748468", 5, true)
         {
-            Base = 90, Relief = .57, Starts = [(50, 76), (27, 59), (35, 29), (65, 29), (73, 59)],
+            Hilly = 1, Base = 90, Relief = .57, Starts = [(50, 76), (27, 59), (35, 29), (65, 29), (73, 59)],
             Features =
             [
                 Ridge(4.2, 212, (41, 66), (30, 86)), Ridge(4.2, 212, (59, 66), (70, 86)), Ridge(4.2, 212, (34, 46), (14, 41)), Ridge(4.2, 212, (66, 46), (86, 41)), Ridge(4.2, 212, (50, 33), (50, 11)),
@@ -368,7 +368,7 @@ internal sealed partial record MissionWorld
         // 32 Stone ring: Frollin's fortress behind a ring of rock on a dry heath.
         new("6482472353186732", 4, false)
         {
-            Base = 90, Relief = .31, Trees = .5, Home = 7, Founded = true, Starts = [(35, 57), (61, 44)],
+            Hilly = 1.2, Base = 90, Relief = .31, Trees = .5, Home = 7, Founded = true, Starts = [(35, 57), (61, 44)],
             Features =
             [
                 Ring(62, 43, 17, 15, 4, 196), Meadow(47, 50, 5, 6, 74), Meadow(77, 36, 5, 6, 74),

@@ -109,6 +109,15 @@ export function markerPixels(id, width, height) {
             draw("M5 12.5L11 4", null, "#e49437", 1.35);
             draw("M6.4 1.8Q13 1 15 8L10 4.9Z", "#bdd7de", ink, .85);
             draw("M8 2.4L11.5 3.3", null, "#ffffef", .5);
+        } else if (id === 52) {
+            // An anchor: a harbour or a shipyard could stand here.
+            const anchor = "M8 4.6V13.2 M4.9 6.7H11.1 M2.6 9.3Q3.4 13.4 8 13.6 12.6 13.4 13.4 9.3";
+            draw(anchor, null, ink, 3.1);
+            oval(8, 3.1, 1.6, 1.6, null, ink, 2.9);
+            draw("M.9 10.9L2.5 7.5 5 10.3Z M15.1 10.9L13.5 7.5 11 10.3Z", gold, ink, .8);
+            draw(anchor, null, gold, 1.7);
+            oval(8, 3.1, 1.6, 1.6, null, gold, 1.5);
+            draw("M7.6 5V12.6 M5.2 6.4H10.6", null, cream, .5);
         } else if (id === 51) {
             draw("M3.6 12L12.5 4", null, ink, 5);
             draw("M3.6 12L12.5 4", null, gold, 3.5);

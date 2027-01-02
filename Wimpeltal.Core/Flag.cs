@@ -1125,7 +1125,7 @@ namespace Wimpeltal
 
         class FlagPointerHelper
         {
-            public Flag Value = null;
+            public Flag Value = null, Quay;
             public Resource.Type Good;
         }
 
@@ -1135,6 +1135,12 @@ namespace Wimpeltal
 
             if (flag.Accepts(destination.Good))
             {
+                if (flag.Building.BuildingType == Building.Type.Harbour)
+                {
+                    // A quay is the last choice, and only while there is room.
+                    if (destination.Quay == null && flag.Game.TakesSurplus(flag, destination.Good)) destination.Quay = flag;
+                    return false;
+                }
                 destination.Value = flag;
                 return true;
             }
@@ -1170,8 +1176,8 @@ namespace Wimpeltal
 
             FlagSearch.Single(this, FindNearestInventorySearchCB, false, servicedOnly, destination);
 
-            if (destination.Value != null)
-                return (int)destination.Value.Index;
+            if ((destination.Value ?? destination.Quay) is { } store)
+                return (int)store.Index;
 
             return -1;
         }
@@ -1748,7 +1754,8 @@ namespace Wimpeltal
                 if ((destinationData.MaxPriority == 255 ||
                     destinationData.MaxPriority > 204 && destinationData.Resource is not (Resource.Type.Plank or Resource.Type.Stone)) &&
                     !destinationData.Flag.Building.CompareOtherInns(destinationData.Resource) &&
-                    !(destinationData.Resource == Resource.Type.Steel && flag.Game.RulesV68 && flag.Game.Tribocks.Count != 0))
+                    !(destinationData.Resource == Resource.Type.Steel && (flag.Game.RulesV68 && flag.Game.Tribocks.Count != 0 ||
+                        flag.Game.Ships.Exists(s => s.Owner == flag.Player && (s.Works is { Steel: > 0 } || s.WaitsForCarpenter)))))
                     return true;
             }
 
@@ -2001,7 +2008,7 @@ namespace Wimpeltal
         {
             var destination = Game.GetFlag(state.Slots[slot].DestinationObjectIndex);
             if (destination == this && (state.Slots[slot].Type == Resource.Type.Plank &&
-                Bridge.ReceivePlank(Game, this) || Game.ReceiveSiege(this,state.Slots[slot].Type)))
+                Bridge.ReceivePlank(Game, this) || Game.ReceiveSiege(this,state.Slots[slot].Type) || Game.ReceiveSea(this,state.Slots[slot].Type)))
             {
                 var delivered = Resource.Type.None;
                 uint target = 0;
@@ -2037,7 +2044,8 @@ namespace Wimpeltal
             {
                 // A good for the store asks at every flag whether somebody nearer needs it now.
                 if (!bridge && Game.SupplyRules && destination.HasInventory() && !Resource.Goods.IsBowCargo(state.Slots[slot].Type) &&
-                    destination.Building.GetRequested(state.Slots[slot].Type) == 0)
+                    destination.Building.GetRequested(state.Slots[slot].Type) == 0 &&
+                    !(state.Slots[slot].Type == Resource.Type.Steel && Game.ShipCargo(Player, Resource.Type.Steel, destination.Index)))
                 {
                     ScheduleSlotToUnknownDest(slot);
                     if (state.Slots[slot].DestinationObjectIndex != destination.Index) return;
@@ -2127,7 +2135,7 @@ namespace Wimpeltal
                 }
 
                 // Prefer an existing reserve. Keep the nearest empty stock as fallback.
-                if (inventory.AvailableWorkerCount == 0 && !flag.AcceptsSerfs())
+                if (inventory.AvailableWorkerCount == 0 && (!flag.AcceptsSerfs() || inventory.IsOutpost))
                     return false;
                 if (roadData.Inventory == null ||
                     (roadData.Inventory.AvailableWorkerCount == 0 && inventory.AvailableWorkerCount > 0))

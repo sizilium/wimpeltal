@@ -578,7 +578,7 @@ public class RoadCurveTests
         for (int i = 1; i < Building.ConstructionInfos.Length; ++i)
         {
             var type = (Building.Type)i;
-            if (!Building.IsAvailable(type) || type == Building.Type.Castle) continue;
+            if (!Building.IsAvailable(type) || type == Building.Type.Castle || Game.IsSeaHouse(type)) continue;
             var (game, player, _) = CreateGame();
             var map = game.Map;
             uint pos = map.Position(0, 4);
@@ -610,7 +610,7 @@ public class RoadCurveTests
         for (int i = 1; i < Building.ConstructionInfos.Length; ++i)
         {
             var type = (Building.Type)i;
-            if (!Building.IsAvailable(type)) continue;
+            if (!Building.IsAvailable(type) || Game.IsSeaHouse(type)) continue;
             var (game, player, castle) = CreateGame();
             var pos = type == Building.Type.Castle ? castle : game.Map.Position(0, 4);
             if (pos != castle) Assert.IsNotNull(game.PlaceBuilding(pos, type, player));

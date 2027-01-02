@@ -13,7 +13,7 @@ def check_pending_lobby(host, name, out):
     # missed the two to four frames where iOS hid the arrows and moved every row.
     host.set_viewport_size(dict(width=874, height=402))
     panel = host.locator("#mp-panel")
-    island = panel.locator(".setup-island button").last
+    island = panel.locator(".setup-island button").nth(1)
     waiting = []
 
     def hold(route):
@@ -116,14 +116,15 @@ def check(browser, url, name, out):
     assert (initial["ruleset"],initial["mapSize"],initial["island"],initial["rivers"],initial["victory"],initial["tribock"]) == (RULESET,4,0,1,0,False)
     expect(q("#mp-map option")).to_have_count(5)
     rules = q("#mp-rules")
-    assert rules.locator("button").evaluate_all("""bs=>bs.length===8 && bs.every(b=>
+    assert rules.locator("button").evaluate_all("""bs=>bs.length===9 && bs.every(b=>
         !b.textContent.trim() && b.dataset.tip && b.getAttribute('aria-label')===b.dataset.tip)""")
     check_pending_lobby(host, name, out)
     assert select("map",7)["mapSize"] == 7
     assert select("map",4)["mapSize"] == 4
     if q("#mp-ai").input_value() != "2":
         select("ai", 2)
-    assert exchange(host,"configure",rules.locator(".setup-island button").last.tap)["island"] == 1
+    assert exchange(host,"configure",rules.locator(".setup-island button").nth(2).tap)["island"] == 2
+    assert exchange(host,"configure",rules.locator(".setup-island button").nth(1).tap)["island"] == 1
     assert exchange(host,"configure",rules.locator(".setup-rivers button").last.tap)["rivers"] == 2
     assert exchange(host,"configure",rules.locator(".setup-victory button").last.tap)["victory"] == 1
     q("#mp-players button").nth(2).tap()

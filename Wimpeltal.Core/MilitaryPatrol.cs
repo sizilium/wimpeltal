@@ -70,8 +70,8 @@ internal partial class Serf
     Building GetAssaultTarget()
     {
         var target = state.AssaultTarget == 0 ? null : Game.GetBuilding(state.AssaultTarget);
-        return target is { IsDone: true, IsBurning: false } && !Game.AreAllies(target.Player, Player) && target.IsMilitary()
-            ? target : null;
+        return target is { IsDone: true, IsBurning: false } && !Game.AreAllies(target.Player, Player) &&
+            (target.IsMilitary() || target.BuildingType == Building.Type.Harbour) ? target : null;
     }
 
     bool ResumeMilitaryAssault()

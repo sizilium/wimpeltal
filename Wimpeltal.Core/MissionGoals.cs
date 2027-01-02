@@ -17,6 +17,7 @@ public partial class GameInfo
     public static MissionGoal[] MissionGoals(int level, bool original = false, bool rivers = true, bool war = true)
     {
         if (level == TribockLevel) return [Hold("TribockHit", 1)];
+        if (level == VoyageLevel) return [Hold("ShipLaunched", 1), Hold("HarbourFounded", 1), Hold("StoneShipped", 12)];
         if (level == StoneRingLevel) return war ? WarGoals(level) : [];
         if (original || Project(level) is not { } project) return PreviousGoals(level, original);
         var goals = project.Goals();
@@ -206,6 +207,7 @@ public partial class Game
         writer.Value("mission_goals").Write(true);
         if (MissionReminderHandled) writer.Value("mission_reminder_handled").Write(true);
         if (!originalGoals) writer.Value("mission_goals_revision").Write(goalRevision);
+        if (stonesAfloat > 0) writer.Value("stones_afloat").Write(stonesAfloat);
         for (int seat = 0; seat < objectives.Length; ++seat)
             foreach (var goal in objectives[seat])
                 if (goal.Current > 0) writer.Value(ProductionKey(seat, goal)).Write(goal.Current);
@@ -219,6 +221,7 @@ public partial class Game
         if (!reader.HasValue("mission_goals") || !reader.Value("mission_goals").ReadBool()) return;
         LoadObjectives(reader.HasValue("mission_goals_revision") ? reader.Value("mission_goals_revision").ReadUInt() : 1u);
         MissionReminderHandled = reader.HasValue("mission_reminder_handled") && reader.Value("mission_reminder_handled").ReadBool();
+        stonesAfloat = reader.HasValue("stones_afloat") ? reader.Value("stones_afloat").ReadUInt() : 0;
         for (int seat = 0; seat < objectives.Length; ++seat)
         for (int i = 0; i < objectives[seat].Length; i++)
         {
@@ -259,6 +262,7 @@ public partial class Game
                 bool matches = goal.Key switch
                 {
                     "RiverGuard" => staffed && GuardsRiver(b.Position),
+                    "HarbourFounded" => IsVoyageHarbour(b),
                     "Posts" => staffed,
                     "Towers" => staffed && b.BuildingType is Building.Type.Tower or Building.Type.Fortress,
                     _ when b.IsMonument && goal.Key == b.Monument.Key => goal.Current == 0 && (!b.IsMilitary(false) || staffed),
@@ -309,7 +313,7 @@ public partial class Game
         var goals = objectives[player];
         if (goals.Length == 0) return false;
         foreach (var goal in goals)
-            if (goal.Current < goal.Target && goal.Key is not ("Posts" or "Towers" or "RiverGuard" or "RiverBridge" or "Castles" or "Strongholds") &&
+            if (goal.Current < goal.Target && goal.Key is not ("Posts" or "Towers" or "HarbourFounded" or "RiverGuard" or "RiverBridge" or "Castles" or "Strongholds") &&
                 Project?.Find(goal.Key) == null && RequiredBuilding(goal.Key) == null)
                 return false;
         return MissionGoals(player).All(goal => goal.Current >= goal.Target);

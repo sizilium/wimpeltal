@@ -17,10 +17,24 @@ import { profileKey } from "./storage.js";
 const first = 5;
 // Older releases stopped at 31. Only a recorded win opens the new finale.
 const afterFinale = (frontier, wins) => frontier === 31 && wins.has(31) ? 32 : frontier;
-// Keep the linear frontier and all prior records, including mission 13.
-export const tribockLesson = 1202;
-export const missionLabel = n => n === tribockLesson ? "12b" : String(n);
-export const opensAt = n => n === tribockLesson ? 13 : n;
+// Side missions: their number and the one with which they open. They stand right before it.
+// Numbers are an identity for saves, records and links and never change. What the player
+// reads is the place in the order (the same as in FirstVoyage.cs).
+const extras = new Map([[1202, 13], [1301, 14]]);
+export const opensAt = n => extras.get(n) ?? n;
+export function missionOrder(linear = 32) {
+    const order = [];
+    for (let n = 1; n <= linear; n++) {
+        for (const [extra, before] of extras) if (before === n) order.push(extra);
+        order.push(n);
+    }
+    return order;
+}
+const places = new Map(missionOrder().map((n, i) => [n, i + 1]));
+export const missionLabel = n => String(places.get(n) ?? n);
+// The missions that a new frontier opens, side missions first.
+export const openedWith = n => missionOrder().filter(mission => opensAt(mission) === n);
+export const missionAfter = n => missionOrder()[places.get(n)] ?? 0;
 let unlocked = first;
 const records = new Map();
 export function unlockedMissions() { return unlocked; }

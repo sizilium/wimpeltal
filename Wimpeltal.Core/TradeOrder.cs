@@ -112,6 +112,9 @@ public partial class Game
     internal uint LocalStock(Inventory store, Good good, bool standing = false)
     {
         uint count = store.GetCountOf(good);
+        // Waiting for the next ship.
+        if (count != 0 && SeaPlaces.Count != 0 && SeaPlaceOf(store.Building) is { } quay)
+            count -= Math.Min(count, (uint)quay.Freight[(int)good]);
         if (count == 0 || !PreferMerchant(good)) return count;
         int demand = 0;
         Inventory[] connected = null;
@@ -277,7 +280,7 @@ public partial class Game
         if (MerchantFlagRules && GetBuildingAtPosition(pos) is { } shop && shop.Player == owner && ReadyMerchant(shop))
             return UnloadAtPost(owner, pos, good);
         var stores = NearestStores(owner, pos);
-        var store = stores.FirstOrDefault(s => s.GetCountOf(good) < 50000 && !s.Blocks(good)) ??
+        var store = stores.FirstOrDefault(s => s.GetCountOf(good) < 50000 && !s.Blocks(good) && (!IsHarbour(s) || HarbourRoom(s, good) > 0)) ??
             stores.FirstOrDefault(s => s.GetCountOf(good) < 50000);
         if (store == null) return IsRealmEliminated(GetPlayer(owner));
         var flag = GetFlagAtPosition(Map.MoveDownRight(pos));

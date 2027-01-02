@@ -36,6 +36,7 @@ internal static class MatchSnapshot
     const uint Rules39 = 0x35534d57; // WMS5
     const uint Rules40 = 0x36534d57; // WMS6
     const uint SiegeSection = 0x53534d57; // WMSS
+    const uint SeaSection = 0x41534d57; // WMSA, only once there is a harbour, a yard or a ship
     const uint Partners = 0x50534d57; // WMSP, since 2.3.183 the recipient of every merchant
     const int MaxItems = 1 << 21;
 
@@ -146,6 +147,13 @@ internal static class MatchSnapshot
                 data.Write(siege.Length);
                 data.Write(siege);
             }
+            if (match.Game.HasSeafaring)
+            {
+                var sea = match.Game.SeaData();
+                data.Write(SeaSection);
+                data.Write(sea.Length);
+                data.Write(sea);
+            }
             data.Write(Partners);
             foreach (var building in match.Game.Buildings) data.Write(building.TradePartner);
             data.Write(Magic);
@@ -166,6 +174,7 @@ internal static class MatchSnapshot
             string checksum = data.ReadString();
             if (tick < 0) return false;
             new Reader(match.Game, data).Run();
+            foreach (var player in match.Game.Players) player.MakeRoomForNewBuildings();
             if (mark != Magic) OnlineMatch.ApplyRules(match.Game, mark switch { Rules40 => 40u, Rules39 => 39u, Rules38 => 38u, Rules37 => 37u, _ => 36u });
             if (mark is Rules37 or Rules38 or Rules39 or Rules40)
                 foreach (var player in match.Game.Players)
@@ -278,6 +287,13 @@ internal static class MatchSnapshot
                 match.Game.RestoreSiege(data.ReadBytes(size));
                 end=data.ReadUInt32();
             }
+            if (match.Game.RulesV73 && end == SeaSection)
+            {
+                int size = data.ReadInt32();
+                if (size < 0 || size > bytes.Length) return false;
+                match.Game.RestoreSea(data.ReadBytes(size));
+                end = data.ReadUInt32();
+            }
             if (end == Partners)
             {
                 foreach (var building in match.Game.Buildings) building.TradePartner = data.ReadInt32();
@@ -305,7 +321,7 @@ internal static class MatchSnapshot
     static readonly HashSet<string> Local =
     [
         // Follow from the ruleset or the mark. Worlds from before 2.3.177 stay readable.
-        "Game.BurnSiteRules", "Game.MerchantFlagRules", "Game.SupplyRules", "Game.StoreRules", "Game.RulesV39", "Game.RulesV40", "Game.RulesV41", "Game.MiddleAttackRules", "Game.RulesV43", "Game.RulesV44", "Game.RulesV45", "Game.RulesV46", "Game.RulesV47", "Game.RulesV48", "Game.RulesV49", "Game.RulesV50", "Game.RulesV51", "Game.RulesV52", "Game.RulesV53", "Game.RulesV54", "Game.RulesV55", "Game.RulesV56", "Game.RulesV57", "Game.RulesV58", "Game.CoopDepotRules", "Game.RulesV60", "Game.RulesV61", "Game.RulesV62", "Game.DirectGrading", "Game.RulesV63", "Game.RulesV64", "Game.RulesV65", "Game.RulesV66", "Game.RulesV67", "Game.RulesV68", "Game.RulesV69", "Game.RulesV70", "Game.RulesV71", "Game.FastRoads", // Counted again when needed.
+        "Game.BurnSiteRules", "Game.MerchantFlagRules", "Game.SupplyRules", "Game.StoreRules", "Game.RulesV39", "Game.RulesV40", "Game.RulesV41", "Game.MiddleAttackRules", "Game.RulesV43", "Game.RulesV44", "Game.RulesV45", "Game.RulesV46", "Game.RulesV47", "Game.RulesV48", "Game.RulesV49", "Game.RulesV50", "Game.RulesV51", "Game.RulesV52", "Game.RulesV53", "Game.RulesV54", "Game.RulesV55", "Game.RulesV56", "Game.RulesV57", "Game.RulesV58", "Game.CoopDepotRules", "Game.RulesV60", "Game.RulesV61", "Game.RulesV62", "Game.DirectGrading", "Game.RulesV63", "Game.RulesV64", "Game.RulesV65", "Game.RulesV66", "Game.RulesV67", "Game.RulesV68", "Game.RulesV69", "Game.RulesV70", "Game.RulesV71", "Game.RulesV73", "Game.HomeSites", "Game.stonesAfloat", "Game.Ships", "Game.Drift", "Game.SeaPlaces", "Game.SeaPlans", "Map.shores", "Game.shipSerial", "Game.SeaClock", "Game.seaTicks", "Game.Blows", "Game.blowSerial", "Map.room", "Map.isles", "Map.isleOf", "Map.deep", "Map.waters", "Map.LargestWaters", "Map.salt", "Map.Quays", "Game.FastRoads", // Counted again when needed.
        
         "Building.legacyResidence", "Building.savedBowPlanks", // Only applies to text saves. A room always uses its own rule.
         "Bridge.PlankCost", // Derived from the room rules and span length.
@@ -320,14 +336,14 @@ internal static class MatchSnapshot
         // Written separately under the rules of the room.
         "Building.WateringsLeft", "Map.WateredFields",
         "Player.returnedBows", "Player.ReliefsOnRoad", "Player.ReserveReload", "Serf.BowEquipment", "Serf.BowRelief", "Bowman.AwaitingRelief",
-        "Player.Persona", "Player.bowReserveTarget", "Player.bowReserveCount", "Player.bowReserveSeconds", "Serf.BowReinforcement", "Serf.AssaultOrder",
-        "Player.BeerTavern", "Player.BeerMilitary", "Player.Recruiting", "Player.RecruitingPause", "Player.swaps", "Player.MessageArrived", "Inventory.Blocked", "Inventory.Shared", "Serf.LostSince", "Bowman.StrideCredit", "Bowman.SalvoPair",
+        "Player.Persona", "Player.bowReserveTarget", "Player.bowReserveCount", "Player.bowReserveSeconds", "Serf.BowReinforcement", "Serf.AssaultOrder", "Serf.Boat",
+        "Player.BeerTavern", "Player.BeerMilitary", "Player.Recruiting", "Player.RecruitingPause", "Player.swaps", "Player.MessageArrived", "Inventory.Blocked", "Inventory.Shared", "Serf.LostSince", "Bowman.StrideCredit", "Bowman.SalvoPair", "Bowman.Boat", "Bowman.Aboard",
         "StateDataAttacking.AttackWeight", "StateDataAttacking.DefenseWeight", "StateDataAttacking.Roll", "Building.TradePartner", "Building.ReliefOrders",
         "Game.SavedChronicle", "Serf.Escape", "Serf.ArrowFall",
         "Game.Online", "Game.PendingVictorySeconds", "Game.RoundRoadCorners", "Game.lastScrollX", "Game.lastScrollY", "Game.mapScrolled",
         "Game.renderObjectArea", "Game.nextRenderObjectArea",
         "Map.changedObjects", "Map.changedPaths", "Map.changeHandlers", "Map.Geometry", "Map.spiralPosPattern",
-        "Map.RoadRevision", "Map.TerrainRevision", "Map.landscapeTiles", "Map.sea", "Map.salt", "Map.gameTiles", "Map.WaterCrossings",
+        "Map.RoadRevision", "Map.TerrainRevision", "Map.landscapeTiles", "Map.sea", "Map.gameTiles", "Map.WaterCrossings",
         "Flag.fallingUntil", "Flag.Tag", "StateData.ChangedVirtualDataMembers", "StateDataWalking.secondLoad", "Serf.SecondPickupSlot",
         "Player.notifications", "Player.siegeAlerts", "Player.nextSiegeLetter", "Player.HasNotifications", "Player.newStoredMail", "Player.selectedBuildingIndex",
         "Player.SelectedObjectIndex"

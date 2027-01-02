@@ -32,25 +32,29 @@ internal partial class Map
 
     // Open water that reaches the edge of an island map. Lakes, rivers and
     // narrow channels behind it keep their calm water. Terrain types never change.
-    internal bool IsSea(uint position) => Island && (sea ??= FindSea())[position];
+    internal bool IsSea(uint position) => Island && (sea ??= FindSea(WetAround()))[position];
 
-    bool[] FindSea()
+    // The same answer as IsInWater, with every tile read once.
+    System.Func<uint, bool> WetAround()
+    {
+        var wet = new byte[TileCount];
+        for (int p = 0; p < wet.Length; p++)
+        {
+            var tile = landscapeTiles[p];
+            wet[p] = (byte)((tile.TypeUp <= Terrain.Water3 ? 1 : 0) | (tile.TypeDown <= Terrain.Water3 ? 2 : 0));
+        }
+        return p => wet[p] == 3 && wet[MoveUpLeft(p)] == 3 && (wet[MoveLeft(p)] & 2) != 0 && (wet[MoveUp(p)] & 1) != 0;
+    }
+
+    internal bool[] FindSea(System.Func<uint, bool> inWater)
     {
         const int narrow = 2; // steps to the bank in the middle of a channel
         int count = (int)TileCount;
         var bank = new int[count];
         var open = new Queue<uint>();
-        // The same answer as IsInWater, with every tile read once.
-        var wet = new byte[count];
-        for (int p = 0; p < count; p++)
-        {
-            var tile = landscapeTiles[p];
-            wet[p] = (byte)((tile.TypeUp <= Terrain.Water3 ? 1 : 0) | (tile.TypeDown <= Terrain.Water3 ? 2 : 0));
-        }
         for (uint p = 0; p < count; p++)
         {
-            bank[p] = wet[p] == 3 && wet[MoveUpLeft(p)] == 3 && (wet[MoveLeft(p)] & 2) != 0 && (wet[MoveUp(p)] & 1) != 0
-                ? int.MaxValue : 0;
+            bank[p] = inWater(p) ? int.MaxValue : 0;
             if (bank[p] == 0) open.Enqueue(p);
         }
         while (open.TryDequeue(out uint p))

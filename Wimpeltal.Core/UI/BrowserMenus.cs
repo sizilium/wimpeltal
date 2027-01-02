@@ -12,7 +12,8 @@ internal partial class PopupBox
         Building.Type.Farm, Building.Type.PigFarm, Building.Type.Butcher, Building.Type.Baker,
         Building.Type.Brewery, Building.Type.Tavern,
         Building.Type.Sawmill, Building.Type.SteelSmelter, Building.Type.WeaponSmith,
-        Building.Type.GoldSmelter, Building.Type.StoneMine, Building.Type.CoalMine, Building.Type.IronMine, Building.Type.GoldMine
+        Building.Type.GoldSmelter, Building.Type.StoneMine, Building.Type.CoalMine, Building.Type.IronMine, Building.Type.GoldMine,
+        Building.Type.Harbour, Building.Type.Shipyard
     ];
 
     // Atlas 15 and its counterpart 14 share a job order but swap the depicted
@@ -163,7 +164,12 @@ internal partial class PopupBox
                 result += ",locked:" + type;
                 continue;
             }
-            if (!game.CanBuildBuilding(position, type, player)) continue;
+            if (!game.CanBuildBuilding(position, type, player))
+            {
+                if (large && Game.IsSeaHouse(type) && game.SeafaringUnlocked && game.SeaHouseObstacle(position, type, player) is var why and not 0)
+                    result += $",sea:{type}:{why}";
+                continue;
+            }
             result += "," + type;
             // A guild bakery (and the royal steelworks in early saves) uses
             // the normal recipe and artwork on every eligible plot.

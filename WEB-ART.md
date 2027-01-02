@@ -125,3 +125,144 @@ Row 3, position 3: Compact alternative Peace palace with blue conical towers, re
 ```text
 Create one single premium hand painted game asset with real transparent background. Redraw the small green roof bowyer's workshop from the second reference (just the workshop, no scene, no characters) in exactly the professionally painted style of the buildings in the FIRST reference, especially the blue roofed warehouse and red tiled residence. One crisp, inviting, charming medieval craftsman's house, warm chunky chestnut beams, plaster and short fieldstone footings, mossy olive-green handmade overlapping shingle roof. Rich painted texture, tiny edge wear and wood grain, sunlit upper left, warm dark thin ink contour like the first reference, correct depth, visible narrow right wall receding upward and right, parallel lines. Square composition. Match precise layout of reference 2 as game animations depend on it. Complete silhouette cropped close with 4% clear margin. Width to height ratio of house 1.10. Front wall 80% of width. OPEN shadowed timber work bay in LEFT FRONT from x=9% to x=40% of building width with a low wooden workbench projecting towards us across that opening at 81% height. Leave the dark alcove completely EMPTY behind the workbench for an animated worker to be added later. On right half of front wall a single full-size closed arched wooden door with iron hinges and light stone arch, CENTRE X=54% of building width, door height 37% of building, flush to ground. Just above the doorway a small gable with an unmistakable golden curved bow crossed with an arrow on a deep green circular wood plaque. Along the narrow RIGHT side a wood rack with long curved bows and a quiver of red-fletched arrows. Avoid extraneous decoration or clutter. No chimney, no people, no flags, no lettering or other signage, no floor, no exterior shadow, no grass, no background.
 ```
+
+## Hafen, Werft und Schiffsleiste
+
+`art/sea-works.webp` (immer geladen, sobald ein Hafen oder eine Werft im Bild ist), `art/sea-stages.webp` (Baustellen, Schäden, Trümmer, erst bei Bedarf) und `art/ship-ui.webp` (Zeichen der Schiffsleiste) sind mit dem Bildgenerator von Codex gemalt. Lagerhaus und Werkstatt der Werft beruhen auf den früheren Bildern des Spiels. Für Steg und Helling diente eine Ansicht des bisherigen Modells als Vorlage, damit Pfähle, Kanten und Winkel stimmen; danach wurde jedes Bild über seinen Umriss auf diese Vorlage ausgerichtet, im Farbton angeglichen (Holz graubraun, Kran dunkler, Häuser etwas blasser) und gepackt. Die Lagen stehen in der erzeugten Datei `sea-art.js`.
+
+`art/sea-houses.webp` (Hafen, Werft und Schiff im Baumenü und auf den Hausseiten) ist kein eigenes Gemälde: Die drei Felder zu 336 Punkten zeigen die Zeichnung des Spiels ohne Boden, gross aufgenommen und verkleinert. Nach Änderungen an diesen Bildern neu aufnehmen.
+
+### sea-works.webp: Steg (Lage 1, Vorlage aus dem Spiel als Bild 1; 2 und 5 gleich)
+
+```text
+Image 1 is an exact GEOMETRY template of a wooden harbour jetty for a strategy game, seen in the game's fixed elevated orthographic 3/4 view. Repaint this object as a finished game sprite. KEEP the geometry of image 1 precisely: same position and size in the frame, same outline of the deck, same angles of all edges, same direction of the planks, same number and places of the piles below. It is NOT to be rotated, tilted or given perspective.
+Replace its flat computer look by a lovingly painted jetty: broad weathered hand-hewn oak planks of slightly different width and tone with worn edges, nail heads, a few gaps and a little moss; heavy squared edge beams around the deck joined with iron straps; stout round piles below with rope lashings and iron bands, darker, damp and a little green towards their lower ends, the piles end in a straight cut. The deck is completely EMPTY: no bollards, no barrels, no ropes, no railings, no lanterns on it.
+Image 2 is the STYLE reference from the same game (a finished harbour building): match its hand-painted storybook comic rendering exactly, warm honey-brown oak with visible grain and chunky grouped highlights, crisp fine dark brown ink contours, warm sunlight from the top left, rich saturated colours, same level of detail. Fully transparent background, no ground, no water, no shadow on the ground, no people, no flags, no text, nothing else.
+```
+
+### sea-works.webp: Steg Lage 0 (3 gleich)
+
+```text
+Image 1 is an exact GEOMETRY template of a wooden harbour jetty for a strategy game, seen in the game's fixed elevated orthographic 3/4 view: the camera looks DOWN on it. Repaint this object as a finished game sprite. KEEP the outline of image 1: same position and size in the frame, same rectangle, same number and places of the piles below.
+VERY IMPORTANT: the big rectangle is the flat TOP SURFACE of a low walkway lying horizontally above the water, NOT a fence and NOT a wall. To make that obvious change the direction of the planks: about seven long broad planks run HORIZONTALLY from the left end to the right end, parallel to the long side, with staggered butt joints, a few nail heads, worn lighter in the middle where people walk. Along the lower edge of the rectangle the FRONT SIDE of the jetty is visible as one clearly darker horizontal beam in shadow, about one ninth of the height of the rectangle, and below it the stout round piles with rope lashings and iron bands stand free, darker, damp and slightly green at their lower ends, straight cut. Along the upper edge runs a low squared curb beam. No diagonal braces. The deck is completely EMPTY.
+Wood colour: weathered GREY-BROWN oak, sun-bleached and salty, low saturation, NOT orange, NOT honey; the piles darker. Only few dark inner lines: the planks are separated by soft thin brown joints, the strong dark ink contour is kept for the outline of the whole object.
+Image 2 is the STYLE reference from the same game (a finished harbour building): match its hand-painted storybook comic rendering exactly, oak with visible grain and chunky grouped highlights, crisp fine dark brown ink contours, warm sunlight from the top left, calm natural colours, same level of detail. Fully transparent background, no ground, no water, no shadow on the ground, no people, no flags, no text, nothing else.
+```
+
+### sea-works.webp: Helling (Lage 1, 0 bis 5 gleich)
+
+```text
+Image 1 is an exact GEOMETRY template of the slipway of a medieval shipyard (an inclined timber track on which a ship is built and launched), seen in the game's fixed elevated orthographic 3/4 view. Repaint this object as a finished game sprite. KEEP the geometry of image 1 precisely: same position and size in the frame, same angles, same two long parallel rails at the same places, same cross sleepers below them, same supporting posts. It is NOT to be rotated, tilted or given perspective. Between the sleepers one looks through: transparent there.
+Replace its flat computer look by a lovingly painted one: two heavy squared oak rails, worn smooth and shiny with tallow, joined with iron straps; thick rough-hewn dark sleepers of slightly different shape with iron dogs and bark remains; stout posts with wedges and rope lashings, a little moss at the low ends. Nothing lies on it.
+Image 2 is the STYLE reference from the same game (a finished harbour building): match its hand-painted storybook comic rendering exactly, warm honey-brown oak with visible grain and chunky grouped highlights, crisp fine dark brown ink contours, warm sunlight from the top left, rich saturated colours, same level of detail. Fully transparent background, no ground, no water, no shadow on the ground, no people, no flags, no text, nothing else.
+```
+
+### sea-works.webp: Balken, Teile von Hafen und Werft, Waren
+
+```text
+A sprite sheet of SEVEN separate long construction parts for a harbour and a shipyard, each lying exactly HORIZONTALLY, one below the other in seven rows, each spanning about 88 percent of the sheet width, perfectly straight and level, flat view without any perspective. Landscape format 3:2. From top to bottom:
+1. A strong squared oak beam seen from the side, thickness about 1/22 of its length, axe marks, a few iron nails, plain sawn ends.
+2. A round wooden scaffold pole, thickness about 1/26 of its length, bark remains, rope lashings near both ends and in the middle.
+3. A footbridge seen STRAIGHT FROM ABOVE: about 22 short planks laid side by side across the walking direction, each slightly different in width and tone, two thin edge beams along the long sides, nail heads; width of the bridge about 1/6 of its length. Evenly lit from end to end.
+4. A scaffold walkway seen STRAIGHT FROM ABOVE: three long boards side by side running lengthwise, tied with rope in three places; total width about 1/12 of its length.
+5. A wooden ladder lying on its side, two rails and about 14 rungs, height about 1/9 of its length, see-through between the rungs.
+6. A crane jib: a strong tapering squared oak beam, thick at the left end with a wrapped rope and an iron collar, thinner at the right end with an iron fitting holding a big round wooden pulley wheel, iron straps in between; thickness about 1/12 of its length.
+7. A thick hemp rope, straight, twisted strands, thickness about 1/40 of its length.
+The attached images are STYLE references from the same game: match their hand-painted storybook comic rendering exactly: warm honey-brown oak with visible grain and chunky grouped highlights, crisp fine dark brown ink contours, warm sunlight from the top left, rich saturated colours. Fully transparent background, generous empty space between the objects, no ground, no shadows on the ground, no people, no text, no labels, no grid lines.
+```
+
+```text
+A square sprite sheet with EXACTLY 3 columns x 3 rows of nine separate harbour objects, each centred in its own equal cell with wide transparent gutters, nothing touching. Elevated orthographic 3/4 view as in the references (except where stated). Row by row:
+Row 1: (1) a short stout mooring bollard of dark oak with an iron cap and two turns of thick rope around it; (2) a neat coil of thick hemp rope lying flat, seen from above at the same angle; (3) a tall slender wooden lantern post, curved iron arm, warm glowing lantern hanging from it, very tall and narrow.
+Row 2: (4) the MAST of a harbour crane without its arm: a very stout upright oak post about five times as high as wide, iron bands, standing in a cross-shaped timber foot with four short diagonal braces, an iron swivel socket on top, upright, symmetrical; (5) a big wooden TREADWHEEL seen EXACTLY FROM THE SIDE as a perfect circle: outer rim, eight spokes, round hub with iron, transparent between the spokes; (6) a drying rack for fishing nets seen EXACTLY FROM THE FRONT: two upright posts with a cross pole, a draped net with red and cream floats, a few small silver fish hanging.
+Row 3: (7) a heavy forged iron crane hook with a round iron block above it, upright; (8) a small square wooden loading pallet with a rope sling whose four ropes meet at a ring above it, empty; (9) a single upright round mooring pile of dark wet oak with iron band and rope lashing at its top, green with algae at its lower end, narrow and tall, cut straight below.
+The attached images are STYLE references from the same game: match their hand-painted storybook comic rendering exactly: warm honey-brown oak with visible grain and chunky grouped highlights, crisp fine dark brown ink contours, warm sunlight from the top left, rich saturated colours. Fully transparent background, generous empty space between the objects, no ground, no shadows on the ground, no people, no text, no labels, no grid lines.
+```
+
+```text
+A square sprite sheet with EXACTLY 3 columns x 3 rows of nine separate shipyard objects, each centred in its own equal cell with wide transparent gutters, nothing touching. Elevated orthographic 3/4 view as in the references. Row by row:
+Row 1: (1) a black iron tar cauldron hanging by a chain from a tripod of three poles above a small wood fire with glowing embers, tar dripping over its rim; (2) two sturdy saw horses standing side by side carrying one long thick plank, a few curled wood shavings below, wide object; (3) a pitch barrel with iron hoops, tar stains and a brush leaning on it.
+Row 2: (4) ONE single long freshly sawn light plank lying on the ground, direction exactly left to right; (5) ONE single bluish steel bar lying on the ground, direction left to right; (6) a neat thick coil of hemp rope with one loose end.
+Row 3: (7) a stout short oak post rammed into the ground with several turns of thick rope around it; (8) a small heap of curled wood shavings and chips, flat and wide; (9) a small festive wooden speaker's platform on four legs with a railing and a few steps on its right side, made of light new wood.
+The attached images are STYLE references from the same game: match their hand-painted storybook comic rendering exactly: warm honey-brown oak with visible grain and chunky grouped highlights, crisp fine dark brown ink contours, warm sunlight from the top left, rich saturated colours. Fully transparent background, generous empty space between the objects, no ground, no shadows on the ground, no people, no text, no labels, no grid lines.
+```
+
+```text
+A landscape sprite sheet with EXACTLY 4 separate objects in ONE row, each centred in its own equal cell with wide empty gutters, nothing touching. Image 1 shows the goods icons of the same game: match their hand-painted rendering, outline weight, warm light from the top left, size impression and 3/4 view exactly.
+(1) one small beer barrel of honey-brown oak with iron hoops and a brass tap in front, standing upright; (2) one round wooden shield painted steel blue with a golden boss and iron rim, leaning slightly, seen from the front; (3) one closed wooden crate with dark frame boards; (4) a bundle of three longbows and arrows tied with a cord, lying slanted.
+Fully transparent background, no ground, no shadows, no text, no people.
+```
+
+### sea-stages.webp: beschädigter Steg und Helling
+
+```text
+Image 1 is a finished game sprite. EDIT it: the result must be the SAME picture, same size, same position in the frame, same outline, same angles, same colours, same painting, pixel for pixel wherever nothing is broken. Fully transparent background, no ground, no water, no shadows on the ground, no people, no text, no flames, no smoke, no red marks.
+A ship has rammed this wooden harbour jetty twice. Image 2 is the same picture with two red areas: break the deck open exactly in these two places and nowhere else: a big ragged hole from the outer edge into the deck, planks snapped off with long pale fresh splinters, a few planks hanging down, the edge beam snapped through, the pile below it broken off or leaning; through the holes one looks at nothing: fully transparent there. Around the holes a few cracks. Everything farther away stays untouched.
+```
+
+```text
+Image 1 is a finished game sprite. EDIT it: the result must be the SAME picture, same size, same position in the frame, same outline, same angles, same colours, same painting, pixel for pixel wherever nothing is broken. Fully transparent background, no ground, no water, no shadows on the ground, no people, no text, no flames, no smoke, no red marks.
+Two big stones of a trebuchet have hit this timber slipway. Image 2 is the same picture with two red areas: wreck the slipway exactly in these two places and nowhere else: both rails snapped through with long pale splinters and pushed out of line, sleepers broken or missing, one post split, iron straps torn loose, charred black burnt ends with a few dark ash stains. Between the broken parts one looks through: transparent. Everything farther away stays untouched.
+```
+
+### sea-stages.webp: getroffene Häuser, leicht und schwer
+
+```text
+Image 1 is a finished game sprite. EDIT it: the result must be the SAME picture, same size, same position in the frame, same outline, same angles, same colours, same painting, pixel for pixel wherever nothing is broken. Fully transparent background, no ground, no water, no shadows on the ground, no people, no text, no flames, no smoke, no red marks.
+The building, a half-timbered harbour storehouse with a blue slate roof, has been hit by ONE stone of a trebuchet: one ragged hole in the front slope of the roof with a few broken battens and missing tiles, loose tiles around it, one cracked and slightly blackened timber, a crack in the wall. Moderate damage, the building is still in use.
+```
+
+```text
+Image 1 is a finished game sprite. EDIT it: the result must be the SAME picture, same size, same position in the frame, same outline, same angles, same colours, same painting, pixel for pixel wherever nothing is broken. Fully transparent background, no ground, no water, no shadows on the ground, no people, no text, no flames, no smoke, no red marks.
+The building, a half-timbered harbour storehouse with a blue slate roof, has been hit by several stones and has burnt for a while: a big collapsed hole in the roof showing charred black rafters, many tiles missing, the ridge sagging, a second hole in the gable, broken and blackened timbers, soot marks above the openings, cracked stones at the base, rubble only directly at the foot of the walls inside the old outline. It still stands.
+```
+
+### sea-stages.webp: Baustelle, früh und spät
+
+```text
+Image 1 is a finished game sprite. EDIT it: the result must be the SAME picture, same size, same position in the frame, same outline, same angles, same colours, same painting, pixel for pixel wherever nothing is broken. Fully transparent background, no ground, no water, no shadows on the ground, no people, no text, no flames, no smoke, no red marks.
+Show the building, a open shipyard shed with a red tiled roof, while it is being BUILT, early stage: only its stone foundation, the wooden floor and the bare timber skeleton of the walls stand: fresh light oak posts, sills, braces and the top plates, and the first bare gable frame. NO wall filling, NO roof, NO rafters beyond the gable, no doors, no goods, no lantern. One looks through between the posts: transparent. All parts stand exactly where they are in the finished picture.
+```
+
+```text
+Image 1 is a finished game sprite. EDIT it: the result must be the SAME picture, same size, same position in the frame, same outline, same angles, same colours, same painting, pixel for pixel wherever nothing is broken. Fully transparent background, no ground, no water, no shadows on the ground, no people, no text, no flames, no smoke, no red marks.
+Show the building, a open shipyard shed with a red tiled roof, while it is being BUILT, late stage: the walls are finished, the roof is a complete open skeleton of fresh light oak rafters, ridge beam and horizontal battens WITHOUT any tiles, one looks through between them: transparent. No chimney top, no lantern, no shield, no goods in front, doors not yet hung. All parts stand exactly where they are in the finished picture.
+```
+
+### sea-stages.webp: Trümmer
+
+```text
+A landscape 3:2 sprite sheet with EXACTLY 3 columns x 2 rows of six separate broken harbour parts, each centred in its own equal cell with wide transparent gutters, nothing touching. Elevated orthographic 3/4 view as in the references.
+Row 1: (1) the lower half of a harbour crane mast: a very stout dark oak post in a cross-shaped timber foot with four short braces, snapped off at half its height with long pale splinters, the iron band bent, a torn rope hanging; (2) the broken off upper part of the same mast together with the snapped crane arm and its pulley, lying on the ground, rope tangled around it, wide object; (3) a broken wooden treadwheel, a quarter of the rim missing, spokes snapped, leaning, seen nearly from the side.
+Row 2: (4) a small heap of broken planks and splinters; (5) three snapped planks floating flat side by side, seen from the same angle, no water painted; (6) a neat stack of six fresh light new boards with a mallet and a box of nails on top.
+The attached images are STYLE references from the same game: match their hand-painted storybook comic rendering exactly: dark weathered brown oak with visible grain and chunky grouped highlights, crisp fine dark brown ink contours, warm sunlight from the top left, rich saturated colours. Fully transparent background, generous empty space between the objects, no ground, no shadows on the ground, no people, no text, no labels, no grid lines.
+```
+
+### ship-ui.webp: zehn Zeichen der Schiffsleiste
+
+```text
+A sprite sheet of TEN toolbar icons for the orders of a ship in a medieval strategy game: EXACTLY 5 columns x 2 rows, landscape 3:2, every icon centred in its own equal cell and filling about 78 percent of it, wide transparent gutters, nothing touching. The icons will be shown only 40 pixels large on a phone: ONE bold simple motif each, big chunky forms, strong silhouette, clear differences between all ten, few small details.
+Row 1, left to right:
+(1) SAIL: a small medieval cog with one big billowing cream square sail with a red stripe, seen from the side, sailing to the right, a small curl of blue water at the bow.
+(2) STEERING WHEEL: a big wooden ship's wheel, exactly from the front, eight handles, iron hub, one brass mark at the top.
+(3) LOADING: an iron crane hook on a thick rope holding a big wooden crate.
+(4) AUTOMATIC ROUTE: two small wooden jetties with blue-roofed harbour houses left and right, above and below them two big golden curved arrows forming a closed loop between them.
+(5) HARBOUR: one blue slate roofed half-timbered harbour house with a short wooden jetty on piles reaching into blue water, the design of image 2, strongly simplified.
+Row 2, left to right:
+(6) FREE COAST: an empty sandy shore with a grassy hill and blue waves in front, and a tall blue and gold flag planted in the sand, no house.
+(7) FOUND A HARBOUR: a wooden signpost board with an iron anchor on it, rammed into a small mound of sand, with a mallet leaning against it.
+(8) EQUIP AN EXPEDITION: an open wooden chest packed with boards, a rolled blanket and a coil of rope, a small red and white flag sticking out.
+(9) ANCHOR: one big forged iron anchor with a wooden stock and a short piece of thick rope, front view.
+(10) LOST SHIP: the stern of a small wooden ship sinking steeply into blue waves, broken mast with a torn sail.
+Image 1 is the STYLE reference: existing toolbar icons of the same game. Match it exactly: hand-painted storybook comic rendering, warm oak with chunky grouped highlights, blue-grey iron, crisp dark brown ink contours of the same strong weight, warm light from the top left. Fully transparent background, no frames, no buttons, no circles behind the icons, no text, no labels, no shadows on the ground.
+```
+
+### ship-ui.webp: Rundfahrt und Hafen, zweite Fassung
+
+```text
+ONE toolbar icon for a medieval strategy game: AUTOMATIC TRADE ROUTE of a ship. Two very thick golden curved arrows chase each other and form one big closed circle; in the middle of the circle, large, a small simple medieval cog with one cream and red sail. Nothing else.\n Image 1 is the STYLE reference: existing toolbar icons of the same game. Match it exactly: hand-painted storybook comic rendering, warm oak with chunky grouped highlights, blue-grey iron, crisp dark brown ink contours of the same strong weight, warm light from the top left. The icon is shown only 40 pixels large on a phone: one bold simple motif, big chunky forms, few details. Square image, the motif centred and filling about 80 percent. Fully transparent background, no frame, no button, no text, no shadow on the ground.
+```
+
+```text
+ONE toolbar icon for a medieval strategy game: a small HARBOUR. Left and behind: one small half-timbered harbour house with a blue slate roof, taking less than half of the picture. From it a long broad wooden jetty on five thick round piles runs towards the lower right over bright blue water with white wave curls, a big iron and wood mooring bollard with rope at its end. The jetty is the dominant form.\n Image 1 is the STYLE reference: existing toolbar icons of the same game. Match it exactly: hand-painted storybook comic rendering, warm oak with chunky grouped highlights, blue-grey iron, crisp dark brown ink contours of the same strong weight, warm light from the top left. The icon is shown only 40 pixels large on a phone: one bold simple motif, big chunky forms, few details. Square image, the motif centred and filling about 80 percent. Fully transparent background, no frame, no button, no text, no shadow on the ground.
+```

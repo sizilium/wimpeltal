@@ -55,7 +55,7 @@ internal partial class Map
                 for (int side = 0; side < 3; side++)
                     if (Beside(piece[i], side) is var next && steps[next] > 1 && seen.Add(next)) piece.Add(next);
             }
-            if (!bay) continue;
+            if (!bay && !Geometry.Archipelago) continue;
             foreach (int t in piece)
             {
                 var (a, b, c) = Corners(t);

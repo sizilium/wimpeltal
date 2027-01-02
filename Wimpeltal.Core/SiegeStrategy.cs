@@ -133,7 +133,7 @@ public partial class Game
                 if (t.Works is not { Work: 0 } works || GetFlagAtPosition(works.FlagPosition) is { } yard &&
                     yard.Player == p.Index && LandSupply(p, yard)) continue;
             }
-            else if (t.Phase != SiegePhase.Idle || t.Fighting || GameTime - t.FinishedAt < 600 || !WalledIn(t)) continue;
+            else if (t.Phase != SiegePhase.Idle || t.Fighting || GameTime - t.FinishedAt < 600 || SeaStrategy.OnWatch(t) || !WalledIn(t)) continue;
             SiegeOrder(p, 8, t.Index, 0);
         }
         // An engine that ran dry may still come back for the pile.

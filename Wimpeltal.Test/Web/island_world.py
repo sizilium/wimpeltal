@@ -12,7 +12,7 @@ import harness
 PROFILES = dict(phone=(390, 844, True, "medium"), desktop=(1280, 800, False, "high"), eco=(1000, 695, False, "low"))
 
 
-def check(browser, url, name, profile, out):
+def check(browser, url, name, profile, out, world=1):
     width, height, touch, graphics = PROFILES[profile]
     # Playwright's Firefox sends no pointer events for the mouse in a touch context.
     page = browser.new_page(viewport=dict(width=width, height=height), has_touch=touch and name != "firefox", locale="de-CH")
@@ -25,11 +25,12 @@ def check(browser, url, name, profile, out):
     worlds = q("#touch-setup .setup-island button")
     worlds.first.wait_for(timeout=90000)
     assert worlds.evaluate_all("b => b.map(x => [x.getAttribute('aria-label'), x.getAttribute('aria-pressed')])") == \
-        [["Endloswelt", "true"], ["Inselwelt", "false"]]
-    worlds.nth(1).click()
-    assert worlds.nth(1).get_attribute("aria-pressed") == "true"
+        [["Endloswelt", "true"], ["Inselwelt", "false"], ["Inseln", "false"]]
+    worlds.nth(world).click()
+    assert worlds.nth(world).get_attribute("aria-pressed") == "true"
     page.wait_for_timeout(300)
-    page.screenshot(path=out / f"{name}-{profile}-setup.png")
+    assert q("#touch-setup section").evaluate("s => s.scrollHeight <= s.clientHeight + 1"), "the dialog needs scrolling"
+    page.screenshot(path=out / f"{name}-{profile}-{world}-setup.png")
     q("#touch-start").click()
     q("#game-hud").wait_for(timeout=90000)
     q("[data-hud=map]").click()
@@ -50,7 +51,7 @@ def check(browser, url, name, profile, out):
     assert page.evaluate("DotNet.invokeMethod('Wimpeltal.Web','VisitMapTile',0,0)")
     corner = view()
     page.wait_for_timeout(800)
-    page.screenshot(path=out / f"{name}-{profile}-corner.png")
+    page.screenshot(path=out / f"{name}-{profile}-{world}-corner.png")
     for dx, dy in ((150, 0), (0, 150), (150, 150)):
         drag(dx, dy)
         assert view() == corner, "the camera left the map"
@@ -68,7 +69,7 @@ def check(browser, url, name, profile, out):
     assert corner in seen and len(seen) == 5, (corner, seen)
     q("[data-hud=map]").click()
     guard.check(name)
-    print(name, profile, "setup, corners and mini-map OK", flush=True)
+    print(name, profile, "islands" if world == 2 else "island", "setup, corners and mini-map OK", flush=True)
     page.close()
 
 
@@ -79,4 +80,5 @@ if __name__ == "__main__":
         for name in harness.browsers(sys.argv[3:]):
             with harness.browser(pw, name) as browser:
                 for profile in PROFILES:
-                    check(browser, url, name, profile, folder)
+                    for world in (1, 2):
+                        check(browser, url, name, profile, folder, world)

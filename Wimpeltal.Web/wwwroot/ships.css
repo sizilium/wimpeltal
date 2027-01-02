@@ -1,0 +1,143 @@
+/* Seafaring: the dock of a ship shares .siege-orders, the pages share .workplace. */
+.sea-icon { display:grid; place-items:center; width:100%; height:100%; pointer-events:none }
+.sea-icon svg { width:30px; height:30px; background:url("art/ship-ui.webp") 0 0/500% 200% no-repeat }
+.ship-orders button .sea-icon svg, .ship-orders > .sea-icon svg { width:100%; height:auto; aspect-ratio:1 }
+/* One more of the same kind: the next harbour, the next free coast. */
+.ship-orders [data-order=next] { position:relative }
+.ship-orders [data-order=next]::after { content:"\203A"; position:absolute; bottom:1px; inset-inline-end:1px; width:16px; height:16px; border-radius:50%; background:#3a2212; color:#ffe09a; font:bold 17px/13px system-ui; text-align:center; box-shadow:0 0 0 1px #ffe09a; pointer-events:none }
+.ship-orders > .sea-icon { width:38px; height:38px }
+.ship-box { display:grid; gap:3px; margin-inline:3px 7px }
+.siege-orders .ship-name { display:flex; justify-content:space-between; gap:10px; font-size:14px; line-height:1.15; color:#ffdf9a }
+.ship-people { display:inline-flex; align-items:center; gap:2px }
+.siege-orders .ship-people canvas { width:17px; height:17px }
+.ship-hold { display:grid; grid-template-columns:repeat(6,22px); gap:2px }
+.ship-hold canvas { width:22px; height:22px; object-fit:contain }
+.ship-hold .ship-free { width:22px; height:22px; box-sizing:border-box; border:1px dashed #c7aa6f6e; border-radius:5px; background:#0c1f1955 }
+.ship-hold .ashore { opacity:.3; filter:grayscale(1) }
+.ship-orders > .land-icon { width:38px; height:38px }
+.pin-raid { border-color:#ffb48a; background:radial-gradient(circle at 40% 30%,#a8432f,#4d1712) }
+.pin-raid canvas { width:27px; height:27px; object-fit:contain }
+.pin-raid.picked { width:46px; height:46px; border:3px solid #ffe08a; background:radial-gradient(circle at 40% 30%,#e0603d,#7c1d12); box-shadow:0 0 0 2px #3a1208,0 0 0 7px #ffcf5a66,0 3px 9px #000a; z-index:6 }
+.pin-raid.picked canvas { width:36px; height:36px }
+.ship-ask { font-size:15px; padding-inline:4px; unicode-bidi:plaintext }
+.ship-loading { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px 12px; max-height:min(38vh,230px); overflow:auto; overscroll-behavior:contain; padding-inline-end:4px }
+.ship-slider { display:grid; grid-template-columns:28px 104px minmax(72px,112px) 5.3em; align-items:center; gap:6px; min-height:44px; font-size:15px }
+.ship-slider > span { overflow-wrap:break-word; hyphens:auto; line-height:1.1 }
+.ship-slider > strong { white-space:nowrap }
+.siege-orders .ship-slider canvas { width:28px; height:28px; object-fit:contain }
+.ship-slider input { width:100%; height:44px; margin:0; accent-color:#efb44f; touch-action:pan-y }
+.ship-slider input:disabled { opacity:.35 }
+.siege-orders .ship-slider strong { justify-content:flex-end; font-variant-numeric:tabular-nums }
+.siege-orders .ship-hurt { font-size:13px; line-height:1.2; color:#ffd08a; max-width:150px; unicode-bidi:plaintext }
+.siege-orders .ship-hurt.bad { color:#ff9f7d }
+.siege-orders .ship-lacks { display:flex; flex-wrap:wrap; align-items:center; gap:2px 3px; min-height:20px }
+.siege-orders .ship-lacks canvas { width:20px; height:20px; object-fit:contain; margin-inline-start:3px }
+.siege-orders .ship-calm { color:#bfe3cf }
+.ship-orders > .siege-note:not(.helm-hint) { position:absolute; bottom:calc(100% + 6px); left:50%; transform:translateX(-50%); width:max-content; max-width:min(300px,90vw); box-sizing:border-box; padding:7px 12px; border:1px solid #b59c60; border-radius:11px; background:#1a342b; box-shadow:0 4px 10px #0006 }
+/* A question and its buttons stay in one row. */
+.siege-orders.asking { flex-wrap:nowrap; max-width:min(440px,96%) }
+.asking > .ship-ask { min-width:0; overflow-wrap:break-word; hyphens:auto; line-height:1.2 }
+.asking > :is(button,.sea-icon,canvas) { flex:none }
+#letter .sea-icon { flex:none; width:52px; height:52px } #letter .sea-icon svg { width:100%; height:100% }
+.ship-orders button { -webkit-touch-callout:none; user-select:none; -webkit-user-select:none }
+.ship-orders .helm-hint { max-width:270px }
+.ship-room { flex:1 0 100%; display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding-inline:4px; box-sizing:border-box }
+.ship-left { font-size:15px; font-weight:700; color:#9ff1e3; font-variant-numeric:tabular-nums }
+.helm-dial { width:148px; height:148px; flex:none; border-radius:50%; touch-action:none; cursor:grab; outline-offset:3px; user-select:none; -webkit-user-select:none }
+.helm-dial:active { cursor:grabbing }
+.helm-dial svg { width:100%; height:100%; display:block; pointer-events:none; overflow:visible; fill:none }
+.helm-dial .rim { fill:#3a2212; stroke:#eab363; stroke-width:2.4 }
+.helm-dial .full { fill:#8c4427 } .helm-dial .half { fill:#276a72 } .helm-dial .slow { fill:#358b8d } .helm-dial .hub { fill:#15383b; stroke:#f6ce7c; stroke-width:1.2 }
+.helm-dial .rose { stroke:#f6ce7c; stroke-width:1.6; stroke-linecap:round; opacity:.8 }
+.helm-dial .bow { fill:#c98a48; stroke:#2c170c; stroke-width:1.6; stroke-linejoin:round }
+.helm-dial .mast { stroke-width:2.2 }
+.helm-dial .order path { stroke:#fff3c4; stroke-width:3.4; stroke-linecap:round }
+.helm-dial .order circle { fill:#fff3c4; stroke:#3a2212; stroke-width:1.8 }
+.helm-dial[data-sails="3"] .order circle { fill:#ffb04d } .helm-dial[data-sails="3"] .full { fill:#b9512a }
+.helm-side { display:grid; grid-template-columns:auto auto; gap:8px; align-content:center; justify-items:center }
+.helm-side .ship-name { grid-column:1/-1 }
+/* On a low screen the wheel lies under the right thumb, the ship stays in view. */
+@media (max-height:520px) { .siege-orders.ship-orders.steering { left:auto; right:max(10px,env(safe-area-inset-right)); bottom:max(10px,env(safe-area-inset-bottom)); transform:none } }
+@media (max-width:480px) { .ship-orders:not(.steering,.loading) .ship-box { flex:1 0 100% } .siege-orders .ship-calm { max-width:none } }
+.pin-w, .pin-r, .pin-x, .pin-X { pointer-events:none; border-radius:50%; width:6px; height:6px; background:#f4fffb; box-shadow:0 0 0 1px #123e46aa; opacity:.85 }
+.pin-t, .pin-r, .pin-X { transition:opacity .35s ease-out }
+.siege-pin.faint { opacity:0 }
+.pin-r { width:16px; height:10px; background:none; border:2.5px solid #f4fffb; box-shadow:0 0 0 1px #123e46aa,inset 0 0 0 1px #123e4688 }
+.pin-x { width:7px; height:7px; background:#ff6a3d; box-shadow:0 0 0 1.2px #4a1208 }
+.pin-X { width:22px; height:22px; background:linear-gradient(45deg,#0000 42%,#ff6a3d 42% 58%,#0000 58%),linear-gradient(-45deg,#0000 42%,#ff6a3d 42% 58%,#0000 58%); box-shadow:none; filter:drop-shadow(0 0 1.5px #3a0d04); border-radius:0 }
+.pin-harbour { width:34px; height:34px; display:grid; place-items:center; background:radial-gradient(circle at 40% 30%,#35645f,#132f31); border:2px solid #f6ce7c; box-shadow:0 0 0 1.5px #3a2212,0 2px 6px #000a; z-index:5 }
+.pin-coast { width:17px; height:17px; border:2px solid #fff3c4; background:#3fb3a2; box-shadow:0 0 0 1.5px #1d3a34,0 2px 5px #0009; z-index:4 }
+.pin-found { border-color:#fff3c4; background:radial-gradient(circle at 40% 30%,#f0b452,#8b4d1d) }
+[dir=rtl] .ship-orders [data-order=next]::after { transform:scaleX(-1) }
+.pin-harbour svg { width:28px; height:28px }
+@media (prefers-reduced-motion:no-preference) {
+    .pin-harbour { animation:harbour-call 1.5s ease-in-out infinite }
+    @keyframes harbour-call { 50% { translate:0 -4px } }
+}
+@media (max-width:760px) { .ship-loading { grid-template-columns:minmax(0,1fr); max-height:31vh } .ship-slider { grid-template-columns:28px 102px minmax(72px,1fr) 5.3em } .siege-orders.ship-orders.loading { max-width:min(370px,96%) } }
+@media (max-width:360px) { .ship-slider { grid-template-columns:28px 78px minmax(56px,1fr) 5.3em } }
+
+.workplace-store > .sea-page { display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch; gap:.6rem; width:100% }
+.sea-page > div:not([class]) { display:grid; grid-template-columns:minmax(5em,27%) minmax(0,1fr); align-items:center; gap:.5em }
+.ship-progress { position:relative; height:13px; border-radius:7px; overflow:hidden; border:1px solid #d6b46c; background:#102a22 }
+.ship-progress::before { content:""; position:absolute; inset:0 auto 0 0; width:var(--done); background:linear-gradient(#ffe3a0,#e8a445); transition:width .4s }
+.ship-price { display:flex; justify-content:center; gap:1.1rem; font-size:1.2rem; font-weight:700; color:#ffe4a8 }
+.ship-price span { display:inline-flex; align-items:center; gap:.25rem }
+.ship-price canvas { width:2.3rem; height:2.3rem }
+.workplace .sea-page > .primary { justify-self:center; min-height:46px; padding:.4rem 1.4rem; font-weight:700 }
+.workplace .sea-page button:disabled { opacity:.42; filter:grayscale(.8); cursor:default; border-style:dashed }
+.ship-fleet { display:flex; flex-wrap:wrap; justify-content:center; gap:.45rem }
+.ship-fleet span { width:2.3rem; height:2.3rem; display:grid; place-items:center; border:1px dashed #ffffff3d; border-radius:.5rem; color:#ffe4a8 }
+.workplace .ship-fleet button { width:44px; height:44px; min-height:0; padding:0; display:grid; place-items:center; color:#ffe4a8; cursor:pointer }
+.ship-fleet svg { width:1.5rem; height:1.5rem; opacity:.16 }
+.ship-fleet .afloat { border:1px solid #d9b36c; background:#1d4a5c }
+.ship-fleet .afloat svg { opacity:1 }
+/* On the slip: a pale ship on hatched ground. */
+.ship-fleet .working { border:1px solid #d9b36c; background:repeating-linear-gradient(135deg,#6b4a24 0 5px,#4a3318 5px 10px) }
+.ship-fleet .working svg { opacity:.62 }
+.workplace .ship-why { margin:0; text-align:center; color:#ffc58c }
+.ship-site { display:flex; align-items:center; justify-content:space-between; gap:.8rem }
+.ship-site .ship-cancel { display:inline-flex; align-items:center; gap:.35rem; min-width:44px; min-height:44px; justify-content:center }
+.ship-cancel svg, .ship-cancel canvas { width:24px; height:24px; fill:currentColor }
+.ship-cancel.sure { background:linear-gradient(#814634,#45271f); color:#ffdab4 }
+.quay-goods { display:grid; grid-template-columns:repeat(auto-fill,minmax(54px,1fr)); gap:5px }
+.workplace .quay-goods button { position:relative; display:grid; justify-items:center; gap:0; min-height:58px; padding:3px 2px; line-height:1.1 }
+.quay-goods canvas { width:33px; height:33px; object-fit:contain }
+.quay-goods strong { font-variant-numeric:tabular-nums; font-size:1rem }
+.workplace .quay-goods span { display:inline-flex; align-items:baseline; justify-content:center; direction:ltr; white-space:pre; min-width:0 }
+.quay-goods small { color:#9ff1e3; font-size:.9rem; font-weight:700; margin:0 }
+.workplace .quay-hint { margin:0; text-align:center; font-size:.92rem; line-height:1.3; opacity:.85; unicode-bidi:plaintext }
+.quay-goods .none canvas { opacity:.42; filter:grayscale(.7) }
+.quay-goods .none strong { opacity:.5 }
+.workplace .quay-goods button[aria-pressed=true] { background:#f5c875; color:#312009; border-color:#ffdb94 }
+.quay-goods button[aria-pressed=true] small { color:#0c4f49 }
+.quay-keep { display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.45rem .6rem; border-radius:.6rem; background:#0c241c88 }
+.quay-keep span { line-height:1.3; unicode-bidi:plaintext }
+.quay-adjust { display:flex; align-items:center; gap:.4rem; direction:ltr }
+.workplace .quay-adjust button { width:44px; height:44px; padding:0; font-size:1.5rem }
+.quay-adjust strong { min-width:1.6em; text-align:center; font-size:1.25rem; font-variant-numeric:tabular-nums }
+.construction .build-tabs .sea-tab { display:inline-flex; align-items:center; justify-content:center; gap:.3em }
+.build-tabs .sea-tab svg { width:1.45em; height:1.45em; margin-block:-.15em }
+.build-tabs .sea-tab .sea-icon { width:auto; height:auto }
+@media (max-width:420px) { .build-tabs .sea-tab .sea-icon { display:none } }
+@media (max-height:760px) and (min-width:480px) {
+    .quay-goods { grid-template-columns:repeat(9,minmax(0,1fr)); gap:4px }
+    .workplace .quay-goods button { min-height:50px }
+    .quay-goods canvas { width:28px; height:28px }
+    .quay-goods strong { font-size:.95rem }
+    .quay-goods small { font-size:.82rem }
+}
+@media (max-height:430px) and (min-width:480px) {
+    .quay-goods { grid-template-columns:repeat(auto-fill,minmax(46px,1fr)) }
+    .workplace .quay-goods button { min-height:46px }
+    .quay-goods canvas { width:25px; height:25px }
+}
+/* Harbour, yard and ship on cards like those of the other pages. */
+.game-menu.construction .build-grid.nautic { grid-template-columns:repeat(auto-fill,minmax(min(8rem,100%),1fr)); grid-auto-rows:max-content; align-content:start }
+.game-menu.construction .build-grid.nautic canvas { height:6rem }
+.game-menu.construction .build-grid.nautic button span { overflow-wrap:anywhere; hyphens:auto; line-height:1.15 }
+@media (max-width:380px) {
+    .quay-goods { grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px }
+    .workplace .quay-goods button { min-height:47px }
+    .quay-goods canvas { width:26px; height:26px }
+}

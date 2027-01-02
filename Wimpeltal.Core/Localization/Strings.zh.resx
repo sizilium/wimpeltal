@@ -117,6 +117,11 @@
   <data name="Notification_LostLand" xml:space="preserve"><value>这座敌方建筑使你失去了部分领土。</value></data>
   <data name="Notification_LostLandWithFire" xml:space="preserve"><value>领土失守，建筑起火了。</value></data>
   <data name="Notification_MineEmpty" xml:space="preserve"><value>这座矿井已经枯竭。</value></data>
+  <data name="Notification_NewHarbour" xml:space="preserve"><value>新港口已建成。</value></data>
+  <data name="Notification_ShipLost" xml:space="preserve"><value>一艘船沉没了，船员已安全上岸。</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>你的新船已经下水。</value></data>
+  <data name="Notification_ShipEquipped" xml:space="preserve"><value>一切都已装船！船只可以去开拓新岛屿了。</value></data>
+  <data name="Notification_SeaGift" xml:space="preserve"><value>盟友的船给你送来了货物。</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>新仓库已建成。</value></data>
   <data name="Notification_OneHourSinceSave" xml:space="preserve"><value>距上次保存已过一小时。</value></data>
   <data name="Notification_PlayerLeft" xml:space="preserve"><value>该玩家离开了游戏。</value></data>
@@ -638,4 +643,10 @@
   <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>听见车轮声了吗？我的石匠生意兴隆。</value></data>
   <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>站在新哨所里，我已经看好了下一处工地。</value></data>
   <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>好阵地离采石场都不远。</value></data>
+  <data name="MissionText_Voyage_Subtitle" xml:space="preserve"><value>第一次航行</value></data>
+  <data name="MissionText_Voyage_Briefing" xml:space="preserve"><value>你的岛上几乎没有石头，对面的岩石岛上却多得很。建造港口、船厂和一艘船，在对岸建立一座港口，把十二块石头运回家。你的邻居 Balduin 不会开战。</value></data>
+  <data name="MissionText_Voyage_Epilogue" xml:space="preserve"><value>第一批石头已经堆在自己的码头上。Balduin 在另一座岛上挥着帽子。</value></data>
+  <data name="MissionGoal_ShipLaunched" xml:space="preserve"><value>下水的船只</value></data>
+  <data name="MissionGoal_HarbourFounded" xml:space="preserve"><value>其他岛上的港口</value></data>
+  <data name="MissionGoal_StoneShipped" xml:space="preserve"><value>从海上运回的石头</value></data>
 </root>

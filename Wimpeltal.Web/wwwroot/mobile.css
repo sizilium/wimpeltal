@@ -62,7 +62,7 @@
     }
     #touch-setup article + article { border-top:1px solid #d0c4964a; }
     #touch-setup article canvas { grid-row:span 2; border-bottom:3px solid var(--team); border-radius:40%; }
-    #touch-setup article strong { grid-column:2/-1; padding-left:.2rem; }
+    #touch-setup article strong { grid-column:2/-1; padding-inline-start:.2rem; }
     #touch-setup article span:only-of-type { grid-column:2/-1; }
     #touch-setup article span { text-align:center; color:#efe5cc; font-size:clamp(.75rem,3.55vw,.92rem); overflow-wrap:anywhere; }
     #touch-setup article b {
@@ -331,7 +331,7 @@
     #touch-setup:not(.custom-setup) section { grid-area:1/2/4/3; }
     #touch-setup article { padding:.25rem 0; grid-template-columns:48px repeat(2,minmax(0,1fr)); }
     #touch-setup article span { font-size:.8rem; }
-    #stage #touch-start { grid-area:3/1; padding:.35rem .65rem; }
+    #stage #touch-start { grid-area:3/1; padding:.35rem .65rem; line-height:1.1; }
     }
     .game-menu { padding:.4rem .7rem; }
     .game-menu header { margin-bottom:.18rem; }
@@ -368,7 +368,7 @@
 @media (max-width: 420px) {
     #touch-setup article { grid-template-columns:repeat(2,minmax(0,1fr)); }
     #touch-setup article canvas { grid-column:1; grid-row:1; width:44px; }
-    #touch-setup article strong { grid-column:1/-1; grid-row:1; padding-left:51px; }
+    #touch-setup article strong { grid-column:1/-1; grid-row:1; padding-inline-start:51px; }
     #touch-setup article span:only-of-type { grid-column:1/-1; }
     #touch-setup header strong { font-size:.9rem; }
     #touch-setup article strong { font-size:.88rem; }

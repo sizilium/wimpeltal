@@ -18,7 +18,7 @@ import harness
 
 FIXTURES = harness.ROOT / "Wimpeltal.Test" / "Fixtures" / "Saves"
 # format -> saved game time in seconds (see Fixtures/Saves/README.md)
-LEGACY = {0: 360, 1: 420, 2: 0, 3: 469, 4: 284, 5: 355, 6: 173, 7: 507, 8: 617, 9: 369, 10: 281, 11: 316, 12: 300}
+LEGACY = {0: 360, 1: 420, 2: 0, 3: 469, 4: 284, 5: 355, 6: 173, 7: 507, 8: 617, 9: 369, 10: 281, 11: 316, 12: 300, 13: 74}
 assert {p.name for p in FIXTURES.glob("format-*.save.gz")} == {
     f"format-{version}.save.gz" for version in LEGACY
 }, "Update LEGACY when adding a reference save"

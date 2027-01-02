@@ -296,6 +296,12 @@ class CoopTests(unittest.TestCase):
         joined = self.multi(self.guest, "join", maxRuleset=72, code=room["code"])
         self.assertEqual(joined["island"], 1)
 
+    def test_73_offers_several_islands(self):
+        self.multi(self.host, "host", 400, coop=True, maxRuleset=73, island=3)
+        room = self.multi(self.host, "host", coop=True, maxRuleset=73, island=2)
+        self.room = room["room"]
+        self.assertEqual(room["island"], 2)
+
     def test_older_rooms_have_no_island(self):
         room = self.multi(self.host, "host", coop=True, maxRuleset=71, island=1)
         self.room = room["room"]
@@ -303,7 +309,7 @@ class CoopTests(unittest.TestCase):
 
     def test_capabilities_and_limits(self):
         _, features = self.service.handle(dict(REQUEST_METHOD="GET", QUERY_STRING="providers"))
-        self.assertEqual((features["multiSeats"], features["coopSeats"], features["maxRuleset"]), (4, 8, 72))
+        self.assertEqual((features["multiSeats"], features["coopSeats"], features["maxRuleset"]), (4, 8, 73))
         for bad in [dict(coop=1), dict(coop="true"), dict(coop=None), dict(humans=1),
                     dict(humans=5), dict(humans=4, mapSize=6), dict(humans=4, ai=3), dict(ai=1), dict(ai=3), dict(mapSize=4), dict(mapSize=7),
                     dict(humans=3, mapSize=5), dict(humans=3, ai=2),

@@ -247,6 +247,20 @@ if (!$CleanBuild -and !$TestPrebuilt) {
         $objects = Join-Path $cacheRoot $key
     } catch { Write-Host 'Zwischenspeicher belegt (anderer Build läuft): baue in einem eigenen Ordner.' }
 }
+# The compiler compares file dates only. A copied source keeps its old date, and the cache
+# then keeps old texts or old code. Whenever a content differs from the last complete build,
+# both own assemblies and all language files are made anew. The libraries stay compiled.
+$builtFrom = Join-Path $objects 'built-from.txt'
+$sourcesNow = if (!$TestPrebuilt) { (Get-WebInputs).runtime }
+if ($cacheLock -and !((Test-Path -LiteralPath $builtFrom) -and [IO.File]::ReadAllText($builtFrom) -ceq $sourcesNow)) {
+    [IO.File]::Delete($builtFrom)
+    foreach ($root in $objects, (Join-Path $objects 'lite-build'), (Join-Path $objects 'tablet-build')) {
+        foreach ($old in "$root/obj/Wimpeltal.Core/release", "$root/bin/Wimpeltal.Core", "$root/bin/Wimpeltal.Web") {
+            if (Test-Path -LiteralPath $old) { Remove-Item -LiteralPath $old -Recurse -Force }
+        }
+        foreach ($old in "$root/obj/Wimpeltal.Web/release/Wimpeltal.Web.dll", "$root/obj/Wimpeltal.Web/release/Wimpeltal.Web.pdb") { if (Test-Path -LiteralPath $old) { [IO.File]::Delete($old) } }
+    }
+}
 $liteArtifacts = Join-Path $objects 'lite-build'
 function Get-LiteArguments {
     return @('publish', $project, '-c', 'Release', '--artifacts-path', $liteArtifacts, '-o', $liteBuild, $engineNumber,
@@ -297,6 +311,12 @@ if ($runGate) {
     $csharpInputs = Get-CSharpInputs
     $csharpBefore = if (!$AllTests) { (Get-PassedTests -ReceiptRoot $history)["csharp|$csharpInputs"] }
     if ($csharpBefore) { Write-Host "C#-Tests: Quellen unverändert seit $csharpBefore, nicht wiederholt." }
+}
+if ($runGate -and !$csharpBefore) {
+    # Same trap with file dates as above: tests must never run on old code.
+    foreach ($old in (Join-Path $objects 'tests/bin'), (Join-Path $objects 'tests/obj')) {
+        if (Test-Path -LiteralPath $old) { Get-ChildItem -LiteralPath $old -Recurse -Directory -Filter 'release' | Remove-Item -Recurse -Force }
+    }
 }
 if ($runGate -and !$csharpBefore -and !$TestPrebuilt -and $sideBySide) { $testSide = Start-Side 'csharp' $testArguments }
 $extra = @()
@@ -362,6 +382,10 @@ foreach ($root in $runtimeRoots) {
         }
     }
 }
+if ($cacheLock -and !$reuseMain -and !$reuseLite -and !$reuseTablet -and $withLite) {
+    if ($sourcesNow -ne (Get-WebInputs).runtime) { throw 'Quellen während der Übersetzung geändert. Bitte neu bauen.' }
+    [IO.File]::WriteAllText($builtFrom, $sourcesNow)
+}
 if ($outputStore -and !($reuseMain -and $reuseLite -and $reuseTablet)) {
     $after = Get-WebInputs
     if ($inputs.main -ne $after.main) { throw 'Quellen während der Übersetzung geändert. Kein Cache geschrieben.' }
@@ -383,7 +407,7 @@ $requiredAssets = 'sw.js', 'diagnose.html', 'privacy.html', 'LICENSE.txt', 'wimp
     'goods.webp', 'settlement-markers.webp', 'workers-directions.webp', 'workers-turn.webp', 'player-portraits.webp', 'scaffolds.js', 'building-stages.js', 'landmarks.js', 'birds.js', 'squirrel.js', 'geologist.js', 'professions-alternate.webp', 'professions.webp', 'bow-portraits.webp', 'bow-galleries.webp', 'bowyer.webp',
     'audio/talwind.mp3', 'audio/muehlbach.mp3', 'audio/marktsonntag.mp3', 'audio/abendrot.mp3',
     'audio/kornwind.mp3', 'audio/weiden.mp3', 'audio/zunft.mp3', 'audio/burgwacht.mp3', 'audio/wirtshaus.mp3', 'audio/wachtausch.mp3', 'audio/obstgarten.mp3', 'duel-craft.wav', 'fanfare.mp3', 'fireworks.mp3'
-$requiredAssets += "intro/landscape-phone.mp4","art/siege-ui.webp","art/siege-attack.svg","art/siege-cut.svg","art/tribock.webp","result-storm.webp"
+$requiredAssets += "intro/landscape-phone.mp4","art/siege-ui.webp","art/sea-houses.webp","art/sea-works.webp","art/sea-stages.webp","art/ship-ui.webp","art/siege-attack.svg","art/siege-cut.svg","art/siege-watch.svg","art/tribock.webp","result-storm.webp"
 foreach ($shape in 'landscape','portrait') {
     foreach ($quality in 'low','high') { $requiredAssets += "intro/$shape-$quality.mp4" }
 }
@@ -398,7 +422,7 @@ foreach ($language in $advisorLanguages) {
     foreach ($key in $advisorTakes) {
         if ($key -cnotmatch '^[a-zA-Z]+[0-9]*$' -or !$captions[$key]) { throw "Fehlender Beratertext $language/$key" }
         # No recordings yet, text only (see 'silent' in advisor-panel.js).
-        if ($key -notin 'show','close','megaJam','tribockGoods','tribockTrees') { $requiredAssets += "audio/advisor/$language/$key.mp3" }
+        if ($key -notin 'show','close','megaJam','tribockGoods','tribockTrees','seaHarbour','seaCoast','seaSite','seaYard','seaOrder','seaWaitBoards','seaWaitSteel','seaLaunch','seaFirst','seaVoyage','seaVoyageShip','seaVoyageStone','seaBump','seaBeyond','seaFull','seaEmpty','seaQueue','seaAlly','seaStranded','seaLand','seaTribock') { $requiredAssets += "audio/advisor/$language/$key.mp3" }
     }
 }
 foreach ($asset in $requiredAssets) {
@@ -674,6 +698,10 @@ $buildInfo = [ordered]@{
     tools = $tools
     # The test gate (C# suite and web gate set) passed for exactly this content.
     tested = [bool]$runGate
+}
+if (!$TestPrebuilt) {
+    & py -E -X utf8 (Join-Path $PSScriptRoot 'check-strings.py') $stage
+    if ($LASTEXITCODE) { throw 'Im Paket fehlen Texte oder sind veraltet.' }
 }
 [IO.File]::WriteAllText((Join-Path $stage 'build.json'), ($buildInfo | ConvertTo-Json -Depth 4), [Text.UTF8Encoding]::new($false))
 

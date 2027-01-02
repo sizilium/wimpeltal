@@ -87,11 +87,11 @@ internal sealed partial class SettlementAdvisor
         var served = new HashSet<uint>();
         Connect(castle, served, anticipateBridges: true);
         foreach (var b in buildings)
-            if (b.BuildingType == Works.Stock && b.IsDone && b.Inventory != null)
+            if (b.BuildingType is Works.Stock or Works.Harbour && b.IsDone && b.Inventory != null)
                 Connect(b, served, anticipateBridges: true);
         foreach (var b in buildings)
         {
-            if (served.Contains(b.FlagIndex) || dryFisheries.Contains(b.Index) ||
+            if (served.Contains(b.FlagIndex) || b.BuildingType == Works.Harbour && game.IsOutpost(b.Index) || dryFisheries.Contains(b.Index) ||
                 game.GetFlag(b.FlagIndex) is not { } flag) continue;
             if (hints.Any(h => h.Key is "cancelHouse" or "cancelExtra" &&
                 game.GetBuildingAtPosition(h.Position)?.BuildingType == b.BuildingType ||

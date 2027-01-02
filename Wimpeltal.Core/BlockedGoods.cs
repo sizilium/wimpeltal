@@ -165,7 +165,8 @@ internal partial class Flag
 {
     // The archer tower of the castle still receives what it has ordered.
     internal bool Accepts(Resource.Type good) => AcceptsResources() &&
-        !(Building is { } house && house.HasInventory() && house.Inventory?.Blocks(good) == true && !house.Needs(good));
+        !(Building is { } house && house.HasInventory() && (house.Inventory?.Blocks(good) == true ||
+            house.BuildingType == Building.Type.Harbour && house.Inventory is { } quay && Game.HarbourRoom(quay, good) == 0) && !house.Needs(good));
 }
 
 internal partial class Building

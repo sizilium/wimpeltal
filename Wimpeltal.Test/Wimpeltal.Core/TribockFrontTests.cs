@@ -115,6 +115,7 @@ public class TribockFrontTests
                     t.Position = pos;
                     t.FinishedAt = game.GameTime;
                     t.Phase = SiegePhase.Idle;
+                    t.AutoWatch = false;
                     t.GuardTarget = 4;
                     t.Stones = Tribock.Capacity;
                     Assert.IsTrue(t.CanStand(pos));

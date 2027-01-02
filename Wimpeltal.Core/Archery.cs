@@ -75,6 +75,7 @@ public partial class Game
             if (post.ArcherCount == 0 || AreAllies(post.Player, patrol.Player)) continue;
             foreach (var bow in post.Archers)
             {
+                if (bow.Aboard) continue;
                 uint target = bow.ExposedAt;
                 if ((ArcherPaceRules ? target == post.Position : !bow.InField) ||
                     Map.Distance(home.Position, target) > radius) continue;
@@ -288,7 +289,7 @@ internal sealed partial class Bowman
         Position = Previous = home.Position;
     }
 
-    internal bool ReadyToFollow => home.BowGuardEnabled && home.BowCapacity > 0 && !Away && Ammo > 0 &&
+    internal bool ReadyToFollow => Boat == 0 && home.BowGuardEnabled && home.BowCapacity > 0 && !Away && Ammo > 0 &&
         ReloadSeconds == 0;
 
     internal bool Follow(Serf knight)
@@ -304,7 +305,7 @@ internal sealed partial class Bowman
     {
         if (game.RulesV26 && (Progress < 1 || (Drawing ? DrawingFor : 0) != reserved ||
             reserved != 0 && (Origin != Position || game.SimulationTicks - DrawStart < ReleaseTick))) return false;
-        if (DuelVolley || Returning && !wandering || !home.BowGuardEnabled || home.BowCapacity == 0 || Ammo == 0 || ReloadSeconds != 0 || ShotAge < 15 * Global.TICKS_PER_SEC) return false;
+        if (Aboard || DuelVolley || Returning && !wandering || !home.BowGuardEnabled || home.BowCapacity == 0 || Ammo == 0 || ReloadSeconds != 0 || ShotAge < 15 * Global.TICKS_PER_SEC) return false;
         return (!InField || leader != 0 || wandering) && WithinRange(target);
     }
 
@@ -445,10 +446,13 @@ internal sealed partial class Bowman
     }
 
     bool CanEscort(Serf knight) => knight is { IsKnight: true } && knight.Player == home.Player &&
+        (Boat == 0 || Lender is not { Recall: true }) && (Boat != 0 && knight.Boat == Boat && knight.SerfState == Serf.State.Ashore ||
         knight.SerfState is (Serf.State.KnightLeaveForWalkToFight or Serf.State.LeavingBuilding or Serf.State.KnightFreeWalking or
             Serf.State.KnightOccupyEnemyBuilding or Serf.State.KnightEngagingBuilding or
             Serf.State.KnightPrepareAttacking or Serf.State.KnightAttacking or
-            Serf.State.KnightAttackingVictory or >= Serf.State.KnightEngageDefendingFree and <= Serf.State.KnightAttackingFreeWait);
+            Serf.State.KnightAttackingVictory or >= Serf.State.KnightEngageDefendingFree and <= Serf.State.KnightAttackingFreeWait));
+
+    internal bool Leads(uint knight) => leader == knight;
 
     Serf NextAttacker(Serf fallen)
     {
@@ -470,6 +474,16 @@ internal sealed partial class Bowman
 
     internal bool Advance(bool justArrived = false)
     {
+        if (Aboard)
+        {
+            if (Lender == null) FerryHome();
+            return true;
+        }
+        if (Boat != 0 && leader == 0 && AtHome && !Drawing && !PendingSalvo)
+        {
+            AdvanceToBoat(justArrived);
+            return true;
+        }
         if (!Away) return true;
         var escort = leader == 0 ? null : game.GetSerf(leader);
         if (game.RulesV56 && escort is { SerfType: Serf.Type.Dead } && escort.Player == home.Player &&
@@ -516,6 +530,7 @@ internal sealed partial class Bowman
         if (game.RulesV39 && enemies == 0 && (StandsForSalvo ||
             game.TimedSalvos && leader != 0 && EngageGallery(escort) || HelpNearbyDuel() ||
             AimAtEngine(escort) || AimAtMerchant())) return true;
+        if (AdvanceToBoat(justArrived)) return true;
         if (leader == 0 && Position == gate)
         {
             Move(home.Position, justArrived);

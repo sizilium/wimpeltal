@@ -9,8 +9,20 @@ internal partial class Serf
     // an arrival in the queue at the gate, or a free scan of all towers.
     void CheckApproachVolley(uint previous)
     {
-        if (Position == previous || SerfState != State.KnightFreeWalking ||
-            ActiveAssault is not { BowGuardEnabled: true, BowCapacity: > 0 } post) return;
+        if (Position == previous || SerfState != State.KnightFreeWalking) return;
+        if (Boat == 0) { CheckApproachVolley(previous, ActiveAssault); return; }
+        // Men from a ship come under fire from every post whose archers see them.
+        foreach (var post in Game.Buildings)
+            if (post.ArcherCount != 0 && !post.IsBurning && !Game.AreAllies(post.Player, Player)) CheckApproachVolley(previous, post);
+    }
+
+    // Whether archers of this post may shoot at him on his march.
+    internal bool Marches(Building post) => SerfState == State.KnightFreeWalking &&
+        (ActiveAssault == post || Boat != 0 && !Game.AreAllies(post.Player, Player));
+
+    void CheckApproachVolley(uint previous, Building post)
+    {
+        if (post is not { BowGuardEnabled: true, BowCapacity: > 0 }) return;
         int range = Game.Map.Distance(post.Position, previous);
         if (range < 3 || range > post.BowRange || Game.Map.Distance(post.Position, Position) >= range) return;
         Bowman ready = null;
@@ -107,7 +119,7 @@ internal sealed partial class Bowman
     internal void AdvanceApproachVolley()
     {
         var knight = Marcher;
-        if (knight is not { SerfState: Serf.State.KnightFreeWalking } || knight.ActiveAssault != home ||
+        if (knight?.Marches(home) != true ||
             !AtHome || !home.BowGuardEnabled || home.BowCapacity == 0 || !WithinRange(knight.Position) ||
             game.GetSerfAtPosition(knight.Position) != knight || Drawing && Ammo == 0)
         {

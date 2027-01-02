@@ -7,12 +7,13 @@ import { goods } from "./distribution.js";
 import { tradePanel } from "./trade.js";
 import { bowCosts, bowStock } from "./bow-goods.js";
 import { siegeName, siegePicture } from "./siege-ui.js";
+import { seaPage } from "./sea-pages.js";
 
 // Preserve Building.Type indices across save versions, including the retired slot.
 const buildings = [null,"Fisher","Lumberjack",null,"Stonecutter","StoneMine","CoalMine",
     "IronMine","GoldMine","Forester","Stock","Hut","Farm","Butcher","PigFarm","Mill","Baker",
     "Sawmill","SteelSmelter",null,"WeaponSmith","Tower","Fortress","GoldSmelter","Castle","Residence","TrainingArena",
-    "Brewery","Tavern","Merchant","Bowyer"];
+    "Brewery","Tavern","Merchant","Bowyer","Harbour","Shipyard"];
 const beer = 26, foodGroup = 27;
 // PopupBox.WagonSiteKind: the yard of a trebuchet, not a Building.Type.
 export const wagonSite = 99;
@@ -133,11 +134,15 @@ export function prepareWorkplace(menu, host, sheets, t, invoke) {
     const guestList = node("div","","tavern-guests");
     const clock = seconds => Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2,"0");
     let last = "", arena = false;
+    const nautic = seaPage(store,sheets,t,invoke);
     const project = invoke("SelectedMonument");
     let landmark, gauge;
     function refresh(data = invoke("DistributionValues",menu)) {
         if (!data.length) return;
         const [page, type, portrait, state, ...details] = data;
+        const atSea = page === 10 || page === 11;
+        const berth = atSea ? nautic(data) : null;
+        if (atSea) details.length = 0;
         // Avoid re-creating all icon canvases and resetting scroll or focus
         // every time a stay or an active bonus loses a second.
         const worker = page === 4 || page === 5;
@@ -186,7 +191,7 @@ export function prepareWorkplace(menu, host, sheets, t, invoke) {
             // Only raw materials belong on the shelf. The recipes show the products.
             stable = [details[8],details[10]];
         }
-        const fingerprint = [page,type,portrait,state,visiting,!!bonus,...stable,...guests.filter((_,i)=>i%2===0)].join();
+        const fingerprint = [page,type,portrait,state,berth,visiting,!!bonus,...stable,...guests.filter((_,i)=>i%2===0)].join();
         if (fingerprint === last) {
             if (tavern) updateTimers();
             return;
@@ -338,6 +343,8 @@ export function prepareWorkplace(menu, host, sheets, t, invoke) {
                 ).replace("{m}", duration/60);
                 break;
             }
+            case 11:
+            case 10:
             case 9:
             case 6:
             case 5:
@@ -399,10 +406,11 @@ export function prepareWorkplace(menu, host, sheets, t, invoke) {
             description.textContent = help;
             caption.append(description);
         }
+        if (berth) caption.firstChild.textContent = berth;
         hero.replaceChildren(illustration,caption);
         if (focused != null)
             (caption.querySelector('[data-knight="' + focused + '"]') ?? close).focus({preventScroll:true});
-        store.replaceChildren();
+        if (!atSea) store.replaceChildren();
         const onSite = () => node("h3",say("Vorrat vor Ort","On site","Scorte sul posto","Stock sur place","Existencias locales","Ter plaatse"));
         if (bowyer) store.append(onSite(),...bowStock(sheets,t,[[6,stable[0]],[11,stable[1]]]));
         else if (stock.length) {

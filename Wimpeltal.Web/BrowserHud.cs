@@ -54,6 +54,7 @@ internal sealed partial class BrowserView
             return false;
         // Keep the terrain anchored under the finger, independent of mouse preferences.
         double scale = 1 + Zoom * .5;
+        followShip = false;
         ui.Viewport.ScrollMapByPixels(-dx / scale, -dy / scale);
         return true;
     }
@@ -139,6 +140,12 @@ internal sealed partial class BrowserView
     void UpdateHud(Interface ui)
     {
         var message = ui?.NotificationBox?.Displayed == true ? ui.NotificationBox : null;
+        // Without a text there is nothing to read, and nobody could close it: the panel would stay away.
+        if (message != null && string.IsNullOrEmpty(message.Message))
+        {
+            ui.CloseMessage();
+            message = null;
+        }
         if (currentMessage != message?.CurrentNotification)
         {
             currentMessage = message?.CurrentNotification;

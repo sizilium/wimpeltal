@@ -87,7 +87,7 @@ namespace Wimpeltal.AIStates
             // the normal garrison count. Never reserve a disconnected outpost.
             if (game.MissionLevel == 14 && game.MissionRiver.Length > 0 &&
                 type is Building.Type.Hut or Building.Type.Tower or Building.Type.Fortress &&
-                !game.GetPlayerBuildings(player).Any(b => !b.IsBurning && b.IsMilitary(false) && game.GuardsRiver(b.Position)))
+                !SeaStrategy.AtHome(player, game.GetPlayerBuildings(player)).Any(b => !b.IsBurning && b.IsMilitary(false) && game.GuardsRiver(b.Position)))
             {
                 for (uint i = 1; i < 37; ++i)
                 foreach (uint water in game.MissionRiver)
@@ -236,7 +236,7 @@ namespace Wimpeltal.AIStates
                 // Recheck costly industry after a delayed search. In hard times
                 // early huts and food producers can still queue ahead of supply.
                 bool industry = type is Building.Type.SteelSmelter or Building.Type.GoldSmelter or Building.Type.WeaponSmith;
-                if ((!industry || ai.HasResourcesForBuilding(type)) && game.BuildBuilding(builtPosition, type, player))
+                if ((!industry || ai.HasResourcesForBuilding(type)) && SeaStrategy.OnHomeIsle(player, builtPosition) && game.BuildBuilding(builtPosition, type, player))
                 {
                     NextState = ai.CreateRandomDelayedState(AI.State.LinkBuilding, 0, (5 - (int)playerInfo.Intelligence / 9) * 1000, builtPosition);
                 }
@@ -310,7 +310,7 @@ namespace Wimpeltal.AIStates
             if (game.MissionLevel == 6 && game.MissionRiver.Any(p => map.GetOwner(p) == player.Index)) return null;
             uint anchor = player.CastlePosition;
             int best = Distance(anchor);
-            foreach (var b in game.GetPlayerBuildings(player))
+            foreach (var b in SeaStrategy.AtHome(player, game.GetPlayerBuildings(player)))
             {
                 if (!b.IsMilitary(false) || b.IsBurning) continue;
                 int distance = Distance(b.Position);
@@ -373,7 +373,7 @@ namespace Wimpeltal.AIStates
             {
                 case Building.Type.TrainingArena:
                 {
-                    var posts = game.GetPlayerBuildings(player).Where(b => b.HasTrainingReserve)
+                    var posts = SeaStrategy.AtHome(player, game.GetPlayerBuildings(player)).Where(b => b.HasTrainingReserve)
                         .OrderBy(b => game.Map.Distance(b.Position, player.CastlePosition)).Take(6).ToArray();
                     if (posts.Length < 2) return Global.INVALID_MAPPOS;
                     var anchor = posts[tries % posts.Length];
@@ -501,7 +501,7 @@ namespace Wimpeltal.AIStates
                                 return int.MaxValue - minDistance;
                             };
 
-                            foreach (var building in game.GetPlayerBuildings(player).Where(playerBuilding => playerBuilding.IsMilitary()))
+                            foreach (var building in SeaStrategy.AtHome(player, game.GetPlayerBuildings(player)).Where(playerBuilding => playerBuilding.IsMilitary()))
                             {
                                 var target = Pathfinder.FindNearestSpot(game.Map, building.Position, targetFunc, costFunction, searchRange);
 
@@ -804,7 +804,7 @@ namespace Wimpeltal.AIStates
 
         uint FindSpotNearBuilding(Game game, Player player, Building.Type buildingType, int maxInArea = int.MaxValue)
         {
-            var buildings = game.GetPlayerBuildings(player).Where(building => building.BuildingType == buildingType).ToList();
+            var buildings = SeaStrategy.AtHome(player, game.GetPlayerBuildings(player)).Where(building => building.BuildingType == buildingType).ToList();
 
             while (buildings.Count > 0)
             {
@@ -860,7 +860,7 @@ namespace Wimpeltal.AIStates
         uint FindSpotWithFish(Game game, Player player, int intelligence, int maxInArea = int.MaxValue)
         {
             // search for fish near castle, fishers and military buildings
-            var buildings = game.GetPlayerBuildings(player).Where(building =>
+            var buildings = SeaStrategy.AtHome(player, game.GetPlayerBuildings(player)).Where(building =>
                 building.BuildingType == Building.Type.Castle ||
                 building.BuildingType == Building.Type.Fisher ||
                 building.BuildingType == Building.Type.Hut ||
@@ -903,7 +903,7 @@ namespace Wimpeltal.AIStates
         uint FindSpotWithTrees(Game game, Player player, int intelligence, int minTrees = 6, int maxInArea = int.MaxValue)
         {
             // search for trees near castle, lumberjacks, foresters and military buildings
-            var buildings = game.GetPlayerBuildings(player).Where(playerBuilding =>
+            var buildings = SeaStrategy.AtHome(player, game.GetPlayerBuildings(player)).Where(playerBuilding =>
                 playerBuilding.BuildingType == Building.Type.Castle ||
                 playerBuilding.BuildingType == Building.Type.Forester ||
                 playerBuilding.BuildingType == Building.Type.Lumberjack ||
@@ -948,7 +948,7 @@ namespace Wimpeltal.AIStates
         {
             var map = game.Map;
             var routes = ai.LinkRoutes(Building.Type.Stonecutter);
-            foreach (var building in game.GetPlayerBuildings(player))
+            foreach (var building in SeaStrategy.AtHome(player, game.GetPlayerBuildings(player)))
             {
                 if (!building.IsMilitary() || building.IsBurning)
                     continue;
@@ -969,7 +969,7 @@ namespace Wimpeltal.AIStates
         uint FindSpotWithStones(Game game, Player player, int intelligence, int maxInArea = int.MaxValue)
         {
             // search for stones near castle, stonecutters and military buildings
-            var buildings = game.GetPlayerBuildings(player).Where(building =>
+            var buildings = SeaStrategy.AtHome(player, game.GetPlayerBuildings(player)).Where(building =>
                 building.BuildingType == Building.Type.Castle ||
                 building.BuildingType == Building.Type.Stonecutter ||
                 building.BuildingType == Building.Type.Hut ||
@@ -1028,7 +1028,7 @@ namespace Wimpeltal.AIStates
         uint FindSpotNearBorder(Game game, Player player, int intelligence, int maxInArea = int.MaxValue)
         {
             var map = game.Map;
-            var baseBuildings = game.GetPlayerBuildings(player)
+            var baseBuildings = SeaStrategy.AtHome(player, game.GetPlayerBuildings(player))
                 .Where(building => building.IsMilitary())
                 .Select(building => new { Building = building, FreeLand = CountPositionsWithoutOwner(map, building.Position, PositionsInRadius9) })
                 .Where(entry => entry.FreeLand >= MinLandGainForMilitaryBuilding)
@@ -1059,7 +1059,7 @@ namespace Wimpeltal.AIStates
 
         uint FindSpotNearOtherMilitaryBuildings(Game game, Player player, int intelligence, int maxInArea = int.MaxValue)
         {
-            var militaryBuildings = game.GetPlayerBuildings(player).Where(building => building.IsMilitary());
+            var militaryBuildings = SeaStrategy.AtHome(player, game.GetPlayerBuildings(player)).Where(building => building.IsMilitary());
             var possibleBaseBuildings = new List<Building>();
             Building bestBaseBuilding = null;
 
@@ -1112,7 +1112,7 @@ namespace Wimpeltal.AIStates
 
         uint FindSpotForStock(Game game, Player player, int intelligence, int maxInArea = int.MaxValue)
         {
-            var militaryBuildings = game.GetPlayerBuildings(player).Where(building => building.IsMilitary(false));
+            var militaryBuildings = SeaStrategy.AtHome(player, game.GetPlayerBuildings(player)).Where(building => building.IsMilitary(false));
             var possibleBaseBuildings = new List<Building>();
 
             foreach (var militaryBuilding in militaryBuildings)
@@ -1262,7 +1262,7 @@ namespace Wimpeltal.AIStates
             var map = game.Map;
             var candidates = new List<(MapPos Building, MapPos Target, int Distance)>();
 
-            foreach (var building in game.GetPlayerBuildings(player).Where(building => building.IsMilitary(false)))
+            foreach (var building in SeaStrategy.AtHome(player, game.GetPlayerBuildings(player)).Where(building => building.IsMilitary(false)))
             {
                 var bestTarget = Global.INVALID_MAPPOS;
                 int bestDistance = int.MaxValue;

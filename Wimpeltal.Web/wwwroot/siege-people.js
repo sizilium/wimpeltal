@@ -80,6 +80,17 @@ export function shield(c,x,y) {
     c.drawImage(stowed,x-3,y-3,6,6);
 }
 
+// Brown hair for somebody whose hat is in the air.
+function bareHead(c,view) {
+    const hair=c.createLinearGradient(-2,0,2,4);
+    hair.addColorStop(0,"#a9743c"); hair.addColorStop(.6,"#6d4121"); hair.addColorStop(1,"#3a2013");
+    const x=view?0:-.1;
+    c.beginPath(); c.ellipse(x,3.1,2.35,view===2?2.75:2.35,0,view===2?0:Math.PI*.98,view===2?7:Math.PI*2.02);
+    if(view!==2) c.quadraticCurveTo(x+1.2,1.7,x+(view?0:.9),1.9);
+    c.closePath();
+    c.fillStyle=hair; c.fill(); c.strokeStyle="#2b170e"; c.lineWidth=.4; c.stroke();
+}
+
 function apron(view) {
     if(!aprons[view]) {
         const image=layer(64,64);
@@ -177,7 +188,12 @@ export function operator(c,feet,bearing,role,team,gait,hands,bend=0,builder=fals
         c.restore();
         c.drawImage(figure,0,0,104,36,-13,0,26,9);
     }
-    if(builder) c.drawImage(apron([0,1,5][view]),-8,-2,16,16);
+    if(builder==="bare") bareHead(c,view);
+    if(builder) {
+        // Without the hat only the part below the chin is worn.
+        const top=builder==="bare"?34:0;
+        c.drawImage(apron([0,1,5][view]),0,top,64,64-top,-8,-2+top/4,16,16-top/4);
+    }
     else paintKnightKit(c,[0,1,5][view],rank,team);
     c.restore();
     if(working&&view!==2&&!carry) arm(false);

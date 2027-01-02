@@ -121,6 +121,7 @@ public class TribockPlaygroundTests
                 t.Phase = SiegePhase.Idle;
                 t.Position = tile;
                 t.FinishedAt = game.GameTime;
+                t.AutoWatch = false;
                 t.GuardTarget = 3;
                 t.Stones = Tribock.Capacity;
                 Assert.IsTrue(t.CanStand(tile), Coords(tile));

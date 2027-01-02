@@ -168,6 +168,11 @@
   <data name="Notification_MineEmpty" xml:space="preserve">
     <value>Fyndigheten i gruvan är slut.</value>
   </data>
+  <data name="Notification_NewHarbour" xml:space="preserve"><value>En ny hamn har byggts.</value></data>
+  <data name="Notification_ShipLost" xml:space="preserve"><value>Ett skepp har sjunkit. Besättningen är i land.</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Ditt nya skepp har sjösatts.</value></data>
+  <data name="Notification_ShipEquipped" xml:space="preserve"><value>Allt ombord! Skeppet kan bosätta en ny ö.</value></data>
+  <data name="Notification_SeaGift" xml:space="preserve"><value>En allierads skepp har kommit med varor till dig.</value></data>
   <data name="Notification_NewStock" xml:space="preserve">
     <value>Ett nytt lager har byggts.</value>
     <comment>Stock means a warehouse building.</comment>
@@ -894,4 +899,10 @@
   <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>Hör du hjulen? Min stenhuggare gör goda affärer.</value></data>
   <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>Från min nya post ser jag redan nästa byggplats.</value></data>
   <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>Ett bra läge är nära stenbrottet.</value></data>
+  <data name="MissionText_Voyage_Subtitle" xml:space="preserve"><value>Den första seglatsen</value></data>
+  <data name="MissionText_Voyage_Briefing" xml:space="preserve"><value>På din ö finns knappt någon sten, men på klippön mittemot finns mer än nog. Bygg en hamn, ett varv och ett skepp, grunda en hamn där borta och hämta hem tolv stenar. Din granne Balduin för inget krig.</value></data>
+  <data name="MissionText_Voyage_Epilogue" xml:space="preserve"><value>De första stenarna ligger på din egen kaj. Från den andra ön vinkar Balduin med hatten.</value></data>
+  <data name="MissionGoal_ShipLaunched" xml:space="preserve"><value>Sjösatta skepp</value></data>
+  <data name="MissionGoal_HarbourFounded" xml:space="preserve"><value>Hamnar på en annan ö</value></data>
+  <data name="MissionGoal_StoneShipped" xml:space="preserve"><value>Stenar hemförda över havet</value></data>
 </root>

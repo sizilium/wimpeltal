@@ -113,6 +113,8 @@ export function realmReport(names, values) {
 }
 import { installSiege, siegeName, siegePicture } from "./siege-ui.js";
 export { siegePins, openSiegeLetter } from "./siege-ui.js";
+import { installShips, seaIcon } from "./ship-ui.js";
+export { shipPins } from "./ship-ui.js";
 import { buildingIcons, goodIcon, knightImage, types, sprite, menuGlyph, focusWithoutHint, installHints, prepareConstruction, prepareWorkforce } from "./construction.js";
 import { installGameInput } from "./browser-input.js";
 import { hasKeyboardHints, revealMenuSection } from "./touch-ui.js";
@@ -222,6 +224,8 @@ import { StillPicture, stillInterval } from "./still-picture.js";
 import { createSplendour } from "./splendour.js";
 import { createBlaze } from "./blaze.js";
 import { createSea } from "./sea.js";
+import { createShips } from "./ship.js";
+import { seaPlots } from "./sea-records.js";
 let budget, raster, bufferLimit, textureLimit, reducedUniform, crispWorkers;
 let atlasTarget, pageInfo, maxPages;
 // The high level draws the world through splendour.js. It asks for nothing
@@ -247,18 +251,26 @@ const blaze = createBlaze({
     glow(count) { splendour.glow(count); }
 });
 // The sea of an island world, on every level.
-const sea = createSea({
+const coast = {
     get gl() { return gl; }, get budget() { return budget; }, get width() { return logicalWidth; }, get height() { return logicalHeight; },
+    sound(event, gain, pan) { if (effectsEnabled && volume && !document.hidden) playSiege(audio, volumeNode, playing, event, gain, pan, pan, false); },
     get level() { return budget.weak ? 0 : budget.quality; }, get forest() { return worldSheets[6]; },
+    async art(path) { return (await decodeArt(path)).image; },
     restore() {
         gl.useProgram(basicProgram);
         gl.activeTexture(gl.TEXTURE0);
         gl.bindVertexArray(streamBatch.vao);
         gl.bindBuffer(gl.ARRAY_BUFFER, streamBatch.buffer);
     }
-});
+};
+const sea = createSea(coast);
+export const ships = createShips(coast);
+// When the sea was last drawn. An ordinary world after it must not count as one.
+let seaSeen = -1e6;
 export function seaMap(columns, rows, level, tiles) { sea.map(columns, rows, level, tiles.slice()); }
-export const drawSea = sea.draw;
+export function drawSea(...view) { seaSeen = performance.now(); sea.draw(...view); ships.look0(...view); }
+export function shipRecords(bytes) { const f = new Float32Array(bytes.slice().buffer); ships.records(f); sea.keepFree(seaPlots(f)); }
+export function drawShips(late) { if (late) ships.drawLate(); else { splendour.flush(); ships.draw(); } }
 export const scenery = splendour.scenery;
 export function sceneryPlants(bytes) { splendour.plants(new Float32Array(bytes.slice().buffer)); }
 
@@ -1453,7 +1465,7 @@ export function material(index) {
 
 const worldSheets = [];
 export const drawNaps = createNap(texture, drawEffect, worldSheets);
-export const drawArchery = createArchery(texture, drawEffect, worldSheets);
+export const drawArchery = createArchery(texture, drawEffect, worldSheets, () => performance.now() - seaSeen < 1000);
 export const drawArrows = drawArchery.arrows;
 export const drawBridges = createBridges(texture, drawEffect);
 export const bridgeCursor = createBridgeCursor(canvas, placeMarker, browserText, (from, direction, to, remove) => {
@@ -1864,6 +1876,7 @@ async function prepareWorldArt() {
     // of the world out of their critical path.
     const [workshop] = await Promise.all([decodeArt("bowyer.webp"), group([0,9,10,18,21,22])]);
     worldSheets[24] = await bowyerSheet(workshop.image);
+    worldSheets[26] = {image:(await decodeArt("art/sea-houses.webp")).image, cells:[0,1,2].map(i => [336*i,0,336,336])};
     cardsReady(true);
     let next = 0, failure;
     async function drain() {
@@ -1982,11 +1995,11 @@ function updatePicker(menu, mission, options, selection, missionCount, mapLimit)
         lastSelection = selection;
         startButton.disabled = opensAt(selection) > unlockedMissions();
         startButton.textContent = startButton.disabled
-            ? "🔒 " + browserText("Zuerst Mission {n} gewinnen","Win mission {n} first").replace("{n}",opensAt(selection)-1)
+            ? "🔒 " + browserText("Zuerst Mission {n} gewinnen","Win mission {n} first").replace("{n}",missionLabel(opensAt(selection)-1))
             : browserText("Spiel starten","Start game");
         const output = document.getElementById("setup-value");
         const label = selection > 0 ? browserText("Missionen","Missions") : browserText("Kartengrösse","Map size");
-        const value = selection > 0 ? missionLabel(selection) + " / " + missionCount : mapSizeName(-selection);
+        const value = selection > 0 ? missionLabel(selection) + " / " + missionLabel(missionCount) : mapSizeName(-selection);
         const title = document.createElement("span");
         title.textContent = label + " · ";
         output.replaceChildren(title,value);
@@ -2135,8 +2148,12 @@ export function showLetter(message, kind, portrait = -1, color = "", name = "", 
         text.append(title,missionLessons(cargo[0],worldSheets,!!cargo[1]));
         letter.replaceChildren(text);
     }
-    if (kind === "TradeArrival" || kind === "TradeLost") {
-        picture = sprite(worldSheets,...types.Merchant.slice(0,2));
+    if (kind === "ShipLost") picture = seaIcon("lost");
+    if (kind === "ShipLaunched") picture = sprite(worldSheets,26,2);
+    if (kind === "ShipEquipped") picture = seaIcon("found");
+    if (kind === "NewHarbour") picture = sprite(worldSheets,...types.Harbour.slice(0,2));
+    if (kind === "TradeArrival" || kind === "TradeLost" || kind === "SeaGift") {
+        picture = kind === "SeaGift" ? sprite(worldSheets,26,2) : sprite(worldSheets,...types.Merchant.slice(0,2));
         const items = document.createElement("span");
         items.className = "letter-goods";
         const counts = new Map();
@@ -2165,7 +2182,7 @@ export function showLetter(message, kind, portrait = -1, color = "", name = "", 
 
     // Read in real time even when the simulation is paused or accelerated.
     const words = message.trim().split(/\s+/u).length;
-    const readingTime = Math.max(kind.startsWith("Trade") ? 5000 : 3600, 1300 + Math.max(words * 320, message.length * 48));
+    const readingTime = Math.max(kind.startsWith("Trade") || kind === "SeaGift" ? 5000 : 3600, 1300 + Math.max(words * 320, message.length * 48));
     const fade = letter.animate([{opacity:1},{opacity:0}], {
         delay:readingTime, duration:matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 360, fill:"forwards"
     });
@@ -2874,7 +2891,8 @@ function installGuideLink() {
     document.addEventListener("wimpeltal-language", labelGuide);
     guide.onclick = () => {
         guide.focus({preventScroll:true});
-        showGuide(worldSheets, null, invoker("RivalProfiles")?.mission);
+        const realm = invoker("RivalProfiles");
+        showGuide(worldSheets, null, realm?.mission, false, !!realm?.sea);
     };
 }
 
@@ -3218,7 +3236,7 @@ function installSetupControls() {
             canvas.focus({preventScroll:true});
         };
         if (existingSaves) launch();
-        else showGuide(worldSheets, launch, lastSelection);
+        else showGuide(worldSheets, launch, lastSelection, false, Number(lastSelection) === 1301);
     });
     setupClose.addEventListener("click", showFrontMenu);
     setupClose.title = browserText("Schliessen · Esc","Close · Esc");
@@ -3397,7 +3415,9 @@ function placeMarker(pin, x, y, offset) {
         pin.classList.toggle("edge",edge);
         if (edge) {
             const cx = box.width / 2, cy = box.height / 2, dx = left - cx, dy = top - cy;
-            const distance = Math.min((cx - 30) / Math.abs(dx), (cy - Math.min(108, cy * .56)) / Math.abs(dy));
+            // Above the bar of a chosen ship or trebuchet, never on one of its buttons.
+            const orders = dy > 0 && stage.querySelector(".siege-orders:not([hidden])")?.offsetHeight + 12 || 0;
+            const distance = Math.min((cx - 30) / Math.abs(dx), (cy - Math.min(112 + orders, cy * .7)) / Math.abs(dy));
             pin.hidden = false;
             pin.style.setProperty("--aim", Math.atan2(-dx,dy) + "rad");
             pin.style.transform = "translate(" + (cx + distance * dx) + "px," +
@@ -3427,6 +3447,7 @@ const input = (type, point = [0, 0], dx = 0, dy = 0, button = 0) =>
 function setupInput(showRank) {
     installHud(canvas, worldSheets, eventInvoker, resumeAudio);
     installSiege(stage,eventInvoker,placeMarker,n=>goodIcon(worldSheets,n),()=>knightImage(worldSheets,1),()=>menuGlyph("trash"));
+    installShips(stage,eventInvoker,placeMarker,n=>n===28?sprite(worldSheets,24,1):goodIcon(worldSheets,n),()=>sprite(worldSheets,15,0),()=>knightImage(worldSheets,1),n=>browserText(...goods[n]));
     function focusTools() {
         const hud = document.querySelector("#game-hud:not([hidden]) button:not(:disabled):not([hidden])");
         if (hud) { hud.focus(); return; }
@@ -3590,9 +3611,10 @@ music.addEventListener("ended", () => {
 // The score steps back to half while the advisor speaks. "ended" also follows stop().
 const advisorClips = new Set();
 let fanfare = false;
-function hushMusic(clip) {
-    // Shared by the tutorial and Jost. Only a started voice clip slows play.
-    eventInvoker("AdvisorSpeaking");
+function hushMusic(clip, slow = true) {
+    // Shared by the tutorial and Jost. Only a started voice clip slows play,
+    // and of Jost's only one that calls for something at once.
+    if (slow) eventInvoker("AdvisorSpeaking");
     advisorClips.add(clip);
     levelForSpeech();
     clip.addEventListener("ended", () => {

@@ -123,6 +123,11 @@
   <data name="Notification_LostLand" xml:space="preserve"><value>Ein Feindgebäude hat Sie Land gekostet</value></data>
   <data name="Notification_LostLandWithFire" xml:space="preserve"><value>Land verloren. Ihr Gebäude brennt.</value></data>
   <data name="Notification_MineEmpty" xml:space="preserve"><value>Dieses Bergwerk liefert keine Rohstoffe mehr</value></data>
+  <data name="Notification_NewHarbour" xml:space="preserve"><value>Ein neuer Hafen ist fertig</value></data>
+  <data name="Notification_ShipLost" xml:space="preserve"><value>Ein Schiff ist gesunken. Die Mannschaft ist an Land</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Dein neues Schiff ist vom Stapel gelaufen</value></data>
+  <data name="Notification_ShipEquipped" xml:space="preserve"><value>Alles an Bord! Das Schiff kann eine neue Insel besiedeln</value></data>
+  <data name="Notification_SeaGift" xml:space="preserve"><value>Das Schiff eines Verbündeten hat dir Waren gebracht</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>Eine neue Lagerhalle ist fertig</value><comment>Stock means a warehouse building.</comment></data>
   <data name="Notification_OneHourSinceSave" xml:space="preserve"><value>Sie haben vor einer Stunde zuletzt gespeichert</value></data>
   <data name="Notification_PlayerLeft" xml:space="preserve"><value>Dieser Spieler hat das Spiel verlassen</value></data>
@@ -270,9 +275,9 @@
   <data name="Popup_ResidenceOccupied" xml:space="preserve"><value>Wohnplatz belegt</value></data>
   <data name="Popup_ResidenceFree" xml:space="preserve"><value>Wohnplatz frei</value></data>
   <data name="Popup_RealmDefeated" xml:space="preserve"><value>IHRE BURG IST GEFALLEN. IHR REICH IST AUSGESCHIEDEN.</value></data>
-  <data name="Notification_HintNoRoad" xml:space="preserve"><value>Ein Gebäude hat keinen Weg zur Burg. Verbinden Sie seine Fahne.</value></data>
-  <data name="Notification_HintMineFood" xml:space="preserve"><value>Ihren Bergleuten fehlt Nahrung: Fisch, Fleisch oder Brot.</value></data>
-  <data name="Notification_HintUnreachableMilitary" xml:space="preserve"><value>Ritter erreichen ein Militärgebäude nicht. Verbinden Sie seine Fahne.</value></data>
+  <data name="Notification_HintNoRoad" xml:space="preserve"><value>Ein Gebäude hat keinen Weg zur Burg. Verbinde seine Fahne.</value></data>
+  <data name="Notification_HintMineFood" xml:space="preserve"><value>Deinen Bergleuten fehlt Nahrung: Fisch, Fleisch oder Brot.</value></data>
+  <data name="Notification_HintUnreachableMilitary" xml:space="preserve"><value>Ritter erreichen ein Militärgebäude nicht. Verbinde seine Fahne.</value></data>
   <data name="Notification_HintNoForester" xml:space="preserve"><value>Die Bäume beim Holzfäller gehen aus. Ein Förster pflanzt neue.</value></data>
   <data name="MissionGoal_Rule" xml:space="preserve"><value>Erfüllen Sie alle Ziele oder erobern Sie die gegnerische Hauptburg.</value></data>
   <data name="MissionGoal_Plank" xml:space="preserve"><value>Bretter</value></data>
@@ -644,4 +649,10 @@
   <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>Hört Ihr die Räder? Mein Steinmetz macht gute Geschäfte.</value></data>
   <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>Von meinem neuen Posten aus sehe ich schon den nächsten Bauplatz.</value></data>
   <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>Eine gute Stellung braucht einen kurzen Weg zum Steinbruch.</value></data>
+  <data name="MissionText_Voyage_Subtitle" xml:space="preserve"><value>Die erste Fahrt</value></data>
+  <data name="MissionText_Voyage_Briefing" xml:space="preserve"><value>Auf Ihrer Insel liegt kaum ein Stein, auf der Felseninsel gegenüber mehr als genug. Bauen Sie Hafen, Werft und Schiff, gründen Sie drüben einen Hafen und holen Sie zwölf Steine heim. Ihr Nachbar Balduin führt keinen Krieg.</value></data>
+  <data name="MissionText_Voyage_Epilogue" xml:space="preserve"><value>Die ersten Steine liegen am eigenen Kai. Von der anderen Insel winkt Balduin mit dem Hut.</value></data>
+  <data name="MissionGoal_ShipLaunched" xml:space="preserve"><value>Schiffe vom Stapel gelassen</value></data>
+  <data name="MissionGoal_HarbourFounded" xml:space="preserve"><value>Häfen auf einer anderen Insel</value></data>
+  <data name="MissionGoal_StoneShipped" xml:space="preserve"><value>Steine übers Meer heimgebracht</value></data>
 </root>

@@ -10,6 +10,9 @@ internal static partial class BrowserInterop
         [JSMarshalAs<JSType.MemoryView>] Span<byte> tiles);
     [JSImport("drawSea", Module)]
     internal static partial void DrawSea(double x, double y, double panX, double panY, double scale, bool paused);
+    // Between the shadows and the houses, and once more for the smoke above them.
+    [JSImport("drawShips", Module)]
+    internal static partial void DrawShips(bool smoke);
 }
 
 // The sea around an island: one pass over the ground, drawn in sea.js.

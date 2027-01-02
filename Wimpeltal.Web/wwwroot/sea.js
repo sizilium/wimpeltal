@@ -238,7 +238,7 @@ function seaRocks({ field, w, h }, q, shapes) {
 export function createSea(host) {
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     const programs = {};
-    let gl, field, noise, grit, art, shapes, batch, stand, rocks = [], extent, size, seen, cells, across, shown = "", count = 0, rockCount = 0, time = 40, clock = 0, drawn = 0;
+    let gl, field, noise, grit, art, shapes, batch, stand, rocks = [], plots = [], extent, size, seen, cells, across, shown = "", count = 0, rockCount = 0, time = 40, clock = 0, drawn = 0;
 
     // The water by level, and the rocks.
     function program(level) {
@@ -379,6 +379,13 @@ export function createSea(host) {
             program(host.level);
             host.restore();
         },
+        // Places of yards and harbours: middle and half the width of each.
+        // Nothing stands in the surf there.
+        keepFree(list) {
+            if (list.length === plots.length && list.every((v, i) => v === plots[i])) return;
+            plots = list;
+            shown = "";
+        },
         draw(x, y, panX, panY, scale, paused) {
             const now = performance.now();
             if (!paused && !still.matches && now - clock < 250) time += (now - clock) / 1000;
@@ -398,7 +405,8 @@ export function createSea(host) {
                     gl.bindBuffer(gl.ARRAY_BUFFER, batch.buffer);
                     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(list), gl.DYNAMIC_DRAW);
                 }
-                const inView = rocks.filter(([a, b]) => a > (left - 1) * CELL && a < (right + 2) * CELL && b > (top - 1) * CELL && b < (bottom + 2) * CELL);
+                const inView = rocks.filter(([a, b]) => a > (left - 1) * CELL && a < (right + 2) * CELL && b > (top - 1) * CELL && b < (bottom + 2) * CELL &&
+                    !plots.some((_, i) => i % 3 === 0 && Math.hypot(a - plots[i], 1.5 * (b - plots[i + 1])) < plots[i + 2]));
                 rockCount = inView.length;
                 if (rockCount) {
                     gl.bindBuffer(gl.ARRAY_BUFFER, stand.buffer);

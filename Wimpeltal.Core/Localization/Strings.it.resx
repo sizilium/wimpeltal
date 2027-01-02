@@ -117,6 +117,11 @@
   <data name="Notification_LostLand" xml:space="preserve"><value>Hai perso terreno per questo edificio nemico</value></data>
   <data name="Notification_LostLandWithFire" xml:space="preserve"><value>Hai perso terreno. Un tuo edificio brucia.</value></data>
   <data name="Notification_MineEmpty" xml:space="preserve"><value>Questa miniera è esaurita</value></data>
+  <data name="Notification_NewHarbour" xml:space="preserve"><value>Un nuovo porto è pronto</value></data>
+  <data name="Notification_ShipLost" xml:space="preserve"><value>Una nave è affondata. L'equipaggio è in salvo</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>La tua nuova nave è stata varata</value></data>
+  <data name="Notification_ShipEquipped" xml:space="preserve"><value>Tutto a bordo! La nave può colonizzare una nuova isola</value></data>
+  <data name="Notification_SeaGift" xml:space="preserve"><value>La nave di un alleato ti ha portato delle merci</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>Nuovo magazzino completato</value><comment>Stock means a warehouse building.</comment></data>
   <data name="Notification_OneHourSinceSave" xml:space="preserve"><value>Ultimo salvataggio un'ora fa</value></data>
   <data name="Notification_PlayerLeft" xml:space="preserve"><value>Il giocatore ha lasciato la partita</value></data>
@@ -638,4 +643,10 @@
   <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>Sentite le ruote? Il mio scalpellino fa ottimi affari.</value></data>
   <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>Dal nuovo presidio vedo già il prossimo cantiere.</value></data>
   <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>Una buona postazione è vicina alla cava.</value></data>
+  <data name="MissionText_Voyage_Subtitle" xml:space="preserve"><value>Il primo viaggio</value></data>
+  <data name="MissionText_Voyage_Briefing" xml:space="preserve"><value>Sulla tua isola non c’è quasi pietra, su quella rocciosa di fronte ce n’è in abbondanza. Costruisci un porto, un cantiere e una nave, fonda un porto laggiù e porta a casa dodici pietre. Il tuo vicino Balduin non fa guerra.</value></data>
+  <data name="MissionText_Voyage_Epilogue" xml:space="preserve"><value>Le prime pietre sono sul tuo molo. Dall’altra isola Balduin saluta con il cappello.</value></data>
+  <data name="MissionGoal_ShipLaunched" xml:space="preserve"><value>Navi varate</value></data>
+  <data name="MissionGoal_HarbourFounded" xml:space="preserve"><value>Porti su un’altra isola</value></data>
+  <data name="MissionGoal_StoneShipped" xml:space="preserve"><value>Pietre portate a casa via mare</value></data>
 </root>

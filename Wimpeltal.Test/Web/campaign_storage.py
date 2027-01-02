@@ -101,18 +101,28 @@ with preview(root / "Wimpeltal.Web/wwwroot") as server, sync_playwright() as pw:
         # Mission 31 completes the campaign once all earlier ones are open.
         for level in range(10, 31):
             if level == 12:
-                assert other.evaluate("l => c.recordWin(c.tribockLesson,31,100,l)", limits)["locked"]
+                assert other.evaluate("l => c.recordWin(1202,31,100,l)", limits)["locked"]
             if level == 13:
-                done = other.evaluate("l => c.recordWin(c.tribockLesson,31,515,l)", limits)
+                done = other.evaluate("l => c.recordWin(1202,31,515,l)", limits)
                 assert done["unlocked"] == 13 and not done["completed"] and not done["opened"]
                 assert other.evaluate("c.missionRecord(13)") is None
                 assert page.evaluate("c.restoreCampaign({})") == 13
-                assert page.evaluate("c.missionRecord(c.tribockLesson).best") == 515
+                assert page.evaluate("c.missionRecord(1202).best") == 515
+            if level == 14:
+                # The second side mission comes into a campaign that is already past it.
+                done = other.evaluate("l => c.recordWin(1301,31,1000,l)", limits)
+                assert done["unlocked"] == 14 and not done["completed"] and not done["opened"]
+                assert other.evaluate("c.missionRecord(14)") is None
             other.evaluate("([n,l]) => c.recordWin(n,31,1000,l)", [level, limits])
         assert other.evaluate("c.unlockedMissions()") == 31
         last = other.evaluate("l => c.recordWin(31,31,700,l)", limits)
         assert last["completed"] is True and last["opened"] == 0 and last["unlocked"] == 31, last
         assert other.evaluate("c.campaignCompleted(31)") is True
+        # Numbers are identities, the player reads the place. 2801 is not there yet.
+        assert other.evaluate("c.missionOrder()") == [*range(1, 13), 1202, 13, 1301, *range(14, 33)]
+        assert other.evaluate("[12,1202,13,1301,14,32].map(c.missionLabel)") == ["12", "13", "14", "15", "16", "34"]
+        assert other.evaluate("[c.openedWith(13), c.openedWith(14), c.openedWith(15)]") == [[1202, 13], [1301, 14], [15]]
+        assert other.evaluate("[c.missionAfter(13), c.missionAfter(1301), c.missionAfter(32)]") == [1301, 14, 0]
         # Reopen an old profile. Unlock the new mission without repeating 31.
         page = setup(7)
         assert page.evaluate("c.restoreCampaign({})") == 32
@@ -129,6 +139,9 @@ with preview(root / "Wimpeltal.Web/wwwroot") as server, sync_playwright() as pw:
         assert synced.evaluate("c.mergeCampaign({unlocked:31,wins:{31:{won:true}}})")
         assert synced.evaluate("c.unlockedMissions()") == 32
         assert synced.evaluate("c.missionRecord(32)") is None
+        # What an earlier version stored: every record stays with its mission.
+        assert synced.evaluate("c.mergeCampaign({unlocked:20,wins:{13:{won:true,best:70},14:{won:true,best:80},1202:{won:true,best:90}}})")
+        assert synced.evaluate("[13,1202,1301,14].map(n => c.missionRecord(n)?.best ?? 0)") == [70, 90, 0, 80]
         context.close()
         context = browser.new_context()
         fresh = setup(9)

@@ -135,6 +135,8 @@ namespace Wimpeltal
 
                 if (!connected.Contains(building.FlagIndex))
                 {
+                    // A new harbour over the sea gets everything from the ship.
+                    if (type == Building.Type.Harbour && !building.IsDone && game.IsOutpost(building.Index)) continue;
                     result.Add((building, building.IsMilitary(false)
                         ? Notification.Type.HintUnreachableMilitary : Notification.Type.HintNoRoad));
                     continue;
@@ -171,14 +173,14 @@ namespace Wimpeltal
             _ => 0u
         };
 
-        // Flags reached over roads and boat routes from a finished castle or warehouse of the player.
+        // Flags reached over roads and boat routes from a finished castle, warehouse or harbour of the player.
         // Own breadth-first search: Flag searches would advance the saved search counter.
         static HashSet<uint> ConnectedFlags(Game game, Player player, List<Building> buildings)
         {
             var reached = new HashSet<uint>();
             var queue = new Queue<Flag>();
             foreach (var building in buildings)
-                if (building.IsDone && building.BuildingType is Building.Type.Castle or Building.Type.Stock &&
+                if (building.IsDone && building.BuildingType is Building.Type.Castle or Building.Type.Stock or Building.Type.Harbour &&
                     game.GetFlag(building.FlagIndex) is { } root && reached.Add(root.Index))
                     queue.Enqueue(root);
 

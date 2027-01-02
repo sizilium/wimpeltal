@@ -29,7 +29,7 @@ public class ConstructionViewTests
             Assert.IsTrue(game.BuildCastle(map.Position(64, 64), owner));
             Site[] first = [Site.Fortress, Site.Tower, Site.Hut, Site.TrainingArena, Site.Stock, Site.Residence, Site.Mill, Site.Farm];
             var ordinary = first.Concat(Enum.GetValues<Site>().Where(t =>
-                Building.IsAvailable(t) && t != Site.Castle && !first.Contains(t))).Append(Site.Merchant).ToArray();
+                Building.IsAvailable(t) && !Game.IsSeaHouse(t) && t != Site.Castle && !first.Contains(t))).Append(Site.Merchant).ToArray();
             int[] percent = [15, 36, 52, 59, 64, 70, 78, 86, 94, 100];
             int row = 0;
             void Show(Site type, bool monument = false)

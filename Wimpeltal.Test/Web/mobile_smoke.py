@@ -400,7 +400,7 @@ def check(browser, name):
         for level in (5, 6, 31):
             q("#touch-setup .mission-list-toggle").tap()
             q(f'#touch-setup .mission-list [data-mission="{level}"]').tap()
-            page.wait_for_function("n=>document.querySelector('#setup-value').textContent.includes(n+' /')",arg=level)
+            page.wait_for_function("n=>document.querySelector('#setup-value').textContent.includes(n+' /')",arg=level+2*(level>13))
             card = q("#touch-setup .mission-card")
             landmarks = card.locator("li.landmark")
             landmarks.first.wait_for()
@@ -605,7 +605,7 @@ def check(browser, name):
                     tiles.first.wait_for()
                     if level == 2:
                         locked = tiles.evaluate_all("list => list.map(b => b.classList.contains('locked'))")
-                        assert locked == [False]*frontier + [True]*(32-frontier), locked
+                        assert locked == [False]*frontier + [True]*(34-frontier), locked
                     tiles.nth(level-1).tap()
                     page.wait_for_function("n=>document.querySelector('#setup-value').textContent.replace(/^\\D*/,'').startsWith(n+' /')",arg=level)
                     assert q("#touch-start").is_enabled() == (level <= frontier)

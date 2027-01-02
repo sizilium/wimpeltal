@@ -99,7 +99,7 @@ export function prepareSite(menu, host, sheets, t, invoke) {
         const [kind,selected,limit,editable,r,g,b] = data;
         const siege = kind === 4;
         const [sheet,cell,name] = siege ? [0,0,siegeName()] : [[18,0,t("Wachhütte","Guard hut")],[0,2,t("Wachturm","Watchtower")],
-            [0,1,t("Burg","Fortress")],[16,0,t("Hauptburg","Castle")]][kind];
+            [0,1,t("Burg","Fortress")],[16,0,t("Hauptburg","Castle")],,[26,0,t("Hafen","Harbour")]][kind];
         const plan = node("div",undefined,"site-plan"), controls = node("div");
         plan.append(siege ? node("span",undefined,"siege-art") : sprite(sheets,sheet,cell,-1),controls);
         const slider = node("input"), output = node("output");

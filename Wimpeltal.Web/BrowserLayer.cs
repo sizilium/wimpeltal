@@ -116,13 +116,16 @@ internal sealed class BrowserNode(int width, int height) : IMaskedLayerSprite, I
     internal float RunLean { get; private set; }
     internal float Panic { get; private set; }
     internal float RunPhase { get; private set; }
+    // So far he stands in the water.
+    internal float Sink { get; private set; }
     public int Travel { get; private set; }
     // Only the body can stamp a print, never its separate head, shadow or load.
     internal Serf Walker { get; private set; }
     internal (uint Tile, int Frame) LastFootfall;
     internal int KnightPose { get; private set; }
-    public void SetFootAnchor(int x, int y, uint id, int travel, Vector2 subpixel, Serf walker = null, int view = 0, int lean = 0, bool behindCounter = false, Vector2 tangent = default, float bend = 0, float stepLift = 0, float runLean = 0, float panic = 0, float runPhase = 0)
+    public void SetFootAnchor(int x, int y, uint id, int travel, Vector2 subpixel, Serf walker = null, int view = 0, int lean = 0, bool behindCounter = false, Vector2 tangent = default, float bend = 0, float stepLift = 0, float runLean = 0, float panic = 0, float runPhase = 0, float sink = 0)
     {
+        Sink = sink;
         Tangent = tangent;
         Bend = bend;
         RunLean = runLean;
@@ -536,7 +539,7 @@ internal sealed partial class BrowserLayer(BrowserView view, Layer layer, Browse
                 y += (feet.Y - node.Y) * scale * (1 - workerScale);
                 lane = node.BehindCounter ? default : view.Lanes.Offset(node.WorkerId) + node.Subpixel;
                 x += lane.X * scale;
-                y += lane.Y * scale;
+                y += (lane.Y + node.Sink) * scale;
                 w *= workerScale;
                 h *= workerScale;
             }
@@ -635,6 +638,8 @@ internal sealed partial class BrowserLayer(BrowserView view, Layer layer, Browse
             var crop = node.Crop;
             if (node.BehindCounter)
                 crop = crop with { Bottom = Math.Max(crop.Bottom, node.Height - node.VisibleRows) };
+            if (node.Sink > 0 && node.Feet is { } wet)
+                crop = crop with { Bottom = Math.Max(crop.Bottom, node.Height - (int)MathF.Round(wet.Y - node.Y - node.Sink / BrowserNode.WorkerScale)) };
             int sourceWidth = node.Width - crop.Horizontal;
             int sourceHeight = node.Height - crop.Vertical;
             if (crop != default)
@@ -660,7 +665,7 @@ internal sealed partial class BrowserLayer(BrowserView view, Layer layer, Browse
             // Odd styles carry plans in half-size slots on a double-density
             // sheet. The fractional part is progress in the present phase.
             float built = plan == null ? 0 : texture.Density - 1 + (node.Height - cut) / (float)node.Height;
-            if (view.ShowShadows && !node.Colored && !node.BehindCounter && node.Effect != 11 && (casts || layer == Layer.Buildings || node.Feet.HasValue || node.IsWorldGood))
+            if (view.ShowShadows && node.Sink == 0 && !node.Colored && !node.BehindCounter && node.Effect != 11 && (casts || layer == Layer.Buildings || node.Feet.HasValue || node.IsWorldGood))
             {
                 float pivot = node.Feet is { } anchor ? anchor.Y - node.Y : node.Height - inset;
                 var foundation = node.ShadowBase;

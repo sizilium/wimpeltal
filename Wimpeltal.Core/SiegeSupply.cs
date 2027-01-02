@@ -298,6 +298,7 @@ public partial class Game
     // displace a nearer one. Older games only considered promoted yards.
     internal bool PreferSteelYard(Flag bank, Flag best)
     {
+        if (Ships.Count != 0 && ShipWantsSteel(bank)) return best == null;
         if (!RulesV66 || Tribocks.Count == 0 || bank.HasBuilding || best != null && !RulesV68)
             return false;
         if (OpenYard(bank.Player, bank.Position) is not { Steel: > 0 } yard ||

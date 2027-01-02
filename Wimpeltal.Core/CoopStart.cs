@@ -24,6 +24,7 @@ internal static class CoopStart
             buildable[pos] = game.CanBuildCastle(pos, player);
             stone[pos] = map.HasStonecuttingAccess(pos);
         }
+        int room = game.RulesV73 && game.HomeSites.Length == 0 ? StartSite.Plots : 4;
         foreach (uint site in map.Geometry)
         {
             if (!buildable[site]) continue;
@@ -33,11 +34,12 @@ internal static class CoopStart
                 uint pos = map.PositionAddSpirally(site, i);
                 if (map.GetObject(pos) is >= Map.Object.Tree0 and <= Map.Object.Pine7) trees++;
                 else if (stone[pos]) stones++;
-                else if (plots < 4 && i is >= 19 and < 127 && buildable[pos]) plots++;
-                if (plots == 4 && trees >= 10 && stones >= 4) break;
+                else if (plots < room && (room > 4 || i is >= 19 and < 127) && buildable[pos]) plots++;
+                if (plots == room && trees >= 10 && stones >= 4) break;
             }
             int quality = Math.Min(10, trees) + Math.Min(4, stones) * 3 + plots * 2;
             if (trees < 3 || stones == 0 || plots == 0) quality -= 30;
+            if (room > 4) quality -= 3 * (room - plots) + 2 * room;
             candidates.Add((site, quality, regions[map.MoveDownRight(site)]));
         }
 
@@ -59,12 +61,14 @@ internal static class CoopStart
                 int lane = (humans == 4 ? 36 : 28) * (2 * (seat % humans) - humans + 1) / 2;
                 center = map.PositionAdd(map.PicturePosition(seat < humans ? 25 : 75, 50), lane / 2, lane);
             }
+            // Allies are neighbours. With four realms the map names opposite seats first.
+            if (seat < game.HomeSites.Length) center = game.HomeSites[sites.Length == 4 && seat is 1 or 2 ? 3 - seat : seat];
             int best = int.MinValue;
             sites[seat] = Global.INVALID_MAPPOS;
             foreach (var candidate in candidates)
             {
                 int score = candidate.Quality - map.Distance(center, candidate.Site);
-                if (candidate.Region != main) score -= 150;
+                if (candidate.Region != main && game.HomeSites.Length == 0) score -= 150;
                 for (int other = 0; other < seat; other++)
                 {
                     if (sites[other] == Global.INVALID_MAPPOS) continue;

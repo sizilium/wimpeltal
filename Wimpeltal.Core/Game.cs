@@ -498,9 +498,9 @@ namespace Wimpeltal
         // Only new games consult the generator. Loading reads the stored map,
         // so a mission saved before its landscape changed continues unchanged.
         internal bool Init(uint mapSize, Random random, LandscapeParameters? landscape = null, bool fisheries = false, CampaignRiver course = null,
-            bool square = false, bool island = false)
+            bool square = false, bool island = false, bool archipelago = false)
         {
-            Map = new Map(new MapGeometry(mapSize, square, island), renderView, useDeterministicPathfinding: RunAiSearchInline);
+            Map = new Map(new MapGeometry(mapSize, square, island, archipelago), renderView, useDeterministicPathfinding: RunAiSearchInline);
             var generator = new ClassicMissionMapGenerator(Map, random);
 
             generator.Init(landscape ?? LandscapeParameters.Classic);
@@ -513,6 +513,7 @@ namespace Wimpeltal
 
             Map.AddChangeHandler(this);
             Map.InitTiles(generator);
+            HomeSites = generator.HomeSites;
             if (fisheries) Map.SetFishHabitat(generator.RiverChannel, stock: true);
             state.GoldTotal = Map.GetGoldDeposit();
 
@@ -907,6 +908,7 @@ namespace Wimpeltal
             if (advanceSimulation) UpdateFlags();
             UpdateBuildings(advanceSimulation, draw);
             UpdateSerfs(advanceSimulation, draw);
+            if (advanceSimulation) CallRollAshore();
             // Draw the post-transfer stock. Showing the pre-update flag for a
             // frame would duplicate a load at pickup or hide it at drop-off.
             if (draw)
@@ -1500,7 +1502,7 @@ namespace Wimpeltal
 
         internal bool CanBuildAtSite(MapPos position, Player player)
         {
-            if (OccupiedByTribock(position) || !CanPlayerBuild(position, player) || Map.Paths(position) != 0 ||
+            if (OccupiedByTribock(position) || Map.IsQuay(position) || !CanPlayerBuild(position, player) || Map.Paths(position) != 0 ||
                 Map.MapSpaceFromObject[(int)Map.GetObject(position)] != Map.Space.Open)
                 return false;
 
@@ -1564,6 +1566,11 @@ namespace Wimpeltal
                     if (!CanBuildLarge(position))
                         return false;
                     break;
+                case Building.Type.Harbour:
+                case Building.Type.Shipyard:
+                    if (!CanBuildSeaHouse(position, type, player))
+                        return false;
+                    break;
                 default:
                     Debug.NotReached();
                     break;
@@ -1622,7 +1629,7 @@ namespace Wimpeltal
 
         internal bool CanBuildFlag(MapPos position, Player player)
         {
-            return TakesOrders(player) && !OccupiedByTribock(position) && Map.CanBuildFlag(position, player.Index);
+            return TakesOrders(player) && !OccupiedByTribock(position) && !Map.IsQuay(position) && Map.CanBuildFlag(position, player.Index);
         }
 
         /// <summary>
@@ -1653,6 +1660,8 @@ namespace Wimpeltal
                     return false;
                 }
             }
+
+            if (Map.IsReef(position)) return false;
 
             // Check whether cursor is in water 
             if (Map.TypeUp(position) <= Map.Terrain.Water3 &&
@@ -2007,6 +2016,7 @@ namespace Wimpeltal
             if (splitPath)
                 BuildFlagSplitPath(flagPosition);
 
+            if (IsSeaHouse(type)) OpenSeaPlace(building);
             return building;
         }
 
@@ -2048,6 +2058,7 @@ namespace Wimpeltal
             inventory.Flag = flag.Index;
             inventory.Player = player.Index;
             inventory.ApplySuppliesPreset(player.InitialSupplies);
+            if (Map.Geometry.Archipelago) StockForTheSea(inventory);
 
             /* Supplies of the tutorials (Amiga game_build_castle @0x15574). */
             if (gameType == (int)GameType.Tutorial)
@@ -2216,7 +2227,7 @@ namespace Wimpeltal
         {
             foreach (var building in Buildings.ToList())
             {
-                if (building.IsMilitary())
+                if (building.IsMilitary() || building.BuildingType == Building.Type.Harbour)
                 {
                     UpdateLandOwnership(building.Position, restoring: true);
                 }
@@ -2256,7 +2267,8 @@ namespace Wimpeltal
         {
             0, 1, 2, 4, 7, 12, 18, 29, -1, -1,      // hut 
             0, 3, 5, 8, 11, 15, 22, 30, -1, -1,     // tower 
-            0, 6, 10, 14, 19, 23, 27, 31, -1, -1    // fortress 
+            0, 6, 10, 14, 19, 23, 27, 31, -1, -1,   // fortress 
+            0, 1, 1, 1, 1, 1, 1, 1, -1, -1          // harbour: free land only, never that of a post
         };
 
         static readonly int[] mapCloseness = new int[]
@@ -2321,7 +2333,7 @@ namespace Wimpeltal
                         if (building == ignoredBuilding)
                             continue;
 
-                        int militaryType = -1;
+                        int militaryType = building.Founded ? 3 : -1;
 
                         if (building.BuildingType == Building.Type.Castle)
                         {
@@ -2335,6 +2347,7 @@ namespace Wimpeltal
                                 case Building.Type.Hut: militaryType = 0; break;
                                 case Building.Type.Tower: militaryType = 1; break;
                                 case Building.Type.Fortress: militaryType = 2; break;
+                                case Building.Type.Harbour: militaryType = 3; break;
                                 default: break;
                             }
                         }
@@ -2914,7 +2927,8 @@ namespace Wimpeltal
             type is Resource.Type.Plank or Resource.Type.Stone && destination != 0 &&
             GetFlag(destination) is { HasBuilding: true, Building: { ConstructionPriority: true } site } &&
             site.Player == owner ||
-            type is Resource.Type.Plank or Resource.Type.Steel && destination != 0 && PriorityYard(owner, destination) != null;
+            type is Resource.Type.Plank or Resource.Type.Steel && destination != 0 && PriorityYard(owner, destination) != null ||
+            ShipCargo(owner, type, destination);
 
         internal Flag GetFlag(uint index)
         {
@@ -3338,6 +3352,7 @@ namespace Wimpeltal
             foreach (var player in Players)
                 player.QueueReservedSawmillPlank();
             ServeSiege();
+            ServeHarbours();
 
             Resource.Type[] resources = null;
             int arrayIndex = 0;
@@ -3691,7 +3706,7 @@ namespace Wimpeltal
                     continue;
 
                 var workerType = building.IsLeveling ? Serf.Type.Digger :
-                    building.BuildingType == Building.Type.Stock && building.IsDone ? Serf.Type.Transporter : Serf.Type.None;
+                    Building.IsStore(building.BuildingType) && building.IsDone ? Serf.Type.Transporter : Serf.Type.None;
                 if (workerType == Serf.Type.None)
                     continue;
 
@@ -3810,7 +3825,7 @@ namespace Wimpeltal
                 {
                     if (Fallback == null || Fallback.AvailableWorkerCount == 0) Fallback = inventory;
                 }
-                else if (flag.AcceptsSerfs()) Fallback ??= inventory;
+                else if (flag.AcceptsSerfs() && !inventory.IsOutpost) Fallback ??= inventory;
                 return false;
             }
 
@@ -3867,6 +3882,7 @@ namespace Wimpeltal
         void UpdateBuildings(bool advanceSimulation, bool draw)
         {
             if (advanceSimulation && RulesV58) UpdateSiege(state.GameTimeTicksOfSecond < tickDifference);
+            if (advanceSimulation) UpdateSea();
             if (advanceSimulation && bridges.Count != 0 && state.GameTimeTicksOfSecond < tickDifference) UpdateBridges();
             // A building may delete itself during Update.
             foreach (var site in Buildings.Snapshot())
@@ -4933,7 +4949,8 @@ namespace Wimpeltal
             uint size = gameReader.Value("map.size").ReadUInt();
 
             // Initialize remaining map dimensions.
-            Map = new Map(new MapGeometry(size, gameReader.HasValue("map.square"), gameReader.HasValue("map.island")), renderView);
+            Map = new Map(new MapGeometry(size, gameReader.HasValue("map.square"), gameReader.HasValue("map.island"), gameReader.HasValue("map.homes")), renderView);
+            ReadHomeSites(gameReader);
 
             foreach (var subreader in reader.GetSections("map"))
             {
@@ -5072,6 +5089,7 @@ namespace Wimpeltal
                     case Serf.State.DefendingTower:
                     case Serf.State.Invalid:
                     case Serf.State.Null:
+                    case Serf.State.Aboard:
                     case Serf.State.WaitForResourceOut:
                         break;
                     default:
@@ -5134,6 +5152,12 @@ namespace Wimpeltal
                     GetFlagAtPosition(serf.Position)?.EnqueuePassenger(serf);
             }
 
+            if (gameReader.HasValue("sea"))
+            {
+                RestoreSea(Convert.FromBase64String(gameReader.Value("sea").ReadString()));
+                // A colony holds its land from the founding on, and only the sea part knows that it has been founded.
+                if (SeaPlaces.Exists(p => p.Founded)) InitLandOwnershipPreservingThreatLevels();
+            }
             if (gameReader.HasValue("siege")) RestoreSiege(Convert.FromBase64String(gameReader.Value("siege").ReadString()));
             ReconcileRoadAssignments();
             RepairOrphanedWorkerRequests();
@@ -5180,6 +5204,7 @@ namespace Wimpeltal
             writer.Value("map.size").Write(Map.Size);
             if (Map.Geometry.Square) writer.Value("map.square").Write(true);
             if (Map.Island) writer.Value("map.island").Write(true);
+            if (Map.Geometry.Archipelago) writer.Value("map.homes").Write(string.Join(',', HomeSites));
             writer.Value("game_type").Write(gameType);
             if (CustomVictory is { } victory) writer.Value("victory").Write((int)victory);
             if (CustomTribock is { } tribock) writer.Value("tribock").Write(tribock);
@@ -5231,6 +5256,7 @@ namespace Wimpeltal
                 writer.Value("watered").Write(phase);
             }
             WriteBridges(writer);
+            if (HasSeafaring) writer.Value("sea").Write(Convert.ToBase64String(SeaData()));
             if (RulesV58 && HasSiegeHistory) writer.Value("siege").Write(Convert.ToBase64String(SiegeData()));
             writer.Value("update_state.remove_signs_counter").Write(updateState.RemoveSignsCounter);
             writer.Value("update_state.last_tick").Write(updateState.LastTick);
@@ -5329,6 +5355,7 @@ namespace Wimpeltal
                         case Serf.State.DefendingTower:
                         case Serf.State.Invalid:
                         case Serf.State.Null:
+                        case Serf.State.Aboard:
                         case Serf.State.WaitForResourceOut:
                             break;
                         default:
@@ -5625,6 +5652,7 @@ namespace Wimpeltal
                     case Serf.State.DefendingTower:
                     case Serf.State.Invalid:
                     case Serf.State.Null:
+                    case Serf.State.Aboard:
                     case Serf.State.WaitForResourceOut:
                         break;
                     default:

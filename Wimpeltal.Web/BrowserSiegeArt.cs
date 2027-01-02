@@ -210,6 +210,12 @@ internal sealed partial class BrowserView
             anchor+=offset;
             uint goal=wagon.Fallen?.Target ?? wagon.Target;
             float aim=goal==Global.INVALID_MAPPOS ? facing : Angle(wagon.Position,goal);
+            // A ship sails on between two fields: the engine turns with it without a jerk.
+            if (wagon.Fallen==null && wagon.PreyShip is { Afloat: true } prey)
+            {
+                var way=Travel(wagon.Position,prey.Position)+prey.Pose().Offset*new Vector2(1,.625f);
+                aim=MathF.Atan2(way.Y/.722f,way.X);
+            }
             // A burning machine carries the pose in which it caught fire.
             int state=(int)wagon.Phase;
             if(wagon.Burning && wagon.Fallen is {} fallen)
@@ -263,10 +269,19 @@ internal sealed partial class BrowserView
             var (x,y)=render.CoordinateSpace.ViewCoordinates(shot.Origin);
             var delta=Travel(shot.Origin,shot.Target);
             float angle=Angle(shot.Origin,shot.Target);
-            var b=RoadGame.GetBuildingAtPosition(shot.Target);
+            // Into the sea: the stone keeps to its own place, whatever the ship does.
+            bool sea=shot.Prey!=0;
+            if (sea)
+            {
+                uint fall=Ship.TileAt(map,shot.AimX,shot.AimY);
+                var (fx,fy)=Ship.PlaceOf(map,fall);
+                delta=Travel(shot.Origin,fall)+new Vector2(shot.AimX-fx,(shot.AimY-fy)*.625f)/Ship.Unit;
+                angle=MathF.Atan2(delta.Y/.722f,delta.X);
+            }
+            var b=sea ? null : RoadGame.GetBuildingAtPosition(shot.Target);
             bool live=shot.Age<shot.Duration;
-            bool hits=live ? shot.Machine ? RoadGame.TribockTarget(shot.Target,shot.Owner)?.Index==shot.Victim :
-                b?.Index==shot.Victim && b.Player==shot.Enemy && !b.IsBurning : shot.Hit;
+            bool hits=!sea && (live ? shot.Machine ? RoadGame.TribockTarget(shot.Target,shot.Owner)?.Index==shot.Victim :
+                b?.Index==shot.Victim && b.Player==shot.Enemy && !b.IsBurning : shot.Hit);
             Vector2 aim=shot.Machine ? new(0,-11) : default;
             if (hits&&!shot.Machine&&b!=null&&b.Index==shot.Victim)
             {
@@ -276,7 +291,7 @@ internal sealed partial class BrowserView
             }
             else if (!shot.Machine && shotAims.TryGetValue(shot.Index,out var thrown)) aim=thrown;
             if (after>=0) aim=smoulders[after].Aim;
-            else if (!live && shot.Hit && !shot.Machine && smoulders.Count<past+12)
+            else if (!live && shot.Hit && !shot.Machine && !sea && smoulders.Count<past+12)
                 smoulders.Add((shot,aim,unchecked(now-(uint)(shot.Age-shot.Duration))));
             for(int n=-1;n<repeats.Count;n++)
             {
@@ -284,7 +299,7 @@ internal sealed partial class BrowserView
                 if (!Project(middle,n,delta.Length()*.5f+220,out var p,out float z)) continue;
                 p-=zoom*delta*.5f;
                 siegePoses.AddRange([1,shot.Index,p.X,p.Y,z+delta.Y*.000005f,age,shot.Duration,delta.X,delta.Y,angle,
-                    (int)shot.Kind,aim.X,aim.Y,hits?1:0,shot.Machine?1:0]);
+                    (int)shot.Kind,aim.X,aim.Y,hits?1:0,sea?2:shot.Machine?1:0]);
                 FillSiegeRecord();
             }
         }

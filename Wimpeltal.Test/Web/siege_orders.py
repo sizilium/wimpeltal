@@ -53,7 +53,7 @@ with harness.package_url(args.web) as url, sync_playwright() as pw:
             def tap(x,y):
                 page.touchscreen.tap(x,y)
                 page.wait_for_timeout(280)
-            dock=page.locator(".siege-orders")
+            dock=page.locator(".siege-orders:not(.ship-orders)")
             def cmd(label):
                 dock.locator('[data-tip="'+label+'"]').tap(timeout=3500)
                 page.wait_for_timeout(350)
@@ -147,6 +147,7 @@ with harness.package_url(args.web) as url, sync_playwright() as pw:
                     page.set_viewport_size({"width":width,"height":height})
                     snap("Angriff-"+str(width))
                     assert warning.is_visible()
+                    if height<430: assert dock.bounding_box()["height"]<70
             elif args.save.stem.startswith("Doppel"):
                 # Two crews can aim at the very same castle. A shared volley
                 # costs one stone per participating engine and never asks twice.
@@ -237,6 +238,10 @@ with harness.package_url(args.web) as url, sync_playwright() as pw:
                     assert button.is_visible()
                 tap(883,345)
                 snap("Wagen")
+                # The wagon looks after its own watch and has called for six.
+                crew=dock.locator('[data-tip="Schutzritter"]')
+                while dock.locator(".siege-crew strong").inner_text()!="2": crew.first.tap(timeout=3500)
+                assert dock.locator(".watch").get_attribute("aria-pressed")=="false"
                 # A letter stays at its chosen edge when the orders wrap.
                 for w,h in [(1336,794),(320,568),(568,320),(1336,794)]:
                     page.set_viewport_size({"width":w,"height":h})

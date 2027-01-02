@@ -51,7 +51,7 @@ namespace Wimpeltal.Render
         // The sidestep to other walkers in the last picture.
         System.Numerics.Vector2 LaneShift => default;
         bool ContainsWorkerPoint(int x, int y);
-        void SetFootAnchor(int x, int y, uint id, int travel, System.Numerics.Vector2 subpixel, Serf walker = null, int view = 0, int lean = 0, bool behindCounter = false, System.Numerics.Vector2 tangent = default, float bend = 0, float stepLift = 0, float runLean = 0, float panic = 0, float runPhase = 0);
+        void SetFootAnchor(int x, int y, uint id, int travel, System.Numerics.Vector2 subpixel, Serf walker = null, int view = 0, int lean = 0, bool behindCounter = false, System.Numerics.Vector2 tangent = default, float bend = 0, float stepLift = 0, float runLean = 0, float panic = 0, float runPhase = 0, float sink = 0);
     }
 
     internal interface ICombatMotionSource
@@ -405,7 +405,7 @@ namespace Wimpeltal.Render
             0, 12, 3, 15, 6,
             10, 14, 12, 12,
             4, 20, 10, 18, 3, 18, 6,
-            10, 12, 7, 11, 3, 8, 17, 8, 20, 8, 10, 12, 20, 8, 8
+            10, 12, 7, 11, 3, 8, 17, 8, 20, 8, 10, 12, 20, 8, 8, 10, 10
         };
 
         static readonly int[] BuildingBaseLineOffsetRight = new int[]
@@ -413,7 +413,7 @@ namespace Wimpeltal.Render
             0, 3, 3, 6, 2,
             3, 7, 5, 5,
             0, 20, 2, 20, 0, 16, 6,
-            0, 11, 0, 0, 0, 0, 15, 0, 20, 3, 8, 12, 20, 3, 3
+            0, 11, 0, 0, 0, 0, 15, 0, 20, 3, 8, 12, 20, 3, 3, 2, 2
         };
 
         Serf serf = null;
@@ -697,7 +697,7 @@ namespace Wimpeltal.Render
             float opacity = fade * fade * (3 - 2 * fade);
             // Only a painted doorway can hide a courier. A fence, furnace or
             // work counter is a handover point. Staff can still go inside.
-            bool doorway = monument || type is Building.Type.Castle or Building.Type.Stock or Building.Type.Fortress
+            bool doorway = monument || type is Building.Type.Castle or Building.Type.Stock or Building.Type.Harbour or Building.Type.Fortress
                 or Building.Type.Hut or Building.Type.Tower or Building.Type.TrainingArena
                 or Building.Type.Residence or Building.Type.Mill or Building.Type.Baker
                 or Building.Type.Forester or Building.Type.Farm or Building.Type.Brewery or Building.Type.Tavern
@@ -2364,8 +2364,11 @@ namespace Wimpeltal.Render
             int knightView = body is >= 144 and < 192 ? (body - 144) / 8 + (turnOffset != 0 ? 6 : 0) : 0;
             if (duelling is { } fighter) knightView = DuelChoreography.Direction(fighter.View);
             if (flight.Panic > 0) knightView = body % 48 / 8 + (turnOffset != 0 ? 6 : 0);
-            (sprite as IWorkerPart)?.SetFootAnchor(x, y, serf.Index, travel, subpixel, serf, knightView, work?.Lean ?? 0, behindCounter, walkVector, bend, stepLift, flight.Lean, flight.Panic, flight.RunPhase);
-            (headSprite as IWorkerPart)?.SetFootAnchor(x, y, serf.Index, travel, subpixel, view: knightView, behindCounter: behindCounter, tangent: walkVector, stepLift: stepLift, runLean: flight.Lean, panic: flight.Panic, runPhase: flight.RunPhase);
+            // Between boat and beach the water hides the legs.
+            float sink = serf.Boat == 0 ? 0 : serf.Wading(new System.Numerics.Vector2(x - renderPosition.X, y - renderPosition.Y) + subpixel);
+            if (sink > 0) shadowSprite.Visible = false;
+            (sprite as IWorkerPart)?.SetFootAnchor(x, y, serf.Index, travel, subpixel, serf, knightView, work?.Lean ?? 0, behindCounter, walkVector, bend, stepLift, flight.Lean, flight.Panic, flight.RunPhase, sink);
+            (headSprite as IWorkerPart)?.SetFootAnchor(x, y, serf.Index, travel, subpixel, view: knightView, behindCounter: behindCounter, tangent: walkVector, stepLift: stepLift, runLean: flight.Lean, panic: flight.Panic, runPhase: flight.RunPhase, sink: sink);
             if (timber)
             {
                 headSprite.Visible = false;

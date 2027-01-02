@@ -65,6 +65,7 @@ public class TribockDefenceTests
                 wagon.Phase = SiegePhase.Idle;
                 wagon.Position = tile;
                 wagon.FinishedAt = game.GameTime;
+                wagon.AutoWatch = false;
                 wagon.GuardTarget = owner == red ? 2 : 3;
                 wagon.Stones = Tribock.Capacity;
                 Assert.IsTrue(wagon.CanStand(tile));

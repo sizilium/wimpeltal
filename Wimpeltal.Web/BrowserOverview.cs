@@ -112,11 +112,11 @@ internal sealed partial class BrowserView
     // turns as the world, but without lifting a marker uphill on the flat map.
     void RefreshSiegeMarkers(Game game)
     {
-        if (game.Tribocks.Count == 0 && markerLength == 0) return;
+        if (game.Tribocks.Count + game.Ships.Count == 0 && markerLength == 0) return;
         long now = Environment.TickCount64;
         if (now < nextMarkerUpdate) return;
         nextMarkerUpdate = now + 80;
-        int required = game.Tribocks.Count * 3;
+        int required = (game.Tribocks.Count + game.Ships.Count) * 3;
         if (siegeMarkers.Length < required) Array.Resize(ref siegeMarkers, required);
         int i = 0;
         bool changed = false;
@@ -134,6 +134,19 @@ internal sealed partial class BrowserView
             siegeMarkers[i++] = x;
             siegeMarkers[i++] = y;
             siegeMarkers[i++] = wagon.Owner;
+        }
+        foreach (var ship in game.Ships)
+        {
+            if (!ship.Built || ship.Phase == ShipPhase.Sinking) continue;
+            var (x, y) = OverviewSpot(game.Map, ship.Position, overviewCenter);
+            var (offset, _, _) = ship.Pose();
+            x += offset.X / RenderMap.TILE_WIDTH;
+            y += offset.Y / RenderMap.TILE_HEIGHT;
+            // 100 and more: a ship, drawn as one.
+            changed |= siegeMarkers[i] != x || siegeMarkers[i+1] != y || siegeMarkers[i+2] != 100 + ship.Owner;
+            siegeMarkers[i++] = x;
+            siegeMarkers[i++] = y;
+            siegeMarkers[i++] = 100 + ship.Owner;
         }
         if (!changed && markerLength == i) return;
         markerLength = i;

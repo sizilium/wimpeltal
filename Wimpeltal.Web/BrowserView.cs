@@ -351,6 +351,7 @@ internal sealed partial class BrowserView : IRenderView, IAudioInterface, ISprit
         }
         bool changedGame = RoadGame != nextRoadGame;
         RoadGame = nextRoadGame;
+        if (changedGame) ShowHomeIsland(ui);
         UpdateAdvisor(ui, changedGame);
         GroundOrigin = !menu && ui?.Game?.Map?.RenderMap is { } map
             ? ((int)map.ScrollX * RenderMap.TILE_WIDTH, (int)map.ScrollY * RenderMap.TILE_HEIGHT)
@@ -397,6 +398,7 @@ internal sealed partial class BrowserView : IRenderView, IAudioInterface, ISprit
             options, menu ? ui.GameInitBox.SetupSelection : 0, (int)GameInfo.GetMissionCount(), menu ? ui.GameInitBox.CustomMapLimit : 0);
         UpdateBridgeCursor(menu ? null : ui, scale);
         UpdateSiegePins(menu ? null : ui,newMap);
+        UpdateShipPins(menu ? null : ui,newMap);
         if (newMap || LowDetail) groundTrails = null;
         jumps.Clear();
         Lanes.Clear();
@@ -492,6 +494,12 @@ internal sealed partial class BrowserView : IRenderView, IAudioInterface, ISprit
                 buildings.DrawShadows();
                 objects.DrawShadows();
                 workers.DrawShadows();
+                bool sea = !menu && RoadGame?.Map is { Island: true };
+                if (sea)
+                {
+                    SendShips(RoadGame.Map);
+                    BrowserInterop.DrawShips(false);
+                }
                 buildings.DrawSprites();
                 objects.DrawSprites();
                 if (!LowDetail) DrawSquirrel(scale, newMap);
@@ -510,6 +518,7 @@ internal sealed partial class BrowserView : IRenderView, IAudioInterface, ISprit
                 if (arrows) BrowserInterop.DrawArrows(VirtualScreen.Size.Height);
                 if (goodsEffects.Count > 0) DrawDeliveries(objects, scale, gui.IsGamePaused);
                 BrowserLayer.DrawTranslucent(buildings, objects);
+                if (sea) BrowserInterop.DrawShips(true);
                 if (!LowDetail) DrawBirds(scale, newMap);
                 DrawVillage(scale);
             }

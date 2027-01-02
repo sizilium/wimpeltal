@@ -2387,6 +2387,7 @@ namespace Wimpeltal.UI
                 case Building.Type.Tower: y = 41; break;
                 case Building.Type.Fortress: y = 26; break;
                 case Building.Type.Castle: y = 9; break;
+                case Building.Type.Harbour: return; // External attack panel only.
                 default: Debug.NotReached(); return;
             }
 
@@ -3082,7 +3083,7 @@ namespace Wimpeltal.UI
             0x16, 0x15, 0x14, 0x17,
             0x18, 0x0e, 0x12, 0x1a,
             0x1b, 0xdc, 0xdc, 0x12,
-            0xdc, 0xdc, 0xdc, 0x18, 0xdc, 0xdc, 0x1b
+            0xdc, 0xdc, 0xdc, 0x18, 0xdc, 0xdc, 0x1b, 0xdc, 0x0e
         };
 
         void DrawBuildingStockBox()
@@ -3171,7 +3172,7 @@ namespace Wimpeltal.UI
 
             var type = building.BuildingType;
 
-            if (type != Building.Type.Stock && type != Building.Type.Castle)
+            if (type is not (Building.Type.Stock or Building.Type.Castle or Building.Type.Harbour))
             {
                 interf.ClosePopup();
                 return;
@@ -3228,7 +3229,7 @@ namespace Wimpeltal.UI
                 }
                 DrawArenaReservations(building, 8, 117);
             }
-            else if (type != Building.Type.Stock)
+            else if (type is not (Building.Type.Stock or Building.Type.Harbour))
             {
                 interf.ClosePopup();
                 return;

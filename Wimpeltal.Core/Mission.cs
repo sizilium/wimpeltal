@@ -325,6 +325,8 @@ namespace Wimpeltal
 
         public static string GetMissionText(uint mission, MissionText part, bool classic = false, bool previous = false, bool rivers = true)
         {
+            if (mission == VoyageLevel)
+                return Strings.ResourceManager.GetString("MissionText_Voyage_" + part, Strings.Culture) ?? "";
             if (mission == TribockLevel)
                 return Strings.ResourceManager.GetString("MissionText_Tribock_" + part, Strings.Culture) ?? "";
             if (mission >= missions.Length) return "";
@@ -343,7 +345,8 @@ namespace Wimpeltal
             Strings.ResourceManager.GetString("MissionGoal_" + key, Strings.Culture) ?? "";
 
         /// <summary>Seconds of game time for three, two and one pennants (ascending).</summary>
-        public static uint[] GetMissionPennantSeconds(uint mission) => mission == TribockLevel ? [600, 1200, 1800] : mission < missions.Length
+        public static uint[] GetMissionPennantSeconds(uint mission) => mission == TribockLevel ? [600, 1200, 1800] :
+            mission == VoyageLevel ? [6600, 9000, 14400] : mission < missions.Length
             ? missions[mission].PennantMinutes.Select(minutes => (minutes * WarTime(mission) + 499) / 500 * 5 * 60).ToArray() : [];
 
         // Percent of the table above since missions from 6 onward demand conquests (2.3.176).
@@ -391,6 +394,8 @@ namespace Wimpeltal
         internal bool? CustomTribock { get; set; }
         // An island in the sea instead of a landscape without an end.
         internal bool Island { get; set; }
+        // Several islands, one for every realm and some without an owner.
+        internal bool Archipelago { get; set; }
 
         // Map generation advances the seed. Keep the menu choices independent
         // of the running game and start every rematch from a fresh copy.
@@ -398,7 +403,7 @@ namespace Wimpeltal
             Players.Where(p => p != null).Select(p =>
                 new PlayerInfo(p.Face, p.Color, p.Intelligence, p.Supplies)
                 { SelectedCharacter = p.SelectedCharacter }).ToArray())
-        { Rivers = Rivers, CustomVictory = CustomVictory, CustomTribock = CustomTribock, Island = Island };
+        { Rivers = Rivers, CustomVictory = CustomVictory, CustomTribock = CustomTribock, Island = Island, Archipelago = Archipelago };
 
         public string Seed => RandomBase.ToString();
 
@@ -610,6 +615,7 @@ namespace Wimpeltal
         public static GameInfo GetMission(uint mission)
         {
             if (mission == TribockLevel) return new GameInfo(TribockPreset()) { level = mission };
+            if (mission == VoyageLevel) return new GameInfo(VoyagePreset()) { level = mission };
             if (mission >= GetMissionCount())
             {
                 return null;
@@ -693,12 +699,12 @@ namespace Wimpeltal
                 landscape = landscape with { Rivers = Rivers, LongRivers = longRivers, MoreRivers = moreRivers,
                     TerrainV41 = terrainV41 && longRivers && moreRivers,
                     LongValleys = longValleys && terrainV41 && longRivers && moreRivers,
-                    RichStone = richStone };
+                    RichStone = richStone, Homes = (int)MultiplayerPlayerCount };
             bool campaign = gameType == (int)Game.GameType.Mission && !intro;
             var course = rivers && game.BridgeRules && campaign && World == null ? CampaignRiver.For((int)level) : null;
             // Free maps retain the lake fish rules even when no rivers are requested.
-            if (!(World != null ? game.Init(World)
-                : game.Init(MapSize, RandomBase, landscape, fisheries && freeMap, course, squareMap && freeMap, Island && squareMap && freeMap)))
+            if (!(World != null ? game.Init(World) : campaign && level == VoyageLevel ? game.InitFirstVoyage()
+                : game.Init(MapSize, RandomBase, landscape, fisheries && freeMap, course, squareMap && freeMap, Island && squareMap && freeMap, Archipelago && squareMap && freeMap)))
             {
                 return null;
             }
@@ -756,6 +762,7 @@ namespace Wimpeltal
                     game.BuildCastle(game.MissionSite(player), player);
 
             if (game.IsTribockLesson) game.StartTribockLesson();
+            if (game.IsFirstVoyage) game.StartFirstVoyage();
             if (gameType == (int)Game.GameType.Tutorial && level == 6)
             {
                 game.InitTutorialEnemy(PlayerInfo.PlayerColors[1]);

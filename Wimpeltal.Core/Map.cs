@@ -2818,7 +2818,7 @@ namespace Wimpeltal
                 return false;
             }
 
-            if (Island && IsEdge(otherPosition)) return false;
+            if (Island && (IsEdge(otherPosition) || IsQuay(otherPosition))) return false;
 
             if (IsInWater(position) != IsInWater(otherPosition) &&
                 !(endThere || HasFlag(position) || HasFlag(otherPosition)))

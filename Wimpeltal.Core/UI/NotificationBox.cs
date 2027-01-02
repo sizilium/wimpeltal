@@ -306,9 +306,15 @@ namespace Wimpeltal.UI
         {
             Notification.Type.MissionReminder => MissionLetter(interf.Game),
             Notification.Type.RivalLetter => RivalLetters.Text(LetterSender.StrategyFace, notification.AlternateLetter, notification.LetterOccasion),
+            Notification.Type.NewStock when SeaLetter is { } sea => Strings.ResourceManager.GetString("Notification_" + sea, Strings.Culture),
             _ => LetterText(GetView(notification.NotificationType))
         };
-        internal string MessageKind => notification.NotificationType.ToString();
+        internal string MessageKind => SeaLetter ?? notification.NotificationType.ToString();
+        // The news of seafaring share the letter of a new warehouse.
+        string SeaLetter => notification.NotificationType != Notification.Type.NewStock ? null : notification.Data switch
+        {
+            1 => "NewHarbour", 2 => "ShipLost", 3 => "ShipLaunched", 4 => "ShipEquipped", 5 => "SeaGift", _ => null
+        };
         internal Notification CurrentNotification => notification;
 
         // The data field identifies the other side, even on our own victory.

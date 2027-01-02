@@ -20,6 +20,9 @@ from contextlib import closing
 
 MAX_FILE = 32 * 1024**2
 MAX_REQUEST = (MAX_FILE + 2) // 3 * 4 + 4096
+# Missions beside the campaign and the one with which they open. A number that is not
+# in the game yet does no harm here, so the service can be updated before the game.
+SIDE_MISSIONS = {"1202":13, "1301":14, "2801":29}
 ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS profiles (id BLOB PRIMARY KEY, created INTEGER NOT NULL);
@@ -188,8 +191,7 @@ def merge_progress(db, profile, incoming):
     wins = incoming.get("wins")
     if isinstance(wins, dict) and len(wins) <= 9999:
         for number, record in wins.items():
-            # 1202 is the optional mission 12b, open alongside 13.
-            if (not re.fullmatch("[1-9][0-9]{0,3}", number) or (13 if number == "1202" else int(number)) > state["unlocked"]
+            if (not re.fullmatch("[1-9][0-9]{0,3}", number) or SIDE_MISSIONS.get(number, int(number)) > state["unlocked"]
                     or not isinstance(record, dict) or record.get("won") is not True):
                 continue
             win = state["wins"].setdefault(number, {"won":True, "pennants":0})

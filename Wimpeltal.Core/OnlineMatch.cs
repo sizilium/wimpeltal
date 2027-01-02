@@ -121,6 +121,12 @@ internal sealed class OnlineMatch
             }
             // The first two seats face each other across the island.
             if (map.Island) center = map.PicturePosition(seatIndex is 0 or 3 ? 27 : 73, seatIndex is 0 or 2 ? 27 : 73);
+            if (seatIndex < game.HomeSites.Length) center = game.HomeSites[seatIndex];
+            if (game.RulesV73 && game.HomeSites.Length == 0)
+            {
+                Sites[seatIndex] = StartSite.Near(game, center, game.GetPlayer(seatIndex), Sites[..(int)seatIndex]);
+                continue;
+            }
             Sites[seatIndex] = map.Geometry.Where(x => game.CanBuildCastle(x, game.GetPlayer(seatIndex)))
                 .OrderBy(x => map.Distance(center, x)).DefaultIfEmpty(Global.INVALID_MAPPOS).First();
         }
@@ -140,7 +146,7 @@ internal sealed class OnlineMatch
     internal static OnlineMatch Create(int seat, string seed, Render.IRenderView view, Audio.IAudioInterface audio,
         int humans = 2, int ai = 0, int mapSize = 3, int[] supplies = null, int[] skills = null, int ruleset = 1,
         bool coop = false, int rivers = 1, int victory = 0, bool tribock = false,
-        int[] characters = null, int[] faces = null, bool island = false)
+        int[] characters = null, int[] faces = null, bool island = false, bool archipelago = false)
     {
         if (ruleset is < 1 or > CurrentRuleset ||
             seat < 0 || seat >= humans || seed?.Length != 16 || seed.Any(c => c < '1' || c > '8')) return null;
@@ -174,6 +180,7 @@ internal sealed class OnlineMatch
             info.CustomVictory = (VictoryCondition)victory;
             info.CustomTribock = tribock;
             info.Island = island;
+            info.Archipelago = archipelago && ruleset >= 73;
             for(int i=0; i<ai; i++) info.GetPlayer((uint)(humans+i)).SelectedCharacter = (PlayerFace)(characters?[i] ?? 0);
         }
         // An explicit simulation seed also selects inline, deterministic AI searches.
@@ -233,6 +240,7 @@ internal sealed class OnlineMatch
         game.RulesV69 = ruleset >= 69;
         game.RulesV70 = ruleset >= 70;
         game.RulesV71 = ruleset >= 71;
+        game.RulesV73 = ruleset >= 73;
         game.RoadReliefRulesV13 = ruleset >= 13;
         game.BowRules = ruleset >= 15;
         game.BowFireRulesV16 = ruleset >= 16;
@@ -260,7 +268,7 @@ internal sealed class OnlineMatch
     // one tick onwards: mines can rest, merchants reserve goods still to come. Only
     // from rule 31 on. Rules 41 and later (including bridge priority)
     // follow the original room even after a snapshot is restored.
-    const int CurrentRuleset = 72;
+    const int CurrentRuleset = 73;
     const int LatestLiveRules = 40;
     bool CanModernize => Game.BridgeApproaches && !Game.RulesV40;
     int nextModernize;
@@ -373,7 +381,8 @@ internal sealed class OnlineMatch
                 return Game.BuildCastle(x, p);
             case [2, _, var kind] when kind <= (uint)Building.Type.Tavern && kind != (uint)Building.Type.Castle ||
                                        Game.IsCoop && kind == (uint)Building.Type.Merchant ||
-                                       Game.BowRules && kind == (uint)Building.Type.Bowyer:
+                                       Game.BowRules && kind == (uint)Building.Type.Bowyer ||
+                                       Game.SeafaringUnlocked && kind is (uint)Building.Type.Harbour or (uint)Building.Type.Shipyard:
                 return Game.BuildBuilding(x, (Building.Type)kind, p);
             case [3, _]:
                 return Game.BuildFlag(x, p);
@@ -443,9 +452,11 @@ internal sealed class OnlineMatch
             case [13, _, var residence]:
                 return Game.GetBuilding(residence) is { } home && Game.GetSerf(x)?.TryQueueCarrierPromotion(p, home) == true;
             case [39, _, var machineId, var arg, ..] when Game.RulesV58 &&
-                (x <= (Game.RulesV61 ? 14u : 13u) || Game.RulesV63 && x is 17 or 18) &&
+                (x <= (Game.RulesV61 ? 14u : 13u) || Game.RulesV63 && x is 17 or 18 || Game.RulesV73 && x is 19 or 20) &&
                 (cmd.Length == 4 || x == 9 && cmd.Length <= 105 && cmd[4] == cmd.Length - 5):
                 return Game.SiegeOrder(p,x,machineId,arg,cmd.Length == 4 ? null : cmd[5..]);
+            case [40, <= 14, var shipId, var goal, var amount] when Game.RulesV73:
+                return Game.SeaOrder(p, x, shipId, goal, amount);
             case [38, _] when Game.RulesV53 && p.HasCastle && x <= p.BowReserveLimit:
                 p.SetBowReserveTarget((int)x);
                 return true;
@@ -658,6 +669,8 @@ internal sealed class OnlineMatch
         }
         if(Game.RulesV58 && Game.HasSiegeHistory)
             foreach(byte part in Game.SiegeData(includeMotion:false))Add(part);
+        if (Game.HasSeafaring)
+            foreach (byte part in Game.SeaData()) Add(part);
         return hash.ToString("x16");
     }
 }

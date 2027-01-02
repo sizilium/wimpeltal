@@ -1302,7 +1302,7 @@ public partial class MilitaryPatrolTests
                     "earlyResidence" or "earlyArena" or "hungryMine" or "pauseMine" or "megaJam" or "prioritize" or "garrison" or
                     "shortcut" or "boatShortcut" or "feedMine" or "resumeMine" or "dryFishery" or
                     "clearRoadSawmill" or "clearHouseSawmill" or
-                    "clearRoadFarm" or "clearHouseFarm") continue;
+                    "clearRoadFarm" or "clearHouseFarm" || SettlementAdvisor.IsSeaHint(hint.Key)) continue;
                 var type = hint.Key switch
                 {
                     "moveFishery" => Works.Fisher, "pigsNeedFarm" => Works.Farm, "arena" => Works.TrainingArena,

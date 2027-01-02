@@ -168,6 +168,11 @@
   <data name="Notification_MineEmpty" xml:space="preserve">
     <value>This mine hauls no more raw materials</value>
   </data>
+  <data name="Notification_NewHarbour" xml:space="preserve"><value>A new harbour has been built</value></data>
+  <data name="Notification_ShipLost" xml:space="preserve"><value>A ship has sunk. The crew reached the shore</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Your new ship has been launched</value></data>
+  <data name="Notification_ShipEquipped" xml:space="preserve"><value>All aboard! The ship is ready to settle a new island</value></data>
+  <data name="Notification_SeaGift" xml:space="preserve"><value>An ally's ship has brought you goods</value></data>
   <data name="Notification_NewStock" xml:space="preserve">
     <value>A new stock has been built</value>
     <comment>Stock means a warehouse building.</comment>
@@ -894,4 +899,10 @@
   <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>Hear those wheels? My stonecutter is doing well.</value></data>
   <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>From my new post I can already see the next building site.</value></data>
   <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>A good position is a short haul from the quarry.</value></data>
+  <data name="MissionText_Voyage_Subtitle" xml:space="preserve"><value>The first voyage</value></data>
+  <data name="MissionText_Voyage_Briefing" xml:space="preserve"><value>There is hardly a stone on your island, but more than enough on the rocky one across the water. Build a harbour, a shipyard and a ship, found a harbour over there and bring home twelve stones. Your neighbour Balduin wages no war.</value></data>
+  <data name="MissionText_Voyage_Epilogue" xml:space="preserve"><value>The first stones lie on your own quay. From the other island, Balduin waves his hat.</value></data>
+  <data name="MissionGoal_ShipLaunched" xml:space="preserve"><value>Ships launched</value></data>
+  <data name="MissionGoal_HarbourFounded" xml:space="preserve"><value>Harbours on another island</value></data>
+  <data name="MissionGoal_StoneShipped" xml:space="preserve"><value>Stones brought home by sea</value></data>
 </root>

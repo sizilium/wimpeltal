@@ -319,7 +319,7 @@ public class IslandTests
         loaded.Close();
         game.Close();
         foreach (string broken in new[] { text.Replace("map.island = 1", "map.island = 0"),
-            text.Replace("  map.square = 1\r\n", "").Replace("  map.square = 1\n", ""), text.Replace("save_format = 12", "save_format = 11") })
+            text.Replace("  map.square = 1\r\n", "").Replace("  map.square = 1\n", ""), text.Replace("save_format = 13", "save_format = 11") })
         {
             Assert.AreNotEqual(text, broken);
             using var reader = new StreamReader(new MemoryStream(System.Text.Encoding.ASCII.GetBytes(broken)));

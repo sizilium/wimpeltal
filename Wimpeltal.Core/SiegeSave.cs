@@ -24,9 +24,10 @@ public partial class Game
         foreach(var t in Tribocks)
         {
             w.Write(t.Index);w.Write(t.Owner);w.Write(t.Position);w.Write(t.To);w.Write(t.Target);w.Write(t.FinishedAt);
-            w.Write(t.Direction);w.Write(t.Stones);w.Write(t.GuardTarget);w.Write((byte)t.Phase);
-            w.Write(t.Destination);w.Write(t.LoadFlag);w.Write(t.Victim);w.Write(t.Enemy);w.Write(t.Machine);
+            w.Write(t.Direction);w.Write(t.Stones);w.Write(t.GuardTarget|(t.AutoWatch?8:0));w.Write((byte)t.Phase);
+            w.Write(t.Destination);w.Write(t.LoadFlag);w.Write(t.Victim);w.Write(t.Enemy);w.Write((byte)(t.Prey!=0?2:t.Machine?1:0));if(t.Prey!=0)w.Write(t.Prey);
             w.Write(t.StopRequested);w.Write(t.Elapsed);w.Write(t.TravelTicks);
+            if(t.AutoWatch) t.WriteAutoWatch(w);
             int steps=t.Route.Count-t.RouteStep;
             w.Write(t.TreeQueue.Count==0 ? steps : ~steps);
             if(t.TreeQueue.Count!=0)
@@ -51,7 +52,10 @@ public partial class Game
         foreach(var s in SiegeShots)
         {
             w.Write(s.Index);w.Write(s.Owner);w.Write(s.Origin);w.Write(s.Target);w.Write(s.Victim);
-            w.Write(s.Enemy);w.Write(s.Age);w.Write(s.Duration);w.Write(s.Hit);w.Write(s.Machine);w.Write((byte)s.Kind);
+            w.Write(s.Enemy);w.Write(s.Age);w.Write(s.Duration);w.Write(s.Hit);
+            w.Write((byte)(s.Prey!=0?2:s.Machine?1:0));
+            if(s.Prey!=0){w.Write(s.Prey);w.Write(s.AimX);w.Write(s.AimY);}
+            w.Write((byte)s.Kind);
             w.Write(s.Engine);
         }
         w.Write(Depots.Count);
@@ -115,6 +119,19 @@ public partial class Game
             work.Priority=(flags&2)!=0;
             return work;
         }
+        // 0 a building, 1 a machine, 2 a ship with its number.
+        uint prey=0;
+        int aimX=0,aimY=0;
+        bool Kind(bool shot)
+        {
+            int kind=r.ReadByte();
+            Check(kind<=(RulesV73?2:1));
+            prey=kind==2?r.ReadUInt32():0;
+            Check(kind!=2 || prey!=0);
+            aimX=shot && kind==2?r.ReadInt32():0;
+            aimY=shot && kind==2?r.ReadInt32():0;
+            return kind==1;
+        }
         siegeSerial=r.ReadUInt32();
         Tribocks.Clear(); SiegeShots.Clear(); Depots.Clear(); Repairs.Clear();
         for(int i=0;i<FirstTribockShots.Length;i++)FirstTribockShots[i]=r.ReadUInt32();
@@ -129,9 +146,11 @@ public partial class Game
         {
             var t=new Tribock(this,r.ReadUInt32(),PlayerId(),Tile()){
                 To=Tile(true),Target=Tile(true),FinishedAt=r.ReadUInt32(),Direction=Number(5),Stones=Number(Tribock.Capacity),
-                GuardTarget=Number(6),Phase=(SiegePhase)r.ReadByte(),Destination=Tile(true),LoadFlag=Tile(true),
-                Victim=r.ReadUInt32(),Enemy=r.ReadUInt32(),Machine=r.ReadBoolean(),StopRequested=r.ReadBoolean(),
+                GuardTarget=Number(RulesV73?14:6),Phase=(SiegePhase)r.ReadByte(),Destination=Tile(true),LoadFlag=Tile(true),
+                Victim=r.ReadUInt32(),Enemy=r.ReadUInt32(),Machine=Kind(false),Prey=prey,StopRequested=r.ReadBoolean(),
                 Elapsed=Number(Tribock.MaxTravelTicks), TravelTicks=Number(Tribock.MaxTravelTicks)};
+            if(t.GuardTarget>=8) t.ReadAutoWatch(r);
+            Check(t.GuardTarget<=6);
             Check(Enum.IsDefined(t.Phase) && t.Index > 0 && wagonIds.Add(t.Index));
             Check(t.Phase!=SiegePhase.Moving || t.To<Map.TileCount &&
                 Map.Move(t.Position,(Direction)t.Direction)==t.To && t.TravelTicks>0);
@@ -168,7 +187,7 @@ public partial class Game
         {
             var shot=new SiegeShot {Index=r.ReadUInt32(),Owner=PlayerId(),Origin=Tile(),Target=Tile(),
                 Victim=r.ReadUInt32(),Enemy=PlayerId(),Age=Number(500),Duration=Number(300),
-                Hit=r.ReadBoolean(),Machine=r.ReadBoolean(),Kind=(Building.Type)r.ReadByte()};
+                Hit=r.ReadBoolean(),Machine=Kind(true),Prey=prey,AimX=aimX,AimY=aimY,Kind=(Building.Type)r.ReadByte()};
             Check(shot.Duration>0 && Enum.IsDefined(shot.Kind));
             if (hasLaunchers) shot.Engine = r.ReadUInt32();
             SiegeShots.Add(shot);

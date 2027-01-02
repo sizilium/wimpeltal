@@ -29,7 +29,7 @@ namespace Wimpeltal
     {
         public const int NUM_RESOURCE_TYPES = (int)Resource.Type.MaxValueWithoutFoodGroup + 1;
         public const int NUM_SERF_TYPES = 27;
-        public const int NUM_BUILDING_TYPES = (int)Building.Type.Bowyer + 1;
+        public const int NUM_BUILDING_TYPES = (int)Building.Type.Shipyard + 1;
         // Online-only buildings are restored by command replay, never by the single-player save file.
         internal const int NUM_SAVED_BUILDING_TYPES = (int)Building.Type.Tavern + 1;
         public const int NUM_TREATMENT_LEVEL_TYPES = 4;

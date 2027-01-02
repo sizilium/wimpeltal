@@ -17,7 +17,7 @@ internal readonly record struct BowKit(uint Experience, int Spent)
 internal sealed partial class Bowman
 {
     internal bool AwaitingRelief;
-    internal bool CanLeaveWatch => !Away && !Drawing && !PendingSalvo && ReloadSeconds == 0 &&
+    internal bool CanLeaveWatch => Boat == 0 && !Away && !Drawing && !PendingSalvo && ReloadSeconds == 0 &&
         ShotAge >= 15 * Global.TICKS_PER_SEC;
     internal BowKit Kit => new(experience, 6 - Ammo);
 

@@ -602,7 +602,8 @@ export function createSiegeArt(upload,draw,play) {
                 const t=clamp(age/duration), start=x+dx*zoom, floor=y+dy*zoom, endX=start+ax*zoom, endY=floor+ay*zoom;
                 if(age<duration) {
                     const [u,v,lift]=flight(angle,dx,dy,ax,ay,t);
-                    const radius=5.62+5.14*sin(PI*t);
+                    // Over the sea it is seen against the waves and from farther away.
+                    const radius=(5.62+5.14*sin(PI*t))*(a[i+14]===2?1.32:1);
                     const altitude=lerp(releaseHeight,-ay,t)+lift, ground=v+altitude;
                     tile(5,x+(u+altitude*.43)*zoom,y+(ground+altitude*.235)*zoom,.041,
                         radius*1.66,radius*.81,.92-.004*lift);
@@ -620,6 +621,8 @@ export function createSiegeArt(upload,draw,play) {
                     if(passed(age,duration*.52)) cue(id,"fly",x+u*zoom,y+v*zoom,.91,endX);
                     continue;
                 }
+                // Into the water, see ship-landing.js.
+                if(a[i+14]===2) continue;
                 if(passed(age,duration)) cue(id,hit?material(kind):"ground",endX,endY,1.27);
                 const life=(age-duration)/50;
                 if(hit&&!a[i+14]) smoulder(id,endX,endY,z+23*depth,life,quality);

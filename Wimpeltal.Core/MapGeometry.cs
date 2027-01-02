@@ -422,6 +422,9 @@ namespace Wimpeltal
         // stays about as large as on an endless map.
         static readonly (uint Columns, uint Rows)[] IslandSizes =
             [(64, 112), (96, 144), (128, 192), (176, 272), (224, 352)];
+        // Room for several islands and the water between them.
+        static readonly (uint Columns, uint Rows)[] ArchipelagoSizes =
+            [(112, 176), (144, 224), (176, 272), (208, 320), (224, 352)];
         const uint FirstSquareSize = 3;
         // Exact row of every dense position: position * rowReciprocal >> 32.
         uint rowReciprocal;
@@ -431,20 +434,24 @@ namespace Wimpeltal
         // never take the way over it.
         public bool Island { get; }
 
+        // Rule 73: several islands. Everything that holds for one island holds here.
+        internal bool Archipelago { get; }
+
         internal static bool HasSquare(uint size) =>
             size >= FirstSquareSize && size < FirstSquareSize + SquareSizes.Length;
 
-        public MapGeometry(uint size, bool square = false, bool island = false)
+        public MapGeometry(uint size, bool square = false, bool island = false, bool archipelago = false)
         {
             Size = size;
             Square = square && HasSquare(size);
-            Island = island && Square;
+            Archipelago = archipelago && Square;
+            Island = island && Square || Archipelago;
 
             Init();
         }
 
         public MapGeometry(MapGeometry other)
-            : this(other.Size, other.Square, other.Island)
+            : this(other.Size, other.Square, other.Island, other.Archipelago)
         {
 
         }
@@ -696,7 +703,7 @@ namespace Wimpeltal
 
             if (Square)
             {
-                (Columns, Rows) = (Island ? IslandSizes : SquareSizes)[Size - FirstSquareSize];
+                (Columns, Rows) = (Archipelago ? ArchipelagoSizes : Island ? IslandSizes : SquareSizes)[Size - FirstSquareSize];
                 TileCount = Columns * Rows;
                 rowReciprocal = uint.MaxValue / Columns + 1;
                 return;
@@ -737,7 +744,7 @@ namespace Wimpeltal
                 return false;
 #pragma warning restore IDE0041
 
-            return self.Size == other.Size && self.Square == other.Square && self.Island == other.Island;
+            return self.Size == other.Size && self.Square == other.Square && self.Island == other.Island && self.Archipelago == other.Archipelago;
         }
 
         public static bool operator !=(MapGeometry self, MapGeometry other)
@@ -752,7 +759,7 @@ namespace Wimpeltal
 
         public override int GetHashCode()
         {
-            return Size.GetHashCode() ^ (Square ? 0x100 : 0) ^ (Island ? 0x200 : 0);
+            return Size.GetHashCode() ^ (Square ? 0x100 : 0) ^ (Island ? 0x200 : 0) ^ (Archipelago ? 0x400 : 0);
         }
 
         public bool Equals(MapGeometry x, MapGeometry y)

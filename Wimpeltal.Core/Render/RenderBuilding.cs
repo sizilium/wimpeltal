@@ -95,7 +95,7 @@ namespace Wimpeltal.Render
             0xb9, 0xb9, 0xb9, 0xb9,
             0xba, 0xc1, 0xba, 0xb1, 0xb8, 0xb1, 0xbb,
             0xb7, 0xb5, 0xb6, 0xb0, 0xb8, 0xb3, 0xaf, 0xb4,
-            0,    0xba, CustomSprites.ArenaFrameIndex, 0xb1, 0xc1, 0xba, 0xba
+            0,    0xba, CustomSprites.ArenaFrameIndex, 0xb1, 0xc1, 0xba, 0xba, 0xc1, 0xc1
         };
 
         internal static uint FrameIndex(Building.Type type, bool painted) => (type, painted) switch
@@ -115,14 +115,14 @@ namespace Wimpeltal.Render
             0xaa, 0xc0, 0xab, 0x9a, 0x9c, 0x9b, 0xbc,
             0xa2, 0xa0, 0xa1, 0x99, 0x9d, 0x9e, 0x98, 0x9f, 0xb2, CustomSprites.ResidenceIndex,
             CustomSprites.ArenaIndex, CustomSprites.BreweryIndex, CustomSprites.TavernIndex, CustomSprites.MerchantIndex,
-            CustomSprites.BowyerIndex
+            CustomSprites.BowyerIndex, 0xc0, 0xc0
         };
 
         static readonly int[] BuildingAnimationOffsetFromType = new int[]
         {
             0, 10, 26, 39, 49, 62, 78, 97, 97, 116,
             129, 157, 167, 198, 211, 236, 255, 277, 305, 324,
-            349, 362, 381, 418, 446, 10, 381, 255, 129, 10, 10
+            349, 362, 381, 418, 446, 10, 381, 255, 129, 10, 10, 129, 129
         };
 
         static readonly int[] BuildingBurnAnimation = new int[]
@@ -957,7 +957,19 @@ namespace Wimpeltal.Render
                 if (sprite is ISceneEffect effect && building.IsDone)
                     UpdateEntrance(renderPosition, effect);
             }
+            if (Game.IsSeaHouse(building.BuildingType)) LeaveToShips();
+        }
 
+        // Harbour and yard are solids like the ships, see ship.js. Only the goods of the
+        // site and the fire are painted here.
+        void LeaveToShips()
+        {
+            foreach (var part in new[] { sprite, frameSprite, crossOrStoneSprite })
+                if (part is ISceneEffect effect) effect.Opacity = 0;
+            shadowSprite.Visible = false;
+            if (frameShadowSprite != null) frameShadowSprite.Visible = false;
+            // Their charred remains are painted too.
+            if (building.IsBurning && burningSprites != null) burningSprites[0].Visible = false;
         }
 
         /// <summary>
@@ -1170,7 +1182,8 @@ namespace Wimpeltal.Render
             flame.X = sprite.X - 4;
             flame.Y = bottom - height;
             flame.TextureAtlasOffset = sprite.TextureAtlasOffset;
-            flame.BaseLineOffset = baseline + 2 - bottom;
+            // Harbour and yard are painted in depth, up to their front wall.
+            flame.BaseLineOffset = baseline + (Game.IsSeaHouse(building.BuildingType) ? 16 : 2) - bottom;
             ((ISceneEffect)flame).SetFire(p, (duration - building.BurningCounter) / (float)Global.TICKS_PER_SEC, building.Position % 127, building.IsDone ? sprite.Height : 0);
             flame.Visible = true;
         }

@@ -4,7 +4,7 @@ import { playerName, profileSettings } from "./profile-sync.js";
 import { backButton } from "./menu-back.js";
 import { playerPortrait } from "./avatar.js";
 import { browserText as t } from "./language.js";
-import { missionRecord, unlockedMissions, missionLabel, opensAt, tribockLesson } from "./campaign.js";
+import { missionRecord, unlockedMissions, missionLabel, opensAt, missionOrder } from "./campaign.js";
 import { playerMark, playerMarkText } from "./player-marks.js";
 import { badge } from "./bridges.js";
 import { fingerSlider, percentSlider } from "./touch-slider.js";
@@ -17,7 +17,7 @@ function node(tag, text) {
 }
 
 const goods = {Fish:0,Meat:2,Wheat:3,Bread:5,Food:5,Plank:7,Stone:9,IronOre:10,
-    Steel:11,Coal:12,GoldBar:14,Sword:24,Shield:25,Beer:26,TribockHit:9};
+    Steel:11,Coal:12,GoldBar:14,Sword:24,Shield:25,Beer:26,TribockHit:9,StoneShipped:9};
 
 export function goalIcon(sheets, key) {
     if (key.startsWith("Monument")) return sprite(sheets,22,Number(key.slice(8))-5);
@@ -29,7 +29,8 @@ export function goalIcon(sheets, key) {
     }
     if (key === "elite") return knightImage(sheets,5);
     if (key === "hammer") return goodIcon(sheets,16);
-    const type = types[{Posts:"Hut",RiverGuard:"Hut",Towers:"Tower",
+    if (key === "ShipLaunched") return sprite(sheets,26,2);
+    const type = types[{HarbourFounded:"Harbour",Posts:"Hut",RiverGuard:"Hut",Towers:"Tower",
         Captured:"Hut",CastleTaken:"Castle",Castles:"Castle",Strongholds:"Fortress"}[key] ?? key];
     return type ? sprite(sheets,type[0],type[1]) : sprite(sheets,5,8);
 }
@@ -169,7 +170,7 @@ function missionGoals(goals, sheets, monuments = []) {
 }
 
 // Draw at menu time even when the landscape and building sheets are still loading.
-// Land that runs out of the picture on every side, or an island in the sea.
+// Land that runs out of the picture on every side, an island in the sea, or several.
 function worldChoice(island) {
     const icon=node("canvas");
     icon.width=288;icon.height=144;icon.setAttribute("aria-hidden","true");
@@ -186,7 +187,17 @@ function worldChoice(island) {
     const ground=c.createLinearGradient(0,2,0,34);
     for(const [at,color] of island?[[0,"#2a86ad"],[1,"#115a86"]]:[[0,"#7da24a"],[1,"#aebf55"]])ground.addColorStop(at,color);
     c.fillStyle=ground;c.fillRect(0,0,72,36);
-    if(island) {
+    if(island===2) {
+        for(const d of ["M6 17q3-2.4 6 0t6 0","M52 21q3-2.4 6 0t6 0","M31 7q3-2.4 6 0t6 0","M26 32q3-2.4 6 0t6 0"])
+            paint(d,null,"#bfeef2c0",1.1);
+        for(const [x,y,w,h] of [[17,11,9,5],[54,10,10,5],[36,18,6,3.4],[17,27,7,3.2],[52,28.5,10,4]]) {
+            const land=`M${x-w} ${y}Q${x-w*.8} ${y-h*1.1} ${x} ${y-h*.8}T${x+w} ${y+h*.1}Q${x+w*.5} ${y+h*1.1} ${x} ${y+h*.8}T${x-w} ${y}Z`;
+            paint(land,"#5cc6cf","#5cc6cf",4.4);paint(land,"#ebcf8c","#ebcf8c",2.2);paint(land,"#8fae4c","#6f8f3c",.6);
+        }
+        // A ship between them.
+        paint("M29 26.5h9l-1.8 3h-5.4Z","#8a5426","#4d2b12",.8);
+        paint("M33.5 26V17.5M33.5 18.4q5 2.6 0 6.2Z","#fff6df","#4d2b12",.8);
+    } else if(island) {
         for(const d of ["M6 9q3-2.4 6 0t6 0","M55 7q3-2.4 6 0t6 0","M5 27q3-2.4 6 0t6 0","M56 28q3-2.4 6 0t6 0","M28 32q3-2.4 6 0t6 0"])
             paint(d,null,"#bfeef2c0",1.1);
         const land="M17 20Q15 12 25 10T41 7T55 14T51 25T34 28T17 20Z";
@@ -196,9 +207,9 @@ function worldChoice(island) {
         paint("M-2 14Q9 8 20 13T44 11T74 13V-2H-2Z","#648f42",null);
         paint("M-2 27Q14 20 31 26T74 23V38H-2Z","#c3cb62",null);
     }
-    paint(island?"M29 19l5-8 5 8Z":"M24 20l7-11 7 11Z","#9a8f80","#54483b");
-    paint(island?"M32.1 14l1.9-3 1.9 3-1.9 1.1Z":"M28.5 13l2.5-4 2.5 4-2.5 1.4Z","#fbfdf8",null);
-    for(const [x,y] of island?[[26,20],[43,15],[46,20],[41,22]]:[[9,12],[14,22],[47,13],[56,25],[63,12],[44,25],[18,31]])
+    if(island!==2) paint(island?"M29 19l5-8 5 8Z":"M24 20l7-11 7 11Z","#9a8f80","#54483b");
+    if(island!==2) paint(island?"M32.1 14l1.9-3 1.9 3-1.9 1.1Z":"M28.5 13l2.5-4 2.5 4-2.5 1.4Z","#fbfdf8",null);
+    for(const [x,y] of island===2?[[14,12],[20,12],[51,11],[57,12],[17,28],[49,29],[56,30]]:island?[[26,20],[43,15],[46,20],[41,22]]:[[9,12],[14,22],[47,13],[56,25],[63,12],[44,25],[18,31]])
         paint(`M${x-2.4} ${y}l2.4-6 2.4 6Z`,"#3f7037","#254a2a",.7);
     c.restore();
     c.lineWidth=1.6;c.strokeStyle="#603719";c.stroke(frame);
@@ -517,7 +528,8 @@ export function setupRules(sheets,values,change) {
     const worlds = values.island == null ? [] : [setupChoice("island", values.island,
         localText("Welt","World","Mondo","Monde","Mundo","Wereld"), [
         localText("Endloswelt","Endless world","Mondo infinito","Monde sans fin","Mundo infinito","Eindeloze wereld"),
-        localText("Inselwelt","Island world","Mondo isola","Monde insulaire","Mundo isla","Eilandwereld")
+        localText("Inselwelt","Island world","Mondo isola","Monde insulaire","Mundo isla","Eilandwereld"),
+        ...values.ruleset == null || values.ruleset >= 73 ? [localText("Inseln","Islands","Isole","Îles","Islas","Eilanden")] : []
     ])];
     const rivers = setupChoice("rivers", values.rivers, localText("Flüsse","Rivers","Fiumi","Rivières","Ríos","Rivieren"), [
         localText("Keine","None","Nessuno","Aucune","Ninguno","Geen"),
@@ -620,9 +632,7 @@ export function installSetup(panel, invoke, sheets) {
         const list = node("div");
         list.className = "mission-list";
         const open = unlockedMissions();
-        const order = Array.from({length:count}, (_, i) => i + 1);
-        if (count >= 13) order.splice(12, 0, tribockLesson);
-        for (const n of order) {
+        for (const n of missionOrder(count)) {
             const locked = opensAt(n) > open;
             const done = locked ? null : record(n);
             let label = t("Mission {n}","Mission {n}").replace("{n}",missionLabel(n));
@@ -634,7 +644,7 @@ export function installSetup(panel, invoke, sheets) {
                 if (n === selection || !invoke("SelectMission",n)) render(selection,false);
                 panel.querySelector("#setup-value")?.focus({preventScroll:true});
             });
-            tile.dataset.mission = missionLabel(n);
+            tile.dataset.mission = n;
             if (locked) {
                 tile.classList.add("locked");
                 tile.append(node("small","🔒"));

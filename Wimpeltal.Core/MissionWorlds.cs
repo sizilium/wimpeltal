@@ -36,6 +36,9 @@ internal sealed partial record MissionWorld(string Seed, uint Size, bool Island)
     // lies below 20, mines begin at about 150 and snow at 195.
     internal double Base { get; init; } = 70;
     internal double Relief { get; init; } = .3;
+    // How high the hills on the meadows are (MapGenerator.MissionHills.cs). At 0 the
+    // world is the one of rule 72.
+    internal double Hilly { get; init; }
     // Share of the ordinary trees that stay.
     internal double Trees { get; init; } = 1;
     // Steps from a river to the end of its valley, and of level ground around a castle.

@@ -286,6 +286,7 @@ namespace Wimpeltal.Render
                         {
                             case Building.Type.Castle:
                             case Building.Type.Stock:
+                            case Building.Type.Harbour:
                                 baselineOffset += 4;
                                 break;
                         }

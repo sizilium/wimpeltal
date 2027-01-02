@@ -13,7 +13,7 @@ import json
 import re
 import secrets
 
-RULESET = 72
+RULESET = 73
 LIVE_RULESET = 40  # Rules 41 and later are fixed when the room is created.
 DEFAULT = (2, 0, 3, False)
 SEATS = ("host", "guest", "third", "fourth")
@@ -179,9 +179,10 @@ def setup_values(req, config, game=None, ruleset=None):
                 return None
             values[key] = option
         if (room_ruleset(game) if game else ruleset) >= 72:
-            # 0 is the endless world, 1 an island in the sea.
+            # 0 is the endless world, 1 an island in the sea, 2 several islands.
+            most = 2 if (room_ruleset(game) if game else ruleset) >= 73 else 1
             option = req.get("island", old_options.get("island", 0))
-            if type(option) is not int or not 0 <= option <= 1:
+            if type(option) is not int or not 0 <= option <= most:
                 return None
             values["island"] = option
         enabled = req.get("tribock", old_options.get("tribock", False))
@@ -388,6 +389,27 @@ def world(db, game, req):
     return 200, dict(world=tick)
 
 
+# Ships, by number in Game.SeaOrder: the largest value and the largest extra.
+MAX_TILE = 2**24
+MAX_ID = 2**32 - 1
+SEA_ORDERS = ((0, 0), (MAX_TILE, 0), (0, 0), (MAX_ID, MAX_ID), (0, 0), (34, 12), (0, 0), (31, 16),
+              (1, 0), (MAX_ID, 0), (MAX_TILE, 0), (0, 0), (3, 127), (MAX_TILE, 0), (0, 0))
+
+
+def sea_order(cmd):
+    """[40, action, ship or house, value, extra]. Who owns what is checked by the simulation."""
+    if len(cmd) != 5 or cmd[1] >= len(SEA_ORDERS) or not 0 < cmd[2] <= MAX_ID:
+        return False
+    action, value, extra = cmd[1], cmd[3], cmd[4]
+    if value > SEA_ORDERS[action][0] or extra > SEA_ORDERS[action][1]:
+        return False
+    if action == 3:  # A route joins two harbours.
+        return 0 < value != extra > 0
+    if action == 5 and value == 32:  # Settlers
+        return extra <= 8
+    return action != 9 or value > 0
+
+
 def valid_command(raw, coop=False, ruleset=11):
     # Keep in step with BrowserMultiplayer.ParseOrder and its unsigned integer parser.
     if not isinstance(raw, str) or not 5 <= len(raw) <= 6144 or not re.fullmatch(r"\[[0-9, ]+\]", raw):
@@ -403,9 +425,11 @@ def valid_command(raw, coop=False, ruleset=11):
         return ruleset >= 15
     if cmd[0] == 33:  # A saved match takes over the current rules, see modernized().
         return ruleset >= 31 and len(cmd) == 2 and max(ruleset, 35) < cmd[1] <= LIVE_RULESET
+    if cmd[0] == 40:
+        return ruleset >= 73 and sea_order(cmd)
     if cmd[0] == 39:
         return (ruleset >= 58 and (cmd[1] <= (14 if ruleset >= 61 else 13) or
-                ruleset >= 63 and cmd[1] in (17, 18)) and
+                ruleset >= 63 and cmd[1] in (17, 18) or ruleset >= 73 and cmd[1] in (19, 20)) and
                 (len(cmd) == 4 or cmd[1] == 9 and 5 <= len(cmd) <= 105 and cmd[4] == len(cmd)-5))
     if cmd[0] == 38:  # Reserve archers. The simulation checks the player's current limit.
         return ruleset >= 53 and len(cmd) == 2 and cmd[1] <= 2147483647

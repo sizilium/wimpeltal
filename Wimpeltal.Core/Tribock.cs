@@ -14,6 +14,9 @@ internal sealed class SiegeShot
     public int Age, Duration;
     public bool Hit, Machine;
     public Building.Type Kind;
+    // A ship, and where the stone comes down in its units.
+    public uint Prey;
+    public int AimX, AimY;
 }
 
 internal sealed partial class Tribock
@@ -611,14 +614,14 @@ internal sealed partial class Tribock
     }
     internal bool CanFireAt(uint tile) => CanFireFrom(Position, tile);
 
-    internal bool CanFireFrom(uint origin, uint tile)
+    internal bool CanFireFrom(uint origin, uint tile, bool ship = false)
     {
         var map = game.Map;
         if (tile >= map.TileCount) return false;
         int dist = map.Distance(origin,tile);
         if (dist is < 4 or > 12) return false;
-        if (game.GetBuildingAtPosition(tile) is { IsBurning:false } b ? game.AreAllies(Owner,b.Player)
-            : game.TribockTarget(tile, Owner) == null) return false;
+        if (!ship && game.GetBuildingAtPosition(tile) is { IsBurning:false } b ? game.AreAllies(Owner,b.Player)
+            : !ship && game.TribockTarget(tile, Owner) == null) return false;
         int dx=map.DistanceX(origin,tile), dy=map.DistanceY(origin,tile);
         for(int i=1;i<dist;i++)
         {
@@ -630,7 +633,7 @@ internal sealed partial class Tribock
         return true;
     }
 
-    bool ValidTarget() => Target != None && CanFireAt(Target) && (Machine ?
+    bool ValidTarget() => Prey != 0 ? Target != None && Huntable(PreyShip) : Target != None && CanFireAt(Target) && (Machine ?
         game.TribockTarget(Target,Owner) is { } engine && engine.Index == Victim && engine.Owner == Enemy :
         game.GetBuildingAtPosition(Target) is { } b && b.Index == Victim && b.Player == Enemy);
 
@@ -643,6 +646,7 @@ internal sealed partial class Tribock
         if (WaitingToFire || Phase == SiegePhase.Idle && CuttingTrees || !CanFireAt(tile) || Stones < 1 || (Fighting && Phase != SiegePhase.Ready) || !HasOperators ||
             Phase is not (SiegePhase.Idle or SiegePhase.Ready) || !CanStand(Position)) return false;
         Target = tile;
+        Prey = 0;
         if (game.GetBuildingAtPosition(tile) is { } b)
         {
             Victim = b.Index; Enemy = b.Player; Machine = false;
@@ -713,6 +717,7 @@ internal sealed partial class Tribock
             if (second && LoadFlag != None) game.LoadTribock(this);
         }
         if (Machine && Target != None && !ValidTarget()) LoseTarget();
+        TrackPrey();
         if (WaitingToFire)
         {
             // Wait for impact before winding again. A captured or rebuilt
@@ -738,6 +743,8 @@ internal sealed partial class Tribock
         if (Phase == SiegePhase.Releasing && Elapsed < 24 && RepeatFire && !HasOperators) return;
         if (Phase == SiegePhase.Moving && (Fighting || Leaderless) ||
             Phase is SiegePhase.Winding or SiegePhase.Deploying && Guards < 2) return;
+        // Wound up, and the ship still out of reach: the trigger stays in the hand.
+        if (LiesInWait && HoldsFire) return;
         int was = Elapsed;
         Elapsed += ticks;
         if (Phase == SiegePhase.Releasing && was < 24 && Elapsed >= 24)
@@ -766,7 +773,8 @@ internal sealed partial class Tribock
                 else { Target = None; Enter(SiegePhase.Ready); }
                 break;
             case SiegePhase.Winding:
-                if (ValidTarget() && Stones > 0) Enter(SiegePhase.Releasing);
+                if (ValidTarget() && Stones > 0 && HoldsFire) Elapsed = PhaseLength;
+                else if (ValidTarget() && Stones > 0) Enter(SiegePhase.Releasing);
                 else Halt();
                 break;
             case SiegePhase.Releasing:

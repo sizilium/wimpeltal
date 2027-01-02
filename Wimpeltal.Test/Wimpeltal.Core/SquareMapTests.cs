@@ -296,8 +296,8 @@ public class SquareMapTests
 
         // A program that does not know the shape stops at the version. The
         // mark never occurs on a classic map or in an older format.
-        StringAssert.Contains(text, "save_format = 12");
-        foreach (string broken in new[] { text.Replace("save_format = 12", "save_format = 11"),
+        StringAssert.Contains(text, "save_format = 13");
+        foreach (string broken in new[] { text.Replace("save_format = 13", "save_format = 11"),
             text.Replace("map.square = 1", "map.square = 0"), text.Replace("  map.square = 1\r\n", "").Replace("  map.square = 1\n", "") })
         {
             Assert.AreNotEqual(text, broken);

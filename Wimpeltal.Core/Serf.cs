@@ -158,7 +158,10 @@ namespace Wimpeltal
             // Additional state: goes at the end to ease loading of
             // original save game.
             KnightAttackingDefeatFree,
-            TribockGuard
+            TribockGuard,
+            // At sea, and on the way from the plank to a new site.
+            Aboard,
+            Ashore
         }
 
         internal class StateData : Serialize.State, IVirtualDataProvider
@@ -322,6 +325,8 @@ namespace Wimpeltal
                         State.KnightEngagingBuilding => new StateDataAttacking(parentStateData),
                         State.KnightFreeWalking => new StateDataFreeWalking(parentStateData),
                         State.TribockGuard => null,
+                        State.Aboard => null,
+                        State.Ashore => new StateDataWalking(parentStateData),
                         State.KnightLeaveForFight => new StateDataLeavingBuilding(parentStateData),
                         State.KnightLeaveForWalkToFight => new StateDataLeaveForWalkToFight(parentStateData),
                         State.KnightOccupyEnemyBuilding => null, // no state data
@@ -557,7 +562,8 @@ namespace Wimpeltal
                     {
                         if (serf.SerfState != State.Walking &&
                             serf.SerfState != State.Transporting &&
-                            serf.SerfState != State.Delivering)
+                            serf.SerfState != State.Delivering &&
+                            serf.SerfState != State.Ashore)
                         {
                             return new StateDataWalking(null);
                         }
@@ -2555,6 +2561,8 @@ namespace Wimpeltal
             "DEFENDING CASTLE",  // SERF_STATE_DEFENDING_CASTLE
             "KNIGHT ATTACKING DEFEAT FREE",  // SERF_STATE_KNIGHT_ATTACKING_DEFEAT_FREE
             "TRIBOCK GUARD",
+            "ABOARD",
+            "ASHORE",
         };
 
         static readonly string[] SerfTypeNames = new string[]
@@ -2595,7 +2603,8 @@ namespace Wimpeltal
             5, 18, 18, 15, 18, 22, 22, 22,
             22, 18, 16, 18, 1, 10, 1, 15,
             15, 16, 15, 15, 10, 15, 20, 15,
-            18, 18, 18, 15, 18, 18, 18
+            18, 18, 18, 15, 18, 18, 18,
+            10, 15 // harbour, yard
         };
 
         [Data]
@@ -2653,6 +2662,7 @@ namespace Wimpeltal
                     case State.DefendingTower:
                     case State.Invalid:
                     case State.Null:
+                    case State.Aboard:
                     case State.WaitForResourceOut:
                         Game.RemoveSerfFromDrawing(this);
                         break;
@@ -2727,6 +2737,7 @@ namespace Wimpeltal
                 case State.KnightDefending:
                 case State.KnightDefendingVictoryFree:
                 case State.TribockGuard:
+                case State.Aboard:
                 case State.KnightOccupyEnemyBuilding:
                 case State.KnightPrepareDefending:
                 case State.LookingForGeoSpot:
@@ -3445,6 +3456,8 @@ namespace Wimpeltal
 
         public bool BuildingDeleted(MapPos buildingPosition, bool escape)
         {
+            // Came aboard here and is away at sea.
+            if (SerfState == State.Aboard) return false;
             if (Position == buildingPosition &&
                 (SerfState == State.IdleInStock || SerfState == State.ReadyToLeaveInventory))
             {
@@ -3477,7 +3490,7 @@ namespace Wimpeltal
         public void CastleDeleted(MapPos castlePos, bool transporter)
         {
             // TODO: There seem to be a null-serf in the castle. Maybe delete later?
-            if (state.Type == Type.None || Position == Global.INVALID_MAPPOS)
+            if (state.Type == Type.None || Position == Global.INVALID_MAPPOS || SerfState == State.Aboard)
                 return;
 
             if ((!transporter || SerfType == Type.TransporterInventory) &&
@@ -3868,6 +3881,8 @@ namespace Wimpeltal
         {
             try
             {
+                if (SerfState == State.Aboard) return;
+                if (Boat != 0) KeepToParty();
                 if (StoneRun != null && HandleStoneRun()) return;
                 if (SiegeTask != null && HandleSiegeOrder()) return;
                 if (SiegeTask == null) ObserveMilitaryAssault();
@@ -3877,6 +3892,9 @@ namespace Wimpeltal
                 switch (SerfState)
                 {
                     case State.Null: // 0 
+                        break;
+                    case State.Ashore:
+                        HandleSerfAshoreState();
                         break;
                     case State.Walking:
                         if (!UpdateFerryPassenger()) HandleSerfWalkingState();
@@ -4395,6 +4413,7 @@ namespace Wimpeltal
                 case State.Walking:
                 case State.Transporting:
                 case State.Delivering:
+                case State.Ashore:
                     stateData.Walking.Resource = (Resource.Type)reader.Value("state.res").ReadInt();
                     stateData.Walking.Destination = reader.Value("state.dest").ReadUInt();
                     stateData.Walking.Direction = reader.Value("state.dir").ReadInt();
@@ -4676,6 +4695,7 @@ namespace Wimpeltal
                 case State.Walking:
                 case State.Transporting:
                 case State.Delivering:
+                case State.Ashore:
                     writer.Value("state.res").Write((int)stateData.Walking.Resource);
                     if (SecondLoad != 0) writer.Value(SecondGood == Resource.Type.Wheat ? "state.second_wheat" : "state.second_beer").Write(SecondDestination + 1);
                     writer.Value("state.dest").Write(stateData.Walking.Destination);
@@ -6213,7 +6233,7 @@ namespace Wimpeltal
                                 return;
                             }
 
-                            bool newWarehouse = !flag.HasInventory() && flag.Building.BuildingType == Building.Type.Stock;
+                            bool newWarehouse = !flag.HasInventory() && Building.IsStore(flag.Building.BuildingType);
                             map.SetSerfIndex(Position, 0);
                             flag.SetHasInventory();
                             flag.SetAcceptsResources(inventory.ResourceMode == Inventory.Mode.In);
@@ -6253,26 +6273,7 @@ namespace Wimpeltal
                         }
                         else
                         {
-                            SetState(State.Building);
-                            Animation = 98;
-                            Counter = 127;
-                            stateData.Building.Mode = 1;
-                            stateData.Building.Index = map.GetObjectIndex(Position);
-                            stateData.Building.MaterialStep = 0;
-
-                            var building = Game.GetBuilding(stateData.Building.Index);
-
-                            switch (building.BuildingType)
-                            {
-                                case Building.Type.Stock:
-                                case Building.Type.Sawmill:
-                                case Building.Type.Fortress:
-                                    stateData.Building.MaterialStep |= Misc.BitU(7);
-                                    Animation = 100;
-                                    break;
-                                default:
-                                    break;
-                            }
+                            StartConstruction();
                         }
                         break;
                     case Type.TransporterInventory:
@@ -6302,7 +6303,8 @@ namespace Wimpeltal
 
                             if (stateData.EnteringBuilding.FieldB != 0)
                             {
-                                InitBuilding(Resource.Type.Lumber);
+                                if (GetBuildingAtPosition().BuildingType == Building.Type.Shipyard) InitBuilding(Resource.Type.None);
+                                else InitBuilding(Resource.Type.Lumber);
                             }
 
                             SetState(State.Sawing);
@@ -6554,7 +6556,8 @@ namespace Wimpeltal
                     case Type.Knight2:
                     case Type.Knight3:
                     case Type.Knight4:
-                        if (stateData.EnteringBuilding.FieldB == -2)
+                        // A defender of a harbour goes back to its store.
+                        if (stateData.EnteringBuilding.FieldB == -2 || GetBuildingAtPosition().BuildingType == Building.Type.Harbour)
                         {
                             EnterInventory();
                         }
@@ -6784,7 +6787,9 @@ namespace Wimpeltal
 
         void HandleSerfDiggingState()
         {
+            ushort start = state.Tick;
             Counter -= ElapsedWalkingTicks();
+            Counter -= CrewHelp(Game.Ships.Count == 0 ? 0 : Game.GetBuildingAtPosition(Position)?.Index ?? 0, (ushort)(Game.Tick - start), start);
 
             var map = Game.Map;
 
@@ -6920,6 +6925,7 @@ namespace Wimpeltal
                     {
                         // Done digging 
                         building.DoneLeveling();
+                        if (StayAtFounding()) return;
                         SetState(State.ReadyToLeave);
                         stateData.LeavingBuilding.Destination = 0;
                         stateData.LeavingBuilding.FieldB = -2;
@@ -6952,7 +6958,7 @@ namespace Wimpeltal
                 return;
             }
             ushort delta = (ushort)(Game.Tick - state.Tick);
-            Counter -= stateData.Building.Mode < 0 ? BuilderWorkTicks(state.Tick, Game.Tick) : delta;
+            Counter -= stateData.Building.Mode < 0 ? BuilderWorkTicks(state.Tick, Game.Tick) + CrewHelp(stateData.Building.Index, delta) : delta;
             state.Tick = Game.Tick;
 
             while (Counter < 0)
@@ -6979,7 +6985,7 @@ namespace Wimpeltal
                     if (building.BuildProgress())
                     {
                         Counter = 0;
-                        if (building.BuildingType is Building.Type.Stock or Building.Type.Tower or Building.Type.Fortress
+                        if (building.BuildingType is Building.Type.Stock or Building.Type.Harbour or Building.Type.Shipyard or Building.Type.Tower or Building.Type.Fortress
                             or Building.Type.TrainingArena or Building.Type.Brewery or Building.Type.Tavern
                             or Building.Type.Sawmill or Building.Type.SteelSmelter
                             or Building.Type.WeaponSmith or Building.Type.GoldSmelter or Building.Type.Hut)
@@ -7197,7 +7203,7 @@ namespace Wimpeltal
         {
             if (flag != null && stateData.Walking.Destination == flag.Index &&
                 (stateData.Walking.Resource == Resource.Type.Plank && Bridge.ReceivePlank(Game, flag) ||
-                 Game.ReceiveSiege(flag,stateData.Walking.Resource)))
+                 Game.ReceiveSiege(flag,stateData.Walking.Resource) || Game.ReceiveSea(flag,stateData.Walking.Resource)))
             {
                 stateData.Walking.Destination = 0;
                 FinishDelivery();
@@ -8374,7 +8380,7 @@ namespace Wimpeltal
             var map = game.Map;
             return map.Paths(position) == 0 &&
                 map.GetObject(position) == Map.Object.None &&
-                !game.OccupiedByTribock(position) &&
+                !game.OccupiedByTribock(position) && !map.IsQuay(position) &&
                 map.TypeUp(position) == Map.Terrain.Grass1 &&
                 map.TypeDown(position) == Map.Terrain.Grass1 &&
                 map.TypeUp(map.MoveUpLeft(position)) == Map.Terrain.Grass1 &&
@@ -8441,7 +8447,7 @@ namespace Wimpeltal
                 Animation = 122;
                 var newObject = (Map.Object)((int)Map.Object.NewPine + (Game.RandomInt() & 1));
 
-                if (map.Paths(Position) == 0 && map.GetObject(Position) == Map.Object.None && !Game.OccupiedByTribock(Position))
+                if (map.Paths(Position) == 0 && map.GetObject(Position) == Map.Object.None && !map.IsQuay(Position) && !Game.OccupiedByTribock(Position))
                 {
                     map.SetObject(Position, newObject, -1);
                     if (TavernBonusSeconds > 0) map.AccelerateSapling(Position);
@@ -8596,6 +8602,9 @@ namespace Wimpeltal
 
         void HandleSerfSawingState()
         {
+            // The shipwright works at the slip, see Game.UpdateSea.
+            if (Game.SeaPlaces.Count != 0 && GetBuildingAtPosition().BuildingType == Building.Type.Shipyard) return;
+
             if (stateData.Sawing.Mode == 0)
             {
                 var building = GetBuildingAtPosition();
@@ -9182,7 +9191,7 @@ namespace Wimpeltal
         static bool CanSow(Map map, uint destination, bool hills = false) =>
             IsFarmland(map, destination, hills) &&
             map.GetObject(destination) == Map.Object.None &&
-            map.Paths(destination) == 0 &&
+            map.Paths(destination) == 0 && !map.IsQuay(destination) &&
             map.GetObject(map.MoveRight(destination)) != Map.Object.LargeBuilding &&
             map.GetObject(map.MoveRight(destination)) != Map.Object.Castle &&
             map.GetObject(map.MoveDownRight(destination)) != Map.Object.LargeBuilding &&
@@ -9736,16 +9745,15 @@ namespace Wimpeltal
                     }
 
                     if (!deserted && building.IsDone &&
-                        building.IsMilitary() &&
                         !Game.AreAllies(building.Player, Player) &&
-                        building.HasKnight())
+                        (building.IsMilitary() ? building.HasKnight() : Game.StoredDefender(building) != null))
                     {
                         // Change state of attacking knight 
                         Counter = 0;
                         SetState(State.KnightPrepareAttacking);
                         Animation = 168;
 
-                        var defendingSerf = building.CallDefenderOut();
+                        var defendingSerf = building.IsMilitary() ? building.CallDefenderOut() : Game.CallStoredDefender(building);
 
                         stateData.Attacking.DefenderIndex = (int)defendingSerf.Index;
 
@@ -9997,6 +10005,7 @@ namespace Wimpeltal
 
             if (building != null)
             {
+                if (EnterHarbour(building)) return;
                 if (!building.IsBurning && building.IsMilitary())
                 {
                     if (building.Player == Player)
@@ -10137,7 +10146,8 @@ namespace Wimpeltal
                     {
                         if (!Game.AreAllies(Player, otherSerf.Player) && !WaterBlocksWalk(direction))
                         {
-                            if (otherSerf.SerfState == State.KnightFreeWalking && otherSerf.PatrolHome == 0)
+                            if (otherSerf.SerfState == State.KnightFreeWalking && otherSerf.PatrolHome == 0 ||
+                                otherSerf.Boat != 0 && otherSerf.SerfState == State.Ashore)
                             {
                                 position = map.MoveLeft(position);
 
@@ -10162,7 +10172,7 @@ namespace Wimpeltal
                 }
 
                 var previous = Position;
-                HandleFreeWalkingCommon();
+                if (Boat == 0 || !MarchFromBoat()) HandleFreeWalkingCommon();
                 if (Game.TimedSalvos && Game.BowRules) CheckApproachVolley(previous);
             }
         }
@@ -10647,9 +10657,35 @@ namespace Wimpeltal
         // Cosmetic only. Do not delay the builder or change the building's occupancy.
         internal uint? CelebrationTick { get; private set; }
 
+        void StartConstruction()
+        {
+            SetState(State.Building);
+            Animation = 98;
+            Counter = 127;
+            stateData.Building.Mode = 1;
+            stateData.Building.Index = Game.Map.GetObjectIndex(Position);
+            stateData.Building.MaterialStep = 0;
+
+            var building = Game.GetBuilding(stateData.Building.Index);
+
+            switch (building.BuildingType)
+            {
+                case Building.Type.Stock:
+                case Building.Type.Harbour:
+                case Building.Type.Shipyard:
+                case Building.Type.Sawmill:
+                case Building.Type.Fortress:
+                    stateData.Building.MaterialStep |= Misc.BitU(7);
+                    Animation = 100;
+                    break;
+                default:
+                    break;
+            }
+        }
+
         void HandleSerfFinishedBuildingState()
         {
-            if (WaitingForCastle()) return;
+            if (WaitingForCastle() || StayAtFounding()) return;
             var map = Game.Map;
 
             if (!map.HasSerf(map.MoveDownRight(Position)))

@@ -27,7 +27,7 @@ public static partial class BrowserGame
         bool tribock, int[] characters, int[] faces, int island) =>
         ruleset >= 59 && supplies != null && skills != null && characters != null && faces != null &&
         view?.StartOnline(seat,seed,humans,ai,mapSize,supplies,skills,ruleset,coop,
-            rivers,victory,tribock,characters,faces,island == 1) == true;
+            rivers,victory,tribock,characters,faces,island) == true;
 
     [JSInvokable]
     public static bool MultiplayerStartCoop(int seat, string seed, int humans, int ai, int mapSize,
@@ -180,10 +180,13 @@ public static partial class BrowserGame
             bridges = game.Bridges.Select(b => new { start = b.Start, end = b.End, owner = b.Owner, progress = b.Progress }).ToArray(),
             coop = game.IsCoop, sites = match.Sites, humans = match.Sites.Length, ai = game.Players.Count(p => p.IsAI),
             supplies = game.Players.Select(p => p.InitialSupplies).ToArray(),
-            island = game.Map.Island ? 1 : 0, rivers = match.InitialRivers, victory = (int)game.CustomVictory.GetValueOrDefault(), tribock = game.CustomTribock.GetValueOrDefault(),
+            island = game.Map.Geometry.Archipelago ? 2 : game.Map.Island ? 1 : 0, rivers = match.InitialRivers, victory = (int)game.CustomVictory.GetValueOrDefault(), tribock = game.CustomTribock.GetValueOrDefault(),
             characters = game.Players.Where(p => p.IsAI).Select(p => (int)p.StrategyFace).ToArray(),
             faces = game.Players.Where(p => p.IsAI).Select(p => (int)p.Face).ToArray(),
             skills = game.Players.Where(p => p.IsAI).Select(p => p.GetPlayerInfo().Intelligence).ToArray(),
+            ships = game.Ships.Select(s => new { id = s.Index, owner = s.Owner, phase = (int)s.Phase, loaded = s.Loaded, house = s.House }).ToArray(),
+            quays = game.SeaPlaces.Select(p => new { house = p.House, wanted = p.Wanted.Sum(),
+                stored = game.GetBuilding(p.House)?.Inventory is { } store ? p.Wanted.Select((n, i) => n == 0 ? 0 : Math.Min(n, (int)store.GetCountOf((Resource.Type)i))).Sum() : 0 }).ToArray(),
             mapSize = game.Map.Size, players = game.Players.Select(p => new {
                 ai = p.IsAI, castle = p.HasCastle, land = p.LandArea, buildings = game.GetPlayerBuildings(p).Count(b => b.Index != 0),
                 serfs = game.GetPlayerSerfs(p).Count(s => s.Index != 0),
@@ -198,7 +201,7 @@ internal sealed partial class BrowserView
 {
     internal bool StartOnline(int seat, string seed, int humans, int ai, int mapSize,
         int[] supplies = null, int[] skills = null, int ruleset = 1, bool coop = false,
-        int rivers = 1, int victory = 0, bool tribock = false, int[] characters = null, int[] faces = null, bool island = false)
+        int rivers = 1, int victory = 0, bool tribock = false, int[] characters = null, int[] faces = null, int island = 0)
     {
         // Only for this start. A world left behind by a refused one would fill the next match.
         var arrived = stagedWorld;
@@ -206,14 +209,14 @@ internal sealed partial class BrowserView
         var ui = gui.ActiveViewer.MainInterface;
         if (ui?.GameInitBox?.Displayed != true || choosingSave) return false;
         var match = OnlineMatch.Create(seat, seed, this, this, humans, ai, mapSize, supplies, skills, ruleset, coop,
-            rivers,victory,tribock,characters,faces,island);
+            rivers,victory,tribock,characters,faces,island != 0,island == 2);
         byte[] history = null;
         if (arrived is { } staged)
         {
             // A refused world leaves a half filled match behind: start over.
             if (match != null && !(MatchSnapshot.Restore(match, staged.World) && match.Tick == staged.Tick && match.Checksum() == staged.Hash))
                 match = OnlineMatch.Create(seat, seed, this, this, humans, ai, mapSize, supplies, skills, ruleset, coop,
-            rivers,victory,tribock,characters,faces,island);
+            rivers,victory,tribock,characters,faces,island != 0,island == 2);
             else history = staged.History;
         }
         if (match == null || !GameManager.Instance.StartMultiplayerGame(match.Game)) return false;

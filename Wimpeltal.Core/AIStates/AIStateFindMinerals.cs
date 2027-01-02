@@ -184,7 +184,7 @@ namespace Wimpeltal.AIStates
 
             foreach (var spot in map.FindInTerritory(player.Index, (Map m, MapPos position) => new Map.FindData()
             {
-                Success = FindMountain(m, position) && game.CanBuildBuilding(position, mineType, player),
+                Success = FindMountain(m, position) && SeaStrategy.OnHomeIsle(player, position) && game.CanBuildBuilding(position, mineType, player),
                 Data = position
             }).Cast<MapPos>())
             {

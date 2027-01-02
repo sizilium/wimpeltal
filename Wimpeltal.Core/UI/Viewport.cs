@@ -87,10 +87,10 @@ namespace Wimpeltal.UI
 
             if (buildSpriteInfos == null)
             {
-                buildSpriteInfos = new SpriteInfo[21];
+                buildSpriteInfos = new SpriteInfo[22];
                 var data = interf.RenderView.DataSource;
 
-                for (uint i = 0; i < 21u; ++i)
+                for (uint i = 0; i < 22u; ++i)
                 {
                     buildSpriteInfos[i] = data.GetSpriteInfo(Data.Resource.GameObject, 31u + i);
                 }
@@ -484,8 +484,11 @@ namespace Wimpeltal.UI
             }
         }
 
+        readonly SeaSigns seaSigns = new();
+
         void ClearMapCursorPossibleBuild()
         {
+            seaSigns.Forget();
             for (uint row = 0; row < map.RenderMap.NumVisibleRows; ++row)
             {
                 for (uint column = 0; column < map.RenderMap.NumVisibleColumns; ++column)
@@ -499,6 +502,7 @@ namespace Wimpeltal.UI
         {
             var game = interf.Game;
             var columnStart = map.RenderMap.GetMapOffset();
+            seaSigns.Begin(game);
             var drawnPositions = map.RenderMap.RepeatOffsets.Count == 0 ? null : new System.Collections.Generic.HashSet<MapPos>();
 
             for (uint column = 0; column < map.RenderMap.NumVisibleColumns; ++column)
@@ -513,7 +517,8 @@ namespace Wimpeltal.UI
                     {
                         var possibility = Interface.ClassifyBuildSite(game, position, interf.Player);
                         if (possibility != Interface.BuildPossibility.Flag)
-                            sprite = Interface.BuildSiteMarker(possibility);
+                            sprite = possibility == Interface.BuildPossibility.Large && buildSpriteInfos[^1] != null && seaSigns.Fits(position, interf.Player)
+                                ? SeaSigns.Marker : Interface.BuildSiteMarker(possibility);
                     }
 
                     SetBuildSprite(column, row, position, sprite);
@@ -941,7 +946,7 @@ namespace Wimpeltal.UI
             if (access == Viewer.Access.Player && building.Player != player.Index)
             {
                 // Preparing the selection never sends knights. The menu confirms the order.
-                return building.IsDone && building.IsMilitary() && player.PrepareAttack(building.Position)
+                return building.IsDone && (building.IsMilitary() || building.IsOpenHarbour) && player.PrepareAttack(building.Position)
                     ? PopupBox.Type.StartAttack : PopupBox.Type.None;
             }
 

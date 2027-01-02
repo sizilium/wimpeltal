@@ -25,7 +25,8 @@ internal static class SaveFormat
         IntroduceAssaultOrdersAndSharedGoods, // 8 -> 9
         IntroduceCustomVictory,      // 9 -> 10
         IntroduceSiege,              // 10 -> 11
-        IntroduceSquareMaps          // 11 -> 12
+        IntroduceSquareMaps,         // 11 -> 12
+        IntroduceSeafaring           // 12 -> 13
     ];
 
     internal static int Current => Upgrades.Length;
@@ -118,6 +119,13 @@ internal static class SaveFormat
             throw new InvalidDataException("Unexpected map shape in an older save.");
     }
 
+    static void IntroduceSeafaring(ConfigFile file, string header)
+    {
+        // Until now all land of a map was one piece.
+        if (file.Contains(header, "map.homes"))
+            throw new InvalidDataException("Unexpected islands in an older save.");
+    }
+
     static void IntroduceCustomVictory(ConfigFile file, string header)
     {
         // No choice in old saves. Keep their original castle-only rule.
@@ -176,7 +184,7 @@ internal static class SaveFormat
             Number(file, header, "victory") > (uint)VictoryCondition.AllMilitary))
             throw new InvalidDataException("Invalid victory condition.");
         if (file.Contains(header, "tribock") && (Number(file, header, "game_type") != (uint)Game.GameType.OnePlayer ||
-            Number(file, header, "tribock") > 1 || Number(file, header, "tribock") == 0 && file.Contains(header, "siege")))
+            Number(file, header, "tribock") > 1 || Number(file, header, "tribock") == 0 && file.Contains(header, "siege") && !file.Contains(header, "sea")))
             throw new InvalidDataException("Invalid trebuchet rule.");
         uint size = Number(file, header, "map.size");
         if (size is < 3 or > Game.MaxMapSize) throw new InvalidDataException("Unsupported map size.");
@@ -186,7 +194,12 @@ internal static class SaveFormat
         bool island = file.Contains(header, "map.island");
         if (island && (Number(file, header, "map.island") != 1 || !square))
             throw new InvalidDataException("Invalid island.");
-        var geometry = new MapGeometry(size, square, island);
+        bool archipelago = file.Contains(header, "map.homes");
+        if (archipelago && !island) throw new InvalidDataException("Invalid islands.");
+        var geometry = new MapGeometry(size, square, island, archipelago);
+        if (archipelago && file.Value(header, "map.homes", "").Split(',').Any(text =>
+            !uint.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out var site) || site >= geometry.TileCount))
+            throw new InvalidDataException("Invalid home island.");
         uint spans = Number(file, header, "bridges");
         if (spans > geometry.TileCount) throw new InvalidDataException("Invalid bridge count.");
         for (int i = 0; i < spans; i++)

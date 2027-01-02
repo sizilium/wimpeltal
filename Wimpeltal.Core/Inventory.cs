@@ -539,7 +539,7 @@ namespace Wimpeltal
 
             // Only a concrete civilian job may create a worker. Never replenish
             // the recruit pool, even momentarily across simulation updates.
-            if (worker == null && Game.GetFlag(Flag)?.AcceptsSerfs() == true)
+            if (worker == null && !IsOutpost && Game.GetFlag(Flag)?.AcceptsSerfs() == true)
                 worker = SpawnSerfGeneric();
             if (worker == null || !CallOutSerf(worker))
                 return null;
@@ -547,7 +547,12 @@ namespace Wimpeltal
             return worker;
         }
 
-        internal uint TrainingSets => SerfMode == Mode.In
+        // A harbour on an island without a castle or a warehouse has only the people that ships bring.
+        internal bool IsOutpost => Game.SeaPlaces.Count != 0 &&
+            Game.GetBuilding(Building)?.BuildingType == Wimpeltal.Building.Type.Harbour && Game.IsOutpost(Building);
+
+        internal uint TrainingSets => SerfMode == Mode.In && (Game.SeaPlaces.Count == 0 ||
+            Game.GetBuilding(Building)?.BuildingType != Wimpeltal.Building.Type.Harbour)
             ? Math.Min(Game.LocalStock(this, Resource.Type.Sword), Game.LocalStock(this, Resource.Type.Shield)) : 0;
 
         internal bool TrainKnightIfPossible()

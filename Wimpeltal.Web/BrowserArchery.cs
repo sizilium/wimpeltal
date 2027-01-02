@@ -95,7 +95,7 @@ internal sealed partial class BrowserView
             for (int slot=0;slot<post.ArcherCount;slot++)
             {
                 var bow = post.Archers[slot];
-                if (!OnFoot(bow)) continue;
+                if (bow.Aboard || !OnFoot(bow)) continue;
                 var (x,y) = render.CoordinateSpace.ViewCoordinates(bow.Position);
                 for (int n=-1;n<render.RepeatOffsets.Count;n++)
                 {
@@ -213,6 +213,7 @@ internal sealed partial class BrowserView
             for (int slot = -1; slot < archers.Count; slot++)
             {
                 var actor = slot < 0 ? null : archers[slot];
+                if (actor?.Aboard == true) continue;
                 // Follow orders precede the actual exit, which can be delayed
                 // until the knight clears the flag. Stay on the gallery until then.
                 bool field = actor != null && OnFoot(actor);
@@ -354,7 +355,7 @@ internal sealed partial class BrowserView
                     bowPoses.Add(target.X - offset.X); bowPoses.Add(target.Y - offset.Y);
                     bowPoses.Add(actor?.Ammo ?? 0);
                     bowPoses.Add(actor?.FireArrow == true ? 1 : 0);
-                    bowPoses.Add(slot < 0 && post.BowBurnSeconds > 0 ? post.BowBurnSeconds - fraction : 0);
+                    bowPoses.Add(slot < 0 && post.BowBurnSeconds > 0 ? post.BowBurnSeconds - fraction : field ? actor.Wading : 0);
                     bowPoses.Add(post.BuildingType switch
                     {
                         Building.Type.Hut => 0, Building.Type.Tower => 1, Building.Type.Fortress => 2, _ => 3

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 68">
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#fff3b0"/><stop offset=".45" stop-color="#f3af44"/><stop offset="1" stop-color="#bd5a1e"/>
+    </linearGradient>
+    <linearGradient id="field" x2=".28" y2="1">
+      <stop stop-color="#57b6e6"/><stop offset=".65" stop-color="#1f6fae"/><stop offset="1" stop-color="#123e6c"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 3Q44 10 58 11L56 37Q54 53 32 65Q10 53 8 37L6 11Q20 10 32 3Z" fill="url(#rim)" stroke="#38190c" stroke-width="3"/>
+  <path d="M32 9Q43 15 52 16L50 36Q49 48 32 58Q15 48 14 36L12 16Q21 15 32 9Z" fill="url(#field)" stroke="#123049" stroke-width="2"/>
+  <g fill="none" stroke="#123049" stroke-width="9" stroke-linecap="round"><path d="M21 31A12 12 0 0 1 40 24"/><path d="M43 36A12 12 0 0 1 24 43"/></g>
+  <g fill="none" stroke="#fff4c4" stroke-width="5" stroke-linecap="round"><path d="M21 31A12 12 0 0 1 40 24"/><path d="M43 36A12 12 0 0 1 24 43"/></g>
+  <g fill="#fff4c4" stroke="#123049" stroke-width="1.5" stroke-linejoin="round"><path d="M47 18V32L34 28Z"/><path d="M17 49V35L30 39Z"/></g>
+</svg>

@@ -77,13 +77,17 @@ def open_missions(page, tap):
     page.locator("#touch-setup .mission-card").wait_for()
 
 
+# The identities in the order of the campaign. The player reads the place.
+ORDER = [*range(1, 13), 1202, 13, 1301, *range(14, 33)]
+
+
 def selection(page):
-    # "# 3 / 32" on small screens, "Missionen · 3 / 32" on large ones.
-    return int(re.search(r"(\d+)\s*/", page.locator("#setup-value").inner_text()).group(1))
+    # "# 3 / 34" on small screens, "Missionen · 3 / 34" on large ones.
+    return ORDER[int(re.search(r"(\d+)\s*/", page.locator("#setup-value").inner_text()).group(1)) - 1]
 
 
 def wait_selection(page, n):
-    page.wait_for_function("n => document.querySelector('#setup-value').textContent.replace(/^\\D*/,'').startsWith(n+' /')", arg=n)
+    page.wait_for_function("n => document.querySelector('#setup-value').textContent.replace(/^\\D*/,'').startsWith(n+' /')", arg=ORDER.index(n) + 1)
 
 
 def fixed(page):
@@ -160,12 +164,13 @@ def case_new_player(browser, name, view):
         tap(toggle)
         tiles = q("#touch-setup .mission-list button")
         tiles.first.wait_for()
-        assert info["missions"] == 32 and tiles.count() == 33
-        assert tiles.nth(12).get_attribute("data-mission") == "12b"
+        assert info["missions"] == 32 and tiles.count() == 34
+        assert tiles.evaluate_all("list => list.map(b => +b.dataset.mission)") == ORDER
+        assert tiles.evaluate_all("list => list.map(b => parseInt(b.textContent))") == [*range(1, 35)]
         assert toggle.get_attribute("aria-expanded") == "true"
         assert goals.count() == 0
         locked = tiles.evaluate_all("list => list.map(b => b.classList.contains('locked'))")
-        assert locked == [False] * 5 + [True] * 28, locked
+        assert locked == [False] * 5 + [True] * 29, locked
         assert q("#touch-setup .mission-list [aria-current=true]").inner_text().startswith("1")
         check_layout(page, "list")
         if view != "desktop":
@@ -185,7 +190,7 @@ def case_new_player(browser, name, view):
         assert q("#touch-setup article").count() == 3
         check_layout(page, "locked")
         if view != "desktop":
-            assert fixed(page) == positions, "a locked mission moved the fixed controls"
+            assert fixed(page) == positions, ("a locked mission moved the fixed controls", positions, fixed(page))
         shot(page, name, view, "locked")
         assert not page.evaluate("DotNet.invokeMethod('Wimpeltal.Web','ChooseMenu','start')")
 
@@ -213,14 +218,14 @@ def case_new_player(browser, name, view):
                 tap(q("#setup-less"))
                 wait_selection(page, n)
                 check_layout(page, f"mission {n}")
-            for n in [*range(2, 13), "12b", *range(13, 33)]:
+            for n in ORDER[1:]:
                 tap(q("#setup-more"))
                 wait_selection(page, n)
                 check_layout(page, f"mission {n}")
                 icons = q(".mission-goals li canvas")
                 assert icons.count() == q(".mission-goals li").count() > 0
-                if n == "12b":
-                    assert icons.count() == 1
+                if n > 1000:
+                    assert icons.count() == {1202: 1, 1301: 3}[n]
                 elif n == 32:
                     assert icons.count() == 2 and not q(".mission-goals li.landmark").count()
                 elif n >= 5:
@@ -254,6 +259,7 @@ def case_stone_ring(browser, name, view):
         assert q("#touch-setup .mission-goals li.landmark").count() == 0
         shot(page, name, view, "stone-ring")
         tap(q("#touch-start"))
+        page.locator("#production-guide").wait_for(timeout=60000)  # the world is still being made
         tap(q("#production-guide header button"))
         q("#game-hud").wait_for(timeout=90000)
         data = page.evaluate("DotNet.invokeMethod('Wimpeltal.Web','RivalProfiles')")
@@ -267,6 +273,41 @@ def case_stone_ring(browser, name, view):
         context.close()
 
 
+def case_first_voyage(browser, name, view):
+    # A campaign from before the mission that is already past its place: it is simply open.
+    won = {"won": True, "best": 4000, "pennants": 1}
+    context, page, watch, tap = start(browser, view, 16, [(n, won) for n in (*range(1, 16), 1202)])
+    try:
+        q = page.locator
+        open_missions(page, tap)
+        tap(q("#touch-setup .mission-list-toggle"))
+        tiles = q("#touch-setup .mission-list button")
+        tiles.first.wait_for()
+        state = dict(zip(ORDER, tiles.evaluate_all("list => list.map(b => [b.classList.contains('locked'), !!b.children.length])")))
+        assert not state[1301][0] and not state[16][0] and state[17][0], state
+        shot(page, name, view, "voyage-list")
+        tap(q('#touch-setup [data-mission="1301"]'))
+        wait_selection(page, 1301)
+        assert not q("#touch-setup .mission-record").count(), "the record of another mission"
+        assert q("#touch-setup .mission-goals li canvas").count() == 3
+        assert q("#touch-setup article").count() == 2
+        shot(page, name, view, "voyage-card")
+        tap(q("#touch-start"))
+        q("#production-guide").wait_for(timeout=60000)
+        assert q("#production-guide [data-chain=Harbour]").count() == 1, "the first voyage needs the ships in its guide"
+        tap(q("#production-guide footer > button"))
+        q("#game-hud").wait_for(timeout=90000)
+        data = page.evaluate("DotNet.invokeMethod('Wimpeltal.Web','RivalProfiles')")
+        assert data["mission"] == 1301
+        assert [(g["key"], g["target"]) for g in data["goals"]["items"]] == [("ShipLaunched", 1), ("HarbourFounded", 1), ("StoneShipped", 12)]
+        page.wait_for_timeout(9000)
+        shot(page, name, view, "voyage-start")
+        watch.check(f"{name} {view} first voyage")
+        print(name, view, "first voyage passed", flush=True)
+    finally:
+        context.close()
+
+
 def case_last_played(browser, name, view):
     context, page, watch, tap = start(browser, view)
     try:
@@ -275,6 +316,7 @@ def case_last_played(browser, name, view):
         tap(page.locator("#touch-setup .mission-list button").nth(3))
         wait_selection(page, 4)
         tap(page.locator("#touch-start"))
+        page.locator("#production-guide").wait_for(timeout=60000)  # the world is still being made
         tap(page.locator("#production-guide header button"))
         page.locator("#game-hud").wait_for(timeout=60000)
         watch.check("mission start")
@@ -369,6 +411,7 @@ with harness.package_url(url) as url, sync_playwright() as pw:
     for name in names:
         with harness.browser(pw, name) as browser:
             for view in chosen:
+                case_first_voyage(browser, name, view)
                 case_new_player(browser, name, view)
                 case_stone_ring(browser, name, view)
                 case_last_played(browser, name, view)

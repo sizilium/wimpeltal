@@ -30,7 +30,7 @@ internal readonly record struct BuilderPose(float X, float Y, int WalkFrame, boo
             site?.BuildingType is Building.Type.Hut or Building.Type.Tower ? 10 : 6 :
             site?.IsMonument == true ? 18 :
             worker.Game.Map.GetObject(worker.Position) == Map.Object.SmallBuilding ? 10 :
-            site?.BuildingType is Building.Type.Fortress or Building.Type.TrainingArena or Building.Type.Stock ? 17 : 14;
+            site?.BuildingType is Building.Type.Fortress or Building.Type.TrainingArena or Building.Type.Stock or Building.Type.Harbour or Building.Type.Shipyard ? 17 : 14;
         return At(worker.AnimationDuration, remaining, seed, reach);
     }
 

@@ -313,7 +313,7 @@ namespace Wimpeltal.AIStates
                 return;
             }
 
-            if (game.BowRules && intelligence >= 30 && game.GameTime >= 780 && !player.EmergencyProgramActive &&
+            if (game.BowRules && !SeaStrategy.Venturing(player) && intelligence >= 30 && game.GameTime >= 780 && !player.EmergencyProgramActive &&
                 player.TotalKnightCount >= 6 && player.GetTotalBuildingCount(Building.Type.Bowyer) == 0 &&
                 player.GetCompletedBuildingCount(Building.Type.Sawmill) > 0 &&
                 player.GetCompletedBuildingCount(Building.Type.Lumberjack) > 0 &&
@@ -805,7 +805,8 @@ namespace Wimpeltal.AIStates
                         {
                             var missingMineral = ai.GetMissingMineral(game);
 
-                            if (missingMineral != Map.Minerals.None && !ai.HasMineralInTerritory(game, missingMineral))
+                            if (missingMineral != Map.Minerals.None && !ai.HasMineralInTerritory(game, missingMineral) &&
+                                (!SeaStrategy.Sails(game) || ai.GetMineralTargets(game, missingMineral).Count != 0))
                                 return NeedBuilding(ai, game, player, type);
                         }
 

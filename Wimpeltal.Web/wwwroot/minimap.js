@@ -165,6 +165,23 @@ export function mapSiege(bytes) {
     if (!panel.hidden) drawCamera();
 }
 
+// A hull with a full sail in the colour of its realm.
+function drawShip(ctx, x, y, color, r, stroke) {
+    ctx.beginPath();
+    ctx.moveTo(x - r, y + .3 * r); ctx.lineTo(x + r * 1.1, y + .3 * r);
+    ctx.quadraticCurveTo(x + .8 * r, y + r, x + .4 * r, y + r);
+    ctx.lineTo(x - .55 * r, y + r); ctx.closePath();
+    ctx.moveTo(x - .1 * r, y - 1.25 * r);
+    ctx.quadraticCurveTo(x + 1.05 * r, y - .7 * r, x + .75 * r, y + .08 * r);
+    ctx.lineTo(x - .1 * r, y + .08 * r); ctx.closePath();
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 2 * stroke;
+    ctx.strokeStyle = "#11281d";
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.fill();
+}
+
 function drawCamera() {
     if (!world || !camera || !canvas.clientWidth) return;
     const ctx = overlay.getContext("2d");
@@ -189,9 +206,9 @@ function drawCamera() {
     }
     // A marker may straddle either seam. Wrap the slanted lattice exactly
     // like the viewfinder, even while a wagon is between map vertices.
-    const radius = 3.6 * density, margin = 2 * radius;
+    const radius = 3.6 * Math.max(.72, markScale(canvas.clientWidth / world.w)) * density, margin = 2 * radius;
     for (let i = 0; i < siege.length; i += 3) {
-        const color = world.colors[siege[i+2]];
+        const afloat = siege[i+2] >= 100, color = world.colors[siege[i+2] % 100];
         if (!color) continue;
         for (let row = -turns; row <= turns; ++row) {
             const y = (siege[i+1] + row * world.h) * th;
@@ -201,11 +218,14 @@ function drawCamera() {
             for (let col = -turns; col <= turns; ++col) {
                 const x = (wrapped + col * world.w) * tw;
                 if (x >= -margin && x <= overlay.width + margin)
-                    drawMapSite(ctx, x, y, 240, color, radius, .8 * density);
+                    if (afloat) drawShip(ctx, x, y, color, radius * 1.15, .8 * density);
+                    else drawMapSite(ctx, x, y, 240, color, radius, .8 * density);
             }
         }
     }
 }
+
+function markScale(tile) { return Math.max(.52, Math.min(1, tile / 2.2)); }
 
 // Centre each terrain sample at the corresponding staggered map vertex.
 // A second, half-step horizontal sample keeps sloped roads aligned.
@@ -329,10 +349,12 @@ function draw() {
     ctx.strokeStyle = "#f3c47c";
     ctx.lineWidth = .85 * density;
     ctx.stroke(roads);
-    const radii = [Math.max(.9, Math.min(1.7, 95 / w)), 2.8, 2.7, 3.9];
+    // Neighbouring houses stand about two tiles apart. Small tiles get small marks.
+    const fit = markScale(canvas.clientWidth / w);
+    const radii = [Math.max(.9, Math.min(1.7, 95 / w)), 2.8 * fit, 2.7 * fit, 3.9 * Math.max(.72, fit)];
     for (const [layer, group] of sites.entries())
         for (const {x,y,type,color} of group)
-            drawMapSite(ctx, x, y, type, color, radii[layer] * density, .8 * density);
+            drawMapSite(ctx, x, y, type, color, radii[layer] * density, .8 * Math.max(.7, fit) * density);
     overlay.width = canvas.width;
     overlay.height = canvas.height;
     drawCamera();

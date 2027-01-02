@@ -117,6 +117,11 @@
   <data name="Notification_LostLand" xml:space="preserve"><value>शत्रु की इस इमारत से आपका कुछ इलाका छिन गया।</value></data>
   <data name="Notification_LostLandWithFire" xml:space="preserve"><value>इलाका हाथ से गया। इमारत में आग लगी है।</value></data>
   <data name="Notification_MineEmpty" xml:space="preserve"><value>इस खान से अब खनिज नहीं निकलते।</value></data>
+  <data name="Notification_NewHarbour" xml:space="preserve"><value>नया बंदरगाह बन गया।</value></data>
+  <data name="Notification_ShipLost" xml:space="preserve"><value>एक जहाज़ डूब गया। चालक दल तट पर पहुँच गया।</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>आपका नया जहाज़ पानी में उतर गया है।</value></data>
+  <data name="Notification_ShipEquipped" xml:space="preserve"><value>सब कुछ जहाज़ पर है! जहाज़ नए द्वीप को बसा सकता है।</value></data>
+  <data name="Notification_SeaGift" xml:space="preserve"><value>सहयोगी का जहाज़ आपके लिए सामान लाया है।</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>नया गोदाम बन गया।</value></data>
   <data name="Notification_OneHourSinceSave" xml:space="preserve"><value>गेम सहेजे एक घंटा हो गया है।</value></data>
   <data name="Notification_PlayerLeft" xml:space="preserve"><value>यह खिलाड़ी खेल छोड़ गया।</value></data>
@@ -638,4 +643,10 @@
   <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>पहियों की आवाज़ सुनी? मेरा पत्थरतराश खूब कमा रहा है।</value></data>
   <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>नई चौकी से अगली इमारत की जगह दिख रही है।</value></data>
   <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>अच्छा मोर्चा पत्थर की खदान के पास होता है।</value></data>
+  <data name="MissionText_Voyage_Subtitle" xml:space="preserve"><value>पहली यात्रा</value></data>
+  <data name="MissionText_Voyage_Briefing" xml:space="preserve"><value>आपके द्वीप पर पत्थर लगभग नहीं है, सामने के चट्टानी द्वीप पर भरपूर है। बंदरगाह, जहाज़घाट और एक जहाज़ बनाएँ, उस पार एक बंदरगाह बसाएँ और बारह पत्थर घर लाएँ। आपका पड़ोसी Balduin युद्ध नहीं करता।</value></data>
+  <data name="MissionText_Voyage_Epilogue" xml:space="preserve"><value>पहले पत्थर आपके अपने घाट पर रखे हैं। दूसरे द्वीप से Balduin टोपी हिला रहा है।</value></data>
+  <data name="MissionGoal_ShipLaunched" xml:space="preserve"><value>पानी में उतारे गए जहाज़</value></data>
+  <data name="MissionGoal_HarbourFounded" xml:space="preserve"><value>दूसरे द्वीप पर बंदरगाह</value></data>
+  <data name="MissionGoal_StoneShipped" xml:space="preserve"><value>समुद्र से घर लाए गए पत्थर</value></data>
 </root>

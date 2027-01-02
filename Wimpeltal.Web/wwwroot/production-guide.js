@@ -5,6 +5,7 @@ import { goods } from "./distribution.js";
 import { bowName } from "./bow-goods.js";
 import { archerPortrait } from "./archery.js";
 import { browserText as t } from "./language.js";
+import { sea } from "./sea-words.js";
 
 const preference = "wimpeltal.productionGuideSeen";
 let seen = false;
@@ -49,14 +50,18 @@ function el(tag, text) {
     return node;
 }
 
-function graph(sheets, viewport, mission, onOverview) {
+// A row of its own below, only in worlds with ships.
+const seaNodes = [["seaGoods",2,5.3], ["Shipyard",3,5.3], ["ship",4,5.3], ["Harbour",5,5.3]];
+const seaRoutes = [["Sawmill","seaGoods"], ["SteelSmelter","seaGoods"], ["seaGoods","Shipyard"], ["Shipyard","ship"], ["ship","Harbour"]];
+
+function graph(sheets, viewport, mission, onOverview, ships) {
     const board = el("div"), space = el("div");
     // The setup picker uses negative map sizes for free games. In play the
     // mission comes from the current world, never the campaign bookmark.
     const root = document.documentElement;
     const bows = root.classList.contains("multiplayer")
         ? Number(root.dataset.ruleset ?? 1) >= 15 : !(mission > 0 && mission < 6);
-    const width = bows ? 1370 : 1210, height = bows ? 640 : 620;
+    const width = bows ? 1370 : 1210, height = ships ? 770 : bows ? 640 : 620;
     let portrait = false;
     board.className = "chain-board";
     board.style.setProperty("--chain-width", width+"px");
@@ -80,9 +85,11 @@ function graph(sheets, viewport, mission, onOverview) {
         food:[t("Nahrung","Food"),[9,0],[9,2],[9,5]],
         knights:[t("Ritter","Knights"),[15,22]],
         archers:[local("Bogenschützen","Archers","Arcieri","Archers","Arqueros","Boogschutters")],
-        garrison:[t("Militär","Military"),[18,0],[0,2],[0,1]]
+        garrison:[t("Militär","Military"),[18,0],[0,2],[0,1]],
+        seaGoods:[t(...goods[7]) + " + " + t(...goods[11])],
+        ship:[sea("ship"),[26,2]]
     };
-    const visible = bows ? [...nodes, ["Bowyer",7,2,28,29], ["archers",7,0]] : nodes;
+    const visible = [...nodes, ...(bows ? [["Bowyer",7,2,28,29], ["archers",7,0]] : []), ...(ships ? seaNodes : [])];
     for (const [key,col,row,...products] of visible) {
         const x = 85 + col*170, y = 65 + row*120;
         const hub = hubs[key], type = types[key];
@@ -95,6 +102,7 @@ function graph(sheets, viewport, mission, onOverview) {
         if (hub) {
             button.className = "chain-hub";
             if (key === "beer") art.append(goodIcon(sheets,26));
+            if (key === "seaGoods") art.append(goodIcon(sheets,7),goodIcon(sheets,11));
             if (key === "archers") art.append(archerPortrait());
             for (const [sheet,id] of hub.slice(1)) art.append(sprite(sheets,sheet,id));
         } else art.append(sprite(sheets,type[0],type[1]));
@@ -105,7 +113,7 @@ function graph(sheets, viewport, mission, onOverview) {
         }
         const caption = el("strong");
         // Give long compounds natural breaks on narrow portrait nodes.
-        caption.textContent = name.replace(/^(Waffen|Schweine|Gold|Stein|Kohle|Eisen|Stahl|Bogen)(?=schmiede|zucht|schmelze|mine|hütte|macherei|schützen)/,"$1\u00ad");
+        caption.textContent = name.replace(/^(Waffen|Schweine|Gold|Stein|Kohle|Eisen|Stahl|Bogen|[Tt]ransport)(?=schmiede|zucht|schmelze|mine|hütte|macherei|schützen|schiff|schip|skepp)/,"$1\u00ad");
         button.append(art,caption);
         if (products.length) button.append(el("small",key === "Brewery" ? breweryOutput(t) :
             products.map(g=>key === "Bowyer" ? bowName(t,g-27) : t(...goods[g])).join(" + ")));
@@ -114,11 +122,13 @@ function graph(sheets, viewport, mission, onOverview) {
         sites.set(key,{x,y,button,name});
     }
 
-    const routes = connections.filter(([from,to]) => sites.has(from) && sites.has(to));
+    const routes = [...connections, ...seaRoutes].filter(([from,to]) => sites.has(from) && sites.has(to));
     const edges = routes.map(([from,to]) => {
         const a = sites.get(from), b = sites.get(to);
         let d;
-        if (to === "Bowyer" && from === "Lumberjack") {
+        // The two goods stand for their works. A line through the whole chart would only confuse.
+        if (to === "seaGoods") d = "";
+        else if (to === "Bowyer" && from === "Lumberjack") {
             // Logs bypass the sawmill. Keep this line above the construction chain.
             d = `M${a.x} ${a.y-51} Q${a.x} 6 ${a.x+12} 6 H1344 Q1364 6 1364 26 V${b.y-8} Q1364 ${b.y} 1356 ${b.y} H${b.x+79}`;
         } else if (to === "Bowyer") {
@@ -138,7 +148,7 @@ function graph(sheets, viewport, mission, onOverview) {
             d = `M${a.x+68} ${a.y} H${x-24} Q${x} ${a.y} ${x} ${a.y+Math.sign(y-a.y)*24} V${y}`;
         } else {
             const sign = Math.sign(b.x-a.x), mid = (a.x+b.x)/2 - sign * 3;
-            const outgoing = routes.filter(r=>r[0]===from && r[1]!=="Bowyer" && !(from==="beer" && r[1]==="garrison"));
+            const outgoing = routes.filter(r=>r[0]===from && r[1]!=="Bowyer" && r[1]!=="seaGoods" && !(from==="beer" && r[1]==="garrison"));
             const incoming = routes.filter(r=>r[1]===to && sites.get(r[0]).x!==b.x);
             function port(group, key, axis) {
                 group.sort((u,v)=>sites.get(u[axis]).y-sites.get(v[axis]).y);
@@ -287,7 +297,7 @@ function graph(sheets, viewport, mission, onOverview) {
     };
 }
 
-export function showGuide(sheets, startGame, mission = 0, tutorial = false) {
+export function showGuide(sheets, startGame, mission = 0, tutorial = false, ships = false) {
     if (startGame && seen) return startGame();
     if (document.getElementById("production-guide")) return;
     const origin = document.activeElement;
@@ -311,7 +321,7 @@ export function showGuide(sheets, startGame, mission = 0, tutorial = false) {
             "Le blé donne du pain pour les mineurs. Leur minerai donnera de l’acier pour tes forgerons.",
             "Con el trigo haces pan para los mineros. Con el mineral que extraen harás acero para tus herreros.",
             "Van graan bak je brood voor de mijnwerkers. Van hun erts maak je later staal voor je smeden.");
-    }));
+    }), ships);
     const labels = [
         local("Verkleinern","Zoom out","Riduci","Réduire","Alejar","Uitzoomen"),
         local("Übersicht","Overview","Panoramica","Vue d’ensemble","Vista general","Overzicht"),

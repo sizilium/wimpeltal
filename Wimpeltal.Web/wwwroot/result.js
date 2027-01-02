@@ -8,7 +8,7 @@ import { browserText } from "./language.js";
 import { multiplayerName } from "./avatar.js";
 import { playerMark } from "./player-marks.js";
 import { updateReport, gameClock } from "./report.js";
-import { recordWin, missionRecord, unlockedMissions, missionLabel, opensAt, tribockLesson } from "./campaign.js";
+import { recordWin, missionRecord, unlockedMissions, missionLabel, opensAt, openedWith, missionAfter } from "./campaign.js";
 import { allPostsLost, realmStatus, renderChronicle, teamResult } from "./chronicle.js";
 import { celebrate } from "./victory.js";
 
@@ -170,7 +170,7 @@ export function fillResult(dialog, heading, picture, ctx) {
     if (info.kind === "watch")
         choices.push(button(browserText("Weiter zusehen", "Keep watching"), null, "CloseBox"));
     let next;
-    if (mission && info.kind === "victory" && (mission < info.missions || mission === tribockLesson)) {
+    if (mission && info.kind === "victory" && missionAfter(mission)) {
         next = button(browserText("Nächste Mission", "Next mission"), () => ctx.restart("next"));
         next.hidden = true;
         choices.push(next);
@@ -198,10 +198,10 @@ export function fillResult(dialog, heading, picture, ctx) {
             const done = await Promise.race([
                 recordWin(mission, ctx.campaignLength || info.missions, info.seconds, info.pennantSeconds),
                 new Promise((_, reject) => { limit = setTimeout(() => reject(new Error("Campaign storage timed out")), 6000); })]);
-            if (done.opened) note.textContent = text("Mission {n} freigeschaltet", "Mission {n} unlocked", mission === 12 ? "12b, 13" : done.opened);
+            if (done.opened) note.textContent = text("Mission {n} freigeschaltet", "Mission {n} unlocked", openedWith(done.opened).map(missionLabel).join(", "));
             else note.remove();
             showRecord(record, done.record ?? missionRecord(mission), done, info);
-            if (next) next.hidden = (mission === tribockLesson ? opensAt(mission) : mission + 1) > (done.unlocked ?? unlockedMissions());
+            if (next) next.hidden = opensAt(missionAfter(mission)) > (done.unlocked ?? unlockedMissions());
             if (done.completed && !complete) {
                 complete = document.createElement("div");
                 complete.className = "result-complete";

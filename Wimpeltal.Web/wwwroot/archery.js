@@ -731,12 +731,14 @@ function paint(texture,density,sheets) {
     image.width=image.height=0;
 }
 
-export function createArchery(texture,draw,sheets) {
+// spare: a world with ships has less room for pictures, three points are enough there.
+export function createArchery(texture,draw,sheets,spare) {
     let density=0, batch=new Float32Array(16*128);
     let flight;
     function render(scale,height,reduced,bytes,coarse=reduced,deferArrows=false) {
-        if(density<(coarse?2:4)) {
-            density=coarse?2:4;
+        const wanted=coarse?2:spare?.()?3:4;
+        if(density<wanted) {
+            density=wanted;
             paint(texture,density,sheets);
         }
         const data=new Float32Array(bytes.slice().buffer);
@@ -879,6 +881,7 @@ export function createArchery(texture,draw,sheets) {
             if(pass===1) continue;
             const angle=(Math.round(data[i+4])+12)%12, phase=data[i+5], color=data[i+6],
                 rank=data[i+7], age=data[i+8];
+            const sink=kind===-2?data[i+15]:0;
             const side=angle>3&&angle<9?-1:1;
             const facing=angle<=3?angle+3:angle<=9?9-angle:angle-9;
             if(kind===-3) {
@@ -938,6 +941,12 @@ export function createArchery(texture,draw,sheets) {
                     batch[j+1]=y+(batch[j+1]-y)*sy;
                     batch[j+2]*=sx;
                     batch[j+3]*=sy;
+                    // On the way from a ship the water hides his legs.
+                    if(sink>0) {
+                        const shown=Math.max(0,Math.min(1,(y-sink*scale-batch[j+1])/batch[j+3]));
+                        batch[j+3]*=shown; batch[j+9]*=shown;
+                        batch[j+1]+=sink*scale;
+                    }
                 }
                 continue;
             }

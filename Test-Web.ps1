@@ -80,6 +80,9 @@ $matrix = @(
     Row hud_figures chrome tablet '{url} {out} chrome' 'gate','full'
     Row island_world chrome 'phone+desktop' '{dir} {out} chrome' 'gate','full'
     Row island_world firefox 'phone+desktop' '{dir} {out} firefox' 'full'
+    Row ship_load chrome phone '{dir} {fixture:format13} {out} chrome' 'gate','full'
+    Row ship_move chrome 'phone+desktop' '{dir} {fixture:format13} {out} chrome' 'gate','full'
+    Row ship_orders chrome phone '{dir} {fixture:seafaring} {out} chrome' 'gate','full'
     Row cursor_drag 'firefox+webkit' touch+mouse '{url} {out} firefox webkit' 'full'
     Row touch_hints firefox touch '{url} {out} firefox' 'full'
     Row keyboard_viewport webkit iphone-installed '{dir} {out} webkit' 'gate','full'
@@ -242,6 +245,7 @@ $matrix = @(
     Row offline_logic node source '' 'source'
     Row input_rules node source '' 'source'
     Row minimap_home node source '' 'source'
+    Row yard_rest node source '' 'source'
     Row minimap_refresh 'chrome+firefox+webkit' source '' 'source'
     Row render_budget node source '' 'source'
     Row campaign_storage 'chrome+firefox+webkit' source '' 'source'
@@ -340,9 +344,10 @@ function Get-Fixture([string]$name) {
     if ($fixtures.ContainsKey($name)) { return $fixtures[$name] }
     $null = New-Item -ItemType Directory -Path $fixtureDir -Force
     switch ($name) {
-        'format1' {
-            $path = Join-Path $fixtureDir 'format-1.save'
-            $source = Join-Path $root 'Wimpeltal.Test\Fixtures\Saves\format-1.save.gz'
+        { $_ -in 'format1','format13' } {
+            $file = $name -replace 'format','format-'
+            $path = Join-Path $fixtureDir "$file.save"
+            $source = Join-Path $root "Wimpeltal.Test\Fixtures\Saves\$file.save.gz"
             $in = [IO.File]::OpenRead($source)
             try {
                 $zip = [IO.Compression.GZipStream]::new($in, [IO.Compression.CompressionMode]::Decompress)
@@ -377,6 +382,18 @@ function Get-Fixture([string]$name) {
                 '--artifacts-path', $artifacts, '--filter', $filter) $environment (Join-Path $fixtureDir 'advisor.log') 10
             if ($result.Code -ne 0 -or ($environment.Values | Where-Object { !(Test-Path -LiteralPath $_) })) {
                 throw "Fixture 'advisor' konnte nicht erzeugt werden (siehe $fixtureDir\advisor.log)."
+            }
+        }
+        'seafaring' {
+            # Ships, a landing and a siege for ship_orders.py.
+            $path = Join-Path $fixtureDir 'seafaring'
+            $null = New-Item -ItemType Directory -Path $path -Force
+            $artifacts = $fixtureArtifacts
+            $result = Invoke-Logged $Dotnet @('test', (Join-Path $root 'Wimpeltal.Test\Wimpeltal.Test.csproj'), '-c', 'Release',
+                '--artifacts-path', $artifacts, '--filter', 'FullyQualifiedName~SeaScenes') `
+                @{ SEA_STATES = $path } (Join-Path $fixtureDir 'seafaring.log') 10
+            if ($result.Code -ne 0 -or ('P1equip','P2taken','P3waits','S0harbour','S5hurt' | Where-Object { !(Test-Path -LiteralPath (Join-Path $path "$_.save")) })) {
+                throw "Fixture 'seafaring' konnte nicht erzeugt werden (siehe $fixtureDir\seafaring.log)."
             }
         }
         'fortress' {

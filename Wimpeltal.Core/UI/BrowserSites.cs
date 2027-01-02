@@ -49,7 +49,7 @@ internal partial class PopupBox
         var player = interf.Player;
         var target = player.BuildingToAttack <= 0 ? null : interf.Game.GetBuilding((uint)player.BuildingToAttack);
         if (target != null && !interf.Game.AreAllies(target.Player, player.Index) && target.IsDone && !target.IsBurning &&
-            target.IsActive && target.IsMilitary() && target.ThreatLevel == Building.Front)
+            (target.IsOpenHarbour || target.IsActive && target.IsMilitary() && target.ThreatLevel == Building.Front))
             return target;
         interf.ClosePopup();
         return null;
@@ -105,7 +105,7 @@ internal partial class PopupBox
                 (int)post.GetRequested(Resource.Type.Plank), (int)post.GetRequested(Resource.Type.Stone), post.BowBuilderStatus,
                 editable && MayPrioritize(post) ? (post.ConstructionPriority ? 1 : 0) : -1]);
         foreach (var unit in post.Archers)
-            result.AddRange([unit.Rank, unit.Ammo, unit.ReloadSeconds, unit.Returning ? 2 : !unit.Away ? 0 : unit.Position == post.Position ? 3 : 1, unit.SupportPercent]);
+            result.AddRange([unit.Rank, unit.Ammo, unit.ReloadSeconds, unit.Aboard ? 1 : unit.Returning ? 2 : !unit.Away ? 0 : unit.Position == post.Position ? 3 : 1, unit.SupportPercent]);
         return result.ToArray();
     }
 
@@ -151,7 +151,7 @@ internal partial class PopupBox
                 if (target == null) return [];
                 int kind = target.BuildingType switch
                 {
-                    Building.Type.Hut => 0, Building.Type.Tower => 1, Building.Type.Fortress => 2, _ => 3
+                    Building.Type.Hut => 0, Building.Type.Tower => 1, Building.Type.Fortress => 2, Building.Type.Harbour => 5, _ => 3
                 };
                 var plan = new List<int> { kind, player.TotalKnightsAttacking, Math.Min(player.MaxAttackingKnights, 100),
                     editable ? 1 : 0, player.Color.Red, player.Color.Green, player.Color.Blue };

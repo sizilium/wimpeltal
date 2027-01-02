@@ -86,6 +86,11 @@ namespace Wimpeltal
             bool secondRiver = MoreRivers && map.Size == 7 && (random.State[2] & 1) != 0;
             bool preferLong = (random.State[0] & 3) != 1;
             var stoneRandom = RichStone ? StoneRandom(random) : null;
+            if (map.Geometry.Archipelago)
+            {
+                GenerateArchipelago();
+                return;
+            }
             if (World != null) PrepareWorld(random);
             random ^= new Random(0x5a5a, 0xa5a5, 0xc3c3);
 
@@ -172,6 +177,7 @@ namespace Wimpeltal
 
             // Last of all, so everything above keeps its place for the same seed.
             if (stoneRandom != null) EnrichStone(stoneRandom);
+            if (World != null) RaiseHills();
         }
 
         // A radius of two steps encloses 24 triangles on the hexagonal grid.
@@ -1546,6 +1552,7 @@ namespace Wimpeltal
             TerrainV41 = landscape.TerrainV41;
             LongValleys = landscape.LongValleys;
             RichStone = landscape.RichStone;
+            (Homes, Special) = (landscape.Homes, landscape.Special);
             Init(HeightGenerator.Midpoints, true, landscape.MaxLakeArea, landscape.WaterLevel, landscape.TerrainSpikyness);
         }
     }
@@ -1559,6 +1566,9 @@ namespace Wimpeltal
         internal bool TerrainV41 { get; init; }
         internal bool LongValleys { get; init; }
         internal bool RichStone { get; init; }
+        // World of islands: number of realms and, for a mission, one deposit of its own.
+        internal int Homes { get; init; }
+        internal IslandDeposit? Special { get; init; }
         internal static readonly LandscapeParameters Classic = new(
             ClassicMapGenerator.DefaultWaterLevel, ClassicMapGenerator.DefaultMaxLakeArea, ClassicMapGenerator.DefaultTerrainSpikyness);
     }

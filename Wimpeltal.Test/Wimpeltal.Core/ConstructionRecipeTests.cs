@@ -78,7 +78,8 @@ public class ConstructionRecipeTests
     {
         foreach (var type in Enum.GetValues<Building.Type>())
         {
-            if (!Building.IsAvailable(type) || type == Building.Type.Castle)
+            // The houses at the sea need a coast, see SeafaringTests.
+            if (!Building.IsAvailable(type) || type == Building.Type.Castle || Game.IsSeaHouse(type))
                 continue;
             var cost = Building.ConstructionInfos[(int)type];
             Build(type, cost.Planks, cost.Stones, legacy: false);
@@ -151,7 +152,8 @@ public class ConstructionRecipeTests
         inventory.Player = player.Index;
         foreach (var type in Enum.GetValues<Building.Type>())
         {
-            if (!Building.IsAvailable(type) || type == Building.Type.Castle)
+            // The houses at the sea need a coast, see SeafaringTests.
+            if (!Building.IsAvailable(type) || type == Building.Type.Castle || Game.IsSeaHouse(type))
                 continue;
             var cost = Building.ConstructionInfos[(int)type];
             inventory.SetCountOf(Resource.Type.Plank, cost.Planks - 1);

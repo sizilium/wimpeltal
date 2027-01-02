@@ -65,6 +65,7 @@ public partial class Game
             Building.Type.Residence => Unlocked(3),
             Building.Type.TrainingArena => Unlocked(5),
             Building.Type.Bowyer => BowRules,
+            Building.Type.Harbour or Building.Type.Shipyard => SeafaringUnlocked,
             _ => true
         }) || (type == Building.Type.Merchant && IsCoop &&
             player != null && Online != null && (Online.IsHumanSeat((int)player.Index) ||

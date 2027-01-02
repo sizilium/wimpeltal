@@ -98,6 +98,15 @@ namespace Wimpeltal.Serialize
             array = values;
         }
 
+        // A list written by an earlier release may be shorter.
+        internal void Extend(int size)
+        {
+            if (array.Length >= size) return;
+            Array.Resize(ref array, size);
+            dirtyFlags = null;
+            dirtyIndices.Clear();
+        }
+
         public object Get(int index) => this[index];
 
         public void Set(int index, object value) => this[index] = (T)value;

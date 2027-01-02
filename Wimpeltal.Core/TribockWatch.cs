@@ -418,6 +418,9 @@ internal sealed partial class Tribock
         var lord = game.GetPlayer(player);
         var map = game.Map;
         int idle = game.GetFreeKnightCount(lord);
+        // In danger the wagon's own watch takes the strongest men.
+        bool strong = player == Owner && AutoWatch && GuardTarget > Crew;
+        int Turn(Serf k) => strong ? -(int)k.SerfType : lord.AttackPreference(k.SerfType);
         var stores = game.UnassignedKnights(player).ToLookup(k => k.IdleInStockInventoryIndex);
         var posts = new List<(Building Post, List<Serf> Knights, Queue<Direction> Path)>();
         foreach (var post in game.GetPlayerBuildings(lord))
@@ -438,7 +441,7 @@ internal sealed partial class Tribock
                         reserve.Add(knight);
                         id = knight.NextKnight;
                     }
-                    ready.AddRange(reserve.OrderBy(k => lord.AttackPreference(k.SerfType)).ThenBy(k => k.Index).Take(extra));
+                    ready.AddRange(reserve.OrderBy(Turn).ThenBy(k => k.Index).Take(extra));
                 }
             }
             // Garrison knights may sortie against an enemy engine, never crew their own.
@@ -463,7 +466,7 @@ internal sealed partial class Tribock
         bool sortie = game.RulesV62 && player != Owner;
         int sent = sortie ? party.Count(o => !o.Guard && o.Knight.Player == player && o.Knight.IsKnight) : 0;
         foreach (var group in posts.OrderBy(g => g.Path.Count).ThenBy(g => g.Post.Index))
-            foreach (var knight in group.Knights.OrderBy(k => lord.AttackPreference(k.SerfType)).ThenBy(k => k.Index))
+            foreach (var knight in group.Knights.OrderBy(Turn).ThenBy(k => k.Index))
             {
                 if (sortie && sent >= SortieLimit(map.Distance(group.Post.Position, Footprint))) break;
                 if (knight.SerfState == Serf.State.IdleInStock && idle-- <= 0) continue;
@@ -589,8 +592,10 @@ internal sealed partial class Tribock
         }
         if (contact && !party.Exists(o => !o.Guard && o.Knight.SerfState == Serf.State.KnightFreeWalking &&
             game.Map.Distance(Footprint, o.Knight.Position) == 1)) contact = false;
-        int missing = Math.Clamp(GuardTarget, 0, 6) - party.Count(o => o.Guard);
-        if (missing < 0)
+        if (AutoWatch && second) PlanWatch();
+        int missing = Missing;
+        if (missing < 0 && AutoWatch) DismissWatch(-missing);
+        else if (missing < 0)
         {
             for (int i = party.Count - 1; i >= 0 && missing < 0; --i)
                 if (party[i].Guard && !party[i].Duelling &&
@@ -623,6 +628,7 @@ internal sealed partial class Tribock
                 missing = Math.Min(missing, GuardTarget - watchAtContact);
             }
         }
+        if (missing > 0 && AutoWatch) missing = WatchShare(missing);
         if (missing > 0)
             foreach (var troop in Muster(Owner, missing).ToArray())
             {

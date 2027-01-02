@@ -238,9 +238,15 @@ internal sealed class BrowserAtlasFactory : ITextureAtlasBuilderFactory, ITextur
         bool packWorkers = poses != null && this.limit < 2048;
         (int X, int Y)[] packed = null;
         int packedHeightTotal = 0;
-        if ((compact || packWorkers || layer == Layer.Buildings) && ordered.Length != 0)
+        // The small sheets (font, cursor, ground, roads, interface) would leave
+        // much of a 1024-wide sheet empty. A width that keeps the double density
+        // on this device always comes first.
+        bool small = !compact && poses == null && layer is not (Layer.None or Layer.Buildings);
+        if ((compact || packWorkers || small || layer == Layer.Buildings) && ordered.Length != 0)
         {
             int best = int.MaxValue;
+            bool sharp = false;
+            if (small) (x, rowHeight) = (64, 64);
             var sizes = ordered.Select(s => (((int)s.Width - Crop(s).Horizontal) * SlotScale(s),
                 ((int)s.Height - Crop(s).Vertical) * SlotScale(s))).ToArray();
             int ceiling = Math.Max(compact ? 1536 : 2048, width);
@@ -266,7 +272,9 @@ internal sealed class BrowserAtlasFactory : ITextureAtlasBuilderFactory, ITextur
                     slot.Left += w + gap;
                     rows = Math.Max(rows, slot.Top + h + gap);
                 }
-                if (rows > maxHeight || test * rows >= best) continue;
+                bool fits = small && Math.Max(test, rows) * 2 <= this.limit;
+                if (rows > maxHeight || sharp && !fits || fits == sharp && test * rows >= best) continue;
+                sharp = fits;
                 best = test * rows;
                 width = test;
                 packedHeightTotal = rows;
@@ -274,6 +282,7 @@ internal sealed class BrowserAtlasFactory : ITextureAtlasBuilderFactory, ITextur
                 trial.CopyTo(packed, 0);
             }
         }
+        if (small && packed == null) (x, rowHeight) = (0, 0);
         for (int i = 0; i < ordered.Length; ++i)
         {
             var sprite = ordered[i];

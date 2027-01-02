@@ -42,10 +42,15 @@ internal sealed class TerrainLighting(Map map)
         int southH = (int)(map.GetHeight(map.MoveDown(point)) + map.GetHeight(map.MoveDownRight(point)));
         int dx = eastH - westH, dy = northH - southH;
         int curvature = 6 * (int)map.GetHeight(point) - eastH - westH - northH - southH;
-        // Meadows follow the same sun as the mountains, only softer: bright where
-        // the ground faces it, clearly darker where it falls away.
-        float value = Math.Clamp(1 + .034f * dx + .016f * dy - (dx * dx + .33f * dy * dy) * .0013f +
-            Math.Clamp(.011f * curvature, -.11f, .07f), .62f, 1.17f);
+        // Meadows follow the same sun as the mountains: a little brighter where the
+        // ground faces it, clearly darker where it falls away. The wider sample
+        // draws the hill as a whole and keeps single bumps quiet.
+        uint east2 = map.MoveRight(map.MoveRight(point)), west2 = map.MoveLeft(west);
+        uint north2 = map.MoveUp(northWest), south2 = map.MoveDown(map.MoveDownRight(point));
+        float hillX = .6f * dx + .2f * ((int)map.GetHeight(east2) - (int)map.GetHeight(west2));
+        float hillY = .6f * dy + .4f * ((int)map.GetHeight(north2) - (int)map.GetHeight(south2));
+        float value = .052f * hillX + .024f * hillY + Math.Clamp(.009f * curvature, -.09f, .05f);
+        value = value > 0 ? Math.Min(1 + .85f * value, 1.24f) : Math.Max(1 + value - .6f * value * value, .5f);
 
         // Weight the relief by the six incident faces so the rock/grass boundary
         // shares the same light. Convex ridges catch light, gullies stay cool.

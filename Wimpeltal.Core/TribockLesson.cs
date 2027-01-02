@@ -2,17 +2,8 @@ namespace Wimpeltal;
 
 public partial class GameInfo
 {
-    // 12b is a side mission. The ordinary numbers in saves, bookmarks
-    // and profile records remain stable.
+    // A side mission. See FirstVoyage.cs for the order of all of them.
     internal const int TribockMission = 1202, TribockLevel = TribockMission - 1;
-    internal static bool IsMission(int number) => number == TribockMission || number > 0 && number <= GetMissionCount();
-    internal static int OpensAt(int number) => number == TribockMission ? 13 : number;
-    internal static int StepMission(int number, int step)
-    {
-        int index = number == TribockMission ? 13 : number > 12 ? number + 1 : number;
-        index = System.Math.Clamp(index + step, 1, (int)GetMissionCount() + 1);
-        return index == 13 ? TribockMission : index > 13 ? index - 1 : index;
-    }
 
     static Mission TribockPreset() => new(
         () => GetMissionText(TribockLevel, MissionText.Subtitle),
@@ -44,7 +35,7 @@ public partial class Game
         road.Start(Map.Position(23, 30));
         for (int i = 0; i < 4; ++i) road.Extend(Map, Direction.Right);
         if (!player.HasCastle || !GetPlayer(1).HasCastle || !BuildFlag(road.EndPosition, player) || !BuildRoad(road, player))
-            throw new System.InvalidOperationException("Invalid starting positions for mission 12b.");
+            throw new System.InvalidOperationException("Invalid starting positions for mission 1202.");
 
         // Leave the river road free for the first shot. The second road
         // supplies a real fortress, which can be lost like any other post.
@@ -52,7 +43,7 @@ public partial class Game
         var link = Pathfinder.FindShortestPath(Map, Map.MoveDownRight(player.CastlePosition),
             Map.MoveDownRight(site), maxLength: 5, endThere: true, blockedPosition: site, landOnly: true);
         if (!link.Valid || !BuildBuilding(site, Building.Type.Fortress, player) || !BuildRoad(link, player))
-            throw new System.InvalidOperationException("Invalid fortress for mission 12b.");
+            throw new System.InvalidOperationException("Invalid fortress for mission 1202.");
         var fortress = GetBuildingAtPosition(site);
         Map.SetHeight(site, fortress.Level);
         foreach (var direction in DirectionCycleCW.CreateDefault())

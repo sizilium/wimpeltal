@@ -150,6 +150,8 @@ internal partial class PopupBox
                     interf.Game.RulesV33 && (building.MinePaused || interf.Game.Unlocked(Game.Lessons.MinePause)) &&
                         interf.AccessRights == Viewer.Access.Player && interf.Game.TakesOrders(interf.Player)
                         && building.Player == interf.Player.Index ? (int)building.Index : -1, building.MinePaused ? 1 : 0]);
+            case Type.BuildingStock when Game.IsSeaHouse(type) && building.IsDone:
+                return SeaPage(building, kind);
             case Type.BuildingStock when type == Building.Type.Merchant && building.IsDone:
                 return [8, kind, (int)building.Index, (int)building.Position];
             case Type.BuildingStock when type == Building.Type.Bowyer && building.IsDone:

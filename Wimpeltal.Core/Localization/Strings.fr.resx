@@ -117,6 +117,11 @@
   <data name="Notification_LostLand" xml:space="preserve"><value>Ce bâtiment ennemi vous fait perdre du terrain</value></data>
   <data name="Notification_LostLandWithFire" xml:space="preserve"><value>Terrain perdu. Un de vos bâtiments brûle.</value></data>
   <data name="Notification_MineEmpty" xml:space="preserve"><value>Cette mine est épuisée</value></data>
+  <data name="Notification_NewHarbour" xml:space="preserve"><value>Un nouveau port est prêt</value></data>
+  <data name="Notification_ShipLost" xml:space="preserve"><value>Un navire a sombré. L'équipage est à terre</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Votre nouveau navire est à l'eau</value></data>
+  <data name="Notification_ShipEquipped" xml:space="preserve"><value>Tout est à bord ! Le navire peut aller peupler une nouvelle île</value></data>
+  <data name="Notification_SeaGift" xml:space="preserve"><value>Le navire d'un allié vous a apporté des marchandises</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>Un nouvel entrepôt est prêt</value><comment>Stock means a warehouse building.</comment></data>
   <data name="Notification_OneHourSinceSave" xml:space="preserve"><value>Dernière sauvegarde il y a une heure</value></data>
   <data name="Notification_PlayerLeft" xml:space="preserve"><value>Ce joueur a quitté la partie</value></data>
@@ -638,4 +643,10 @@
   <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>Vous entendez ces roues ? Mon tailleur de pierre fait de bonnes affaires.</value></data>
   <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>De mon nouveau poste, je vois déjà le prochain chantier.</value></data>
   <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>Une bonne position est à deux pas de la carrière.</value></data>
+  <data name="MissionText_Voyage_Subtitle" xml:space="preserve"><value>Le premier voyage</value></data>
+  <data name="MissionText_Voyage_Briefing" xml:space="preserve"><value>Votre île n’a presque pas de pierre, l’île rocheuse d’en face en a plus qu’il n’en faut. Construisez un port, un chantier naval et un navire, fondez un port là-bas et rapportez douze pierres. Votre voisin Balduin ne fait pas la guerre.</value></data>
+  <data name="MissionText_Voyage_Epilogue" xml:space="preserve"><value>Les premières pierres sont sur votre quai. Depuis l’autre île, Balduin agite son chapeau.</value></data>
+  <data name="MissionGoal_ShipLaunched" xml:space="preserve"><value>Navires mis à l’eau</value></data>
+  <data name="MissionGoal_HarbourFounded" xml:space="preserve"><value>Ports sur une autre île</value></data>
+  <data name="MissionGoal_StoneShipped" xml:space="preserve"><value>Pierres rapportées par la mer</value></data>
 </root>

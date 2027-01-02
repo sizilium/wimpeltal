@@ -127,7 +127,7 @@ internal sealed partial class WebAssets : IFishSplashSource
             return flame;
         }
 
-        if (id is >= 31 and <= 51)
+        if (id is >= 31 and <= 52)
             return BuildMarker(id);
         var art = new Art(16, 16, -8, -13);
         Symbol(art, id % 5 == 0 ? "spark" : "dot", 8, 8, 5, Brass);

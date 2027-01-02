@@ -128,6 +128,10 @@ button.advisor-arrow:not(.resource)::after { content:""; position:absolute; inse
 .advisor-arrow.resource::before { display:none; }
 .advisor-arrow.resource canvas { width:82%; height:82%; object-fit:contain; }
 .advisor-arrow.edge::before { animation:none; transform:rotate(var(--aim)); }
+/* A place outside the picture: a compass of its own, so that it never seems to mean a button below it. */
+.advisor-arrow.edge:not(.resource) { box-sizing:border-box; width:42px; height:42px; padding:7px 10px;
+    background:radial-gradient(#415d40,#152d24); border:2px solid #ffda83; border-radius:50%; }
+.advisor-arrow.edge.closed { visibility:hidden; }
 .advisor-arrow.resource.edge::after {
     content:""; position:absolute; width:12px; height:9px; top:39px;
     background:#ffda83; clip-path:polygon(0 0,100% 0,50% 100%);

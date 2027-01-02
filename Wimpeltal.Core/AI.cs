@@ -799,13 +799,15 @@ namespace Wimpeltal
             {
                 var map = game.Map;
                 bool knowsMinerals = KnowsMinerals;
+                // Huts never reach another island.
+                int home = SeaStrategy.Sails(game) ? SeaStrategy.HomeIsle(player) : -1;
 
                 mineralTargets ??= new List<MapPos>();
                 mineralTargets.Clear();
 
                 foreach (var position in map.Geometry)
                 {
-                    if (map.HasOwner(position))
+                    if (map.HasOwner(position) || home >= 0 && map.IsleAt(position) != home)
                         continue;
 
                     if (knowsMinerals)
@@ -1267,6 +1269,9 @@ namespace Wimpeltal
             var game = player.Game;
             var constructionInfo = game.CanFoundMonument(player.Index, type)
                 ? game.Project.Find(type).Recipe : Building.RecipeFor(game, type);
+            var (seaPlanks, seaStones) = SeaStrategy.Reserve(this, player, type);
+            sparePlanks += seaPlanks;
+            spareStones += seaStones;
 
             return
                 game.GetResourceAmountInInventories(player, Resource.Type.Plank) >= constructionInfo.Planks + sparePlanks &&
@@ -1414,7 +1419,7 @@ namespace Wimpeltal
             if (!owner.IsAI || intelligence < 30) return;
             Building best = null;
             int bestScore = 0;
-            bool siege = owner.CastleUnderSiege;
+            bool siege = owner.CastleUnderSiege, ship = SeaStrategy.ShipFirst(owner);
             foreach (var site in game.Buildings)
             {
                 if (site.Player != owner.Index || !site.CanPrioritizeConstruction ||
@@ -1428,6 +1433,8 @@ namespace Wimpeltal
                     _ when owner.EmergencyProgramActive => 0,
                     Building.Type.Hut or Building.Type.Tower or Building.Type.Fortress when siege => 95,
                     Building.Type.Hut when first => 85,
+                    Building.Type.Shipyard when first => 80,
+                    Building.Type.Harbour when first => 78,
                     Building.Type.CoalMine or Building.Type.IronMine when first => 75,
                     Building.Type.SteelSmelter or Building.Type.WeaponSmith when first => 70,
                     Building.Type.Stock or Building.Type.Tower or Building.Type.Fortress when first => 60,
@@ -1435,7 +1442,7 @@ namespace Wimpeltal
                         owner.KnightMorale < AIStrategy.MoraleGoal(AIStrategy.Effort(game, intelligence)) => 55,
                     _ => 0
                 };
-                if (score == 0) continue;
+                if (score == 0 || ship && score < 78) continue;
                 if (site.ConstructionPriority) score++;
                 if (score <= bestScore || game.GetFlag(site.FlagIndex) is not { } source ||
                     !FlagSearch.Single(source, static (flag, _) => flag.HasInventory(),
@@ -1510,13 +1517,14 @@ namespace Wimpeltal
                     nextTradeCheck = game.GameTime + CoopStrategy.ReviewInterval(skill);
                     CoopStrategy.Share(game, player, skill);
                 }
+                SeaStrategy.Update(this, game, player);
                 CheckCongestion(game);
                 if (playerInfo.Intelligence >= PatrolIntelligence && game.GameTime >= nextPatrolCheck)
                 {
                     nextPatrolCheck = game.GameTime + 8;
                     PrioritizeConstruction(game, player, playerInfo.Intelligence);
                     TrySupportNearbyFight(game);
-                    if (game.BowRules && game.GameTime % 60 < 8) game.PlanArchery(player);
+                    if (game.BowRules && game.GameTime % 60 < 8 && !SeaStrategy.Venturing(player)) game.PlanArchery(player);
                 }
             }
 

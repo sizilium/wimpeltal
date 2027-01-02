@@ -4,7 +4,7 @@ namespace Wimpeltal.Web;
 
 internal sealed partial class WebAssets
 {
-    // The core reserves game objects 31..51 for the build layer. Slot 45,
+    // The core reserves game objects 31..52 for the build layer. Slot 45,
     // between road undo and the flag, is unused by the tile lookup.
     internal const int CursorFrameIndex = 45;
     internal const int CursorFrameMarginX = 5, CursorFrameMarginY = 4;

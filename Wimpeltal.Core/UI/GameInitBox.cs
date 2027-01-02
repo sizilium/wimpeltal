@@ -760,7 +760,7 @@ namespace Wimpeltal.UI
         internal bool SelectMission(int mission)
         {
             if (gameType != GameType.Mission || !GameInfo.IsMission(mission + 1) ||
-                mission == GameInfo.TribockLevel && !interf.RenderView.UseExternalPanel)
+                mission + 1 > GameInfo.GetMissionCount() && !interf.RenderView.UseExternalPanel)
                 return false;
             gameMission = mission;
             ServerGameInfo = GameInfo.GetMission((uint)gameMission);
@@ -1094,7 +1094,7 @@ namespace Wimpeltal.UI
                 case GameType.Mission:
                     HideBoxString(textFieldHeader);
                     DrawBoxString(HeaderTextColumn, 18, textFieldName, Strings.Setup_MissionLabel);
-                    DrawBoxString(ValueTextColumn, 18, textFieldValue, gameMission == GameInfo.TribockLevel ? "12b" : (gameMission + 1).ToString());
+                    DrawBoxString(ValueTextColumn, 18, textFieldValue, GameInfo.MissionPlace(gameMission + 1).ToString());
                     HideBoxString(textCreateServer);
                     HideBoxString(textFieldServerIp);
                     serverAddressInput.Displayed = false;

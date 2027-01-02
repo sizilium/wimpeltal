@@ -25,7 +25,7 @@ public static partial class BrowserGame
 internal sealed partial class BrowserView
 {
     Interface SiegeUI => gui.ActiveViewer.MainInterface is { Ingame:true, Player: not null, AccessRights:Viewer.Access.Player } ui &&
-        ui.Game?.Map?.RenderMap != null && ui.Game.RulesV58 && ui.Game.TrebuchetUnlocked &&
+        ui.Game?.Map?.RenderMap != null && ui.Game.RulesV58 && (ui.Game.TrebuchetUnlocked || ui.Game.SeafaringUnlocked) &&
         ui.Game.TakesOrders(ui.Player) && ui.GameInitBox?.Displayed!=true ? ui : null;
 
     static bool CanShoot(Tribock t) => t.Phase==SiegePhase.Ready && !t.WaitingToFire &&
@@ -99,22 +99,25 @@ internal sealed partial class BrowserView
                 fire=canShoot;
                 if(CanJoin(game,t,target)){volley=true;break;}
             }
+        // Ships are hunted further out than the stones fly. The crew waits for them with the trigger in hand.
+        if(canShoot && game.Ships.Exists(t.InSight))fire=true;
+        bool lurks=t.Prey!=0 && t.Phase==SiegePhase.Winding && !t.InReach(t.PreyShip);
         var alert=fighting ? Localization.Strings.Notification_TribockUnderAttack : "";
-        return $"own,{id},{(int)t.Phase},{t.Stones},{t.Guards},{t.GuardTarget},{(volley&&!canShoot?1:0)},{(fighting?1:0)},{load},{(deploy?1:0)},{(fire?1:0)},{(t.CanStop?1:0)},{(volley&&canShoot?1:0)},{(trees?1:0)},{(t.CanStopCutting ? 1 : cutting ? 2 : 0)},{alert}";
+        return $"own,{id},{(int)t.Phase},{t.Stones},{t.Guards},{t.GuardTarget},{(volley&&!canShoot?1:0)},{(fighting?1:0)},{load},{(deploy?1:0)},{(fire?1:0)},{(t.CanStop?1:0)},{(volley&&canShoot?1:0)},{(trees?1:0)},{(t.CanStopCutting ? 1 : cutting ? 2 : 0)},{(lurks?1:0)},{(!game.RulesV73?2:t.AutoWatch?1:0)},{alert}";
     }
 
     // Project with the same scroll rounding and world repeats as the machine artwork.
-    (int x,int y) SiegePoint(uint pos, Tribock t=null)
+    (int x,int y) SiegePoint(uint pos, Tribock t=null, System.Numerics.Vector2 offset=default)
     {
         var map=RoadGame.Map;
         var render=map.RenderMap;
         var (x,y)=render.CoordinateSpace.ViewCoordinates(pos);
-        float dx=0,dy=0,zoom=1+Zoom*.5f;
+        float dx=offset.X,dy=offset.Y,zoom=1+Zoom*.5f;
         if(t!=null && t.To<map.TileCount)
         {
-            var offset=t.DrivePose().Offset;
-            dx=offset.X;
-            dy=offset.Y;
+            var driven=t.DrivePose().Offset;
+            dx=driven.X;
+            dy=driven.Y;
         }
         for(int i=-1;i<render.RepeatOffsets.Count;i++)
         {
@@ -142,7 +145,7 @@ internal sealed partial class BrowserView
         selectingTrees=false;
         lastTargetCheck=0;
         hoveredSiegeTile=Global.INVALID_MAPPOS;
-        if(gui.ActiveViewer.MainInterface?.Viewport is {} viewport) viewport.SiegeSelected=id!=0;
+        if(gui.ActiveViewer.MainInterface?.Viewport is {} viewport) viewport.SiegeSelected=id!=0 || selectedShip!=0;
     }
 
     void SelectAttackedTribock(Interface ui, Notification letter)
@@ -238,7 +241,14 @@ internal sealed partial class BrowserView
                     foreach(var tree in siegeTargets)
                         if(!wagon.ReservedTree(tree))Pin("f",tree,9);
                 }
-                else foreach(var at in siegeTargets)Pin(plan?"d":siegeAim==selectedSiege?"a":"v",at,TargetRise(at));
+                else if(!plan && !(volleyAim && siegeAim!=0))foreach(var ship in RoadGame.Ships)
+                {
+                    bool prey=ship.Index==wagon.Prey;
+                    if(!prey && (!CanShoot(wagon) || !wagon.InSight(ship)))continue;
+                    var (sx,sy)=ShipPoint(ship);
+                    if(sx!=-10000)list.Append($"{(prey || siegeAim==selectedSiege ? "z" : "y")},{ship.Index},{sx},{sy-(int)(16*(1+Zoom*.5f))};");
+                }
+                if(!selectingTrees)foreach(var at in siegeTargets)Pin(plan?"d":siegeAim==selectedSiege?"a":"v",at,TargetRise(at));
                 if(wagon.CuttingTrees)
                 {
                     foreach(var tree in wagon.TreeQueue)Pin("q",tree,9);
@@ -282,7 +292,13 @@ internal sealed partial class BrowserView
             return Math.Abs(x-480)<=wide/2 && y>=350-tall/2 && y<=320+tall/2-(wide<500 || Math.Abs(x-480)<230 ? under : 60);
         }
         var targets=t.TargetsInRange().Where(at=>!volleyAim || CanJoin(game,t,at)).ToList();
-        if(targets.Count==0 || targets.Exists(Seen))return;
+        if(targets.Count==0)
+        {
+            if(!volleyAim && game.Ships.Where(t.InSight).MinBy(s=>map.Distance(s.Position,t.Position)) is {} far && !Seen(far.Position))
+                ui.Viewport.MoveToMapPosition(far.Position,true);
+            return;
+        }
+        if(targets.Exists(Seen))return;
         uint next=targets.OrderBy(at=>map.Distance(t.Position,at)).ThenBy(at=>at).First();
         int dx=map.DistanceX(t.Position,next),dy=map.DistanceY(t.Position,next);
         bool both=Math.Abs(32*dx-16*dy)*zoom<wide && Math.Abs(20*dy)*zoom<tall-2*under;
@@ -409,6 +425,11 @@ internal sealed partial class BrowserView
             {
                 ShowTarget(ui,t);
                 return "";
+            }
+            if(!volleyAim && picked==null && ShipAt(ui,x,y,t.InSight) is {} prey)
+            {
+                siegeAim=0;
+                return "s"+prey.Index;
             }
             uint at=picked?.Position ?? (game.Map.HasBuilding(hit)?hit:game.PickBuilding(tile,px,py));
             // A marked roof can overlap another building. Honour the closest ring first.

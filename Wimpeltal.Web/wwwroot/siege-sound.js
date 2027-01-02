@@ -1,7 +1,7 @@
 // Short effects synthesized once on demand, routed through the ordinary map
 // effects bus. No network request and no timer independent of the simulation.
 const lengths={roll:1.5, pin:.38, winch:1.02, leather:.47, release:.7, whip:.59,
-    fly:.83, masonry:1.57, tile:1.43, timber:1.51, ground:.91, burn:.86, mallet:.31, saw:.6};
+    fly:.83, masonry:1.57, tile:1.43, timber:1.51, ground:.91, burn:.86, mallet:.31, saw:.6, shipbump:.9, shipcrash:2.1, shipsink:3.4, splash:1.9, salvage:.8, plank:.9};
 export const rate=32000;
 export function siegePCM(event,variant=1) {
     const out=new Float32Array(Math.ceil(lengths[event]*rate));
@@ -123,6 +123,22 @@ export function siegePCM(event,variant=1) {
     case "fly": rasp(0,.83,.72,"air"); break;
     case "burn": rasp(0,.86,.28,"fire"); hit(.108,187,.13,31); break;
     case "ground": hit(0,81,.73,17,.58); rasp(0,.47,.46,"crack"); break;
+    // A hull that touches: dull, with some water.
+    case "shipbump": hit(0,92,.5,14,.3); hit(.04,163,.22,20,.3); creak(.1,.5,.3,26,9,[[210,26],[388,34]]); rasp(.02,.85,.16,"air"); break;
+    // A heavy stone into deep water: the slap, the hollow gulp, then the rain of drops.
+    case "splash":
+        hit(0,64,.8,11,.5); hit(.05,104,.5,15,.2); hit(.17,149,.24,19,.05); rasp(0,.42,.62,"crack"); rasp(.06,1.5,.58,"air");
+        for(let i=0;i<30;i++) hit(.32+rand()**.7*1.3,620+rand()*1500,.03+.05*rand(),46+40*rand(),.3); break;
+    case "salvage": hit(0,171,.3,24,.3); hit(.12,262,.16,30,.3); rasp(0,.6,.26,"air");
+        for(let i=0;i<9;i++) hit(.1+rand()*.55,700+rand()*1200,.03+.03*rand(),50,.2); break;
+    case "plank": creak(0,.36,.3,18,42,[[240,24],[431,40]]); hit(.37,118,.62,17,.9); hit(.378,284,.36,24,.8); hit(.5,131,.2,26,.4); rasp(.36,.5,.3,"air"); break;
+    case "shipcrash":
+        hit(0,58,.95,8,.9); hit(.012,118,.7,12,1); rasp(0,.5,.6,"crack"); hit(.07,205,.42,16,1);
+        for(let i=0;i<13;i++) hit(.05+rand()*.75,150+rand()*420,.1+.2*rand(),20+26*rand(),.9);
+        creak(.35,1.2,.5,38,8,[[170,18],[322,26],[540,38]]); rasp(.2,1.85,.34,"air"); break;
+    case "shipsink":
+        creak(0,2.3,.62,9,34,[[118,11],[207,18],[361,30]]); creak(.9,1.9,.4,22,7,[[88,9],[266,24]]); rasp(.1,3.2,.42,"air");
+        for(let i=0;i<22;i++) hit(.5+rand()*2.6,190+rand()*260,.05+.1*rand(),26+20*rand(),.06); break;
     default: {
         const wood=event==="timber", roof=event==="tile";
         hit(0,wood?112:69,.82,10,.82); hit(.008,wood?294:152,.58,16,1);

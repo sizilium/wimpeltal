@@ -242,7 +242,7 @@ namespace Wimpeltal.Test.Core
             Assert.AreEqual(0u, inventory.AvailableWorkerCount);
             foreach (var type in System.Enum.GetValues<Building.Type>())
             {
-                if (!Building.IsAvailable(type) || Building.Requests[(int)type].SerfType == Serf.Type.None)
+                if (!Building.IsAvailable(type) || Game.IsSeaHouse(type) || Building.Requests[(int)type].SerfType == Serf.Type.None)
                     continue;
                 Assert.IsTrue(AIStateCheckNeededBuilding.CanStaff(game, player, type), type.ToString());
             }

@@ -144,6 +144,18 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(result["unlocked"], 13)
         self.assertEqual(result["wins"], {"1202":{"won":True,"best":402,"pennants":3}})
 
+    def test_side_missions_open_with_the_next_one(self):
+        def report(frontier, *numbers):
+            return self.call("list", progress={"v":1, "unlocked":frontier,
+                "wins":{number:{"won":True,"best":900,"pennants":2} for number in numbers}})["progress"]["wins"]
+        # 1301 belongs before 14, 2801 is reserved for a mission before 29.
+        self.assertEqual(report(13, "1301", "2801"), {})
+        self.assertEqual(set(report(14, "1301", "2801")), {"1301"})
+        self.assertEqual(set(report(28, "2801")), {"1301"})
+        self.assertEqual(set(report(29, "2801")), {"1301", "2801"})
+        # An older page knows neither of them. It takes nothing away.
+        self.assertEqual(set(report(9, "3")), {"3", "1301", "2801"})
+
     def test_advisor_receipts_and_last_place(self):
         def sync(**advice):
             return self.call("list",progress={"v":1,"advice":advice})["progress"]["advice"]

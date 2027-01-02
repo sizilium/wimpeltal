@@ -32,7 +32,7 @@ internal sealed partial class SettlementAdvisor
     readonly List<AdvisorHint> hints = [];
     readonly List<Flag> flags = [];
     readonly HashSet<uint> supplied = [], land = [], passage = [];
-    readonly int[] planned = new int[(int)Works.Bowyer + 1], finished = new int[(int)Works.Bowyer + 1];
+    readonly int[] planned = new int[(int)Works.Shipyard + 1], finished = new int[(int)Works.Shipyard + 1];
     readonly int[] stock = new int[(int)Good.Beer + 1];
     readonly HashSet<uint> stores = [];
     int busySites, idleVeterans, idleKnights, activeBuildings, activePosts;
@@ -142,6 +142,7 @@ internal sealed partial class SettlementAdvisor
         CheckTraffic();
         CheckShortcuts();
         CheckMilitary();
+        CheckSeafaring();
         CheckRoads();
         // Optional knowledge for a settled realm. Positionless hints are
         // narrated without a cursor, building suggestion or map jump.

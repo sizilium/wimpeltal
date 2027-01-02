@@ -90,6 +90,14 @@ internal partial class ClassicMapGenerator
             tile.Height = (uint)(low + (tile.Height - low) * share);
         }
 
+        LevelShore();
+
+        (double X, double Y) Place(uint p) =>
+            (map.Geometry.ScreenColumn(p) * 32 + 16 - map.PositionRow(p) % 2 * 16, map.PositionRow(p) * 20);
+    }
+
+    void LevelShore()
+    {
         // The shore itself lies at water level. From there the land may rise by
         // as much as between any two tiles, so that levelling keeps the shore.
         Array.Clear(tags);
@@ -106,9 +114,6 @@ internal partial class ClassicMapGenerator
                 tiles[next].Height = Math.Min(tiles[next].Height, waterLevel + 30 * (uint)(tags[next] - 1));
                 steps.Enqueue(next);
             }
-
-        (double X, double Y) Place(uint p) =>
-            (map.Geometry.ScreenColumn(p) * 32 + 16 - map.PositionRow(p) % 2 * 16, map.PositionRow(p) * 20);
     }
 
     // Most of the shore stays where it is. Only the highest values cut deep.

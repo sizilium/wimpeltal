@@ -67,6 +67,13 @@ namespace Wimpeltal.AIStates
                 }
             }
 
+            // On a world of islands every realm begins on its own.
+            if (game.HomeSites.Length > player.Index && game.BuildCastle(game.HomeSite(player), player))
+            {
+                GoToState(ai, AI.State.CastleBuilt);
+                return;
+            }
+
             if (goldFocus == -1)
             {
                 goldFocus = ai.GoldFocus;
@@ -89,6 +96,9 @@ namespace Wimpeltal.AIStates
                     // Prefer usable surface stone at the actual castle, including just
                     // outside the starting border. Relax this on crowded or barren maps.
                     if (numTries < 25 + game.Map.Size * 5 && !HasStartingStone(game.Map, (uint)foundPosition))
+                        continue;
+
+                    if (game.RulesV73 && game.Map.Geometry.Square && numTries < 80 && StartSite.Room(game, (uint)foundPosition, player) < StartSite.Plots)
                         continue;
 
                     // If found a good spot, build the castle

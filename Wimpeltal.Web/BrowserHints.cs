@@ -41,6 +41,7 @@ internal sealed partial class BrowserView
             TryGetAdvice(hint.Key, (int)hint.Position, hint.Zone, (int)hint.Subject, (int)hint.End, out var current) &&
             current.BuildType == hint.BuildType)
             choices += ",advice:" + current.BuildType;
+        if (choices.Length != 0 && SeaUI != null) choices += PopupBox.ShipChoice(ui.Game, ui.Player, ui.MapCursorPosition);
         if (choices.Length != 0 && SiegeUI != null)
         {
             if (ui.Game.RulesV64) choices += ",fortressSiege";

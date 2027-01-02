@@ -46,7 +46,8 @@ export const types = {
     WeaponSmith: [2,3,"Waffenschmiede","Weaponsmith"],
     GoldSmelter: [2,8,"Goldschmelze","Gold smelter"], StoneMine: [1,7,"Steinmine","Stone mine"],
     CoalMine: [1,4,"Kohlemine","Coal mine"], IronMine: [1,6,"Eisenmine","Iron mine"],
-    GoldMine: [1,5,"Goldmine","Gold mine"]
+    GoldMine: [1,5,"Goldmine","Gold mine"],
+    Harbour: [26,0,"Hafen","Harbour"], Shipyard: [26,1,"Werft","Shipyard"]
 };
 
 // Keep compact buildings independent of the temporary world canvases.
@@ -130,7 +131,8 @@ export function sprite(sheets, sheet, cell, team = sheets[sheet].team) {
     const {image, cells} = sheets[sheet];
     const crop = cells[cell];
     const saved = sheets[sheet].icons?.[cell];
-    const size = saved?.width ?? sheets.iconSize ?? 192;
+    // Harbour, yard and ship are full of detail: twice as many points, sharp on every display.
+    const size = saved?.width ?? (sheet === 26 ? 288 : sheets.iconSize ?? 192);
     icon.width = icon.height = size;
     icon.setAttribute("aria-hidden","true");
     if (crop) {
@@ -204,6 +206,8 @@ export function stockRow(sheets, good, label, units, missing = null, picture = g
 
 // "2 planks, 1 stone" as numbers and pictures behind a building's description.
 import { siegeBuild, stoneFlagButton } from "./siege-ui.js";
+import { sea, obstacle, plotReason } from "./sea-words.js";
+import { seaIcon } from "./ship-ui.js";
 let costSheets;
 function buildCost(cost, t) {
     const line = element("span","","build-cost"), names = [];
@@ -281,14 +285,17 @@ export function prepareConstruction(menus, sheets, t, invoke) {
         const groups = mine ? [[t("Minen","Mines"),"StoneMine CoalMine IronMine GoldMine Flag"]] : [
             [t("Grundbau","Basics"),"Hut Stonecutter Lumberjack Forester Fisher Mill Residence Merchant Flag"],
             ...(large ? [[t("Produktion","Production"),"Stock Farm PigFarm Butcher Baker Brewery Tavern Sawmill SteelSmelter WeaponSmith GoldSmelter"]] : []),
-            [t("Militär","Military"),"Hut Tower TrainingArena Fortress Bowyer"]
+            [t("Militär","Military"),"Hut Tower TrainingArena Fortress Bowyer"],
+            ...(available.has("seafaring") ? [[t("Nautik","Seafaring"),"Harbour Shipyard"]] : [])
         ];
         function open(active) {
             grid.replaceChildren();
+            grid.classList.toggle("nautic", active.dataset.choices.startsWith("Harbour"));
             grid.classList.toggle("military", active.dataset.choices.includes("TrainingArena"));
+            const nautic = active.dataset.choices.startsWith("Harbour");
             grid.scrollTop = 0;
             for (const tab of tabs.children) tab.setAttribute("aria-pressed",String(tab === active));
-            const notices = new Set();
+            const notices = new Set(), refused = [];
             for (const key of groups[Array.from(tabs.children).indexOf(active)][1].split(" ")) {
                 const enabled = available.has(key);
                 if (available.has("locked:" + key) || (key === "Flag" || key === "Merchant") && !enabled) continue;
@@ -302,7 +309,8 @@ export function prepareConstruction(menus, sheets, t, invoke) {
                 if (enabled) button.dataset.action = "Build:" + key;
                 else {
                     button.setAttribute("aria-disabled","true");
-                    const reason = !large && ["Tower","Fortress","TrainingArena"].includes(key)
+                    const reason = nautic ? large ? plotReason(+[...available].find(c => c.startsWith("sea:" + key + ":"))?.split(":")[2]) : t("Grosser Bauplatz erforderlich","Needs a large site")
+                        : !large && ["Tower","Fortress","TrainingArena"].includes(key)
                         ? t("Grosser Bauplatz erforderlich","Needs a large site")
                         : military && available.has("blocked") && key !== "TrainingArena"
                         ? t("Anderes Militärgebäude im Umkreis von zwei Feldern","Another military building is within two tiles")
@@ -310,6 +318,7 @@ export function prepareConstruction(menus, sheets, t, invoke) {
                     button.dataset.tip = name + " · " + reason;
                     button.setAttribute("aria-label",button.dataset.tip);
                     notices.add(reason);
+                    refused.push([name, reason]);
                 }
                 const project = projects.get(key);
                 const cost = project ? [project.wood,project.stone] : costs.get(key);
@@ -344,7 +353,22 @@ export function prepareConstruction(menus, sheets, t, invoke) {
                 if (mine && key === "Flag" && available.has("StoneFlag")) grid.append(stoneFlagButton());
             }
             if(grid.classList.contains("military"))siegeBuild(grid,available,invoke);
-            info.textContent = [...notices].join(" · ");
+            if (nautic) {
+                const yard = [...available].find(c => c.startsWith("ship:")).slice(5), why = yard[0] === "!" ? obstacle(+yard[1]) : "";
+                const button = element("button");
+                button.type = "button";
+                button.dataset.build = "Ship";
+                button.dataset.cost = "12,0,3";
+                button.dataset.tip = sea("ship") + " · " + (why || sea("about"));
+                button.setAttribute("aria-label",button.dataset.tip);
+                if (why) button.setAttribute("aria-disabled","true");
+                button.onclick = () => { if (!why) invoke("LayShip",+yard); };
+                button.append(sprite(sheets,26,2), element("span",sea("ship")));
+                grid.append(button);
+                if (why) { notices.add(why); refused.push([sea("ship"), why]); }
+            }
+            // Different reasons side by side need the names of the buildings.
+            info.textContent = nautic && notices.size > 1 ? refused.map(([name, reason]) => name + ": " + reason).join(" · ") : [...notices].join(" · ");
             info.setAttribute("aria-live","polite");
             if (grid.dataset.advice) grid.querySelector(".jost-target")?.scrollIntoView({block:"nearest",inline:"nearest"});
         }
@@ -355,7 +379,14 @@ export function prepareConstruction(menus, sheets, t, invoke) {
             // A guard hut is also in Basics. Prefer its Military page.
             if (grid.dataset.advice && choices.split(" ").includes(grid.dataset.advice)) advisedTab = tab;
             if (choices.split(" ").some(key => projects.has(key))) tab.classList.add("project-tab");
-            tab.onclick = () => open(tab);
+            if (choices.startsWith("Harbour")) {
+                tab.classList.add("sea-tab");
+                tab.prepend(seaIcon("anchor"));
+            }
+            tab.onclick = () => {
+                open(tab);
+                if (choices.startsWith("Harbour") && !available.has("Harbour") && !available.has("Shipyard")) invoke("SeaRefused");
+            };
             tabs.append(tab);
         }
         tabs.hidden = mine;
@@ -363,7 +394,7 @@ export function prepareConstruction(menus, sheets, t, invoke) {
         // Touch has no hover: say once how to reach the descriptions (A6).
         if (document.documentElement.classList.contains("touch-ui"))
             panel.append(element("p",t("Gebäude gedrückt halten: Beschreibung","Press and hold a building to see what it does"),"build-touch-note"));
-        const initial = advisedTab ?? (!large ? tabs.firstChild : available.has("frontier") ? tabs.lastChild : tabs.querySelector(".project-tab") ?? tabs.children[1]);
+        const initial = advisedTab ?? (!large ? tabs.firstChild : available.has("frontier") ? [...tabs.children].find(tab => tab.dataset.choices.includes("TrainingArena")) : tabs.querySelector(".project-tab") ?? tabs.children[1]);
         open(initial);
         panel.scrollTop = 0;
         (mine ? grid.querySelector(".survey-match") ?? grid.firstChild : initial).focus({preventScroll:true});
@@ -390,6 +421,8 @@ export const explanations = {
     Brewery:["Braut Bier für Wirtshaus und Garnisonen","Brews beer for the tavern and garrisons"],
     Tavern:["Nach einem Bier arbeiten die Gäste schneller","Guests work faster after a beer"],
     Merchant:["Schickt bis zu sechs Waren an Verbündete","Sends up to six goods to allies"],
+    Harbour:["Lagert 48 Waren und belädt Schiffe","Stores 48 goods and loads ships"],
+    Shipyard:["Baut Schiffe aus Brettern und Stahl","Builds ships from planks and steel"],
     Bowyer:["Liefert Bögen und Pfeilbündel an angeschlossene Schützentürme","Supplies bows and arrow bundles to connected archer towers"],
     Sawmill:["Sägt Baumstämme zu Brettern","Saws logs into planks"],
     SteelSmelter:["Verhüttet Eisenerz mit Kohle zu Stahl","Smelts iron ore with coal to make steel"],
@@ -502,7 +535,7 @@ export function installHints(canvas, stage, point, invoke, t) {
             tip.style.left = Math.max(6,Math.min(x+14,innerWidth-tip.offsetWidth-8))+"px";
             const above = (world ? y : target.getBoundingClientRect().top) - tip.offsetHeight - 10;
             const top = y + tip.offsetHeight + 26 > innerHeight ||
-                (target.closest(".roster,.bow-roster") && above >= 6) ? above : y + 14;
+                (target.closest(".roster,.bow-roster,.ship-orders") && above >= 6) ? above : y + 14;
             tip.style.top = Math.max(6, top) + "px";
         }
         if (!world && !target.hasAttribute("aria-describedby")) {
@@ -524,13 +557,15 @@ export function installHints(canvas, stage, point, invoke, t) {
     // description in the menu's info line instead (A6). The click that ends
     // the press is swallowed, so holding never builds. The text stays until
     // the next touch: Safari reports every tremble of the finger as a move.
+    // The round orders of a ship, which have no words on them, do the same.
+    const HELD = ".construction [data-build],.ship-orders button[data-order]";
     let press = 0, held = null, swallow = false;
     const cancelPress = () => { clearTimeout(press); press = 0; };
     document.addEventListener("pointerdown", event => {
         cancelPress();
         held = null;
         swallow = false;
-        const button = event.pointerType !== "mouse" && event.target.closest(".construction [data-build]");
+        const button = event.pointerType !== "mouse" && event.target.closest(HELD);
         if (!button) return;
         const startX = event.clientX, startY = event.clientY;
         const moved = e => { if (Math.hypot(e.clientX - startX, e.clientY - startY) > 16) cancelPress(); };
@@ -548,13 +583,13 @@ export function installHints(canvas, stage, point, invoke, t) {
     }, {passive:true});
     for (const type of ["pointerup", "pointercancel", "scroll"]) document.addEventListener(type, cancelPress, {capture:true, passive:true});
     window.addEventListener("click", event => {
-        if (!swallow || !event.target.closest?.(".construction")) return;
+        if (!swallow || !event.target.closest?.(".construction,.ship-orders")) return;
         swallow = false;
         event.preventDefault();
         event.stopImmediatePropagation();
     }, true);
     document.addEventListener("contextmenu", event => {
-        if (event.target.closest?.(".construction [data-build]") && matchMedia("(pointer: coarse)").matches) event.preventDefault();
+        if (event.target.closest?.(HELD) && matchMedia("(pointer: coarse)").matches) event.preventDefault();
     });
     document.addEventListener("pointermove", e => {
         if (held && e.pointerType !== "mouse") return;

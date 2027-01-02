@@ -117,6 +117,11 @@
   <data name="Notification_LostLand" xml:space="preserve"><value>Perdiste terreno por este edificio enemigo</value></data>
   <data name="Notification_LostLandWithFire" xml:space="preserve"><value>Perdiste terreno. Un edificio tuyo arde.</value></data>
   <data name="Notification_MineEmpty" xml:space="preserve"><value>Esta mina se ha agotado</value></data>
+  <data name="Notification_NewHarbour" xml:space="preserve"><value>Se ha construido un nuevo puerto</value></data>
+  <data name="Notification_ShipLost" xml:space="preserve"><value>Un barco se ha hundido. La tripulación está a salvo</value></data>
+  <data name="Notification_ShipLaunched" xml:space="preserve"><value>Tu nuevo barco ya está en el agua</value></data>
+  <data name="Notification_ShipEquipped" xml:space="preserve"><value>Todo a bordo. El barco puede poblar una isla nueva</value></data>
+  <data name="Notification_SeaGift" xml:space="preserve"><value>El barco de un aliado te ha traído mercancías</value></data>
   <data name="Notification_NewStock" xml:space="preserve"><value>Se ha construido un nuevo almacén</value><comment>Stock means a warehouse building.</comment></data>
   <data name="Notification_OneHourSinceSave" xml:space="preserve"><value>Última partida guardada hace una hora</value></data>
   <data name="Notification_PlayerLeft" xml:space="preserve"><value>El jugador ha salido de la partida</value></data>
@@ -638,4 +643,10 @@
   <data name="RivalLetter_TribockFan_D" xml:space="preserve"><value>¿Oís las ruedas? A mi cantero le va bien.</value></data>
   <data name="RivalLetter_TribockFan_E" xml:space="preserve"><value>Desde mi nuevo puesto ya veo dónde construir el siguiente.</value></data>
   <data name="RivalLetter_TribockFan_F" xml:space="preserve"><value>Una buena posición queda cerca de la cantera.</value></data>
+  <data name="MissionText_Voyage_Subtitle" xml:space="preserve"><value>El primer viaje</value></data>
+  <data name="MissionText_Voyage_Briefing" xml:space="preserve"><value>En tu isla apenas hay piedra, pero en la isla rocosa de enfrente sobra. Construye un puerto, un astillero y un barco, funda un puerto al otro lado y trae a casa doce piedras. Tu vecino Balduin no hace la guerra.</value></data>
+  <data name="MissionText_Voyage_Epilogue" xml:space="preserve"><value>Las primeras piedras están en tu muelle. Desde la otra isla, Balduin saluda con el sombrero.</value></data>
+  <data name="MissionGoal_ShipLaunched" xml:space="preserve"><value>Barcos botados</value></data>
+  <data name="MissionGoal_HarbourFounded" xml:space="preserve"><value>Puertos en otra isla</value></data>
+  <data name="MissionGoal_StoneShipped" xml:space="preserve"><value>Piedras traídas por mar</value></data>
 </root>

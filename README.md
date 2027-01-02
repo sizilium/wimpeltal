@@ -2,7 +2,7 @@
 
 # Wimpeltal · back to the roots
 
-**Build a medieval valley, one road at a time.** An open source settlement game for the browser: tutorial, 31 missions, free play and online games for up to four players. On computers, tablets and phones, in 13 languages, without ads or trackers.
+**Build a medieval valley, one road at a time.** An open source settlement game for the browser: tutorial, 34 missions, free play and online games for up to four players. On computers, tablets and phones, in 13 languages, without ads or trackers.
 
 **[Take a look](https://sizilium.github.io/wimpeltal/)** · **[Report a bug or share an idea](https://github.com/sizilium/wimpeltal/issues/new/choose)** (any language)
 

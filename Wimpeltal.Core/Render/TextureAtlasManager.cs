@@ -510,9 +510,9 @@ namespace Wimpeltal.Render
 
             atlasIndex = Layer.Builds;
 
-            // build sprites are located in sprites 31 to 51 (with a gap)
+            // build sprites are located in sprites 31 to 52 (with a gap)
             // these are build indicators and road build symbols
-            for (uint buildSprite = 31; buildSprite <= 51; ++buildSprite)
+            for (uint buildSprite = 31; buildSprite <= 52; ++buildSprite)
             {
                 if (pause != null) await pause();
                 sprite = data.GetSprite(Data.Resource.GameObject, buildSprite, color);

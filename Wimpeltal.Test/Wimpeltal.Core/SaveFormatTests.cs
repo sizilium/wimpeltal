@@ -85,6 +85,7 @@ public class SaveFormatTests
     // regenerated or replaced; a changed byte is a test failure.
     static readonly (string Name, string Sha256)[] ArchivedFixtures =
     [
+        ("format-13.save.gz", "2061d3db9accb77d4175402203f71203f94af929d49a4bf962776b94c7f25143"),
         ("format-12.save.gz", "9a63c503d347be315f34a700c01f9815974adb1e277d5579ad11cfa429341050"),
         ("format-11.save.gz", "4364a2d268fc07358c696536d88919083997bfd0eeca60cddab68e793246f4ec"),
         ("format-10.save.gz", "213c41776365704ee0c0be9bd0b92860d9bb37b713ce8a9fe9f739a244e322ec"),
@@ -133,6 +134,7 @@ public class SaveFormatTests
     [DataRow(10, 281, 2, false)]
     [DataRow(11, 316, 2, false)]
     [DataRow(12, 300, 2, true)]
+    [DataRow(13, 74, 2, false)]
     public void ArchivedGameResumesAndRoundTrips(int version, int seconds, int players, bool allAi)
     {
         string original = Fixture(version);
@@ -142,7 +144,7 @@ public class SaveFormatTests
         try
         {
             Assert.AreEqual((uint)seconds, game.GameTime);
-            Assert.AreEqual(version == 12, game.Map.Geometry.Square);
+            Assert.AreEqual(version >= 12, game.Map.Geometry.Square);
             if (version == 11) Assert.AreEqual(2,game.Tribocks.Single().Guards);
             if (version == 10)
             {
@@ -152,7 +154,13 @@ public class SaveFormatTests
                 Assert.IsTrue(game.TakesOrders(human));
                 Assert.AreEqual(-1, game.WinningPlayer);
             }
-            else Assert.IsNull(game.CustomVictory);
+            else if (version != 13) Assert.IsNull(game.CustomVictory);
+            if (version == 13)
+            {
+                var ship = game.Ships.Single();
+                Assert.AreEqual((ShipPhase.Sailing, 9), (ship.Phase, ship.Loaded));
+                Assert.AreEqual(2, game.SeaPlaces.Count);
+            }
             if (version == 9)
             {
                 var order = game.Serfs.Where(s => s.AssaultOrder != 0).ToArray();

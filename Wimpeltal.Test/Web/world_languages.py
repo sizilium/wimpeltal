@@ -36,7 +36,7 @@ def check(browser, url, out, codes):
         assert goals.count() == 2 and goals.first.get_attribute("aria-pressed") == "true"
         if lang != "en":
             assert not any("Destroy" in item.get_attribute("aria-label") for item in goals.all()), lang
-        assert q(".setup-choice button").evaluate_all("""items=>items.length===5 &&
+        assert q(".setup-choice button").evaluate_all("""items=>items.length===8 &&
             items.every(b=>!b.textContent.trim()&&b.getAttribute('aria-label')===b.dataset.tip&&b.querySelector('canvas'))""")
         assert q(".setup-tribock").get_attribute("aria-pressed") == "false"
         goals.last.tap()
@@ -46,10 +46,10 @@ def check(browser, url, out, codes):
         page.screenshot(path=str(out / (lang + "-goals.png")))
         q("#setup-close").tap()
         q("[data-menu=missions]").tap()
-        for level, count in [(7, 5), ("12b", 1), (15, 4)]:
+        for level, place, count in [(7, 7, 5), (1202, 13, 1), (1301, 15, 3), (15, 17, 4)]:
             q("#touch-setup .mission-list-toggle").tap()
             q(f'#touch-setup .mission-list [data-mission="{level}"]').tap()
-            page.wait_for_function("n=>document.querySelector('#setup-value').textContent.includes(n+' /')",arg=level)
+            page.wait_for_function("n=>document.querySelector('#setup-value').textContent.includes(n+' /')",arg=place)
             goals = q("#touch-setup .mission-goals")
             goals.wait_for()
             assert goals.locator("li").count() == count, (lang, level, goals.inner_text())

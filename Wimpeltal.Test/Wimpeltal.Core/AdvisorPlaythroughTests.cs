@@ -287,7 +287,7 @@ public sealed class AdvisorPlaythroughTests
         }
     }
 
-    static Road RoadTo(Game game, Player player, uint start, uint end)
+    internal static Road RoadTo(Game game, Player player, uint start, uint end)
     {
         var trace = new Road();
         trace.Start(start);
