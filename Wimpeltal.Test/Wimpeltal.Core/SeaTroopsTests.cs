@@ -37,6 +37,79 @@ public class SeaTroopsTests
     static string State(Game g, Ship s, Building a, Building b) =>
         $"{s.Phase} house {s.House} stay {s.Stay} troops {s.Troops.Count}/{s.KnightsWanted} archers {s.Archers}/{s.ArchersWanted} home {g.MenReady(a, 0)},{g.MenReady(a, 1)} away {g.MenReady(b, 0)},{g.MenReady(b, 1)}";
 
+    // Rule 76: "send away" at home also brings the knights of the castle to a harbour that asks for them, and no more than that.
+    [TestMethod]
+    [DataRow(75, 0)]
+    [DataRow(76, 4)]
+    public void AHarbourThatSendsAwayIsFilledFromTheCastle(int rules, int arrive)
+    {
+        var (m, home, away, ship) = Route(rules);
+        var g = m.Game;
+        var castle = g.StandingCastle(g.GetPlayer(0));
+        g.GetPlayer(0).SetCastleKnightsWanted(1);
+        foreach (var k in g.UnassignedKnights(0).ToArray()) { k.SerfType = Serf.Type.Dead; g.DeleteSerf(k); }
+        foreach (var b in new[] { home, away }) Assert.AreEqual(rules == 76, m.Apply(0, [40, 7, b.Index, Ship.Watch, 0]));
+        IslandWarehouseTests.Connect(m, castle, home);
+        Barracks(g, castle, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4);
+        Assert.IsTrue(m.Apply(0, [40, 7, home.Index, Ship.Knights, SeaPlace.SendOut]));
+        Assert.IsTrue(m.Apply(0, [40, 7, away.Index, Ship.Knights, 4]));
+        Until(m, 900, () => g.MenReady(away, 0) >= 4);
+        m.Advance(60000);
+        Assert.AreEqual(arrive, g.MenReady(away, 0), State(g, ship, home, away));
+        Assert.AreEqual(0, ship.Troops.Count, State(g, ship, home, away));
+        g.Close();
+    }
+
+    // Rule 76: six knights guard every harbour unless the player says otherwise. Nobody has to ask for them,
+    // no ship takes them, and a post with a man in it does not get them either.
+    [TestMethod]
+    public void TheWatchStaysInTheHarbour()
+    {
+        var (m, home, away, ship) = Route(76);
+        var g = m.Game;
+        var castle = g.StandingCastle(g.GetPlayer(0));
+        Barracks(g, castle, Enumerable.Repeat(1, 20).ToArray());
+        IslandWarehouseTests.Connect(m, castle, home);
+        Assert.IsTrue(Until(m, 1500, () => g.MenReady(away, 0) == 6 && g.MenReady(home, 0) == 6), State(g, ship, home, away));
+        m.Advance(60000);
+        Assert.AreEqual(6, g.MenReady(away, 0), State(g, ship, home, away));
+        var post = Place(g, House.Tower, Enumerable.Range(3, 400).Select(i => g.Map.PositionAddSpirally(away.Position, (uint)i))
+            .First(p => g.Map.IsleAt(p) == g.Map.IsleAt(away.Position) && g.CanBuildBuilding(p, House.Tower, g.GetPlayer(0))));
+        Assert.IsTrue(post.Deserted && g.LetsKnightGo(away.Inventory, post), "an empty post comes first");
+        post.KnightRequestGranted();
+        Assert.IsFalse(g.LetsKnightGo(away.Inventory, post), "the watch stays");
+        Barracks(g, away, 2);
+        Assert.IsTrue(g.LetsKnightGo(away.Inventory, post), "whoever is more goes to the post");
+        Assert.IsFalse(m.Apply(0, [40, 7, away.Index, Ship.Watch, 7]));
+        Assert.IsTrue(m.Apply(0, [40, 7, away.Index, Ship.Watch, 2]));
+        Assert.AreEqual(2, g.WatchOf(g.SeaPlaceOf(away.Index)));
+        byte[] sea = g.SeaData();
+        g.RestoreSea(sea);
+        Assert.AreEqual(2, g.WatchOf(g.SeaPlaceOf(away.Index)));
+        Assert.AreEqual(6, g.WatchOf(g.SeaPlaceOf(home.Index)));
+        CollectionAssert.AreEqual(sea, g.SeaData());
+        g.Close();
+    }
+
+    // Rule 76: a ship on its route goes for settlers as soon as the island lacks them, without any goods to carry.
+    [TestMethod]
+    public void TheShipFetchesSettlersByItself()
+    {
+        var (m, home, away, ship) = Route(76);
+        var g = m.Game;
+        foreach (var k in g.UnassignedKnights(0).ToArray()) { k.SerfType = Serf.Type.Dead; g.DeleteSerf(k); }
+        Assert.IsTrue(Until(m, 900, () => ship.Phase == ShipPhase.Docked && ship.House == away.Index && ship.Settlers == 0), State(g, ship, home, away));
+        // Nobody is left here: everyone has found work.
+        while (away.Inventory.CallOutSerf(Serf.Type.Generic) is { } man)
+        {
+            man.SerfType = Serf.Type.Dead;
+            g.DeleteSerf(man);
+        }
+        Assert.IsGreaterThan(0, g.SettlersNeeded(away.Index, null));
+        Assert.IsTrue(Until(m, 600, () => away.Inventory.AvailableWorkerCount > 0), State(g, ship, home, away));
+        g.Close();
+    }
+
     [TestMethod]
     [DataRow(AttackOrder.Strongest, 3, 4)]
     [DataRow(AttackOrder.Middle, 1, 2)]

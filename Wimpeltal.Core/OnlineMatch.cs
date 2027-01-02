@@ -146,7 +146,7 @@ internal sealed class OnlineMatch
     internal static OnlineMatch Create(int seat, string seed, Render.IRenderView view, Audio.IAudioInterface audio,
         int humans = 2, int ai = 0, int mapSize = 3, int[] supplies = null, int[] skills = null, int ruleset = 1,
         bool coop = false, int rivers = 1, int victory = 0, bool tribock = false,
-        int[] characters = null, int[] faces = null, bool island = false, bool archipelago = false)
+        int[] characters = null, int[] faces = null, bool island = false, bool archipelago = false, bool ships = false)
     {
         if (ruleset is < 1 or > CurrentRuleset ||
             seat < 0 || seat >= humans || seed?.Length != 16 || seed.Any(c => c < '1' || c > '8')) return null;
@@ -181,6 +181,7 @@ internal sealed class OnlineMatch
             info.CustomTribock = tribock;
             info.Island = island;
             info.Archipelago = archipelago && ruleset >= 73;
+            if (ruleset >= 76) info.CustomShips = ships;
             for(int i=0; i<ai; i++) info.GetPlayer((uint)(humans+i)).SelectedCharacter = (PlayerFace)(characters?[i] ?? 0);
         }
         // An explicit simulation seed also selects inline, deterministic AI searches.
@@ -243,6 +244,7 @@ internal sealed class OnlineMatch
         game.RulesV73 = ruleset >= 73;
         game.RulesV74 = ruleset >= 74;
         game.RulesV75 = ruleset >= 75;
+        game.RulesV76 = ruleset >= 76;
         game.RoadReliefRulesV13 = ruleset >= 13;
         game.BowRules = ruleset >= 15;
         game.BowFireRulesV16 = ruleset >= 16;
@@ -270,7 +272,7 @@ internal sealed class OnlineMatch
     // one tick onwards: mines can rest, merchants reserve goods still to come. Only
     // from rule 31 on. Rules 41 and later (including bridge priority)
     // follow the original room even after a snapshot is restored.
-    const int CurrentRuleset = 75;
+    const int CurrentRuleset = 76;
     const int LatestLiveRules = 40;
     bool CanModernize => Game.BridgeApproaches && !Game.RulesV40;
     int nextModernize;

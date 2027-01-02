@@ -302,6 +302,17 @@ class CoopTests(unittest.TestCase):
         self.room = room["room"]
         self.assertEqual(room["island"], 2)
 
+    def test_76_offers_the_island_with_ships(self):
+        self.multi(self.host, "host", 400, coop=True, maxRuleset=76, island=4)
+        room = self.multi(self.host, "host", coop=True, maxRuleset=76, island=3)
+        self.room = room["room"]
+        self.assertEqual(room["island"], 3)
+
+    def test_76_harbour_guard_order(self):
+        valid = save_sync.rooms.valid_command
+        for raw, ok in (("[40,7,5,35,6]", True), ("[40,7,5,35,7]", False), ("[40,7,5,36,0]", False), ("[40,7,5,33,17]", True)):
+            self.assertEqual(valid(raw, ruleset=76), ok)
+
     def test_older_rooms_have_no_island(self):
         room = self.multi(self.host, "host", coop=True, maxRuleset=71, island=1)
         self.room = room["room"]

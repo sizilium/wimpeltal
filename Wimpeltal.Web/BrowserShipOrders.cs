@@ -20,6 +20,7 @@ public static partial class BrowserGame
     [JSInvokable] public static string ShipTap(int x, int y, int mode, uint id) => view?.ShipTap(x, y, mode, id) ?? "";
     [JSInvokable] public static bool SeaAction(uint action, uint id, uint value, uint extra) => view?.SeaAction(action, id, value, extra) == true;
     [JSInvokable] public static string ShipInfo(uint id) => view?.ShipInfo(id) ?? "";
+    [JSInvokable] public static bool PickShip(uint id) => view?.PickShip(id) == true;
     [JSInvokable] public static bool ShowShip(uint id) => view?.ShowShip(id) == true;
 }
 
@@ -50,6 +51,10 @@ internal sealed partial class BrowserView
         ui.CenterCamera(ship.Position);
         return true;
     }
+
+    // Jost speaks about this ship: select it where it is seen, without taking anything else out of the player's hands.
+    internal bool PickShip(uint id) => selectedShip == 0 && selectedSiege == 0 && SeaUI is { IsBuildingRoad: false } ui && ui.PopupBox?.Displayed != true &&
+        OwnShip(ui, id) is { } ship && ui.Viewport.IsMapPositionVisible(ship.Position);
 
     static Ship OwnShip(Interface ui, uint id) => ui.Game.Ships.Find(s => s.Index == id && s.Owner == ui.Player.Index && s.Built && s.Phase != ShipPhase.Sinking);
 
@@ -139,11 +144,15 @@ internal sealed partial class BrowserView
     // The camera goes with a ship that is steered by hand, a little ahead of it, until somebody moves the map.
     bool followShip;
     double followed;
-    void FollowShip(Ship ship)
+    // Before anything of this picture is laid out. In the middle of it the map would jump by a field for one picture.
+    void FollowShip()
     {
+        if (!followShip || selectedShip == 0 || gui.ActiveViewer.MainInterface is not { Ingame: true, Player: not null } ui || ui.Game != RoadGame ||
+            ui.Game.Map?.RenderMap == null || OwnShip(ui, selectedShip) is not { } ship) return;
+        AlignMap();
         double now = Environment.TickCount64 / 1000.0, step = Math.Min(.1, now - followed);
         followed = now;
-        if (!followShip || !ship.Helm) return;
+        if (!ship.Helm) return;
         var (offset, heading, speed) = ship.Pose();
         var ahead = new Vector2(MathF.Cos(heading), .625f * MathF.Sin(heading)) * speed * 1.3f;
         var (x, y) = SiegePoint(ship.Position);
@@ -380,7 +389,6 @@ internal sealed partial class BrowserView
                 var (x, y) = SiegePoint(at);
                 if (x != -10000) list.Append($"{kind},{at},{x},{y - (int)(rise * (1 + Zoom * .5f))}{tint};");
             }
-            FollowShip(ship);
             if (ship.Helm && ship.Speed > 0)
             {
                 // Where it comes to rest if the sails go down now.

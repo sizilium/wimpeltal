@@ -392,6 +392,7 @@ namespace Wimpeltal
         internal RiverAmount Rivers { get; set; } = RiverAmount.Few;
         internal VictoryCondition? CustomVictory { get; set; }
         internal bool? CustomTribock { get; set; }
+        internal bool? CustomShips { get; set; }
         // An island in the sea instead of a landscape without an end.
         internal bool Island { get; set; }
         // Several islands, one for every realm and some without an owner.
@@ -403,7 +404,7 @@ namespace Wimpeltal
             Players.Where(p => p != null).Select(p =>
                 new PlayerInfo(p.Face, p.Color, p.Intelligence, p.Supplies)
                 { SelectedCharacter = p.SelectedCharacter }).ToArray())
-        { Rivers = Rivers, CustomVictory = CustomVictory, CustomTribock = CustomTribock, Island = Island, Archipelago = Archipelago };
+        { Rivers = Rivers, CustomVictory = CustomVictory, CustomTribock = CustomTribock, CustomShips = CustomShips, Island = Island, Archipelago = Archipelago };
 
         public string Seed => RandomBase.ToString();
 
@@ -714,6 +715,7 @@ namespace Wimpeltal
             {
                 game.CustomVictory = CustomVictory;
                 game.CustomTribock = CustomTribock;
+                if (Island && !Archipelago) game.CustomShips = CustomShips;
             }
             game.StartMissionGoals();
 

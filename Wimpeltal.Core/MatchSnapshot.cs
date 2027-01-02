@@ -333,7 +333,7 @@ internal static class MatchSnapshot
     static readonly HashSet<string> Local =
     [
         // Follow from the ruleset or the mark. Worlds from before 2.3.177 stay readable.
-        "Game.BurnSiteRules", "Game.MerchantFlagRules", "Game.SupplyRules", "Game.StoreRules", "Game.RulesV39", "Game.RulesV40", "Game.RulesV41", "Game.MiddleAttackRules", "Game.RulesV43", "Game.RulesV44", "Game.RulesV45", "Game.RulesV46", "Game.RulesV47", "Game.RulesV48", "Game.RulesV49", "Game.RulesV50", "Game.RulesV51", "Game.RulesV52", "Game.RulesV53", "Game.RulesV54", "Game.RulesV55", "Game.RulesV56", "Game.RulesV57", "Game.RulesV58", "Game.CoopDepotRules", "Game.RulesV60", "Game.RulesV61", "Game.RulesV62", "Game.DirectGrading", "Game.RulesV63", "Game.RulesV64", "Game.RulesV65", "Game.RulesV66", "Game.RulesV67", "Game.RulesV68", "Game.RulesV69", "Game.RulesV70", "Game.RulesV71", "Game.RulesV73", "Game.RulesV74", "Game.RulesV75", "Game.HomeSites", "Game.stonesAfloat", "Game.Ships", "Game.Drift", "Game.SeaPlaces", "Game.SeaPlans", "Map.shores", "Game.shipSerial", "Game.SeaClock", "Game.seaTicks", "Game.Blows", "Game.blowSerial", "Map.room", "Map.isles", "Map.isleOf", "Map.deep", "Map.waters", "Map.LargestWaters", "Map.salt", "Map.Quays", "Game.FastRoads", // Counted again when needed.
+        "Game.BurnSiteRules", "Game.MerchantFlagRules", "Game.SupplyRules", "Game.StoreRules", "Game.RulesV39", "Game.RulesV40", "Game.RulesV41", "Game.MiddleAttackRules", "Game.RulesV43", "Game.RulesV44", "Game.RulesV45", "Game.RulesV46", "Game.RulesV47", "Game.RulesV48", "Game.RulesV49", "Game.RulesV50", "Game.RulesV51", "Game.RulesV52", "Game.RulesV53", "Game.RulesV54", "Game.RulesV55", "Game.RulesV56", "Game.RulesV57", "Game.RulesV58", "Game.CoopDepotRules", "Game.RulesV60", "Game.RulesV61", "Game.RulesV62", "Game.DirectGrading", "Game.RulesV63", "Game.RulesV64", "Game.RulesV65", "Game.RulesV66", "Game.RulesV67", "Game.RulesV68", "Game.RulesV69", "Game.RulesV70", "Game.RulesV71", "Game.RulesV73", "Game.RulesV74", "Game.RulesV75", "Game.RulesV76", "Game.HomeSites", "Game.stonesAfloat", "Game.Ships", "Game.Drift", "Game.SeaPlaces", "Game.SeaPlans", "Map.shores", "Game.shipSerial", "Game.SeaClock", "Game.seaTicks", "Game.Blows", "Game.blowSerial", "Map.room", "Map.isles", "Map.isleOf", "Map.deep", "Map.waters", "Map.LargestWaters", "Map.salt", "Map.Quays", "Game.FastRoads", // Counted again when needed.
        
         "Building.legacyResidence", "Building.savedBowPlanks", // Only applies to text saves. A room always uses its own rule.
         "Bridge.PlankCost", // Derived from the room rules and span length.
@@ -343,7 +343,7 @@ internal static class MatchSnapshot
         "Game.FadingLogs","Game.stoneRuns","Serf.StoneRun","Serf.SiegeTask","Game.Tribocks","Game.Depots","Game.SiegeShots","Game.FirstTribockShots","Game.Repairs",
         "Game.siegeSerial","Building.SiegeDamage","Building.SiegeLimit","Building.FirstSiegeEngine","Building.SecondSiegeEngine",
         "Building.RepairWorker","Building.RepairProgress",
-        "Game.CustomVictory", "Game.CustomTribock", "Game.survivingPost",
+        "Game.CustomVictory", "Game.CustomTribock", "Game.CustomShips", "Game.survivingPost",
         "PlayerInfo.SelectedCharacter", // Free-game setup only. Online seats always use their assigned face.
         // Written separately under the rules of the room.
         "Building.WateringsLeft", "Map.WateredFields",

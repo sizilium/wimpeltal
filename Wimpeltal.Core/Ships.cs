@@ -299,6 +299,8 @@ public partial class Game
     internal bool RulesV73 { get; set; } = true;
     internal bool RulesV74 { get; set; } = true;
     internal bool RulesV75 { get; set; } = true;
+    // A harbour that sends its men away sends on those from the land, and unloading by hand passes a full quay.
+    internal bool RulesV76 { get; set; } = true;
     internal readonly List<Ship> Ships = [];
     internal readonly List<SeaPlace> SeaPlaces = [];
     uint shipSerial;
@@ -309,7 +311,7 @@ public partial class Game
     internal bool HasSeafaring => shipSerial != 0 || SeaPlaces.Count != 0 || SeaPlans.Count != 0;
     // Harbours, yards and ships need open water around the land.
     // The missions of today do without ships, even on an island. Their seafaring ones get a world of islands.
-    internal bool SeafaringUnlocked => RulesV73 && Map.Island && (gameType != (int)GameType.Mission || Map.Geometry.Archipelago);
+    internal bool SeafaringUnlocked => RulesV73 && Map.Island && CustomShips != false && (gameType != (int)GameType.Mission || Map.Geometry.Archipelago);
     internal const int ShipsPerRealm = 6;
 
     internal SeaPlace SeaPlaceOf(uint house)
@@ -405,6 +407,7 @@ public partial class Game
             if (SeaPlaceOf(id) is not { Kind: Building.Type.Harbour } harbour || GetBuilding(id)?.Player != player.Index) return false;
             // Knights and archers that shall stand ready here.
             if (value is Ship.Knights or Ship.Bows) return SetGarrison(harbour, (int)value - Ship.Knights, (int)Math.Min(extra, 99));
+            if (value == Ship.Watch) return SetWatch(harbour, (int)Math.Min(extra, 99));
             if (value >= Ship.Goods || !Inventory.CanBlock((Good)value) || extra > HarbourPile) return false;
             // Always an even number, for everybody.
             harbour.Wanted[value] = (int)(extra + 1) & ~1;

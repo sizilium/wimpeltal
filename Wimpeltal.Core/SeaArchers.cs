@@ -99,6 +99,7 @@ internal sealed partial class Bowman
 internal sealed partial class Ship
 {
     internal const int Bows = 34;
+    internal const int Watch = 35;
     internal int ArchersWanted;
     // Those who have left their post for this ship, wherever they are. Counted anew every second.
     internal int Archers;

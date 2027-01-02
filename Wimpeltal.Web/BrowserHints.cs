@@ -42,7 +42,7 @@ internal sealed partial class BrowserView
             current.BuildType == hint.BuildType)
             choices += ",advice:" + current.BuildType;
         if (choices.Length != 0 && SeaUI != null) choices += PopupBox.ShipChoice(ui.Game, ui.Player, ui.MapCursorPosition);
-        if (choices.Length != 0 && SiegeUI != null)
+        if (choices.Length != 0 && SiegeUI is { Game.TrebuchetUnlocked: true })
         {
             if (ui.Game.RulesV64) choices += ",fortressSiege";
             choices += ",siege:" + (!ui.Game.CanAddTribock(ui.Player) ? "full" :

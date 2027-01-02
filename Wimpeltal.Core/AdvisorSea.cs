@@ -39,10 +39,10 @@ internal sealed partial class SettlementAdvisor
             Suggest("seaOrder", idle.Position, 74);
         foreach (var ship in ships)
         {
-            if (ship.Damage > 0 && !ship.Helm) Suggest("seaBump", ship.Position, 92);
-            if (ship.Queueing) Suggest("seaQueue", ship.Position, 80);
-            if (Hunted(game, ship)) Suggest("seaTribock", ship.Position, 95);
-            else if (ReadyToLand(ship)) Suggest("seaLand", ship.Position, 77);
+            if (ship.Damage > 0 && !ship.Helm) Suggest("seaBump", ship.Position, 92, subject: ship.Index);
+            if (ship.Queueing) Suggest("seaQueue", ship.Position, 80, subject: ship.Index);
+            if (Hunted(game, ship)) Suggest("seaTribock", ship.Position, 95, subject: ship.Index);
+            else if (ReadyToLand(ship)) Suggest("seaLand", ship.Position, 77, subject: ship.Index);
             // Where boards are slow to arrive the last one is fitted in a few seconds: still said while the ship begins to slide.
             if (ship.Phase == ShipPhase.Launching && ship.Elapsed < Ship.LaunchTicks / 2 && game.GetBuilding(ship.House) is { } slip) Suggest("seaLaunch", slip.Position, 96);
             if (ship.Works is { } works && !ship.Built && game.GetBuilding(ship.House) is { IsDone: true } yard)
@@ -53,14 +53,14 @@ internal sealed partial class SettlementAdvisor
                 else if (works.Boards > 0 && Stock(Good.Plank) == 0) Suggest("seaWaitBoards", yard.Position, 74);
             }
             else if (harbour != null && ship.Built && ship.Auto && ship.Unrouted && ship.KnightsWanted == 0 && ship.Route.Count == 0 && ship.Plan.All(n => n == 0))
-                Suggest("seaFirst", ship.Position, 78);
+                Suggest("seaFirst", ship.Position, 78, subject: ship.Index);
             else if (ship is { Built: true, Auto: true, Unrouted: false } && Bare(ship) is { } shore)
                 Suggest("seaBeyond", shore.Position, 76);
             else if (ship is { Built: true, Auto: true, Unrouted: false, Loaded: 0, Settlers: 0, Stay: > 180 } && Idle(ship))
-                Suggest("seaEmpty", game.GetBuilding(ship.Home).Position, 58);
+                Suggest("seaEmpty", ship.Position, 58, subject: ship.Index);
         }
         if (harbour != null && !ships.Exists(s => s.Gives) && ships.Find(s => s is { Built: true, Helm: false, MenAshore: false } && AllyCoast(game, s)) is { } trader)
-            Suggest("seaAlly", trader.Position, 60);
+            Suggest("seaAlly", trader.Position, 60, subject: trader.Index);
         // Nobody fetches what lies on a full quay.
         foreach (var house in buildings)
             if (house.BuildingType == Works.Harbour && house.IsDone && house.Inventory is { } store &&
@@ -79,7 +79,7 @@ internal sealed partial class SettlementAdvisor
         }
         else if (ships.Find(s => s.Built) is { } ship)
         {
-            if (ship.Landfall == Ship.None && !ship.Landing && !ship.Equipping) Suggest("seaVoyageShip", ship.Position, 79);
+            if (ship.Landfall == Ship.None && !ship.Landing && !ship.Equipping) Suggest("seaVoyageShip", ship.Position, 79, subject: ship.Index);
         }
         else if (ships.Count == 0 && !Any(Works.Harbour) && !Any(Works.Shipyard)) Suggest("seaVoyage", castle.Position, 75);
     }
@@ -145,6 +145,9 @@ internal sealed partial class SettlementAdvisor
         bool Has(Works type) => game.SeaPlaces.Exists(p => p.Kind == type && game.GetBuilding(p.House) is { } b && b.Player == player.Index && !b.IsBurning);
         var house = game.GetBuildingAtPosition(hint.Position);
         var work = house == null ? null : game.Ships.Find(s => s.House == house.Index && !s.Built);
+        // A hint about a ship is settled by this ship, not by another one.
+        if (hint.Subject != 0 && !game.Ships.Exists(s => s.Index == hint.Subject && s.Owner == player.Index && s.Phase != ShipPhase.Sinking)) return true;
+        bool Any(System.Predicate<Ship> still) => game.Ships.Exists(s => s.Owner == player.Index && (hint.Subject == 0 || s.Index == hint.Subject) && still(s));
         return hint.Key switch
         {
             "seaHarbour" => Has(Works.Harbour),
@@ -155,15 +158,16 @@ internal sealed partial class SettlementAdvisor
             "seaLaunch" => work == null,
             "seaWaitBoards" => work?.Works is not { Boards: > 0 },
             "seaWaitSteel" => work?.Works is not { Steel: > 0 },
-            "seaBump" => !game.Ships.Exists(s => s.Owner == player.Index && s.Damage > 0 && s.Phase != ShipPhase.Sinking),
-            "seaFirst" => !game.Ships.Exists(s => s.Owner == player.Index && s.Built && s.Auto && s.Unrouted && s.KnightsWanted == 0),
+            "seaBump" => !Any(s => s.Damage > 0 && s.Phase != ShipPhase.Sinking),
+            "seaFirst" => !Any(s => s.Built && s.Auto && s.Unrouted && s.KnightsWanted == 0),
             "seaVoyage" => Has(Works.Harbour) || Has(Works.Shipyard),
-            "seaVoyageShip" => !game.Ships.Exists(s => s.Owner == player.Index && s.Built && !s.Equipping && !s.Landing && s.Landfall == Ship.None),
-            "seaQueue" => !game.Ships.Exists(s => s.Owner == player.Index && s.Queueing),
-            "seaAlly" => game.Ships.Exists(s => s.Owner == player.Index && s.Gives) || !game.Ships.Exists(s => s.Owner == player.Index && s.Built && AllyCoast(game, s)),
-            "seaTribock" => !game.Ships.Exists(s => s.Owner == player.Index && Hunted(game, s)),
-            "seaLand" => !game.Ships.Exists(s => s.Owner == player.Index && ReadyToLand(s)),
+            "seaVoyageShip" => !Any(s => s.Built && !s.Equipping && !s.Landing && s.Landfall == Ship.None),
+            "seaQueue" => !Any(s => s.Queueing),
+            "seaAlly" => game.Ships.Exists(s => s.Owner == player.Index && s.Gives) || !Any(s => s.Built && AllyCoast(game, s)),
+            "seaTribock" => !Any(s => Hunted(game, s)),
+            "seaLand" => !Any(s => ReadyToLand(s)),
             "seaStranded" => game.Stranded(hint.Position, player.Index) == null,
+            "seaEmpty" => !Any(s => s is { Built: true, Auto: true, Unrouted: false, Loaded: 0, Settlers: 0 }),
             "seaFull" => house?.Inventory is not { } store || Game.HarbourStock(store, out _) < Game.HarbourSpace - 6,
             _ => house == null || house.IsBurning
         };

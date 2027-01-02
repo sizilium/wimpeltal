@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Good = Wimpeltal.Resource.Type;
@@ -48,7 +49,9 @@ internal partial class PopupBox
         // Knights and archers: ready, how many shall be, and whether the harbour takes or sends them.
         bool ferry = game.RulesV75 && store != null && house.IsDone;
         for (int men = 0; men < 2; men++)
-            data.AddRange([Ship.Knights + men, store == null ? 0 : game.MenReady(house, men), place.Keep(men), !ferry ? -1 : place.SendsMen(men) ? 2 : 0]);
+            data.AddRange([Ship.Knights + men, store == null ? 0 : Math.Max(0, game.MenReady(house, men) - (men == 0 ? game.WatchOf(place) : 0)), place.Asked(men), !ferry ? -1 : place.SendsMen(men) ? 2 : 0]);
+        // The watch: inside, and how many shall always stay.
+        if (ferry && game.RulesV76) data.AddRange([Ship.Watch, game.MenReady(house, 0), game.WatchOf(place), 0]);
         return data.ToArray();
     }
 

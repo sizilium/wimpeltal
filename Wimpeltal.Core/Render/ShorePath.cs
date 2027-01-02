@@ -10,10 +10,11 @@ internal static class ShorePath
 
     internal static Vector2 Offset(Game game, Serf knight, Direction direction, float remaining)
     {
-        if (knight.SerfState != Serf.State.KnightFreeWalking) return default;
-        var here = At(game, knight.Position);
+        if (knight.SerfState is not (Serf.State.KnightFreeWalking or Serf.State.Ashore)) return default;
+        Vector2 Line(uint tile) => knight.AtPlank(tile) ? default : At(game, tile);
+        var here = Line(knight.Position);
         return direction == Direction.None ? here
-            : Vector2.Lerp(here, At(game, game.Map.Move(knight.Position, direction.Reverse())), remaining);
+            : Vector2.Lerp(here, Line(game.Map.Move(knight.Position, direction.Reverse())), remaining);
     }
 
     internal static Vector2 At(Game game, uint tile)

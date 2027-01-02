@@ -236,7 +236,7 @@ public class SailingTests
             Assert.IsFalse(ship.Overlaps(other), how);
             // Both get away.
             Assert.IsTrue(match.Apply(0, [40, 1, ship.Index, sea, 0]));
-            Run(match, () => ship.LiesAt(sea));
+            Run(match, () => ship.LiesAt(sea), 12000);
         }
     }
 

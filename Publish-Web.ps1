@@ -407,7 +407,7 @@ $requiredAssets = 'sw.js', 'diagnose.html', 'privacy.html', 'LICENSE.txt', 'wimp
     'goods.webp', 'settlement-markers.webp', 'workers-directions.webp', 'workers-turn.webp', 'player-portraits.webp', 'scaffolds.js', 'building-stages.js', 'landmarks.js', 'birds.js', 'squirrel.js', 'geologist.js', 'professions-alternate.webp', 'professions.webp', 'bow-portraits.webp', 'bow-galleries.webp', 'bowyer.webp',
     'audio/talwind.mp3', 'audio/muehlbach.mp3', 'audio/marktsonntag.mp3', 'audio/abendrot.mp3',
     'audio/kornwind.mp3', 'audio/weiden.mp3', 'audio/zunft.mp3', 'audio/burgwacht.mp3', 'audio/wirtshaus.mp3', 'audio/wachtausch.mp3', 'audio/obstgarten.mp3', 'duel-craft.wav', 'fanfare.mp3', 'fireworks.mp3'
-$requiredAssets += "intro/landscape-phone.mp4","art/siege-ui.webp","art/sea-houses.webp","art/sea-works.webp","art/sea-stages.webp","art/ship-ui.webp","art/siege-attack.svg","art/siege-cut.svg","art/siege-watch.svg","art/tribock.webp","result-storm.webp"
+$requiredAssets += "intro/landscape-phone.mp4","art/siege-ui.webp","art/sea-houses.webp","art/sea-works.webp","art/sea-stages.webp","art/ship-ui.webp","art/ship-raid.webp","art/siege-attack.svg","art/siege-cut.svg","art/siege-watch.svg","art/tribock.webp","result-storm.webp"
 foreach ($shape in 'landscape','portrait') {
     foreach ($quality in 'low','high') { $requiredAssets += "intro/$shape-$quality.mp4" }
 }
@@ -470,6 +470,12 @@ if ($bundlerPath) {
         foreach ($suffix in '','.br','.gz') {
             $path = $module.FullName + $suffix
             if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path }
+        }
+    }
+    # What stays a file of its own must not ask for a module that only lives in the bundle.
+    foreach ($module in Get-ChildItem -LiteralPath $stage -Filter '*.js' -File | Where-Object Name -ne 'wimpeltal.js') {
+        foreach ($import in [regex]::Matches([IO.File]::ReadAllText($module.FullName), '(?:from\s*|import\s*\(?\s*)["'']\./([\w-]+\.js)["'']')) {
+            if (!(Test-Path -LiteralPath (Join-Path $stage $import.Groups[1].Value))) { throw "$($module.Name) laedt $($import.Groups[1].Value), das es im Paket nicht gibt." }
         }
     }
     $entry = Join-Path $stage 'wimpeltal.js'

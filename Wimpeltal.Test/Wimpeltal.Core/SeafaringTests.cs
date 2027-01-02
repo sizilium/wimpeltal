@@ -20,7 +20,7 @@ public class SeafaringTests
     internal const string Seed = "4518273645182736";
 
     // The sea is tested with the newest rules. SEA_RULES=73 runs the same tests with older ones.
-    internal static readonly int Rules = int.TryParse(Environment.GetEnvironmentVariable("SEA_RULES"), out int rules) ? rules : 75;
+    internal static readonly int Rules = int.TryParse(Environment.GetEnvironmentVariable("SEA_RULES"), out int rules) ? rules : 76;
 
     internal static OnlineMatch Match(int seat = 0, int? rules = null, bool coop = false, string seed = Seed, int[] faces = null)
     {
@@ -371,11 +371,11 @@ public class SeafaringTests
             Assert.HasCount(2, ship.Troops);
             match.Advance(3000);
             Assert.HasCount(2, ship.Troops);
-            Assert.IsFalse(game.UnassignedKnights(0).Any(k => k.IdleInStockInventoryIndex == harbour.Inventory.Index), "No knight too many sets out.");
+            Assert.IsLessThanOrEqualTo(6, game.MenReady(harbour, 0), "No knight too many sets out.");
             Assert.IsTrue(match.Apply(0, [40, 5, ship.Index, Ship.Knights, 0]));
             match.Advance(500);
             Assert.IsEmpty(ship.Troops);
-            Assert.AreEqual(2, game.UnassignedKnights(0).Count(k => k.IdleInStockInventoryIndex == harbour.Inventory.Index));
+            Assert.AreEqual(6, game.UnassignedKnights(0).Count(k => k.IdleInStockInventoryIndex == harbour.Inventory.Index));
             // The yard burns: a finished ship sails on, its slip is free ground again.
             Assert.IsTrue(match.Apply(0, [6, yard.Position, yard.Index]));
             Assert.IsNull(game.SeaPlaceOf(yard.Index));

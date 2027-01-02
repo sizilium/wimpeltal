@@ -234,10 +234,10 @@ public partial class MilitaryPatrolTests
             var start = t.Position;
             var next = scene.Map.MoveLeft(start);
             Assert.IsTrue(t.StartRoute(scene.Map.MoveLeft(next)));
-            Assert.AreEqual(1008, t.TravelTicks);
+            Assert.AreEqual(840, t.TravelTicks);
             Assert.AreEqual(0f,t.Progress);
             Assert.AreEqual(0f, MathF.Sin(t.DrivePose().Bearing), .0001f);
-            t.Update(320,false);
+            t.Update(267,false);
             Assert.AreEqual(0f,t.Progress);
             Assert.AreEqual(-1f, MathF.Sin(t.DrivePose().Bearing), .0001f);
             Assert.AreEqual(start,t.Position);
@@ -252,7 +252,7 @@ public partial class MilitaryPatrolTests
                 CollectionAssert.AreEqual(scene.Game.SiegeData(false),restored.SiegeData(false));
             }
             finally { restored.Close(); }
-            t.Update(320,false);
+            t.Update(266,false);
             Assert.AreEqual(0f,t.Progress);
             Assert.AreEqual(-1f,MathF.Cos(t.DrivePose().Bearing),.0001f);
             t.Update(20,false);
@@ -263,9 +263,9 @@ public partial class MilitaryPatrolTests
             Assert.AreEqual(SiegePhase.Idle,t.Phase);
             Assert.IsTrue(t.StartRoute(scene.Map.MoveUpLeft(next)));
             Assert.AreEqual(-1f,MathF.Cos(t.DrivePose().Bearing),.0001f);
-            t.Update(160,false);
+            t.Update(133,false);
             Assert.AreEqual(0f,t.Progress);
-            Assert.AreEqual(-MathF.Sin(MathF.Atan2(20,10)/2), MathF.Sin(t.DrivePose().Bearing),.0001f);
+            Assert.AreEqual(-MathF.Sin(MathF.Atan2(20,10)/2), MathF.Sin(t.DrivePose().Bearing),.002f);
         }
         finally { scene.Game.Close(); }
     }

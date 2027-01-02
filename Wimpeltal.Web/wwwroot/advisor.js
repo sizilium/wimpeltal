@@ -1,3 +1,4 @@
+import { showShip } from "./ship-ui.js";
 import { adviceAvailable, rememberOnce, settingsReminderDue } from "./advice-history.js";
 import { offerAdvice } from "./save-sync.js";
 import { labels } from "./advisor-labels.js";
@@ -103,7 +104,7 @@ export function setAdvisorEnabled(value) {
 }
 
 export function installAdvisor(stage, invoke, placeMarker, sound, resourceIcon) {
-    environment = {stage, offerAdvice, adviceAvailable, invoke, placeMarker, sound, resourceIcon, rememberWelcome, acted};
+    environment = {stage, offerAdvice, adviceAvailable, invoke, placeMarker, sound, resourceIcon, rememberWelcome, acted, showShip};
     document.addEventListener("visibilitychange", configure);
     window.addEventListener("wimpeltal-settings-updated", configure);
     new MutationObserver(configure).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
@@ -361,6 +362,7 @@ function present(hint) {
             }
             if (hint.key === "balanceTip" && !environment.invoke("AdvisorHints")?.some(row => row.startsWith("balanceTip,"))) return false;
             if (!anecdote && !environment.invoke("PointAdvice",hint.key,hint.position,hint.zone,hint.subject,hint.end)) return false;
+            if (hint.subject && hint.key.startsWith("sea")) showShip(hint.subject, true);
             return panel.show(hint);
         };
         if (!(hint.markerOnly ? show() : await offerAdvice(lineKey(hint), show))) return;

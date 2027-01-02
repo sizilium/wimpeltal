@@ -13,7 +13,7 @@ import json
 import re
 import secrets
 
-RULESET = 75
+RULESET = 76
 LIVE_RULESET = 40  # Rules 41 and later are fixed when the room is created.
 DEFAULT = (2, 0, 3, False)
 SEATS = ("host", "guest", "third", "fourth")
@@ -179,8 +179,9 @@ def setup_values(req, config, game=None, ruleset=None):
                 return None
             values[key] = option
         if (room_ruleset(game) if game else ruleset) >= 72:
-            # 0 is the endless world, 1 an island in the sea, 2 several islands.
-            most = 2 if (room_ruleset(game) if game else ruleset) >= 73 else 1
+            # 0 is the endless world, 1 an island in the sea, 2 several islands, 3 the one island with ships.
+            rules = room_ruleset(game) if game else ruleset
+            most = 3 if rules >= 76 else 2 if rules >= 73 else 1
             option = req.get("island", old_options.get("island", 0))
             if type(option) is not int or not 0 <= option <= most:
                 return None
@@ -392,7 +393,7 @@ def world(db, game, req):
 # Ships, by number in Game.SeaOrder: the largest value and the largest extra.
 MAX_TILE = 2**24
 MAX_ID = 2**32 - 1
-SEA_ORDERS = ((0, 0), (MAX_TILE, 0), (0, 0), (MAX_ID, MAX_ID), (0, 0), (34, 12), (0, 0), (34, 17),
+SEA_ORDERS = ((0, 0), (MAX_TILE, 0), (0, 0), (MAX_ID, MAX_ID), (0, 0), (34, 12), (0, 0), (35, 17),
               (1, 0), (MAX_ID, 0), (MAX_TILE, 0), (0, 0), (3, 127), (MAX_TILE, 0), (0, 0))
 
 
@@ -405,8 +406,8 @@ def sea_order(cmd):
         return False
     if action == 3:  # A route joins two harbours.
         return 0 < value != extra > 0
-    if action == 7:  # Goods, or from rule 75 on knights (33) and archers (34), where 17 sends them away.
-        return value < 32 and extra <= 16 or value > 32
+    if action == 7:  # Goods, or from rule 75 on knights (33) and archers (34), where 17 sends them away. 35 is the harbour guard.
+        return value < 32 and extra <= 16 or value in (33, 34) or value == 35 and extra <= 6
     if action == 5 and value == 32:  # Settlers
         return extra <= 8
     return action != 9 or value > 0

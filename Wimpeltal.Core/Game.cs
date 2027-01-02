@@ -1006,6 +1006,8 @@ namespace Wimpeltal
         // online matches keep their original founding and victory rules.
         internal VictoryCondition? CustomVictory { get; set; }
         internal bool? CustomTribock { get; set; }
+        // The world of one island: with ships, or a war on land surrounded by water. Not set in older games: with ships.
+        internal bool? CustomShips { get; set; }
         internal bool AllMilitaryVictory => CustomVictory == VictoryCondition.AllMilitary;
 
         // A post holds land from its first garrison onwards, including during
@@ -1269,6 +1271,10 @@ namespace Wimpeltal
                     .ThenByDescending(site => Serf.IsSurveyMountain(Map, site));
             }
 
+            // Rule 76: who sits idle on another island cannot come, so a warehouse here may train its own.
+            bool Near(Serf s, Flag flag) => s.SerfState != Serf.State.IdleInStock ||
+                GetInventory(s.IdleInStockInventoryIndex) is not { } home || Map.IsleAt(GetBuilding(home.Building).Position) == Map.IsleAt(flag.Position);
+
             // Reuse all idle geologists, including those not cached between ticks.
             var idle = people.Where(s => s.SerfState == Serf.State.IdleInStock)
                 .ToLookup(s => s.IdleInStockInventoryIndex);
@@ -1277,7 +1283,7 @@ namespace Wimpeltal
                 var stock = flag.Building.Inventory;
                 var worker = idle[stock.Index].OrderByDescending(s => s.Index == stock.GetSerfIndex(s.SerfType)).FirstOrDefault();
                 return (flag, stock, worker, unreachable: new HashSet<uint>());
-            }).Where(source => source.worker != null || people.Count < limit &&
+            }).Where(source => source.worker != null || (RulesV76 ? people.Count(s => Near(s, source.flag)) : people.Count) < limit &&
                 (source.stock.AvailableWorkerCount > 0 || source.flag.AcceptsSerfs()))
               .OrderByDescending(source => source.worker != null).ToList();
 
@@ -2767,20 +2773,24 @@ namespace Wimpeltal
 
             // Posts ask again on every tick. Without a single knight in store the
             // search over the whole road network cannot find one.
-            if (serfType < 0 && data.Guard == null && !StoresKnight(destination.Player, -serfType - 1)) return false;
+            if (serfType < 0 && data.Guard == null && !StoresKnight(building, -serfType - 1)) return false;
             if (FlagSearch.Single(destination, SendSerfToFlagSearchCallback, true, false, data, ferries: true))
                 return true;
             if (serfType < 0) return data.DispatchKnight();
             return data.Fallback != null && data.DispatchCivilian(data.Fallback, specialistsExhausted: true);
         }
 
-        bool StoresKnight(uint player, int lowestRank)
+        bool StoresKnight(Building post, int lowestRank)
         {
             foreach (var store in Inventories)
             {
-                if (GetFlag(store.Flag) is { } flag && flag.Player != player) continue;
+                if (GetFlag(store.Flag) is { } flag && flag.Player != post.Player) continue;
                 for (int rank = lowestRank; rank <= 4; ++rank)
-                    if (store.HasSerf((Serf.Type)((int)Serf.Type.Knight0 + rank))) return true;
+                    if (store.HasSerf((Serf.Type)((int)Serf.Type.Knight0 + rank)))
+                    {
+                        if (LetsKnightGo(store, post)) return true;
+                        break;
+                    }
             }
             return false;
         }
@@ -3707,8 +3717,9 @@ namespace Wimpeltal
                     continue;
 
                 var workerType = building.IsLeveling ? Serf.Type.Digger :
-                    Building.IsStore(building.BuildingType) && building.IsDone ? Serf.Type.Transporter : Serf.Type.None;
-                if (workerType == Serf.Type.None)
+                    Building.IsStore(building.BuildingType) && building.IsDone ? Serf.Type.Transporter :
+                    !RulesV76 ? Serf.Type.None : building.IsDone ? Building.Requests[(int)building.BuildingType].SerfType : Serf.Type.Builder;
+                if (workerType is Serf.Type.None or >= Serf.Type.Knight0 and <= Serf.Type.Knight4)
                     continue;
 
                 // Keep a valid reservation through the worker's departure from the warehouse and walk.
@@ -3818,9 +3829,13 @@ namespace Wimpeltal
 
                 // Only one idle specialist per stock is cached. Scan once per
                 // order, not once per warehouse, for additional idle workers.
-                specialistStocks ??= flag.Game.Serfs.Where(s => s.Player == flag.Player &&
-                    s.SerfType == job && s.SerfState == Serf.State.IdleInStock)
-                    .Select(s => s.IdleInStockInventoryIndex).ToHashSet();
+                if (specialistStocks == null)
+                {
+                    specialistStocks = [];
+                    foreach (var s in flag.Game.Serfs.Snapshot())
+                        if (s.SerfState == Serf.State.IdleInStock && s.SerfType == job && s.Player == flag.Player)
+                            specialistStocks.Add(s.IdleInStockInventoryIndex);
+                }
                 if (specialistStocks.Contains(inventory.Index)) return DispatchCivilian(inventory);
                 if (inventory.AvailableWorkerCount > 0)
                 {
@@ -3867,6 +3882,7 @@ namespace Wimpeltal
                     if (rank == sendData.BestRank && !home) break;
                     var job = (Serf.Type)((int)Serf.Type.Knight0 + rank);
                     bool available = inventory.HasSerf(job);
+                    if (available && !flag.Game.LetsKnightGo(inventory, sendData.Building)) break;
                     if (!available && !(home && sendData.Guard?.SerfType == job)) continue;
                     sendData.UseGuard = !available;
                     sendData.BestRank = rank;
@@ -4793,6 +4809,7 @@ namespace Wimpeltal
             Array.Clear(survivingPost);
             CustomVictory = null;
             CustomTribock = null;
+            CustomShips = null;
             // Load these first so map dimensions can be reconstructed.
             // This is necessary to load map positions.
 
@@ -4966,6 +4983,7 @@ namespace Wimpeltal
             gameType = gameReader.Value("game_type").ReadInt();
             CustomVictory = gameReader.HasValue("victory") ? (VictoryCondition)gameReader.Value("victory").ReadInt() : null;
             CustomTribock = gameReader.HasValue("tribock") ? gameReader.Value("tribock").ReadBool() : null;
+            CustomShips = gameReader.HasValue("ships") ? gameReader.Value("ships").ReadBool() : null;
 
             if (gameReader.HasValue("mission_level"))
             {
@@ -5212,6 +5230,7 @@ namespace Wimpeltal
             writer.Value("game_type").Write(gameType);
             if (CustomVictory is { } victory) writer.Value("victory").Write((int)victory);
             if (CustomTribock is { } tribock) writer.Value("tribock").Write(tribock);
+            if (CustomShips is { } ships) writer.Value("ships").Write(ships);
             writer.Value("tutorial_level").Write(tutorialLevel);
             writer.Value("mission_level").Write(missionLevel);
             WriteMissionGoals(writer);

@@ -5,7 +5,7 @@ const silent = new Set(["megaJam","tribockGoods","tribockTrees",
     "seaHarbour","seaCoast","seaSite","seaYard","seaOrder","seaWaitBoards","seaWaitSteel","seaLaunch","seaFirst","seaVoyage","seaVoyageShip","seaVoyageStone","seaBump","seaBeyond","seaFull","seaEmpty","seaQueue","seaAlly","seaStranded","seaLand","seaTribock"]);
 
 // Loaded on the first useful suggestion only. Never queue narration behind another clip.
-export function createAdvisor({stage,offerAdvice,adviceAvailable,invoke,placeMarker,sound,resourceIcon,rememberWelcome,acted}, lang, lines) {
+export function createAdvisor({stage,offerAdvice,adviceAvailable,invoke,placeMarker,sound,resourceIcon,rememberWelcome,acted,showShip}, lang, lines) {
     const card = document.createElement("aside"), arrow = document.createElement("button");
     card.id = "advisor";
     card.lang = lang;
@@ -362,6 +362,7 @@ export function createAdvisor({stage,offerAdvice,adviceAvailable,invoke,placeMar
         if (hint.story || step) return;
         const {key,position,zone,subject} = hint;
         if (!invoke("VisitAdvice",key,position,zone,subject,hint.end)) return finishGuide();
+        if (subject && key.startsWith("sea")) showShip(subject);
         tracked = true;
         card.classList.add("compact");
         // The place is in view now. The arrow has done its work.

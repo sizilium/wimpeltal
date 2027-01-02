@@ -287,18 +287,30 @@ function victoryChoice(sheets,all) {
     return icon;
 }
 
+// Only for the one island: its ships.
+function shipRule(active,change) {
+    const label=({de:"Schiffe erlauben",en:"Allow ships",fr:"Autoriser les navires",it:"Consenti navi",es:"Permitir barcos",
+        nl:"Schepen toestaan",pt:"Permitir navios",pl:"Zezwól na statki",tr:"Gemilere izin ver",sv:"Tillåt skepp",zh:"允许使用船只",
+        hi:"जहाज़ों की अनुमति दें",ar:"السماح بالسفن"})[document.documentElement.lang] || "Allow ships";
+    return ruleToggle("ships","ship-art",label,active,change);
+}
+
 function siegeRule(active,change) {
     const label=({de:"Tribock erlauben",en:"Allow trebuchets",fr:"Autoriser les trébuchets",
         it:"Consenti trabucchi",es:"Permitir trabuquetes",nl:"Blijden toestaan",pt:"Permitir trabucos",
         pl:"Zezwól na trebusze",tr:"Mancınıklara izin ver",sv:"Tillåt blidor",zh:"允许使用配重投石机",
         hi:"गुलेल की अनुमति दें",ar:"السماح بالمنجنيق"})[document.documentElement.lang] || "Allow trebuchets";
+    return ruleToggle("tribock","siege-art",label,active,change);
+}
+
+function ruleToggle(key,art,label,active,change) {
     const toggle=button("",label,()=>{
         const next=toggle.getAttribute("aria-pressed")!=="true";
-        if(change("tribock",next))toggle.setAttribute("aria-pressed",String(next));
+        if(change(key,next))toggle.setAttribute("aria-pressed",String(next));
     });
-    toggle.className="setup-tribock";toggle.removeAttribute("title");toggle.dataset.tip=label;
+    toggle.className="setup-tribock"+(key==="ships"?" setup-ships":"");toggle.removeAttribute("title");toggle.dataset.tip=label;
     toggle.setAttribute("aria-pressed",String(!!active));
-    const picture=node("i");picture.className="siege-art";picture.setAttribute("aria-hidden","true");
+    const picture=node("i");picture.className=art;picture.setAttribute("aria-hidden","true");
     toggle.append(picture);
     return toggle;
 }
@@ -525,7 +537,7 @@ export function setupRules(sheets,values,change) {
     }
 
     // Online matches with older rules know only the endless world.
-    const worlds = values.island == null ? [] : [setupChoice("island", values.island,
+    const worlds = values.island == null ? [] : [setupChoice("island", values.island === 3 ? 1 : values.island,
         localText("Welt","World","Mondo","Monde","Mundo","Wereld"), [
         localText("Endloswelt","Endless world","Mondo infinito","Monde sans fin","Mundo infinito","Eindeloze wereld"),
         localText("Inselwelt","Island world","Mondo isola","Monde insulaire","Mundo isla","Eilandwereld"),
@@ -544,7 +556,10 @@ export function setupRules(sheets,values,change) {
     ]);
     const rules = node("div");
     rules.className = "setup-rules";
-    rules.append(goals,siegeRule(values.tribock,change));
+    rules.append(goals);
+    if (values.island === 3 || values.island === 1 && (values.ruleset == null || values.ruleset >= 76))
+        rules.append(shipRule(values.ruleset == null ? values.ships : values.island === 3,change));
+    rules.append(siegeRule(values.tribock,change));
     return [...worlds,rivers,rules];
 }
 
@@ -743,9 +758,13 @@ export function installSetup(panel, invoke, sheets) {
         realm.append(tabs);
         world.append(...setupRules(sheets,players[0],(key,value)=>{
             if (!invoke("EditSetup",0,key,Number(value))) return false;
+            if (key === "island") {
+                render(selection,false);
+                roster.querySelector(".setup-island [aria-pressed=true]")?.focus({preventScroll:true});
+            }
             if (key === "tribock" && selected) {
                 render(selection,false);
-                roster.querySelector(".setup-tribock")?.focus({preventScroll:true});
+                roster.querySelector(".setup-tribock:not(.setup-ships)")?.focus({preventScroll:true});
             }
             return true;
         }));

@@ -40,11 +40,17 @@ internal sealed partial class Ship
                 game.RecordShipped(this, good, aboard: true);
             }
         }
-        else if (Cargo[good] > 0 && game.HarbourRoom(store, (Good)good) > 0 && !StaysAboard(store, (Good)good))
+        else if (Cargo[good] > 0 && !StaysAboard(store, (Good)good))
         {
-            --Cargo[good];
-            store.PushResource((Good)good);
-            game.RecordShipped(this, good, aboard: false);
+            bool room = game.HarbourRoom(store, (Good)good) > 0;
+            var inland = room ? null : Inland(store, (Good)good);
+            if (room || inland != null)
+            {
+                --Cargo[good];
+                store.PushResource((Good)good);
+                game.RecordShipped(this, good, aboard: false);
+                if (inland != null) game.SendInland(store, (Good)good, inland);
+            }
         }
         Lift = NextLift(store, own, out LiftAboard);
     }
@@ -59,11 +65,15 @@ internal sealed partial class Ship
         return store.Blocks(good) || game.Sends(store, good) && !game.Sends(there, good);
     }
 
+    // Rule 76: what the player unloads by hand does not wait for a place on a full quay. A carrier takes it
+    // straight on to a store of the same island, one piece at a time.
+    Inventory Inland(Inventory store, Good good) => game.RulesV76 && (!Auto || Unrouted) && store.Player == Owner ? game.InlandStore(store, good) : null;
+
     int NextLift(Inventory store, bool own, out bool aboard)
     {
         aboard = false;
         for (int good = 0; good < Goods; good++)
-            if (Cargo[good] > Plan[good] && game.HarbourRoom(store, (Good)good) > 0 && !StaysAboard(store, (Good)good)) return good;
+            if (Cargo[good] > Plan[good] && !StaysAboard(store, (Good)good) && (game.HarbourRoom(store, (Good)good) > 0 || Inland(store, (Good)good) != null)) return good;
         if (!own || Free <= 0) return -1;
         aboard = true;
         // The good that is missing most, so that no pile waits for another one.
@@ -133,7 +143,7 @@ internal sealed partial class Ship
         if (Ready && game.GetBuilding(House).Inventory is { } store && store.Player == Owner && game.GameTime % 2 == 0)
         {
             if (Settlers > SettlersWanted && store.SpawnSerfGeneric() != null) --Settlers;
-            else if (Settlers < SettlersWanted && !game.IsOutpost(House))
+            else if (Settlers < SettlersWanted && !Peopleless(House))
             {
                 // Whoever waits in the store goes first. Otherwise somebody comes along for the work over there.
                 if (store.AvailableWorkerCount > 0 && store.CallOutSerf(Serf.Type.Generic) is { } settler)
@@ -276,6 +286,9 @@ internal sealed partial class Ship
     // The good at the crane counts for where it is going.
     internal int Aboard(int good) => Cargo[good] + (Lift == good ? LiftAboard ? 1 : -1 : 0);
 
+    // Between two islands without a castle the one with a warehouse gives the settlers, as ever.
+    bool Peopleless(uint house) => game.LacksPeople(house) && (game.IsOutpost(house) || !game.LacksPeople(house == Home ? Partner : Home));
+
     // What the other harbour needs is loaded, everything else belongs ashore.
     void PlanCargo()
     {
@@ -305,7 +318,7 @@ internal sealed partial class Ship
                 more = true;
             }
         }
-        SettlersWanted = !own || outpost || !game.IsOutpost(other) || game.GetBuilding(other).Player != Owner ? 0 :
+        SettlersWanted = !own || Peopleless(House) || !Peopleless(other) || game.GetBuilding(other).Player != Owner ? 0 :
             game.SettlersNeeded(other, this);
 
         ++Stay;
@@ -316,12 +329,14 @@ internal sealed partial class Ship
         int useful = 0, men = Ferries ? Troops.Count + Archers : 0, guard = MenToFetch(other);
         for (int good = 0; good < Goods; good++)
             useful += Cargo[good] > 0 && StaysAboard(store, (Good)good) ? Cargo[good] : Math.Min(Cargo[good], demand[good]);
-        int fetch = game.Fetchable(other, House, this) + guard;
+        // Rule 76: an island without people gets nothing carried and nothing built, so the ship goes for them too.
+        int people = game.RulesV76 && own && Peopleless(House) && !Peopleless(other) && game.GetBuilding(other).Player == Owner ? game.SettlersNeeded(House, null) : 0;
+        int fetch = game.Fetchable(other, House, this) + guard + people;
         bool queue = game.Ships.Exists(s => s != this && s.House == House && s.Phase is ShipPhase.Anchored or ShipPhase.Sailing);
         // An idle ship waits again from the first good on, so that it does not sail for every single one.
         if (useful + Settlers + fetch == 0) Stay = Math.Min(Stay, 30);
         // Nobody keeps soldiers waiting.
-        if (men > 0 || guard > 0 && Stay >= 30 || useful >= 6 || Settlers >= 3 || useful + fetch >= 6 || Stay >= 75 && useful + Settlers + fetch > 0 || queue && Stay >= 30)
+        if (men > 0 || guard + people > 0 && Stay >= 30 || useful >= 6 || Settlers >= 3 || useful + fetch >= 6 || Stay >= 75 && useful + Settlers + fetch > 0 || queue && Stay >= 30)
             Approach(other);
     }
 
@@ -366,6 +381,17 @@ public partial class Game
         return Math.Max(0, room);
     }
 
+    // The store that takes a good from this quay now, if the gate is free.
+    internal Inventory InlandStore(Inventory quay, Good good) =>
+        quay.HasResourceInQueue() || quay.ResourceMode == Inventory.Mode.Out || IsOutpost(quay.Building) || GetFlag(quay.Flag) is not { FreeSlots: >= 3 } bank ? null :
+            SupplyStores(bank, out _, out _, staffedOnly: true).FirstOrDefault(s => s != quay && !IsHarbour(s) && GetFlag(s.Flag).Accepts(good));
+
+    internal void SendInland(Inventory quay, Good good, Inventory taker)
+    {
+        quay.AddToQueue(good, taker.Flag);
+        if (Resource.Goods.IsBowCargo(good)) GetBuilding(taker.Building).TrackFreight(good, 1);
+    }
+
     // Goods that carriers, flags and gates already have on their way to this flag.
     int[] IncomingGoods(uint flag)
     {
@@ -396,6 +422,11 @@ public partial class Game
                 b.Inventory == store && Map.IsleAt(b.Position) == isle) return false;
         return true;
     }
+
+    // Settlers are born in the castle alone. Every island without it gets its people by ship, also when it has
+    // a warehouse of its own. Before rule 76 a warehouse ended that.
+    internal bool LacksPeople(uint house) => GetBuilding(house) is { } harbour &&
+        (RulesV76 && StandingCastle(GetPlayer(harbour.Player)) is { } castle ? Map.IsleAt(castle.Position) != Map.IsleAt(harbour.Position) : IsOutpost(house));
 
     internal bool OpenHarbour(uint house, uint owner) => house != 0 && SeaPlaceOf(house) != null && GetBuilding(house) is
         { BuildingType: Building.Type.Harbour, IsDone: true, IsBurning: false } b && b.HasInventory() && (b.Player == owner || AreAllies(b.Player, owner));
@@ -625,7 +656,11 @@ public partial class Game
                     if (flag.HasPath(d) && !flag.HasTransporter(d) && flag.GetOtherEndFlag(d) is { } other && other.Index > flag.Index) ++jobs;
         foreach (var ship in Ships)
             if (ship != asking && ship.House == house) jobs -= ship.Settlers;
-        return Math.Clamp(jobs - (int)store.AvailableWorkerCount, 0, Ship.MaxSettlers);
+        int free = (int)store.AvailableWorkerCount;
+        if (RulesV76)
+            foreach (var near in Inventories)
+                if (near != store && near.Player == harbour.Player && GetBuilding(near.Building) is { IsBurning: false } b && Map.IsleAt(b.Position) == isle) free += (int)near.AvailableWorkerCount;
+        return Math.Clamp(jobs - free, 0, Ship.MaxSettlers);
     }
 
     // The ship that lies at this quay to be loaded by hand, for a colony as well as by an order.
@@ -775,8 +810,7 @@ public partial class Game
                 else if (!sent && have > place.Freight[index] && store.ResourceMode != Inventory.Mode.Out &&
                     stores.FirstOrDefault(s => GetFlag(s.Flag).Accepts(good)) is { } taker)
                 {
-                    store.AddToQueue(good, taker.Flag);
-                    if (Resource.Goods.IsBowCargo(good)) GetBuilding(taker.Building).TrackFreight(good, 1);
+                    SendInland(store, good, taker);
                     sent = true;
                 }
             }

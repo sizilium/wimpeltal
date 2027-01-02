@@ -34,11 +34,13 @@ def check_pending_lobby(host, name, out):
 
     def appearance():
         return panel.evaluate("""p => [p.scrollTop, ...Array.from(
-            p.querySelectorAll('button,select,input[type=range]')).filter(n => n.getClientRects().length).map(n => {
+            p.querySelectorAll('button,select,input[type=range]')).filter(n => n.getClientRects().length && !n.matches('.setup-ships')).map(n => {
             const {x,y,width,height} = n.getBoundingClientRect();
             const {appearance,backgroundColor,opacity} = getComputedStyle(n);
             // Buttons intentionally change colour on hover and selection.
-            return [n.id,x,y,width,height,appearance,n.matches("select") && backgroundColor,opacity,n.disabled];
+            // The ships switch of the one-island world shares the row of the goals.
+            const goal = n.matches('.setup-victory button');
+            return [n.id,!goal && x,y,!goal && width,height,appearance,n.matches("select") && backgroundColor,opacity,n.disabled];
         })]""")
 
     host.route("**/save-sync", hold)
@@ -130,7 +132,7 @@ def check(browser, url, name, out):
     q("#mp-players button").nth(2).tap()
     expect(q("#mp-character option")).to_have_count(11)
     expect(q("#mp-character")).to_have_value("0")
-    toggle = rules.locator(".setup-tribock")
+    toggle = rules.locator(".setup-tribock:not(.setup-ships)")
     assert exchange(host,"configure",toggle.tap)["tribock"]
     response = select("character",20)
     assert response["characters"] == [20,0]

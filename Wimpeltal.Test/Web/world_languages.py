@@ -38,7 +38,7 @@ def check(browser, url, out, codes):
             assert not any("Destroy" in item.get_attribute("aria-label") for item in goals.all()), lang
         assert q(".setup-choice button").evaluate_all("""items=>items.length===8 &&
             items.every(b=>!b.textContent.trim()&&b.getAttribute('aria-label')===b.dataset.tip&&b.querySelector('canvas'))""")
-        assert q(".setup-tribock").get_attribute("aria-pressed") == "false"
+        assert q(".setup-tribock:not(.setup-ships)").get_attribute("aria-pressed") == "false"
         goals.last.tap()
         assert goals.last.get_attribute("aria-pressed") == "true"
         assert goals.evaluate_all("""items => items.every(b => b.clientHeight >= 42 &&

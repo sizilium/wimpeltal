@@ -8,6 +8,7 @@
 .ship-orders > .sea-icon { width:38px; height:38px }
 .ship-box { display:grid; gap:3px; margin-inline:3px 7px }
 .siege-orders .ship-name { display:flex; justify-content:space-between; gap:10px; font-size:14px; line-height:1.15; color:#ffdf9a }
+.ship-line { align-self:stretch; width:1px; margin-inline:7px; background:#d6be8055 }
 .ship-hold { display:grid; grid-template-columns:repeat(6,22px); gap:2px }
 .ship-hold canvas { width:22px; height:22px; object-fit:contain }
 .ship-hold .ship-free { width:22px; height:22px; box-sizing:border-box; border:1px dashed #c7aa6f6e; border-radius:5px; background:#0c1f1955 }
@@ -39,12 +40,18 @@
 #letter .sea-icon { flex:none; width:52px; height:52px } #letter .sea-icon svg { width:100%; height:100% }
 .ship-orders button { -webkit-touch-callout:none; user-select:none; -webkit-user-select:none }
 .ship-orders .raiding { position:relative }
-.raiding > :not(.raid-ring) { transform:scale(.72) }
+/* One painted row of four pictures for each part of the attack: under way, over the plank, the fight, the way home. */
+.raid-film { width:34px; height:34px; background:url("art/ship-raid.webp") 0 0/400% 400% no-repeat; animation:raid-film .8s steps(4) infinite; pointer-events:none }
+[data-stage="2"] > .raid-film { background-position-y:33.333%; animation-duration:.52s }
+[data-stage="3"] > .raid-film { background-position-y:66.667%; animation-duration:.72s }
+[data-stage="4"] > .raid-film { background-position-y:100% }
+.siege-orders .raiding:disabled { opacity:1 }
+@keyframes raid-film { to { background-position-x:133.333% } }
 .raid-ring { position:absolute; inset:2px; width:calc(100% - 4px); height:calc(100% - 4px); pointer-events:none; fill:none; stroke:#0d2422; stroke-width:7; stroke-linecap:round }
 .raid-ring .full { stroke:#f6ce7c; stroke-width:5 }
 .raid-ring .now { stroke:#ff9a4d; animation:raid-now 1.6s ease-in-out infinite }
 @keyframes raid-now { 50% { stroke:#ffe0a0 } }
-@media (prefers-reduced-motion:reduce) { .raid-ring .now { animation:none } }
+@media (prefers-reduced-motion:reduce) { .raid-ring .now, .raid-film { animation:none } }
 .ship-room { flex:1 0 100%; display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding-inline:4px; box-sizing:border-box }
 .ship-left { font-size:15px; font-weight:700; color:#9ff1e3; font-variant-numeric:tabular-nums }
 .helm-dial { width:148px; height:148px; flex:none; border-radius:50%; touch-action:none; cursor:grab; outline-offset:3px; user-select:none; -webkit-user-select:none }
@@ -72,7 +79,7 @@
 #fleet small:empty { display:none }
 /* On a low screen the wheel lies under the right thumb, the ship stays in view. */
 @media (max-height:520px) { .siege-orders.ship-orders.steering { left:auto; right:max(10px,env(safe-area-inset-right)); bottom:max(10px,env(safe-area-inset-bottom)); transform:none } }
-@media (max-width:480px) { .ship-orders:not(.steering,.loading) .ship-box { flex:1 0 100% } .siege-orders .ship-calm { max-width:none } }
+@media (max-width:480px) { .ship-orders:not(.steering,.loading) .ship-box { flex:0 0 auto; min-width:150px; max-width:calc(100% - 66px) } .ship-orders :is(.ship-box,.ship-room) .ship-name { display:none } .ship-room { justify-content:flex-end } .ship-line { flex:0 0 100%; width:auto; height:1px; margin:2px 0 } .ship-orders:not(.steering,.loading) .ship-hurt { max-width:150px } }
 .pin-w, .pin-r, .pin-x, .pin-X { pointer-events:none; border-radius:50%; width:6px; height:6px; background:#f4fffb; box-shadow:0 0 0 1px #123e46aa; opacity:.85 }
 .pin-t, .pin-r, .pin-X { transition:opacity .35s ease-out }
 .siege-pin.faint { opacity:0 }
@@ -167,3 +174,10 @@
     .workplace .quay-goods button { min-height:47px }
     .quay-goods canvas { width:26px; height:26px }
 }
+@media (max-height:430px) { .ship-orders :is(.ship-box,.ship-room) .ship-name { display:none } .ship-room { justify-content:flex-end } }
+@media (min-width:761px) { .ship-loading { flex:0 1 auto; max-width:calc(100% - 130px) } .ship-loading .ship-slider { grid-template-columns:28px minmax(66px,104px) minmax(72px,112px) 5.3em } }
+.ship-art { display:inline-block; aspect-ratio:1; background:url("art/ship-ui.webp") 0 0/500% 200% no-repeat; pointer-events:none; flex:none }
+.quay-guard { margin-bottom:0 }
+.quay-guard .guard-stepper { order:0 }
+.quay-guard .guard-ranks { width:100%; justify-content:flex-start }
+.construction .ship-bonus .ship-art { width:84%; height:84%; margin:0 }

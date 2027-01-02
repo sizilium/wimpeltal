@@ -14,7 +14,12 @@ internal sealed partial class SeaPlace
     internal const int SendOut = 17;
     // A harbour is no barracks: at most six knights and three archers.
     internal static int MostMen(int kind) => kind == 0 ? 6 : 3;
-    internal int Keep(int kind) => Garrison[kind] == SendOut ? 0 : Garrison[kind];
+    // How many of them are asked for.
+    internal int Asked(int kind) => Garrison[kind] == SendOut ? 0 : Garrison[kind];
+    // Rule 76: the knights who guard the harbour itself and never leave it for a post or a route.
+    // Nothing set means a full watch. The harbours of the AI have none.
+    internal const int FullWatch = 6;
+    internal int? Watch;
     internal bool SendsMen(int kind) => Garrison[kind] == SendOut;
 }
 
@@ -39,6 +44,35 @@ public partial class Game
         return true;
     }
 
+    internal int WatchOf(SeaPlace place) => !RulesV76 || GetBuilding(place.House) is not { } house || GetPlayer(house.Player).IsAI ? 0 : place.Watch ?? SeaPlace.FullWatch;
+
+    internal bool SetWatch(SeaPlace place, int count)
+    {
+        if (!RulesV76 || count > SeaPlace.FullWatch) return false;
+        place.Watch = count == SeaPlace.FullWatch ? null : count;
+        return true;
+    }
+
+    // So many stay in the harbour: the watch, and those who are asked for on top of it.
+    internal int Keep(SeaPlace place, int kind) => place.Asked(kind) + (kind == 0 ? WatchOf(place) : 0);
+
+    // Does this store still give a knight to a post? The watch stays, unless the post stands empty.
+    internal bool LetsKnightGo(Inventory store, Building post) => !RulesV76 || post.Deserted || SeaPlaceOf(store.Building) is not { } place ||
+        WatchOf(place) is var watch && (watch == 0 || MenReady(GetBuilding(place.House), 0) > watch);
+
+    // Knights whom the posts of this island are waiting for, without those who sit idle in its other stores:
+    // a post that nobody can walk to must not draw one ship after the other.
+    int PostsLack(Building harbour)
+    {
+        int isle = Map.IsleAt(harbour.Position);
+        int lack = Buildings.Where(b => b.Player == harbour.Player && b.IsDone && !b.IsBurning && b.IsMilitary(false) && Map.IsleAt(b.Position) == isle).Sum(b => b.KnightsMissing);
+        if (lack == 0) return 0;
+        foreach (var store in Inventories)
+            if (store.Player == harbour.Player && store != harbour.Inventory && GetBuilding(store.Building) is { IsBurning: false } b && Map.IsleAt(b.Position) == isle)
+                lack -= Math.Max(0, UnassignedKnights(harbour.Player).Count(k => k.IdleInStockInventoryIndex == store.Index) - (SeaPlaceOf(b.Index) is { } quay ? Keep(quay, 0) : 0));
+        return Math.Max(0, lack);
+    }
+
     internal int MenReady(Building harbour, int kind) => harbour?.Inventory == null ? 0 :
         kind == 0 ? StoredKnights(harbour).Count() : harbour.AllArchers.Count(a => a.Boat == 0);
 
@@ -56,7 +90,7 @@ public partial class Game
         int lack = 0;
         foreach (var other in SupplyStores(bank, out _, out _, staffedOnly: true))
         {
-            if (other == store || SeaPlaceOf(other.Building)?.Keep(0) > 0) continue;
+            if (other == store || SeaPlaceOf(other.Building) is { } quay && Keep(quay, 0) > 0) continue;
             near.Add(other.Index);
             if (GetBuilding(other.Building)?.BuildingType == Building.Type.Castle)
                 lack = Math.Max(0, (int)lord.CastleKnightsWanted - (int)lord.CastleKnights);
@@ -95,15 +129,15 @@ public partial class Game
     internal int ArchersToSpare(SeaPlace place)
     {
         var harbour = GetBuilding(place.House);
-        int here = MenReady(harbour, 1) - place.Keep(1);
-        return Math.Max(0, place.SendsMen(1) ? here : here + (ReserveNear(harbour)?.BowReserveCount ?? 0) + InlandArchers(harbour).Count);
+        int here = MenReady(harbour, 1) - Keep(place, 1);
+        return Math.Max(0, place.SendsMen(1) && !RulesV76 ? here : here + (ReserveNear(harbour)?.BowReserveCount ?? 0) + InlandArchers(harbour).Count);
     }
 
     // So many are still missing in this harbour itself. They come before the other end of a route.
     internal int MenShort(SeaPlace place, int kind)
     {
         var harbour = GetBuilding(place.House);
-        return Math.Max(0, place.Keep(kind) - MenReady(harbour, kind) - (kind == 0 ? ComingKnights(harbour) : 0));
+        return Math.Max(0, Keep(place, kind) - MenReady(harbour, kind) - (kind == 0 ? ComingKnights(harbour) : 0));
     }
 
     // One more archer sets out for the harbour: from the reserve of the castle, otherwise from an inland post.
@@ -130,9 +164,9 @@ public partial class Game
         {
             if (place.Kind != Building.Type.Harbour || GetBuilding(place.House) is not { IsOpenHarbour: true, Inventory: not null } harbour ||
                 (GameTime + place.House) % 2 != 0) continue;
-            if (place.Keep(0) > 0 && MenReady(harbour, 0) + ComingKnights(harbour) < place.Keep(0) &&
+            if (Keep(place, 0) > 0 && MenReady(harbour, 0) + ComingKnights(harbour) < Keep(place, 0) &&
                 KnightsFor(harbour, int.MaxValue, true).FirstOrDefault() is { } knight) CallKnight(harbour, knight);
-            if (place.Keep(1) > 0 && MenReady(harbour, 1) < place.Keep(1)) CallArcher(harbour);
+            if (Keep(place, 1) > 0 && MenReady(harbour, 1) < Keep(place, 1)) CallArcher(harbour);
             SendKnightsOn(place, harbour);
             if (harbour.AllArchers.Count == 0 || place.SendsMen(1)) continue;
             var bow = harbour.AllArchers.Where(a => a.CanLeaveWatch).OrderByDescending(a => a.Rank).FirstOrDefault();
@@ -142,7 +176,7 @@ public partial class Game
             foreach (var ship in Ships)
                 if (ship.Built && ship.Owner == harbour.Player && ship.House == harbour.Index && ship.Phase == ShipPhase.Docked) due += Math.Max(0, ship.ArchersWanted - ship.Archers);
             var lord = ReserveNear(harbour);
-            bool spare = MenReady(harbour, 1) > place.Keep(1) + due;
+            bool spare = MenReady(harbour, 1) > Keep(place, 1) + due;
             if (!spare && (due > 0 || lord != null)) continue;
             var post = PostForArcher(harbour, inland: spare);
             if (post == null && spare && lord != null) post = StandingCastle(lord);
@@ -155,7 +189,7 @@ public partial class Game
     // Without either they stay. Nobody is sent away from a ship that is taking men aboard.
     void SendKnightsOn(SeaPlace place, Building harbour)
     {
-        if (place.SendsMen(0) || MenReady(harbour, 0) <= SeaPlace.MostMen(0) || GetFlag(harbour.FlagIndex) is not { } bank) return;
+        if (place.SendsMen(0) || MenReady(harbour, 0) <= Math.Max(SeaPlace.MostMen(0), Keep(place, 0)) || GetFlag(harbour.FlagIndex) is not { } bank) return;
         foreach (var ship in Ships)
             if (ship.Built && ship.Owner == harbour.Player && ship.House == harbour.Index && ship.Phase == ShipPhase.Docked && ship.KnightsWanted > ship.Troops.Count) return;
         var house = SupplyStores(bank, out _, out _, staffedOnly: true).Select(s => GetBuilding(s.Building))
@@ -174,23 +208,47 @@ public partial class Game
     // How many men the harbour `to` is to get from the harbour `from`, without those on other ships.
     internal int MenWanted(SeaPlace from, SeaPlace to, int kind, Ship asking)
     {
-        if (to.SendsMen(kind)) return 0;
-        if (from.SendsMen(kind)) return Ship.Hold;
-        if (to.Garrison[kind] == 0) return 0;
+        int keep = Keep(to, kind);
+        if (to.SendsMen(kind) && keep == 0) return 0;
+        // Rule 76: whoever is in the house goes in any case. From the land come as many as the other harbour asks for.
+        int sent = !from.SendsMen(kind) || to.SendsMen(kind) ? 0 : !RulesV76 ? Ship.Hold : Math.Max(0, MenReady(GetBuilding(from.House), kind) - Keep(from, kind)) +
+            (asking?.House != from.House || asking.Phase != ShipPhase.Docked ? 0 : kind == 0 ? asking.Troops.Count : asking.Archers);
+        if (sent == Ship.Hold) return sent;
+        return Math.Max(sent, MenLacking(to, kind, asking));
+    }
+
+    // How many men the harbour still lacks, without those who are on other ships to it.
+    internal int MenLacking(SeaPlace to, int kind, Ship asking)
+    {
+        int keep = Keep(to, kind);
         var harbour = GetBuilding(to.House);
+        // The posts over there are manned from the harbour, so what they lack comes along.
+        if (RulesV76 && kind == 0 && !to.SendsMen(0) && !GetPlayer(harbour.Player).IsAI && LacksPeople(to.House)) keep += PostsLack(harbour);
+        if (keep == 0) return 0;
         int ready = MenReady(harbour, kind) + (kind == 0 ? ComingKnights(harbour) : 0);
         foreach (var ship in Ships)
             if (ship != asking && ship.Built && ship.Owner == harbour.Player && ship.Auto && ship.House == to.House)
                 ready += kind == 0 ? ship.Troops.Count : ship.Archers;
-        return Math.Max(0, to.Garrison[kind] - ready);
+        return Math.Max(0, keep - ready);
     }
 
     internal int MenToSpare(SeaPlace place, int kind) => kind == 1 ? ArchersToSpare(place) :
-        Math.Max(0, KnightsFor(GetBuilding(place.House), place.Keep(0), !place.SendsMen(0)).Count - MenShort(place, 0));
+        Math.Max(0, KnightsFor(GetBuilding(place.House), Keep(place, 0), RulesV76 || !place.SendsMen(0)).Count - MenShort(place, 0));
 }
 
 internal partial class Building
 {
+    // A finished post without a knight, and nobody on his way.
+    internal bool Deserted => IsMilitary(false) && state.Stock[0].Available + state.Stock[0].Requested == 0;
+    internal int KnightsMissing => Math.Max(0, (int)OccupantsAt((Game.GetPlayer(Player).GetKnightOccupation(state.ThreatLevel) >> 4) & 0xf) - (int)(state.Stock[0].Available + state.Stock[0].Requested));
+    uint OccupantsAt(uint level) => BuildingType switch
+    {
+        Type.Hut => HutOccupantsFromLevel[level],
+        Type.Tower => TowerOccupantsFromLevel[level],
+        Type.Fortress => FortressOccupantsFromLevel[level],
+        _ => 0
+    };
+
     // Those who cross the sea belong to a harbour or wait to be taken into the reserve, beside the seats of a gallery.
     internal const int MaxBowmen = 24;
     internal bool SeatFree => BowCapacity > TrainedArchers && BowGuardEnabled && ignition == 0 && bowWorker == 0 && BowTrainingSeconds <= 0 && !IsBurning;
@@ -244,7 +302,7 @@ internal sealed partial class Ship
     int ComingAboard(SeaPlace here)
     {
         var harbour = game.GetBuilding(here.House);
-        return Math.Max(0, game.ComingKnights(harbour) - Math.Max(0, here.Keep(0) - game.MenReady(harbour, 0)));
+        return Math.Max(0, game.ComingKnights(harbour) - Math.Max(0, game.Keep(here, 0) - game.MenReady(harbour, 0)));
     }
 
     bool MenMissing => Ferries && (Troops.Count != KnightsWanted || Archers != ArchersWanted || Archers > 0 && Crew.Any(a => !a.Aboard));
@@ -267,7 +325,17 @@ internal sealed partial class Ship
         bool route = Auto && !Unrouted;
         // Those already on their way have their places.
         int coming = ComingAboard(place);
-        var next = game.KnightsFor(harbour, route ? place.Keep(0) : 0, !route || !place.SendsMen(0)).Take(missing - coming).ToList();
+        var next = game.KnightsFor(harbour, route ? game.Keep(place, 0) : 0, !route || game.RulesV76 || !place.SendsMen(0));
+        if (game.RulesV76 && route && place.SendsMen(0))
+        {
+            // Everyone on the quay goes. From the land only those follow whom the other harbour still lacks,
+            // otherwise the castle would empty itself over the sea.
+            var quay = next.Where(k => k.IdleInStockInventoryIndex == store.Index).ToList();
+            int lack = game.SeaPlaceOf(House == Home ? Partner : Home) is { } there ? game.MenLacking(there, 0, this) : 0;
+            next = quay.Concat(next.Where(k => k.IdleInStockInventoryIndex != store.Index).Take(Math.Max(0, lack - Troops.Count - coming - quay.Count))).ToList();
+            coming = 0;
+        }
+        next = next.Take(missing - coming).ToList();
         if (next.Find(k => k.IdleInStockInventoryIndex == store.Index) is { } knight)
         {
             store.CallInternal(knight);
@@ -300,9 +368,9 @@ internal sealed partial class Ship
         {
             var place = game.SeaPlaceOf(House);
             var quay = harbour.AllArchers.Where(a => a.CanLeaveWatch).ToList();
-            var next = route ? quay.Count > place.Keep(1) || place.SendsMen(1) ? quay : [] : quay.Concat(ArchersNear(harbour)).ToList();
+            var next = route ? quay.Count > game.Keep(place, 1) || place.SendsMen(1) ? quay : [] : quay.Concat(ArchersNear(harbour)).ToList();
             if (next.OrderBy(a => lord.ArcherPreference(a.Rank)).ThenBy(a => game.Map.Distance(a.Home.Position, gate)).ThenBy(a => a.Home.Index).FirstOrDefault() is { } bow) bow.GoToSea(this);
-            else if (route && !place.SendsMen(1) && game.MenReady(harbour, 1) < place.Keep(1) + ArchersWanted - Archers) game.CallArcher(harbour);
+            else if (route && (game.RulesV76 || !place.SendsMen(1)) && game.MenReady(harbour, 1) < game.Keep(place, 1) + ArchersWanted - Archers) game.CallArcher(harbour);
         }
         CountArchers();
     }

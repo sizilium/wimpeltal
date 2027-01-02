@@ -44,6 +44,7 @@ public partial class MilitaryPatrolTests
             game.RulesV62 = false;
             game.RulesV63 = false;
             game.RulesV64 = false;
+            game.RulesV76 = false;
             while (game.GameTime < 1800) game.Update();
             Assert.AreEqual(2, game.Tribocks.Count);
             foreach (var t in game.Tribocks)

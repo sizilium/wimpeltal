@@ -274,7 +274,7 @@ public class SeaReviewTests
         for (int t = 0; t < 900 && !told; t++)
         {
             match.Advance(50);
-            if (t % 5 == 0) told = SettlementAdvisor.Evaluate(game, game.GetPlayer(0)).Any(h => h.Key == "seaQueue");
+            if (t % 5 == 0) told = SettlementAdvisor.Evaluate(game, game.GetPlayer(0)).Any(h => h.Key == "seaQueue" && h.Subject == ship.Index && h.Position == ship.Position);
         }
         Assert.AreEqual(away.Index, ship.Partner);
         Assert.IsTrue(told, "The player learns why nothing moves.");

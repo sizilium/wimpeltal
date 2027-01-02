@@ -104,6 +104,7 @@ def equip_and_found(scene):
     before = scene.places()
     # A long press names the button and orders nothing.
     fingers = scene.page.context.new_cdp_session(scene.page)
+    scene.press("load")
     box = scene.button("equip").bounding_box()
     at = [dict(x=box["x"] + box["width"] / 2, y=box["y"] + box["height"] / 2)]
     fingers.send("Input.dispatchTouchEvent", dict(type="touchStart", touchPoints=at))
@@ -114,12 +115,15 @@ def equip_and_found(scene):
     assert not scene.sent(), "a long press has sent an order"
     scene.press("equip")
     assert [o[0] for o in scene.sent()] == [11]
+    # Back at the hold, where the missing goods stand.
     assert "Es fehlt noch" in scene.status(), scene.status()
+    # Settlers get berths beside the hold, so only the crane may make room for them.
+    assert scene.places()[::2] == before[::2], (before, scene.places())
     scene.speed("fast")
     scene.until(lambda: scene.button("found").count(), "the ship was not equipped")
     scene.wait(1500)
     scene.speed("play")
-    assert scene.places() == before, (before, scene.places())
+    before = scene.places()
     texts = scene.letters()
     assert any("Alles an Bord" in t for t in texts), texts
     assert scene.dock.is_visible() and scene.places() == before, "the dock is not back after the post"

@@ -95,7 +95,8 @@ public partial class MilitaryPatrolTests
             foreach (var tile in path)
             {
                 Assert.AreEqual(tile, t.To);
-                Assert.AreEqual(768, t.TravelTicks);
+                // A fifth faster than the 768 of the route.
+                Assert.AreEqual(640, t.TravelTicks);
                 t.Update(t.TravelTicks, false);
             }
             Assert.AreEqual(goal, t.Position);
@@ -127,13 +128,13 @@ public partial class MilitaryPatrolTests
             }
             uint goal = s.Map.MoveRight(t.Position);
             Assert.IsTrue(t.StartRoute(goal));
-            Assert.AreEqual(5880, t.TravelTicks);
-            t.Update(5111, false);
+            Assert.AreEqual(4900, t.TravelTicks);
+            t.Update(4131, false);
             var game = ReloadGame(s.Game);
             try
             {
                 var copy = game.Tribocks.Single();
-                Assert.AreEqual((5880, 5111), (copy.TravelTicks, copy.Elapsed));
+                Assert.AreEqual((4900, 4131), (copy.TravelTicks, copy.Elapsed));
                 Assert.AreEqual(t.DrivePose(), copy.DrivePose());
                 copy.Update(768, false);
                 Assert.AreEqual(SiegePhase.Moving, copy.Phase);

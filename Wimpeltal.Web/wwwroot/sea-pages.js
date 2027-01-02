@@ -3,7 +3,7 @@ import { sea, obstacle } from "./sea-words.js";
 import { showShip } from "./ship-ui.js";
 import { shipName } from "./sea-records.js";
 import { goods } from "./distribution.js";
-import { goodIcon, stockRow, menuGlyph, constructionPriority, describeKnight, sprite } from "./construction.js";
+import { goodIcon, stockRow, menuGlyph, constructionPriority, describeKnight, guardOccupancy, sprite } from "./construction.js";
 import { localText } from "./locales.js";
 
 const PLANK = 7, STEEL = 11, BOARDS = 12, BARS = 3;
@@ -119,6 +119,8 @@ const modes = () => [localText("Aufnehmen","Accept","Accetta","Accepter","Acepta
 // A harbour is no barracks.
 const most = (item, pile) => item === KNIGHTS ? 6 : item === BOWS ? 3 : pile;
 const SEND = 17;
+// The watch of the harbour itself.
+const WATCH = 35, FULL_WATCH = 6;
 const MARKS = ["", '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="8" cy="8" r="5.6"/><path d="M4.2 11.8 11.8 4.2"/></svg>',
     '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 12.5 3.5M6 3.2h6.8V10"/></svg>'];
 let picked = -1, pending = null, chosen = null;
@@ -128,7 +130,8 @@ function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ..
     for (let i = 0; i < rows.length; i += 4) stock.set(rows[i], [rows[i + 1], rows[i + 2], rows[i + 3]]);
     // What was set here counts at once. Another harbour shows its own number.
     if (pending?.house === house) {
-        if (Date.now() > pending.until || stock.get(pending.good)[1] === pending.value) pending = null;
+        // The row is gone when the harbour burns meanwhile.
+        if (!stock.has(pending.good) || Date.now() > pending.until || stock.get(pending.good)[1] === pending.value) pending = null;
         else stock.get(pending.good)[1] = pending.value;
     }
     if (chosen?.house === house) {
@@ -136,7 +139,7 @@ function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ..
         if (Date.now() > chosen.until || row[2] === chosen.mode) chosen = null;
         else { row[2] = chosen.mode; if (chosen.mode) row[1] = 0; }
     }
-    const mode = stock.get(picked)?.[2] ?? -1;
+    const mode = stock.get(picked)?.[2] ?? -1, watch = stock.get(WATCH);
     const head = `${sea("quay")} · ${used}/${space}`;
     const key = [house, picked, mode, document.documentElement.lang, knights].join();
     if (store.dataset.sea !== key) {
@@ -158,8 +161,30 @@ function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ..
             grid.append(tile);
         }
         // Who waits inside and defends the harbour, as in the castle.
-        const guard = el("div", "quay-knights"), ranks = el("div", "guard-ranks");
-        guard.append(el("strong", "", sea("knights")), ranks);
+        const guard = el("div", watch ? "castle-guard quay-guard" : "quay-knights"), ranks = el("div", "guard-ranks");
+        if (watch) {
+            const heading = el("div"), stepper = el("div", "guard-stepper");
+            heading.append(el("strong", "", sea("watch")), el("small", "guard-present"));
+            stepper.setAttribute("role", "group");
+            stepper.setAttribute("aria-label", sea("watch"));
+            const step = (sign, by, name) => {
+                const b = el("button", "", sign);
+                b.type = "button";
+                b.title = name;
+                b.setAttribute("aria-label", name);
+                b.onclick = () => {
+                    const value = Math.max(0, Math.min(FULL_WATCH, +store.querySelector(".guard-target").textContent + by));
+                    if (!invoke("SeaAction", 7, house, WATCH, value)) return;
+                    pending = { house, good: WATCH, value, until: Date.now() + 2500 };
+                    harbour(store, sheets, t, invoke, invoke("DistributionValues", "workplace"));
+                };
+                return b;
+            };
+            stepper.append(el("span", "", localText("Ziel","Target","Obiettivo","Objectif","Objetivo","Doel")),
+                step("−", -1, t("Weniger Ritter","Fewer knights")), el("output", "guard-target"), step("+", 1, t("Mehr Ritter","More knights")));
+            guard.append(heading, stepper, ranks);
+        }
+        else guard.append(el("strong", "", sea("knights")), ranks);
         knights.forEach((n, rank) => {
             if (!n) return;
             const item = el("span");
@@ -168,7 +193,7 @@ function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ..
             item.append(sprite(sheets, 15, 20 + rank), el("strong", "", String(n)));
             ranks.append(item);
         });
-        if (!ranks.firstChild) ranks.append(el("strong", "", "0"));
+        if (!watch && !ranks.firstChild) ranks.append(el("strong", "", "0"));
         body.append(bar, guard, grid);
         if (mode >= 0 && house >= 0) {
             const good = picked, men = good >= KNIGHTS, row = el("div", men ? "quay-modes men" : "quay-modes");
@@ -241,6 +266,13 @@ function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ..
         tile.querySelector("strong").textContent = count;
         tile.querySelector("small").textContent = wanted ? " / " + wanted : "";
         tile.setAttribute("aria-label", tile.dataset.tip + " · " + count + (rule > 0 ? " · " + modes()[rule] : "") + (wanted ? " · " + sea("keep") + " " + wanted : ""));
+    }
+    if (watch) {
+        store.querySelector(".guard-present").replaceChildren(guardOccupancy(Math.min(watch[0], watch[1]), watch[1]));
+        const target = store.querySelector(".guard-target");
+        target.textContent = watch[1];
+        target.previousSibling.disabled = house < 0 || !watch[1];
+        target.nextSibling.disabled = house < 0 || watch[1] >= FULL_WATCH;
     }
     const keep = store.querySelector(".quay-adjust strong");
     if (keep) {

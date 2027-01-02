@@ -2194,7 +2194,8 @@ namespace Wimpeltal.UI
             {
                 MapSize = 4,
                 CustomVictory = VictoryCondition.Castle,
-                CustomTribock = false
+                CustomTribock = false,
+                CustomShips = false
             };
             for (uint slot = 1; slot < game.PlayerCount; ++slot)
             {

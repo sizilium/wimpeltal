@@ -290,6 +290,7 @@ public class SeaWarTests
         var random = new Random("7478747874787478"); // A rival with ore and coal whose ship is at its first loading when it is mended.
         var faces = new[] { PlayerFace.LadyAmalie, PlayerFace.Kallina, PlayerFace.Frollin };
         var game = new GameInfo(random, 4, faces.Select((face, i) => new PlayerInfo(face, PlayerInfo.PlayerColors[i], 40, 20)).ToArray()) { Island = true, Archipelago = true }.Instantiate(null, null, random);
+        game.RulesV76 = false; // The moment belongs to this course of the match.
         Ship ship = null;
         while (game.GameTime < 150 * 60 && ship == null)
         {

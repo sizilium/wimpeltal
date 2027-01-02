@@ -21,6 +21,7 @@ public partial class SeaStrategyTests
         game.RulesV73 = (rules ?? SeafaringTests.Rules) >= 73;
         game.RulesV74 = (rules ?? SeafaringTests.Rules) >= 74;
         game.RulesV75 = (rules ?? SeafaringTests.Rules) >= 75;
+        game.RulesV76 = (rules ?? SeafaringTests.Rules) >= 76;
         return game;
     }
 

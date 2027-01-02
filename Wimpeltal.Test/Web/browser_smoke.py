@@ -338,7 +338,7 @@ with sync_playwright() as p:
             choose("new")
             slots = page.locator("#touch-setup nav button[aria-pressed]")
             slots.first.wait_for()
-            siege = page.locator(".setup-tribock")
+            siege = page.locator(".setup-tribock:not(.setup-ships)")
             assert siege.get_attribute("aria-pressed") == "false"
             for slot, value in ((1, 1), (0, -1), (0, 2)):
                 assert not page.evaluate("([s,v])=>DotNet.invokeMethod('Wimpeltal.Web','EditSetup',s,'tribock',v)", [slot, value])

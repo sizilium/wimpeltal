@@ -17,7 +17,7 @@ internal partial class Player
 // The same bytes serve the save, the world of a shared match and its checksum.
 public partial class Game
 {
-    const byte SeaVersion = 9;
+    const byte SeaVersion = 10;
 
     internal byte[] SeaData()
     {
@@ -25,7 +25,8 @@ public partial class Game
         using var w = new BinaryWriter(stream);
         // Worlds without garrisons keep the older form, and with it their checksum.
         bool men = SeaPlaces.Exists(p => p.Garrison[0] + p.Garrison[1] > 0);
-        w.Write((byte)(men ? SeaVersion : SeaVersion - 1));
+        bool watch = SeaPlaces.Exists(p => p.Watch != null);
+        w.Write((byte)(watch ? SeaVersion : men ? SeaVersion - 1 : SeaVersion - 2));
         w.Write(shipSerial); w.Write(SeaClock); w.Write((byte)seaTicks);
         w.Write(SeaPlaces.Count);
         foreach (var place in SeaPlaces)
@@ -35,7 +36,8 @@ public partial class Game
             Goods(place.Wanted);
             Goods(place.Freight);
             Tiles(place.Ground);
-            if (men) { w.Write((byte)place.Garrison[0]); w.Write((byte)place.Garrison[1]); }
+            if (men || watch) { w.Write((byte)place.Garrison[0]); w.Write((byte)place.Garrison[1]); }
+            if (watch) w.Write((byte)(place.Watch ?? SeaPlace.FullWatch));
         }
         w.Write(Ships.Count);
         foreach (var s in Ships)
@@ -116,6 +118,12 @@ public partial class Game
             if (version > 1) place.Ground = Tiles(20, true);
             for (int kind = 0; version > 8 && kind < 2; kind++)
                 if ((place.Garrison[kind] = r.ReadByte()) > SeaPlace.SendOut) throw Broken();
+            if (version > 9)
+            {
+                int watch = r.ReadByte();
+                if (watch > SeaPlace.FullWatch) throw Broken();
+                place.Watch = watch == SeaPlace.FullWatch ? null : watch;
+            }
             if (GetBuilding(place.House) is not { } house || house.BuildingType != place.Kind || !IsSeaHouse(place.Kind) ||
                 SeaPlaceOf(place.House) != null || !Map.IsDeep(place.Water)) throw Broken();
             if (version == 1) place.Ground = GroundOf(place, house);

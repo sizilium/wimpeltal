@@ -384,8 +384,12 @@ export function multiplayerUI({sheets,characters,limitedDevice=()=>false,configu
         if (!rules.hidden) {
             const revision = room.lobbyRevision;
             rules.replaceChildren(...setupRules(typeof sheets === "function" ? sheets() : sheets,room,(key,value)=>{
+                // The ships of the one island are a world of their own for the service.
+                let focus = "";
+                if (key === "ships") { focus = ".setup-ships"; key = "island"; value = value ? 3 : 1; }
+                else if (key === "island" && value === 1 && room.island === 3) return;
                 if (locked() || pending || room.lobbyRevision !== revision || room[key] === value) return;
-                const selector = key === "tribock" ? ".setup-tribock" : ".setup-"+key+" [aria-pressed=true]";
+                const selector = focus || (key === "tribock" ? ".setup-tribock:not(.setup-ships)" : ".setup-"+key+" [aria-pressed=true]");
                 run(()=>configure({[key]:value})).then(()=>{
                     if (view === "lobby" && document.activeElement === panel)
                         rules.querySelector(selector)?.focus({preventScroll:true});

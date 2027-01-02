@@ -1560,8 +1560,7 @@ namespace Wimpeltal.Render
             if (fieldDuel && !duelWalk)
                 x += RoadCurve.AtTile(game, position);
             if (!serf.WaitingForFerry && approach == Direction.None && sprite is IWorkerPart && (duelWalk || serf.SerfState is Serf.State.Walking or Serf.State.Transporting
-                or Serf.State.IdleOnPath or Serf.State.WaitIdleOnPath or Serf.State.FreeWalking
-                or Serf.State.KnightFreeWalking or Serf.State.StoneCutterFreeWalking))
+                or Serf.State.IdleOnPath or Serf.State.WaitIdleOnPath || serf.RoamsFree))
             {
                 // The engine stores the destination immediately on departure.
                 // Walk the same curve backwards from that tile, preserving the
@@ -2274,14 +2273,14 @@ namespace Wimpeltal.Render
             int travel = serf.SerfState switch
             {
                 Serf.State.Walking when serf.WaitingForFerry => PassingLanes.Stationary,
-                Serf.State.Walking or Serf.State.FreeWalking or Serf.State.KnightFreeWalking or Serf.State.StoneCutterFreeWalking
+                Serf.State.Walking or Serf.State.FreeWalking or Serf.State.KnightFreeWalking or Serf.State.StoneCutterFreeWalking or Serf.State.Ashore
                     when serf.Animation is >= 81 and <= 86 => PassingLanes.Stationary,
                 // A handover is a short approach and retreat, never a pass.
                 // Keep its line fixed so only through traffic steers around it.
                 Serf.State.Delivering when handover.HasValue => PassingLanes.Stationary,
                 Serf.State.EnteringBuilding or Serf.State.Delivering or Serf.State.LeavingBuilding => serf.Animation,
                 Serf.State.Walking or Serf.State.Transporting or Serf.State.FreeWalking or Serf.State.KnightFreeWalking
-                    or Serf.State.StoneCutterFreeWalking or Serf.State.Digging or Serf.State.StoneCutting
+                    or Serf.State.StoneCutterFreeWalking or Serf.State.Ashore or Serf.State.Digging or Serf.State.StoneCutting
                     when serf.Animation is >= 0 and < 81 => serf.Animation,
                 Serf.State.Transporting or Serf.State.IdleOnPath or Serf.State.WaitIdleOnPath or Serf.State.Building
                     or Serf.State.FinishedBuilding or Serf.State.Digging or Serf.State.StoneCutting

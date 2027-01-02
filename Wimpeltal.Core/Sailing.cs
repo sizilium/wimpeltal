@@ -118,20 +118,21 @@ internal sealed partial class Ship
     int Lazy(int value) => value * (3 * Hold - Loading) / (3 * Hold);
     static int Brake(int speed) => 5 + speed / 512;
     // The curve gets wider the faster the ship is.
-    int Agility(int speed) => Limit(Lazy(speed < 640 ? 120 + speed * 90 / 640 : 210 - (speed - 640) * 50 / 1152));
+    // Rule 76: a ship is heavy. It turns a fifth and gathers way a third slower.
+    int Agility(int speed) => Limit(Lazy((speed < 640 ? 120 + speed * 90 / 640 : 210 - (speed - 640) * 50 / 1152) * (game.RulesV76 ? 4 : 5) / 5));
 
     void SteerTo(int angle)
     {
-        int error = Arc(Heading, angle), want = Math.Min(Agility(Speed), Root(8L * Math.Abs(error)));
+        int error = Arc(Heading, angle), want = Math.Min(Agility(Speed), Root((game.RulesV76 ? 6L : 8L) * Math.Abs(error)));
         if (Math.Abs(error) < 40 && Math.Abs(Rudder) < 24) { Heading = angle & (Circle - 1); Rudder = 0; return; }
-        Rudder += Math.Clamp((error < 0 ? -want : want) - Rudder, -5, 5);
+        Rudder += Math.Clamp((error < 0 ? -want : want) - Rudder, game.RulesV76 ? -4 : -5, game.RulesV76 ? 4 : 5);
         Heading = (Heading + Rudder) & (Circle - 1);
     }
 
     void Trim(int want, bool hard = false)
     {
         want = Limit(want);
-        if (Speed < want) Speed += Math.Min(want - Speed, Math.Max(1, Limit(Lazy(Math.Min(7, 1 + (want - Speed) / 90)))));
+        if (Speed < want) Speed += Math.Min(want - Speed, Math.Max(1, Limit(Lazy(game.RulesV76 ? Math.Min(5, 1 + (want - Speed) / 130) : Math.Min(7, 1 + (want - Speed) / 90)))));
         else if (Speed > want) Speed -= Math.Min(Speed - want, hard ? 2 * Brake(Speed) : Brake(Speed));
     }
 

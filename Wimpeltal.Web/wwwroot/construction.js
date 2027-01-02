@@ -353,6 +353,16 @@ export function prepareConstruction(menus, sheets, t, invoke) {
                 if (mine && key === "Flag" && available.has("StoneFlag")) grid.append(stoneFlagButton());
             }
             if(grid.classList.contains("military"))siegeBuild(grid,available,invoke);
+            // Each harbour carries one more ship, shown like the fortress's wagon.
+            const quay = nautic && grid.querySelector('[data-build="Harbour"]');
+            if (quay) {
+                const bonus = element("i","","fortress-bonus ship-bonus");
+                bonus.setAttribute("aria-hidden","true");
+                bonus.append(element("i","","ship-art"));
+                quay.append(bonus);
+                quay.dataset.tip = (quay.dataset.tip || quay.textContent) + " · +1 " + sea("ship");
+                quay.setAttribute("aria-label",quay.dataset.tip);
+            }
             // A ship is laid down in the yard itself. Here it only shows what the yard is for.
             if (nautic) {
                 const yard = [...available].find(c => c.startsWith("ship:")).slice(5), why = yard[0] === "!" ? obstacle(+yard[1]) : "";
@@ -390,7 +400,8 @@ export function prepareConstruction(menus, sheets, t, invoke) {
         // Touch has no hover: say once how to reach the descriptions (A6).
         if (document.documentElement.classList.contains("touch-ui"))
             panel.append(element("p",t("Gebäude gedrückt halten: Beschreibung","Press and hold a building to see what it does"),"build-touch-note"));
-        const initial = advisedTab ?? (!large ? tabs.firstChild : available.has("frontier") ? [...tabs.children].find(tab => tab.dataset.choices.includes("TrainingArena")) : tabs.querySelector(".project-tab") ?? tabs.children[1]);
+        // A plot by the sea carries the anchor on the map: that is what it is opened for.
+        const initial = advisedTab ?? tabs.querySelector(".sea-tab") ?? (!large ? tabs.firstChild : available.has("frontier") ? [...tabs.children].find(tab => tab.dataset.choices.includes("TrainingArena")) : tabs.querySelector(".project-tab") ?? tabs.children[1]);
         open(initial);
         panel.scrollTop = 0;
         (mine ? grid.querySelector(".survey-match") ?? grid.firstChild : initial).focus({preventScroll:true});

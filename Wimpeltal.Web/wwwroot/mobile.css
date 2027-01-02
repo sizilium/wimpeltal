@@ -321,6 +321,14 @@
     #touch-setup .setup-tribock::before { content:attr(data-tip); justify-self:start; }
     #touch-setup .setup-tribock[aria-pressed=false]::after { inset-inline-end:.6rem; }
     #touch-setup .setup-tribock[aria-pressed=true] { color:#42270a; }
+    /* With the switch for ships all four share one line, so that none hides behind the start button. */
+    #touch-setup .setup-world .setup-rules:has(.setup-ships) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.3rem; }
+    #touch-setup .setup-world .setup-rules:has(.setup-ships) .setup-victory { display:contents; }
+    #touch-setup .setup-world .setup-rules:has(.setup-ships) .setup-victory > span { grid-column:1/-1; }
+    #touch-setup .setup-world .setup-rules:has(.setup-ships) button { min-width:0; width:auto; margin:0; padding:0; }
+    #touch-setup .setup-world .setup-rules:has(.setup-ships) .setup-tribock { grid-template-columns:38px; justify-content:center; }
+    #touch-setup .setup-rules:has(.setup-ships) .setup-tribock::before { content:none; }
+    #touch-setup .setup-rules:has(.setup-ships) .setup-tribock[aria-pressed=false]::after { inset-inline-end:auto; }
     @media (max-width:760px) { #touch-setup.custom-setup output::before { content:none; } }
     /* The pictures speak for themselves where every line counts. The names stay for screen readers. */
     @media (max-height:345px) {

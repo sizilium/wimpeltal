@@ -121,8 +121,8 @@ function refuse(text = "") {
 }
 
 // From the page of the yard to one of its ships.
-export function showShip(id) {
-    if (!send("ShowShip", id)) return;
+export function showShip(id, stay = false) {
+    if (!send(stay ? "PickShip" : "ShowShip", id)) return;
     const data = send("ShipInfo", id);
     if (data) open(data);
 }
@@ -249,6 +249,8 @@ function draw(data) {
         for (const [type] of goods) list.append(slider(type, good(type), name(type), HOLD));
         if (empty) list.append(el("span", "", sea("noGoods")));
         dock.append(top, list);
+        // Everything for a new harbour at once. What is still missing then stands beside the hold.
+        if (!gives && !canFound) button("equip", seaIcon("equip"), () => { order(11); choose(0); }, equip > 1 ? "yes" : "", !equip).setAttribute("aria-pressed", String(equip > 1));
         button("back", "×", () => choose(0));
         level(goods, wanted, [[KNIGHTS, knights, guards, ashore], [BOWS, bows, bowsWanted, bowsNear]]);
     } else {
@@ -289,22 +291,25 @@ function draw(data) {
             box.append(line);
         }
         dock.append(box);
+        // Loading belongs to the hold. A line sets it apart from the orders, as with the Tribok.
+        if (!landing) {
+            button("load", seaIcon("load"), () => choose(LOAD), "", !gives && (!docked || !!auto));
+            dock.append(el("i", "ship-line"));
+        }
         // While the goods for a new harbour go ashore there is nothing to order.
         if (landing) dock.append(el("span", "ship-ask", sea("founding")));
         if (party) dock.append(el("span", "ship-ask", sea(recall ? "recalled" : "ashore")));
-        // Four orders that never change their places. What does not fit now is faint. Gold means: switched on.
+        // The orders keep their sequence. What does not fit now is faint. Gold means: switched on.
         if (!landing) {
             button("move", moveIcon(), () => choose(MOVE));
-            button("load", seaIcon("load"), () => choose(LOAD), "", !gives && (!docked || !!auto));
             button("auto", seaIcon("auto"), () => auto ? order(4) : choose(ROUTE), auto ? "yes" : "", !auto && harbours < 2).setAttribute("aria-pressed", String(!!auto));
             if (canFound) button("found", seaIcon("found"), () => choose(FOUND));
-            else button("equip", seaIcon("equip"), () => order(11), equip > 1 ? "yes" : "", !equip || !!auto).setAttribute("aria-pressed", String(equip > 1));
         }
         // And what only matters at times.
         if (damage && mendAt && !mending && !taken) button("mend", repairPicture(), () => order(9, mendAt));
         // An attack under way shows here how far it is. A press still gives it another goal.
         if (stage && !landing) {
-            const b = button("land", landIcon(), () => choose(LAND), "raiding");
+            const b = button("land", el("i", "raid-film"), () => choose(LAND), "raiding");
             b.disabled = !raid;
             b.dataset.stage = stage;
             b.dataset.tip = sea(stage === 4 ? "recalled" : stage === 3 ? "ashore" : "land");

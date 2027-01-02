@@ -186,6 +186,9 @@ internal static class SaveFormat
         if (file.Contains(header, "tribock") && (Number(file, header, "game_type") != (uint)Game.GameType.OnePlayer ||
             Number(file, header, "tribock") > 1 || Number(file, header, "tribock") == 0 && file.Contains(header, "siege") && !file.Contains(header, "sea")))
             throw new InvalidDataException("Invalid trebuchet rule.");
+        if (file.Contains(header, "ships") && (Number(file, header, "game_type") != (uint)Game.GameType.OnePlayer ||
+            Number(file, header, "ships") > 1 || !file.Contains(header, "map.island")))
+            throw new InvalidDataException("Invalid rule for ships.");
         uint size = Number(file, header, "map.size");
         if (size is < 3 or > Game.MaxMapSize) throw new InvalidDataException("Unsupported map size.");
         bool square = file.Contains(header, "map.square");

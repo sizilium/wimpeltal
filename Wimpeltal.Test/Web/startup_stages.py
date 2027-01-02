@@ -21,7 +21,7 @@ with harness.package_url(sys.argv[1]) as url, sync_playwright() as pw, harness.b
             performance.getEntriesByName('wimpeltal-intro')[0].startTime""")
         assert duration >= 5990, duration
         assert "Mittel" in q("#setup-value").text_content()
-        assert q(".setup-tribock").get_attribute("aria-pressed") == "false"
+        assert q(".setup-tribock:not(.setup-ships)").get_attribute("aria-pressed") == "false"
         q("#setup-more").tap()
         q(".setup-victory button").last.tap()
         q("#setup-close").tap()
@@ -32,9 +32,9 @@ with harness.package_url(sys.argv[1]) as url, sync_playwright() as pw, harness.b
             assert q(".setup-victory [aria-pressed=true]").get_attribute("aria-label") == "Hauptburg vernichten"
             q(".setup-victory button").last.tap()
             q(".setup-rivers button").last.tap()
-            assert q(".setup-tribock").get_attribute("aria-pressed") == "false"
-            q(".setup-tribock").tap()
-            assert q(".setup-tribock").get_attribute("aria-pressed") == "true"
+            assert q(".setup-tribock:not(.setup-ships)").get_attribute("aria-pressed") == "false"
+            q(".setup-tribock:not(.setup-ships)").tap()
+            assert q(".setup-tribock:not(.setup-ships)").get_attribute("aria-pressed") == "true"
             q(".player-settings nav button").nth(1).tap()
             assert q("#setup-character").input_value() == "0"
             assert q(".setup-character label + #setup-character").count() == 1
@@ -45,10 +45,10 @@ with harness.package_url(sys.argv[1]) as url, sync_playwright() as pw, harness.b
             players = lambda: page.evaluate("DotNet.invokeMethod('Wimpeltal.Web', 'SetupPlayers')")
             q("#setup-character").select_option("20")
             assert players()[1]["character"] == 20
-            q(".setup-tribock").tap()
+            q(".setup-tribock:not(.setup-ships)").tap()
             assert q("#setup-character option[value='20']").count() == 0
             assert q("#setup-character").input_value() == "0" and players()[1]["character"] == 0
-            q(".setup-tribock").tap()
+            q(".setup-tribock:not(.setup-ships)").tap()
             assert q("#setup-character").input_value() == "0"
             original = players()[1]
             q("#setup-next").tap()

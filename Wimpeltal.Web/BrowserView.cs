@@ -201,6 +201,15 @@ internal sealed partial class BrowserView : IRenderView, IAudioInterface, ISprit
     internal (int X, int Y) GroundOrigin { get; private set; }
     internal Game RoadGame { get; private set; }
     public float MapScreenY { get; private set; }
+
+    float AlignMap()
+    {
+        float scale = 1 + Zoom * 0.5f;
+        var (scrollX, scrollY) = gui.GetPixelAlignedMapScroll(scale, scale);
+        MapScreenX = (1 - scale) * VirtualScreen.Size.Width / 2 - (float)scrollX * scale;
+        MapScreenY = (1 - scale) * VirtualScreen.Size.Height / 2 - (float)scrollY * scale;
+        return scale;
+    }
     public bool Fullscreen { get => fullscreen; set => BrowserInterop.Fullscreen(value); }
     bool fullscreen;
     string gameMenu = "";
@@ -303,6 +312,7 @@ internal sealed partial class BrowserView : IRenderView, IAudioInterface, ISprit
             if (active.Game != null) active.Game.RoundRoadCorners = !LowDetail;
         }
         AdvanceKeyboard();
+        FollowShip();
         // A game that is no longer the interface's game (quit, loaded over,
         // replaced by the next one) must not stay reachable from web state:
         // on phones the old and the new game would share peak memory.
@@ -312,10 +322,7 @@ internal sealed partial class BrowserView : IRenderView, IAudioInterface, ISprit
         if (gui.ActiveViewer.MainInterface is { } before)
             UpdateChronicle(before.GameInitBox?.Displayed == true ? null : before);
         gui.Draw();
-        float scale = 1 + Zoom * 0.5f;
-        var (scrollX, scrollY) = gui.GetPixelAlignedMapScroll(scale, scale);
-        MapScreenX = (1 - scale) * VirtualScreen.Size.Width / 2 - (float)scrollX * scale;
-        MapScreenY = (1 - scale) * VirtualScreen.Size.Height / 2 - (float)scrollY * scale;
+        float scale = AlignMap();
         var ui = gui.ActiveViewer.MainInterface;
         bool menu = ui?.GameInitBox?.Displayed == true;
         // Map's == compares every tile of two maps. Here only the identity counts,
@@ -409,7 +416,7 @@ internal sealed partial class BrowserView : IRenderView, IAudioInterface, ISprit
         PrepareBowWalkers(scale);
         if (!menu && layers.TryGetValue(Layer.Serfs, out var serfs) && serfs is BrowserLayer actors)
         {
-            uint followed = trackedAdvice?.Key is "tribockTip" or "tribockTrapped" ? 0 : trackedAdvice?.Subject ?? 0;
+            uint followed = trackedAdvice?.Key is "tribockTip" or "tribockTrapped" || AdviceShip != null ? 0 : trackedAdvice?.Subject ?? 0;
             BrowserNode carrier = null;
             foreach (var node in actors.Nodes)
                 if (node.Walker != null && node.Visible && !node.BehindCounter && node.Opacity > .1f && node.Feet is { } feet)
@@ -457,8 +464,7 @@ internal sealed partial class BrowserView : IRenderView, IAudioInterface, ISprit
                         walker.ActiveAssault is { } target &&
                         RoadGame.Map.MoveDownRight(target.Position) == walker.Position)
                         art.Duels.Add(walker.Position);
-                    bool land = walker.SerfState is Serf.State.Walking or Serf.State.FreeWalking or
-                        Serf.State.KnightFreeWalking or Serf.State.StoneCutterFreeWalking ||
+                    bool land = walker.SerfState == Serf.State.Walking || walker.RoamsFree ||
                         walker.SerfState == Serf.State.Transporting && walker.SerfType != Serf.Type.Sailor;
                     Lanes.Add(node.WorkerId, feet.X + GroundOrigin.X + node.Subpixel.X,
                         feet.Y + GroundOrigin.Y + RenderSerf.WalkDepth(node.Subpixel.Y, node.StepLift),

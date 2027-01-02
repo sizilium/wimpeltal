@@ -127,7 +127,16 @@ internal sealed partial class BrowserView
     {
         if (trackedAdvice is not { } h || RoadGame is not { } game) return 0;
         var ui = gui.ActiveViewer.MainInterface;
-        if (SettlementAdvisor.IsSeaHint(h.Key)) return SettlementAdvisor.SeaHintDone(game, ui.Player, h) ? 1 : 0;
+        if (SettlementAdvisor.IsSeaHint(h.Key))
+        {
+            if (SettlementAdvisor.SeaHintDone(game, ui.Player, h)) return 1;
+            if (AdviceShip is { } ship && ship.Position != h.Position)
+            {
+                MarkAdvice(ship.Position, follow: true);
+                trackedAdvice = h with { Position = ship.Position };
+            }
+            return 0;
+        }
         if (h.Key == "depotTip")
             return game.Depots.Any(d => d.Owner == ui.Player.Index) || !game.CanDepot(ui.Player, h.Position) ? 1 : 0;
         if (h.Key is "tribockTip" or "tribockTrapped")
@@ -188,6 +197,9 @@ internal sealed partial class BrowserView
         return ui.PopupBox?.ExternalMenu == "workplace" && ui.Player.SelectedObjectIndex == b.Index ? 2 : 0;
     }
 
+    // The ship Jost talks about.
+    Ship AdviceShip => trackedAdvice is { Subject: not 0 } h && SettlementAdvisor.IsSeaHint(h.Key) ? RoadGame?.Ships.Find(s => s.Index == h.Subject) : null;
+
     internal void ClearAdvice()
     {
         if (trackedAdvice != null) BrowserInterop.MapAdvice(-1, -1, false);
@@ -223,7 +235,8 @@ internal sealed partial class BrowserView
             if (fit >= 1) center = map.PositionAdd(center, dx / 2, dy / 2);
             if (fit < 1 + Zoom * .5f) SetZoom(2 * (fit - 1));
         }
-        ui.GotoMapPosition(center);
+        if (SettlementAdvisor.IsSeaHint(key) && subject != 0) ui.CenterCamera(center);
+        else ui.GotoMapPosition(center);
         if (other < map.TileCount) ui.UpdateMapCursorPosition(hint.Position);
         TrackAdvice(hint);
         return true;
@@ -266,6 +279,13 @@ internal sealed partial class BrowserView
                     return;
                 }
             BrowserInterop.AdvisorPoint(-10000, -10000);
+            return;
+        }
+        if (AdviceShip is { } sailing)
+        {
+            var (offset, _, _) = sailing.Pose();
+            var (sx, sy) = ScreenSpot(sailing.Position, offset.X, offset.Y * .625f);
+            BrowserInterop.AdvisorPoint(sx, sy - 62 * scale);
             return;
         }
         if (target.Subject != 0) return;

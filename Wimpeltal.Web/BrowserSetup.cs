@@ -79,6 +79,12 @@ public static partial class BrowserGame
                         game.GetPlayer(i).SelectedCharacter = PlayerFace.None;
             return true;
         }
+        if (action == "ships")
+        {
+            if (slot != 0 || value is < 0 or > 1) return false;
+            game.CustomShips = value == 1;
+            return true;
+        }
         if (action == "victory")
         {
             if (slot != 0 || value is < 0 or > 1) return false;
@@ -202,6 +208,7 @@ internal sealed partial class BrowserView
         rivers = (int)game.Rivers,
         victory = (int)game.CustomVictory.GetValueOrDefault(),
         tribock = game.CustomTribock.GetValueOrDefault(),
+        ships = game.CustomShips.GetValueOrDefault(),
         values = new[] { player.Supplies, player.Intelligence }
     }).ToArray() ?? [];
 

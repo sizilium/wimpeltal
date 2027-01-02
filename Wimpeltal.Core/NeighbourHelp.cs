@@ -56,7 +56,7 @@ internal partial class Flag
     // next flag. Nobody has to set out from the store for that.
     bool ReleasedCarrierIsNear(Direction direction, Flag other)
     {
-        foreach (var serf in Game.Serfs)
+        foreach (var serf in Game.Serfs.Snapshot())
         {
             if (serf.Player != Player || !serf.IsLeavingRoad ||
                 Game.Map.Distance(serf.Position, Position) > Serf.MaxResidentApproachRoadLength &&

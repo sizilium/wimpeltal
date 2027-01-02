@@ -191,7 +191,7 @@ def settings(page, config, *, edit=False):
     if not edit:
         for selector in ("#mp-classic", "#mp-coop", "#mp-ai", "#mp-map", "#mp-humans"):
             expect(page.locator(selector)).to_be_disabled()
-        expect(page.locator("#mp-rules button:disabled")).to_have_count(9)
+        expect(page.locator("#mp-rules button:disabled")).to_have_count(9 + page.locator("#mp-rules .setup-ships").count())
     if "rivers" in config:
         for group in ("island", "rivers", "victory"):
             tile = page.locator(f"#mp-rules .setup-{group} button").nth(config[group])
@@ -199,7 +199,7 @@ def settings(page, config, *, edit=False):
             if edit and tile.get_attribute("aria-pressed") != "true":
                 exchange(page, "configure", tile.tap)
             expect(tile).to_have_attribute("aria-pressed", "true")
-        machine = page.locator("#mp-rules .setup-tribock")
+        machine = page.locator("#mp-rules .setup-tribock:not(.setup-ships)")
         if edit:
             exchange(page, "configure", machine.tap)
         expect(machine).to_have_attribute("aria-pressed", "true")

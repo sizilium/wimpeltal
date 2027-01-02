@@ -48,7 +48,7 @@ internal sealed partial class Tribock
     bool Rolling => WheelSteps > 0 && Math.Abs(TurnSteps) < 3;
     int TurnUnits => TurnSteps == 0 || Rolling ? 0 : 1 + Math.Abs(TurnSteps);
     const int ExtraTurnTicks = 60;
-    int TurnTicks => Math.Min(TravelTicks * 3 / 4, (100 + ExtraTurnTicks) * TurnUnits);
+    int TurnTicks => Math.Min(TravelTicks * 3 / 4, (100 + ExtraTurnTicks) * TurnUnits * (game.RulesV76 ? 5 : 6) / 6);
     float TurnPhase => TurnTicks == 0 ? 1 : Math.Clamp((float)Elapsed / TurnTicks, 0, 1);
     float TurnFraction => TurnPhase * TurnPhase * (3 - 2 * TurnPhase);
     float Braking
@@ -518,6 +518,8 @@ internal sealed partial class Tribock
             Direction = d;
             To = next;
             TravelTicks = StepTicks(Position, next, dir) + ExtraTurnTicks * TurnUnits;
+            // Rule 76: a fifth faster. Ships come and go quickly.
+            if (game.RulesV76) TravelTicks = TravelTicks * 5 / 6;
             RouteStep++;
             Enter(SiegePhase.Moving);
             return true;

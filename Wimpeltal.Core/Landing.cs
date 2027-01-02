@@ -321,7 +321,15 @@ public partial class Game
     }
 
     // Knights inside a harbour come out one by one, the strongest first.
-    internal Serf StoredDefender(Building house) => StoredKnights(house).OrderByDescending(k => k.SerfType).ThenBy(k => k.Index).FirstOrDefault();
+    internal Serf StoredDefender(Building house)
+    {
+        if (house is not { IsOpenHarbour: true, Inventory: { } store }) return null;
+        Serf best = null;
+        foreach (var k in knights[house.Player])
+            if (k.SerfState == Serf.State.IdleInStock && k.IdleInStockInventoryIndex == store.Index && k.IsKnight && k.SiegeTask == null &&
+                (best == null || k.SerfType > best.SerfType || k.SerfType == best.SerfType && k.Index < best.Index)) best = k;
+        return best;
+    }
 
     internal IEnumerable<Serf> StoredKnights(Building house) => house is { IsOpenHarbour: true, Inventory: { } store }
         ? UnassignedKnights(house.Player).Where(k => k.IdleInStockInventoryIndex == store.Index) : [];
@@ -353,6 +361,7 @@ public partial class Game
         if (Ships.Find(s => s.Index == place.Ship) is not { } guest || !AreAllies(guest.Owner, by)) place.Ship = 0;
         Array.Clear(place.Wanted);
         Array.Clear(place.Garrison);
+        place.Watch = null;
         Array.Clear(place.Freight);
         foreach (var serf in GetSerfsAtPosition(gate).Concat(GetSerfsAtPosition(Map.MoveDownRight(gate))).ToArray())
         {
@@ -397,6 +406,11 @@ internal partial class Serf
     // The ship whose landing party he belongs to. Castaway: it went down.
     internal const uint Castaway = uint.MaxValue;
     internal uint Boat;
+
+    // Off the roads, one field after the other: drawn with the same smooth strides, whatever the errand.
+    internal bool RoamsFree => SerfState is State.FreeWalking or State.StoneCutterFreeWalking or State.KnightFreeWalking or State.Ashore;
+    // Where the plank ends he walks over the middle of the beach.
+    internal bool AtPlank(uint tile) => PartyShip is { Beaching: 2 } ship && ship.Shore == tile;
 
     Ship PartyShip => Boat is 0 or Castaway ? null : Game.Ships.Find(s => s.Index == Boat);
 

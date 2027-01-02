@@ -45,7 +45,7 @@ public class IslandWarehouseTests
         return (m, home, q, w);
     }
 
-    static void Connect(OnlineMatch m, Building a, Building b)
+    internal static void Connect(OnlineMatch m, Building a, Building b)
     {
         var g = m.Game;
         var map = g.Map;
@@ -96,6 +96,118 @@ public class IslandWarehouseTests
         var ship = Launch(g, g.SeaPlaceOf(home.Index).Water);
         ship.SetOut(home.Index, q.Index);
         Assert.IsTrue(Until(m, 1600, () => home.Inventory.GetCountOf(Good.Coal) == 11));
+        g.Close();
+    }
+
+    // Rule 76: geologists idle in the castle over the sea do not keep the island from having its own.
+    [TestMethod]
+    [DataRow(75, false)]
+    [DataRow(76, true)]
+    public void TheWarehouseOfAnIslandSendsItsOwnGeologist(int rules, bool sent)
+    {
+        var (m, home, q, w) = Island(rules: rules);
+        var g = m.Game;
+        m.Advance(3000);
+        var owner = g.GetPlayer(0);
+        var castle = g.StandingCastle(owner);
+        for (int i = g.GetPlayerSerfs(owner).Count(s => s.SerfType == Serf.Type.Geologist); i < g.GeologistLimit(owner); i++)
+        {
+            var man = castle.Inventory.SpawnSerfGeneric();
+            man.SerfType = Serf.Type.Geologist;
+        }
+        uint site = Enumerable.Range(1, 90).Select(i => g.Map.PositionAddSpirally(w.Position, (uint)i)).First(p => g.OwnsSurveyStart(0, p) && g.CanSurvey(p));
+        Assert.AreEqual(sent, g.OrderSurvey(owner, site, false, out var geologist) == Game.SurveyResult.Sent);
+        if (sent) Assert.AreEqual(g.Map.IsleAt(w.Position), g.Map.IsleAt(geologist.Position));
+        g.Close();
+    }
+
+    // Rule 76: settlers come from the castle alone, so an island with a warehouse needs the ship for them as well.
+    [TestMethod]
+    [DataRow(75, false)]
+    [DataRow(76, true)]
+    public void AnIslandWithAWarehouseStillGetsSettlers(int rules, bool come)
+    {
+        var (m, home, q, w) = Island(rules: rules);
+        var g = m.Game;
+        foreach (var store in new[] { q.Inventory, w.Inventory })
+            while (store.CallOutSerf(Serf.Type.Generic) is { } man) { man.SerfType = Serf.Type.Dead; g.DeleteSerf(man); }
+        var site = g.PlaceBuilding(Inland(g, q), House.Sawmill, g.GetPlayer(0));
+        site.DoneLeveling();
+        var road = AdvisorPlaythroughTests.RoadTo(g, g.GetPlayer(0), g.Map.MoveDownRight(q.Position), g.Map.MoveDownRight(site.Position));
+        Assert.IsTrue(g.BuildRoad(road, g.GetPlayer(0)));
+        Assert.IsGreaterThan(0, g.SettlersNeeded(q.Index, null));
+        var ship = Launch(g, g.SeaPlaceOf(home.Index).Water);
+        ship.SetOut(home.Index, q.Index);
+        Assert.AreEqual(come, Until(m, 900, () => ship.Settlers > 0));
+        g.Close();
+    }
+
+    // Rule 76: a tower that no road reaches lacks its knights for good. They come once and wait in the warehouse.
+    [TestMethod]
+    public void ATowerWithoutARoadDoesNotDrawKnightsForEver()
+    {
+        var (m, home, q, w) = Island(rules: 76);
+        var g = m.Game;
+        var tower = Place(g, House.Tower, Enumerable.Range(30, 900).Select(i => g.Map.PositionAddSpirally(q.Position, (uint)i))
+            .First(p => g.Map.IsleAt(p) == g.Map.IsleAt(q.Position) && g.CanBuildBuilding(p, House.Tower, g.GetPlayer(0))));
+        for (int i = 0; i < 45; i++) { var k = g.CreateSerf(); k.Player = 0; g.AddKnight(k); k.SerfType = Serf.Type.Knight0; k.Muster(home.Inventory, home.Position); }
+        var ship = Launch(g, g.SeaPlaceOf(home.Index).Water);
+        ship.SetOut(home.Index, q.Index);
+        int Over() => g.UnassignedKnights(0).Count(k => k.IdleInStockInventoryIndex == q.Inventory.Index || k.IdleInStockInventoryIndex == w.Inventory.Index);
+        m.Advance(60000);
+        int then = Over();
+        Assert.IsGreaterThanOrEqualTo(6, then);
+        m.Advance(40000);
+        Assert.AreEqual(then, Over(), $"tower lacks {tower.KnightsMissing}");
+        Assert.IsLessThanOrEqualTo(6 + tower.KnightsMissing, then);
+        g.Close();
+    }
+
+    // Rule 76: a site whose builder is gone for good asks again.
+    [TestMethod]
+    [DataRow(75, false)]
+    [DataRow(76, true)]
+    public void ASiteAsksAgainWhenItsBuilderIsGone(int rules, bool again)
+    {
+        var (m, home, q, w) = Island(rules: rules);
+        var g = m.Game;
+        var site = g.PlaceBuilding(Inland(g, q), House.Sawmill, g.GetPlayer(0));
+        site.DoneLeveling();
+        site.SerfRequestGranted();
+        Connect(m, q, site);
+        m.Advance(9000);
+        Assert.AreEqual(again, site.HasSerf || !site.SerfRequested ||
+            g.Serfs.Any(s => s.SerfType == Serf.Type.Builder && s.IsRelatedTo(site.FlagIndex, Direction.None)));
+        g.Close();
+    }
+
+    // Rule 76: what is unloaded by hand goes past a full quay to the warehouse.
+    [TestMethod]
+    [DataRow(75, true)]
+    [DataRow(76, true)]
+    [DataRow(76, false)]
+    public void WhatIsUnloadedByHandPassesAFullQuay(int rules, bool road)
+    {
+        var (m, home, q, w) = Island(road, rules);
+        var g = m.Game;
+        m.Advance(3000);
+        var ship = Launch(g, g.SeaPlaceOf(q.Index).Water);
+        ship.Auto = false;
+        Assert.IsTrue(m.Apply(0, [40, 9, ship.Index, q.Index, 0]));
+        for (int i = 0; i < 600 && !ship.Ready; i++) m.Advance(500);
+        Assert.IsTrue(ship.Ready);
+        foreach (var good in new[] { Good.Plank, Good.Stone, Good.Steel })
+        {
+            q.Inventory.SetCountOf(good, 16);
+            Assert.IsTrue(m.Apply(0, [40, 7, q.Index, (uint)good, 16]));
+        }
+        ship.Cargo[(int)Good.Coal] = ship.Plan[(int)Good.Coal] = 4;
+        uint before = w.Inventory.GetCountOf(Good.Coal);
+        Assert.IsTrue(m.Apply(0, [40, 5, ship.Index, (uint)Good.Coal, 1]));
+        for (int i = 0; i < 400; i++) m.Advance(500);
+        bool passes = rules == 76 && road;
+        Assert.AreEqual(passes ? 1 : 4, ship.Cargo[(int)Good.Coal]);
+        if (passes) Assert.AreEqual(before + 3, w.Inventory.GetCountOf(Good.Coal), "all of it is in the warehouse");
         g.Close();
     }
 

@@ -115,7 +115,7 @@ internal sealed partial class BrowserView
             if (node.Travel is < 0 or >= 81 || !node.Visible || node.Opacity < .5f ||
                 node.Walker is not { } walker || node.Feet is not { } feet ||
                 walker.SerfState is not (Serf.State.Walking or Serf.State.Transporting or Serf.State.FreeWalking
-                    or Serf.State.KnightFreeWalking or Serf.State.StoneCutterFreeWalking) ||
+                    or Serf.State.KnightFreeWalking or Serf.State.StoneCutterFreeWalking or Serf.State.Ashore) ||
                 walker.SerfType == Serf.Type.Sailor && walker.SerfState == Serf.State.Transporting) continue;
 
             int direction = node.Travel / 9 % 6;

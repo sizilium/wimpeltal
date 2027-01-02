@@ -32,8 +32,7 @@ internal readonly record struct TreeBypass(Vector2 Arrival, Vector2 Departure)
 
     internal static TreeBypass For(Game game, Serf worker, Direction direction)
     {
-        if (worker.SerfState is not (Serf.State.FreeWalking or Serf.State.StoneCutterFreeWalking
-            or Serf.State.KnightFreeWalking)) return default;
+        if (!worker.RoamsFree) return default;
         uint tile = worker.Position;
         // The first axe stroke starts at the tree itself. All other trees
         // on the lumberjack's way out and back are ordinary obstacles.

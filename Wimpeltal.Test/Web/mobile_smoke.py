@@ -1037,7 +1037,7 @@ def check(browser, name):
 
     bounds = setup_bounds()
     assert q("#setup-less").inner_text()=="<" and q("#setup-more").inner_text()==">"
-    siege = setup.locator(".setup-tribock")
+    siege = setup.locator(".setup-tribock:not(.setup-ships)")
     assert siege.get_attribute("aria-pressed") == "false"
     siege.tap()
     assert siege.get_attribute("aria-pressed") == "true"
