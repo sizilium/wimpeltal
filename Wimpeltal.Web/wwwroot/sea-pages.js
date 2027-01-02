@@ -7,7 +7,9 @@ import { goodIcon, stockRow, menuGlyph, constructionPriority, describeKnight, sp
 import { localText } from "./locales.js";
 
 const PLANK = 7, STEEL = 11, BOARDS = 12, BARS = 3;
-const ORDER = [6, 7, 9, 12, 10, 13, 11, 14, 24, 25, 26, 0, 1, 2, 3, 4, 5];
+// Knights and archers cross the sea like goods, by the choice of the military menu.
+const KNIGHTS = 33, BOWS = 34;
+const ORDER = [KNIGHTS, BOWS, 6, 7, 9, 12, 10, 13, 11, 14, 24, 25, 26, 0, 1, 2, 3, 4, 5];
 const SHIP = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 21h24l-4 7H8zM16 21V4M16 5c5 2 8 6 8 12h-8M13 9c-3 2-5 5-5 8h5"/></svg>';
 function el(tag, style, text) {
     const node = document.createElement(tag);
@@ -106,10 +108,17 @@ function yard(store, sheets, t, invoke, [, , , staff, house, why, ship, work, bo
     return head;
 }
 
+const label = (t, item) => item === KNIGHTS ? sea("knights") : item === BOWS ? sea("archers") : t(...goods[item]);
+const picture = (sheets, item) => item === KNIGHTS ? sprite(sheets, 15, 21) : item === BOWS ? sprite(sheets, 24, 1) : goodIcon(sheets, item);
+
 // Accept with a number, refuse, or send to the other end of the route: the words of the castle.
 const modes = () => [localText("Aufnehmen","Accept","Accetta","Accepter","Aceptar","Ontvangen"),
     localText("Sperren","Stop","Blocca","Bloquer","Bloquear","Stoppen"),
     localText("Aussenden","Send out","Invia","Expédier","Enviar","Versturen")];
+// More men than ever stand ready: all of them leave.
+// A harbour is no barracks.
+const most = (item, pile) => item === KNIGHTS ? 6 : item === BOWS ? 3 : pile;
+const SEND = 17;
 const MARKS = ["", '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="8" cy="8" r="5.6"/><path d="M4.2 11.8 11.8 4.2"/></svg>',
     '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 12.5 3.5M6 3.2h6.8V10"/></svg>'];
 let picked = -1, pending = null, chosen = null;
@@ -135,15 +144,15 @@ function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ..
         const body = el("div", "sea-page");
         const bar = el("div", "ship-progress quay-room");
         const grid = el("div", "quay-goods");
-        for (const good of ORDER) if (stock.has(good)) {
+        for (const good of ORDER) if (stock.has(good) && (good < KNIGHTS || stock.get(good)[2] >= 0)) {
             const tile = el("button");
             tile.type = "button";
             tile.dataset.good = good;
             tile.disabled = house < 0;
-            tile.dataset.tip = t(...goods[good]);
+            tile.dataset.tip = label(t, good);
             const number = el("span");
             number.append(el("strong"), el("small"));
-            tile.append(goodIcon(sheets, good), number, el("i", "quay-mark"));
+            tile.append(picture(sheets, good), number, el("i", "quay-mark"));
             tile.onclick = () => { picked = picked === good ? -1 : good; delete store.dataset.sea; harbour(store, sheets, t, invoke, invoke("DistributionValues", "workplace")); store.querySelector(`[data-good="${good}"]`)?.focus({ preventScroll: true }); };
             tile.setAttribute("aria-pressed", String(picked === good));
             grid.append(tile);
@@ -162,22 +171,25 @@ function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ..
         if (!ranks.firstChild) ranks.append(el("strong", "", "0"));
         body.append(bar, guard, grid);
         if (mode >= 0 && house >= 0) {
-            const row = el("div", "quay-modes"), good = picked;
+            const good = picked, men = good >= KNIGHTS, row = el("div", men ? "quay-modes men" : "quay-modes");
             row.setAttribute("role", "group");
-            row.setAttribute("aria-label", t(...goods[good]));
+            row.setAttribute("aria-label", label(t, good));
             modes().forEach((name, i) => {
+                // Nobody is turned away at the gate.
+                if (men && i === 1) return;
                 const b = el("button");
                 b.type = "button";
+                b.dataset.mode = i;
                 b.innerHTML = MARKS[i];
                 b.append(el("span", "", name));
                 b.setAttribute("aria-pressed", String(mode === i));
                 b.onclick = () => {
                     if (mode === i) return;
                     pending = null;
-                    if (!invoke("SeaAction", 34, house, good, i)) return;
+                    if (!(men ? invoke("SeaAction", 7, house, good, i ? SEND : 0) : invoke("SeaAction", 34, house, good, i))) return;
                     chosen = { house, good, mode: i, until: Date.now() + 2500 };
                     harbour(store, sheets, t, invoke, invoke("DistributionValues", "workplace"));
-                    store.querySelectorAll(".quay-modes button")[i]?.focus({ preventScroll: true });
+                    store.querySelector(`.quay-modes [data-mode="${i}"]`)?.focus({ preventScroll: true });
                 };
                 row.append(b);
             });
@@ -187,9 +199,9 @@ function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ..
             const row = el("div", "quay-keep"), count = el("strong");
             const of = picked;
             let later = 0;
-            // In steps of two. An odd number of an older match goes to the next even one.
+            // In steps of two, archers one by one. An odd number of an older match goes to the next even one.
             const set = way => {
-                const now = +count.textContent, value = Math.min(pile, Math.max(0, (way > 0 ? now + 2 : now - 1) & ~1));
+                const now = +count.textContent, value = Math.min(most(of, pile), Math.max(0, of === BOWS ? now + way : (way > 0 ? now + 2 : now - 1) & ~1));
                 const mine = pending = { house, good: of, value, until: Date.now() + 2500 };
                 // Holding counts on. One order at the end is enough.
                 clearTimeout(later);
@@ -199,7 +211,7 @@ function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ..
             const step = (sign, by) => {
                 const b = el("button", "", sign);
                 b.type = "button";
-                b.setAttribute("aria-label", sign + " " + t(...goods[of]));
+                b.setAttribute("aria-label", sign + " " + label(t, of));
                 let wait = 0, ran = false;
                 const rest = () => { clearTimeout(wait); wait = 0; };
                 const again = () => { if (!b.isConnected || b.disabled) return rest(); ran = true; set(by); wait = setTimeout(again, 110); };
@@ -211,12 +223,13 @@ function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ..
                 return b;
             };
             const text = el("span");
-            text.append(el("b", "", t(...goods[picked])), " ", sea("keep"));
+            text.append(el("b", "", label(t, picked)));
+            row.dataset.tip = sea("keep");
             const adjust = el("div", "quay-adjust");
             adjust.append(step("−", -1), count, step("+", 1));
             row.append(text, adjust);
             body.append(row);
-        } else if (house >= 0 && mode < 0) body.append(el("p", "quay-hint", sea("pickGood")));
+        }
         store.replaceChildren(body);
     }
     store.querySelector(".quay-room").style.setProperty("--done", 100 * used / space + "%");
@@ -233,7 +246,7 @@ function harbour(store, sheets, t, invoke, [, , , , house, used, space, pile, ..
     if (keep) {
         keep.textContent = stock.get(picked)[1];
         keep.previousSibling.disabled = !stock.get(picked)[1];
-        keep.nextSibling.disabled = stock.get(picked)[1] >= pile;
+        keep.nextSibling.disabled = stock.get(picked)[1] >= most(picked, pile);
     }
     return head;
 }

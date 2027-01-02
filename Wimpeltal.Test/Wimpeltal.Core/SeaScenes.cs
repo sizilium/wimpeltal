@@ -122,6 +122,9 @@ public class SeaScenes
         Assert.IsTrue(Until(match, 900, () => second.Phase == ShipPhase.Anchored));
         Keep(game, "P2taken", second.Position);
         Assert.IsTrue(match.Apply(0, [40, 7, away.Index, (uint)Resource.Type.Coal, 6]));
+        // Men aboard would go across at once. Without them the ship waits for the goods.
+        Assert.IsTrue(match.Apply(0, [40, 5, ship.Index, Ship.Knights, 0]));
+        Assert.IsTrue(Until(match, 400, () => ship.Troops.Count == 0));
         Assert.IsTrue(match.Apply(0, [40, 3, ship.Index, harbour.Index, away.Index]));
         Assert.IsTrue(Until(match, 900, () => ship.WaitsFor() is { Count: > 0 }));
         Keep(game, "P3waits", ship.Position);

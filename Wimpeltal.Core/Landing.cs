@@ -24,6 +24,25 @@ internal sealed partial class Ship
     internal const int PlankTicks = 80;
     const int RunUpPace = 320;
 
+    // Where the plank lies on the rail beside the stem, in units of the map from the middle of the ship. See ship-landing.js.
+    const float RailX = 35.4f, RailY = 9.2f, RailHigh = 17.4f;
+
+    // Somebody on the plank, drawn from his field. back: 0 on the beach, 1 at the rail. facing: up the plank.
+    internal System.Numerics.Vector2 PlankFeet(uint field, float back, out float lift, out System.Numerics.Vector2 facing)
+    {
+        var map = game.Map;
+        back = Math.Clamp(back, 0, 1);
+        var (offset, heading, _) = Pose();
+        var (sx, sy) = map.GroundStep(Position, Shore);
+        var beach = new System.Numerics.Vector2(sx, sy) - offset;
+        float c = MathF.Cos(heading), s = MathF.Sin(heading), side = c * beach.Y - s * beach.X < 0 ? -RailY : RailY;
+        var plank = new System.Numerics.Vector2(c * RailX - s * side, s * RailX + c * side) - beach;
+        facing = new(plank.X, plank.Y * .625f);
+        lift = back * (RailHigh - 4 * ((int)map.GetHeight(Shore) - (int)map.GetHeight(Position)));
+        var (fx, fy) = map.GroundStep(field, Shore);
+        return new(fx + back * plank.X, .625f * (fy + back * plank.Y) - 4 * ((int)map.GetHeight(Shore) - (int)map.GetHeight(field)) - lift);
+    }
+
     internal bool Assaults => !Recall && game.HostileHouse(Foe, Owner) != null;
 
     void ForgetBeach()
@@ -333,6 +352,7 @@ public partial class Game
             if (ship.House == harbour.Index && !AreAllies(ship.Owner, by)) ship.LeaveHarbour();
         if (Ships.Find(s => s.Index == place.Ship) is not { } guest || !AreAllies(guest.Owner, by)) place.Ship = 0;
         Array.Clear(place.Wanted);
+        Array.Clear(place.Garrison);
         Array.Clear(place.Freight);
         foreach (var serf in GetSerfsAtPosition(gate).Concat(GetSerfsAtPosition(Map.MoveDownRight(gate))).ToArray())
         {
@@ -420,26 +440,24 @@ internal partial class Serf
         stateData.Walking.WaitCounter = 0;
     }
 
-    // How deep he stands in the surf, in pixels of the map. feet: from his field to his feet.
-    internal float Wading(System.Numerics.Vector2 feet)
+    // Between ship and beach he walks over the plank. feet: from his field to his feet; they are moved there.
+    internal bool OnPlank(ref System.Numerics.Vector2 feet, out float lift, out System.Numerics.Vector2 facing)
     {
-        if (PartyShip is not { Shore: not Ship.None } ship) return 0;
+        (lift, facing) = (0, default);
+        if (PartyShip is not { Shore: not Ship.None, Beaching: 2 } ship) return false;
         var map = Game.Map;
         bool wet = map.IsInWater(Position);
-        if (!wet && Position != ship.Shore) return 0;
+        if (!wet && Position != ship.Shore) return false;
         var (ax, ay) = Ship.PlaceOf(map, Position);
         var (bx, by) = Ship.PlaceOf(map, wet ? ship.Shore : map.Move(ship.Shore, SurfStep(map, ship)));
         var way = new System.Numerics.Vector2(bx - ax, (by - ay) * .625f) / Ship.Unit;
         float far = way.LengthSquared(), t = System.Numerics.Vector2.Dot(feet, way) / far;
-        if (Math.Abs(feet.X * way.Y - feet.Y * way.X) / far > .3f) return 0;
-        return Depth(wet ? 1 - t : t);
-    }
-
-    // 0 on the beach, 1 on the field in the water.
-    internal static float Depth(float way)
-    {
-        float t = Math.Clamp((way - .28f) / .5f, 0, 1);
-        return 5.2f * t * t * (3 - 2 * t);
+        if (Math.Abs(feet.X * way.Y - feet.Y * way.X) / far > .4f) return false;
+        float back = wet ? 1 - t : t;
+        if (back <= 0) return false;
+        feet = ship.PlankFeet(Position, back, out lift, out facing);
+        if (!wet) facing = -facing;
+        return true;
     }
 
     // From the beach into the water on the side of the ship.
@@ -572,9 +590,19 @@ internal partial class Serf
         PickUp();
     }
 
+    // Rule 75: who was called back before the duel began turns round at the gate.
+    bool CalledBack(Building goal)
+    {
+        if (!Game.RulesV75 || goal.Player == Player || PartyShip is not { Recall: true }) return false;
+        Counter = 0;
+        SetLostState();
+        return true;
+    }
+
     // At the gate of a harbour, which is taken like a post.
     bool EnterHarbour(Building harbour)
     {
+        if (CalledBack(harbour)) return true;
         if (harbour.IsColonySite)
         {
             if (Game.AreAllies(harbour.Player, Player)) return false;
@@ -588,6 +616,8 @@ internal partial class Serf
         if (harbour.Player != Player)
         {
             if (Game.AreAllies(harbour.Player, Player)) return false;
+            // Rule 75: on the day it opens its guards may still be on their way inside.
+            if (Game.RulesV75 && harbour.SiteGuards > 0) { Counter = 32; return true; }
             if (Game.StoredDefender(harbour) != null)
             {
                 SetState(State.KnightEngagingBuilding);

@@ -358,6 +358,7 @@ internal sealed partial class Ship
             return;
         }
         if (Route.Count == 0) { WaitForWay(); return; }
+        if (game.RulesV75) Reconsider();
         var (gx, gy) = PlaceOf(Route[^1]);
         int left = Length(gx - X, gy - Y), final = FinalCourse;
         if (Route.Count == 1 && left < 20 * Unit && Speed <= 340)
@@ -373,6 +374,8 @@ internal sealed partial class Ship
             Route.Clear();
             Rudder = 0;
             Loose = false;
+            // Only aside for another ship: the voyage is not over.
+            if (game.RulesV75 && Destination != None && !LiesAt(Destination)) { Speed = Waiting = 0; return; }
             if (final >= 0 && Lane != Quay) Haul(Quay); else Arrive();
             return;
         }
@@ -512,6 +515,7 @@ internal sealed partial class Ship
         if (before / patience == Waiting / patience) return;
         Clear = Lookout(out var other);
         if (other == null) return;
+        if (game.RulesV75) { Meet(other); return; }
         if (FindWay(Destination, true, Destination == Lane ? QuayCourse : -1, out int arrival) is { Count: > 0 } way)
         {
             var old = (Route, QuayCourse);
@@ -537,6 +541,18 @@ internal sealed partial class Ship
         Waiting += StepTicks;
         if (Waiting < 6 * Global.TICKS_PER_SEC) return;
         Waiting = 0;
+        if (game.RulesV75)
+        {
+            if (SomeonePasses()) return;
+            int berth = FinalGoal;
+            if (WayOn(out int course) is { } ahead)
+            {
+                Route = ahead;
+                if (berth >= 0) QuayCourse = course;
+            }
+            else Destination = None;
+            return;
+        }
         int final = Destination == Lane ? QuayCourse : -1;
         if ((FindWay(Destination, true, final, out int arrival) ?? FindWay(Destination, false, final, out arrival)) is { } on)
         {

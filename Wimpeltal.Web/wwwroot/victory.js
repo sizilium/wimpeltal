@@ -1,4 +1,5 @@
 import { drawMapSite, territoryOpacity } from "./map-site.js";
+import { landPicture } from "./minimap.js";
 import { menuGlyph } from "./construction.js";
 import { browserText } from "./language.js";
 import { localText } from "./locales.js";
@@ -184,18 +185,19 @@ export function replayTitle() {
 // picture and lets an event select the first sample that includes its effects.
 export function showReplay(host, replay, clock, sync) {
     if (!replay?.frames?.length) return;
-    const {width:w,height:h,frames}=replay;
+    const {width:w,height:h,frames,columns,rows}=replay;
     const canvas=document.createElement("canvas"), range=document.createElement("input");
     const time=document.createElement("output"), row=document.createElement("div");
     row.className="realm-replay";
     const title=replayTitle();
     canvas.setAttribute("aria-label",title);
-    // One sample is 3 high and as wide as the land needs.
-    const aspect=replay.aspect||w/h, cw=aspect*h*3/w, left=x=>Math.round(x*cw*2)/2;
-    canvas.width=Math.round(w*cw*2); canvas.height=h*6;
+    // One unit is about one pixel of the page. The picture has more, like the minimap.
+    const aspect=replay.aspect||w/h, high=h*3, wide=aspect*high, sharp=devicePixelRatio>1.5 ? 4 : 3;
+    const tw=wide/columns, th=high/rows;
+    canvas.width=Math.round(wide*sharp); canvas.height=high*sharp;
     host.classList.toggle("wide",aspect>2);
     const c=canvas.getContext("2d");
-    c.scale(2,2);
+    c.scale(sharp,sharp);
     range.type="range"; range.min=0; range.max=frames.length-1;
     range.setAttribute("aria-label",title);
     const play=document.createElement("button");
@@ -203,9 +205,30 @@ export function showReplay(host, replay, clock, sync) {
     row.append(canvas,play,range,time);
     if (frames.length===1) play.disabled=range.disabled=true;
     host.append(row);
-    const colors=[];
-    for (const p of replay.players) colors[1+p.slot]=p.color;
-    const land=["#205379","#338dae","#71904e","#688858","#b59a54","#a28757","#888886","#d2d8da"];
+    const colors=[], teams=[];
+    for (const p of replay.players) {
+        colors[1+p.slot]=p.color;
+        c.fillStyle=p.color;
+        teams[1+p.slot]=[1,3,5].map(i=>parseInt(c.fillStyle.slice(i,i+2),16));
+    }
+    const land=Uint8Array.from(atob(replay.land),v=>v.charCodeAt(0)), ground=landPicture(columns,rows,land);
+    const realm=document.createElement("canvas");
+    realm.width=w; realm.height=h;
+    const realms=realm.getContext("2d"), tint=realms.createImageData(w,h);
+    // Every sample stands for one tile of the staggered map.
+    const spots=Array.from({length:w*h},(_,i)=>{
+        const row=Math.floor(Math.floor(i/w)*rows/h);
+        return [(Math.floor(i%w*columns/w)-(row&1)*.5)*tw,row*th];
+    });
+    // The roads of today. A picture of the past shows those that were there already.
+    const roads=[], known=new Uint8Array(w*h);
+    for (let i=0;i<columns*rows;i++) {
+        const path=land[4*i+2]&7, col=i%columns, row=Math.floor(i/columns);
+        if (!path) continue;
+        const x=Math.round(col*w/columns)%w, y=Math.round(row*h/rows)%h;
+        roads.push([(col-(row&1)*.5)*tw,row*th,path,y*w+x]);
+        for (const [dx,dy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]) known[(y+dy+h)%h*w+(x+dx+w)%w]=1;
+    }
     const types=[10,11,21,22,24];
     let timer;
     function draw(n,entry) {
@@ -214,36 +237,44 @@ export function showReplay(host, replay, clock, sync) {
             const v=cells.charCodeAt(i), code=v&31;
             return code>=27 ? 1+(v>>5) : code%9;
         };
-        const sites=[];
+        const sites=[], used=i=>{const code=cells.charCodeAt(i)&31; return code>=9;};
         for (let i=0;i<cells.length;i++) {
-            const v=cells.charCodeAt(i), code=v&31, owner=code%9, kind=Math.floor(code/9);
-            const x=left(i%w), wide=left(i%w+1)-x, y=Math.floor(i/w)*3;
-            if (code>=27) {
-                const color=colors[1+(v>>5)];
-                c.fillStyle=color;
-                c.fillRect(x,y,wide,3);
-                sites.push({x,y,code,color});
-                continue;
-            }
-            c.fillStyle=land[v>>5];
-            c.fillRect(x,y,wide,3);
-            if (owner) {
-                c.globalAlpha=territoryOpacity(ownerAt,owner,i%w,Math.floor(i/w),w,h);
-                c.fillStyle=colors[owner];
-                c.fillRect(x,y,wide,3);
-                c.globalAlpha=1;
-            }
-            if (kind) {
-                c.fillStyle=kind===2 ? "#fff0bc" : "#493a29";
-                c.fillRect(x+(wide-kind)/2,y+1,kind,kind);
-            }
+            const code=cells.charCodeAt(i)&31, owner=ownerAt(i), team=teams[owner];
+            tint.data.set(team ? [...team,255*territoryOpacity(ownerAt,owner,i%w,Math.floor(i/w),w,h)] : [0,0,0,0],4*i);
+            if (code>=18) sites.push({i,code,color:colors[owner] ?? "#efddbc"});
         }
-        for (const {x,y,code,color} of sites.sort((a,b)=>a.code-b.code))
-            drawMapSite(c,x+cw/2,y+1.5,types[code-27],color,code===31 ? 5 : 3.2,1);
+        realms.putImageData(tint,0,0);
+        c.imageSmoothingQuality="high";
+        c.drawImage(ground,-tw,-th/2,ground.width*tw/2,ground.height*th);
+        c.drawImage(realm,-wide/w/2,-high/h/2,wide,high);
+        // The samples lie on the corners of the picture: close the last half at its right and lower edge.
+        c.drawImage(realm,0,0,1,h,wide-wide/w/2,-high/h/2,wide/w,high);
+        c.drawImage(realm,0,0,w,1,-wide/w/2,high-high/h/2,wide,high/h);
+        c.beginPath();
+        for (const [x,y,path,i] of roads) {
+            const col=i%w, near=used(i) || used(col ? i-1 : i) || used(col<w-1 ? i+1 : i) || used(i>=w ? i-w : i) || used(i+w<cells.length ? i+w : i);
+            if (!near) continue;
+            if (path&1) { c.moveTo(x,y); c.lineTo(x+tw,y); }
+            if (path&2) { c.moveTo(x,y); c.lineTo(x+tw/2,y+th); }
+            if (path&4) { c.moveTo(x,y); c.lineTo(x-tw/2,y+th); }
+        }
+        // And roads that are gone by now.
+        for (let i=0;i<cells.length;i++) if (!known[i] && used(i)) {
+            const col=i%w;
+            for (const n of [col<w-1 ? i+1 : -1,col ? i+w-1 : -1,i+w,col<w-1 ? i+w+1 : -1])
+                if (n>=0 && n<cells.length && !known[n] && used(n)) { c.moveTo(...spots[i]); c.lineTo(...spots[n]); }
+        }
+        c.lineCap="round";
+        c.strokeStyle="#392817"; c.lineWidth=1.7; c.stroke();
+        c.strokeStyle="#f3c47c"; c.lineWidth=.85; c.stroke();
+        for (const {i,code,color} of sites.sort((a,b)=>a.code-b.code)) {
+            const [x,y]=spots[i];
+            drawMapSite(c,x,y,types[code-27] ?? 1,color,code<27 ? 1.5 : code===31 ? 4.6 : 3,.8);
+        }
         const mark=sync?.(current.seconds,entry);
         if (mark?.cell>=0) {
             c.beginPath();
-            c.arc((mark.cell%w+.5)*cw,(Math.floor(mark.cell/w)+.5)*3,9,0,Math.PI*2);
+            c.arc(...spots[mark.cell],9,0,Math.PI*2);
             c.strokeStyle="#11281d"; c.lineWidth=3.5; c.stroke();
             c.strokeStyle="#ffe27a"; c.lineWidth=1.8; c.stroke();
         }

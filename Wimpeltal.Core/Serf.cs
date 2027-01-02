@@ -9744,9 +9744,10 @@ namespace Wimpeltal
                     // Rule 61: whoever was inside a burning house has fled. Before, the ruin
                     // still called its old garrison out, and the attacker fought the air.
                     bool deserted = Game.RulesV61 && building.IsBurning;
+                    if (CalledBack(building)) return;
 
                     if (!deserted && !Game.AreAllies(building.Player, Player) &&
-                        (building.HasActiveDefensivePatrol || building.IsColonySite && building.SiteGuards > 0))
+                        (building.HasActiveDefensivePatrol || (building.IsColonySite || Game.RulesV75 && building.BuildingType == Building.Type.Harbour) && building.SiteGuards > 0))
                     {
                         Counter = 32;
                         return;

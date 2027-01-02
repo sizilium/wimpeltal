@@ -64,7 +64,7 @@ internal sealed partial class BrowserView
         var store = docked ? game.GetBuilding(ship.House).Inventory : null;
         var text = new StringBuilder($"{id},{(int)ship.Phase},{(ship.CanStop ? 1 : 0)},{(ship.Auto && !ship.Unrouted ? 1 : 0)},{(docked ? 1 : 0)},{ship.Home},{ship.Partner},{ship.Settlers},{ship.SettlersWanted},{ShipHarbours(ui, ship).Count}");
         bool home = docked && store.Player == ui.Player.Index && !game.IsOutpost(ship.House);
-        text.Append($",{ship.Troops.Count},{ship.KnightsWanted},{(docked && store.Player == ui.Player.Index ? ship.KnightsAshore(store) : 0)},{(ship.CanFound ? 1 : 0)},{(!home ? 0 : ship.Equipping ? 2 : 1)},{(ship.Landing ? 1 : 0)}");
+        text.Append($",{ship.Troops.Count},{ship.KnightsWanted},{(docked && store.Player == ui.Player.Index ? ship.KnightsAshore(store) : 0)},{(ship.CanFound ? 1 : 0)},{(!home ? 0 : ship.Equipping ? 2 : 1)},{(ship.Supplying ? 1 : 0)}");
         // Steering by hand: at the helm, sails set, heading in 128 points; steps of damage, 1 while it is
         // being mended or 2 while boards or steel are missing at its own quay, and the nearest own harbour that could do it.
         text.Append($",{(ship.Helm ? 1 : 0)},{ship.Sails},{ship.Heading * 128 / Ship.Circle},{ship.Damage},{(ship.Damage > 0 && docked && store.Player == ui.Player.Index ? ship.Mend > 0 || ship.CanMend(store) ? 1 : 2 : 0)},{RepairHarbour(ui, ship)}");
@@ -78,6 +78,12 @@ internal sealed partial class BrowserView
         // Its route ends at the harbour of an ally: 1 with a load of its own choice, 2 without.
         bool gives = ship.Gives && game.GetBuilding(ship.Home) is { } from && from.Player == ui.Player.Index && from.HasInventory();
         text.Append($",{(!gives ? 0 : ship.Gift.Sum() > 0 ? 1 : 2)}");
+        // An attack under way: 1 sailing there, 2 going ashore, 3 fighting, 4 coming back, and how far:
+        // the fields still to sail, or how many of a hundred are where they should be.
+        int men = ship.Troops.Count + ship.Party.Count;
+        int stage = ship.Beaching == 2 && ship.MenAshore && ship.Recall ? 4 : ship.Beaching == 2 && ship.Assaults ? ship.Troops.Count > 0 ? 2 : 3 :
+            ship.Beaching == 2 && ship.MenAshore ? 4 : ship.Assaults && ship.Shore != Ship.None ? 1 : 0;
+        text.Append($",{stage},{(stage switch { 1 => (int)game.Map.Distance(ship.Position, ship.Shore), 2 => 100 * ship.Party.Count / Math.Max(1, men), 4 => 100 * ship.Troops.Count / Math.Max(1, men), _ => 0 })}");
         // What lies in the stores on the same roads comes to the quay when it is wanted.
         // An ally's quay gives nothing away by hand.
         var bank = gives ? game.GetBuilding(ship.Home).Inventory : store?.Player == ui.Player.Index ? store : null;

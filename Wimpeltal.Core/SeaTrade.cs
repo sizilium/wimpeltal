@@ -38,6 +38,8 @@ internal sealed partial class Ship
         Partner = partner;
         Auto = true;
         Fresh = false;
+        // Men who were taken aboard by hand go to the other end of the route, not ashore again.
+        if (game.RulesV75 && !ally && Phase == ShipPhase.Docked && Troops.Count + Archers > 0 && House == home) Approach(partner);
         if (!Helm) return;
         // The mate takes over the wheel. Without a way to the quays the sails come down first.
         ApproachNext();

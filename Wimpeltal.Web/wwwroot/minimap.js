@@ -229,7 +229,7 @@ function markScale(tile) { return Math.max(.52, Math.min(1, tile / 2.2)); }
 
 // Centre each terrain sample at the corresponding staggered map vertex.
 // A second, half-step horizontal sample keeps sloped roads aligned.
-function paintGround() {
+function paintGround(world) {
     const {w, h, data, paletteBytes, teams, stale} = world;
     if (!world.ground) {
         const sheet = document.createElement("canvas");
@@ -275,6 +275,14 @@ function paintGround() {
     return sheet;
 }
 
+// The bare land for the chronicle: bytes as in mapOverview, without a palette. Nobody owns it.
+// Returns the picture, which is drawn from one tile left and half a tile above the corner.
+export function landPicture(w, h, bytes) {
+    const data = bytes.slice();
+    for (let i = 1; i < data.length; i += 4) data[i] = 0;
+    return paintGround({w, h, data, paletteBytes: 0, teams: [], stale: new Uint8Array(h).fill(1)});
+}
+
 function draw() {
     if (!world || panel.hidden || !canvas.clientWidth) return;
     const {w, h, data, paletteBytes} = world;
@@ -286,7 +294,7 @@ function draw() {
     const tw = cw / w, th = ch / h;
     const offsetX = (cw - w * tw) / 2, offsetY = (ch - h * th) / 2;
 
-    const ground = paintGround();
+    const ground = paintGround(world);
     const roads = new Path2D(), sites = [[],[],[],[]];
     const forest = new Path2D(), needles = new Path2D(), peaks = new Path2D();
     const relief = tw > 3.6 * density, size = Math.min(tw * .32, 7 * density);

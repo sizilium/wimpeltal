@@ -11,6 +11,7 @@ import { playerPortrait } from "./avatar.js";
 import { playerMark, playerMarkText } from "./player-marks.js";
 import { fingerSlider } from "./touch-slider.js";
 import { brassGauge } from "./gauge.js";
+import { buildingInfo } from "./workplace.js";
 
 let refreshTimer;
 // Orders of the menu use the indices behind the six guard settings.
@@ -219,6 +220,7 @@ export function prepareKnights(menu, host, t, invoke, sheets, drum) {
           <h3 class="swap-heading"><span id="swap-title">${swap}</span>
             <button type="button" class="info-mark" aria-describedby="swap-help">i</button></h3>
           <span id="swap-help" hidden>${rotation}</span>
+          <div class="swap-isles" role="group" aria-labelledby="swap-title" hidden></div>
           <div class="knight-swap" role="group" aria-labelledby="swap-title"></div>
           <div class="archer-swap" hidden>
             <button type="button" class="watch-swap" aria-describedby="archer-swap-help"><span>${swapArchers}</span></button>
@@ -340,6 +342,34 @@ export function prepareKnights(menu, host, t, invoke, sheets, drum) {
         pair.append(left,arrows,right);
         return pair;
     }
+    // Every island with a store exchanges its own knights. The picture is the house they come from.
+    let isle = -1, isles = "";
+    function showIsles() {
+        const data = invoke("DistributionValues","swap-isles") ?? [], row = get(".swap-isles");
+        const stores = [];
+        for (let i = 0; i < data.length; i += 4) stores.push(data.slice(i,i+4));
+        row.hidden = !stores.length || get(".swap-heading").hidden;
+        if (!stores.length) { isle = -1; isles = ""; return undefined; }
+        // The island on the screen comes first, otherwise the one of the castle.
+        if (!stores.some(s => s[0] === isle)) isle = (stores.find(s => s[3]) ?? stores[0])[0];
+        const key = stores.map(s => s[0] + "/" + s[1]) + "|" + isle;
+        if (key !== isles) {
+            isles = key;
+            const focused = row.contains(document.activeElement);
+            row.replaceChildren(...stores.map(([place,type],i) => {
+                const b = document.createElement("button"), info = buildingInfo(type), number = document.createElement("b");
+                b.type = "button";
+                number.textContent = i + 1;
+                b.append(sprite(sheets,info[0],info[1]),number);
+                b.setAttribute("aria-pressed",String(place === isle));
+                b.setAttribute("aria-label",swap + " · " + (i + 1));
+                b.onclick = () => { isle = place; invoke("SetDistributionValue","swap-isles",3,place); last = undefined; refresh(); };
+                return b;
+            }));
+            if (focused) row.querySelector("[aria-pressed=true]").focus({preventScroll:true});
+        }
+        return stores.find(s => s[0] === isle)[2];
+    }
     // One button per zone for knights, one for archers at all posts.
     const swaps = garrisonZones.map((zone,i) => {
         const button = document.createElement("button"), name = document.createElement("span");
@@ -349,7 +379,12 @@ export function prepareKnights(menu, host, t, invoke, sheets, drum) {
         button.setAttribute("aria-label",swap + " · " + name.textContent);
         button.append(swapPair(knightImage(sheets,1),knightImage(sheets,5)),name);
         button.dataset.zone = i;
-        button.onclick = () => { if (order(swapping,i)) drum?.(true); };
+        button.onclick = () => {
+            if (isle < 0 ? !order(swapping,i) : !invoke("SetDistributionValue","swap-isles",i,isle)) return;
+            drum?.(true);
+            last = undefined;
+            refresh();
+        };
         return button;
     });
     get(".knight-swap").append(...swaps.toReversed());
@@ -435,8 +470,9 @@ export function prepareKnights(menu, host, t, invoke, sheets, drum) {
             chosen = undefined;
             if (level >= 0) showPace(level);
         }
-        if (values.join() === last) return;
-        last = values.join();
+        const busy = showIsles(), state = values.join() + "/" + busy;
+        if (state === last) return;
+        last = state;
         const [knights, attackOrder, swapped, spirit, bars, mugs, filled, places, swords, shields, sets, , ...counts] = values;
         get(".army-size b").textContent = knights;
         showMorale(moraleDial, morale, spirit);
@@ -462,8 +498,9 @@ export function prepareKnights(menu, host, t, invoke, sheets, drum) {
         recruitTab.hidden = knightGroup.hidden && bowGroup.hidden;
         if (recruitTab.hidden && page === "recruit") turn("guard");
         for (const part of [get(".swap-heading"),get(".knight-swap")]) part.hidden = swapped < 0;
+        get(".swap-isles").hidden = swapped < 0 || busy === undefined;
         swaps.forEach((button,i) => {
-            button.disabled = swapped > 0 && !!(swapped & 1 << i);
+            button.disabled = swapped > 0 && busy === undefined ? !!(swapped & 1 << i) : !!(busy & 1 << i);
             button.classList.toggle("busy",button.disabled);
         });
         bowSwap.hidden = swapped < 0 || !(swapped & 8);

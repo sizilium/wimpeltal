@@ -198,6 +198,12 @@ function open(data,fromLetter=false) {
     draw(data);
     timer=setInterval(refresh,300);
 }
+// The next one from the buttons beside the toolbar.
+export const wagonChosen=()=>selected?.kind==="own"?selected.id:0;
+export function showWagon(id) {
+    if(!send("ShowWagon",id))return;
+    open(send("SiegeInfo","own",id));
+}
 function refresh() {
     if(!selected || document.hidden)return;
     const data=send("SiegeInfo",selected.kind,selected.id);

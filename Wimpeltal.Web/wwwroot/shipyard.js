@@ -5,7 +5,7 @@
 // and always faces the viewer, as every house of the valley does.
 import { Mesh, M, STAGE } from "./ship-model.js";
 import { mat } from "./ship.js";
-import { POSE, BARE, REST as IDLE } from "./ship-people.js";
+import { POSE, BARE, REST as IDLE, flyingGull, sittingGull } from "./ship-people.js";
 import { createCards, plane } from "./sea-cards.js";
 
 const { sin, cos, PI, max, min, abs, hypot, floor, round, exp } = Math;
@@ -234,9 +234,12 @@ export function assembleYard(r, { api, assemble, track, time, step = 0, calm }) 
         figures.push({ rope: points });
     }
 
-    // A gull sits on the ridge of the shed until the hull hits the water.
-    const away = launching ? max(0, t - LAUNCH.plunge - .2) * calm : 0;
-    if (away < 4 && raise >= 1) figures.push({ at: [shed[0] - 1 + 20 * away, shed[1] + 9 - 9 * away, shed[2] + 43.5 + 17 * away], column: away ? 12 + (floor(time * 7) & 1) : 18, row: 6, near: 4 });
+    // A gull sits on the ridge of the shed until the hull hits the water, and comes back after a round.
+    if (raise >= 1) {
+        const seat = [shed[0] - 1, shed[1] + 9, shed[2] + 43.5], whole = LAUNCH.end - LAUNCH.plunge - .5, since = launching && calm ? t - LAUNCH.plunge - .2 : 0;
+        const fly = t => flyingGull(seat, [.5 * shed[0], .5 * shed[1], shed[2] + 62], t, whole);
+        figures.push({ ...(fly(since) || sittingGull(seat, since > 0 && fly(whole - .01).flip)), near: 4 });
+    }
 
     // ---- People ----
     const crew = crewOf(r, time, step, calm);
@@ -245,10 +248,15 @@ export function assembleYard(r, { api, assemble, track, time, step = 0, calm }) 
     const shelf = (px, y) => [px, y, slip(px) + 13.4], hands = (r.staffed ?? true) && raise >= 1;
     if (ship && !launching && hands) {
         // Everybody has a place of work and one of rest. Before the scaffold stands both are on the ground.
-        const high = scaffold > .7, shelves = (px, y) => high ? shelf(px, y) : on(px, y);
+        // They climb up and down between the two and are never set there all at once.
+        const high = scaffold > .7;
+        crew.rise = calm && crew.rise !== undefined ? clamp(crew.rise + (high ? .7 : -.7) * step) : high ? 1 : 0;
+        const climbing = crew.rise > 0 && crew.rise < 1;
+        const shelves = (px, y) => on(px, y).map((v, i) => mix(v, shelf(px, y)[i], crew.rise));
         const idle = (p, kind) => figures.push({ at: W(p), ...IDLE[kind] });
         const act = (i, goal, place, work, rest) => {
             const { p, doing, a } = crew.send(i, goal), q = place(...p);
+            if (climbing && place === shelves) { man(q, -PI / 2 * Math.sign(p[1]), POSE.climb + (floor(crew.rise * 9) & 1)); return; }
             if (doing === "walk") man(q, a, POSE.walk + (floor(time * 6 + i) & 3));
             else if (doing === "work") work(q);
             else if (doing === "rest") rest(q);

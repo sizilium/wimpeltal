@@ -297,7 +297,13 @@ internal sealed partial class BrowserView
         // changing the cadence or memory budget of the recorded history.
         if (game.WinningPlayer < 0 && game.GameTime > territory[^1].Time)
             frames.Add(new { seconds = game.GameTime, data = Convert.ToBase64String(TerritoryCells(game)) });
-        return new { width = replayWidth, height = replayHeight,
+        // The land itself as on the minimap, one sample for every tile.
+        int columns = (int)game.Map.Columns, rows = (int)game.Map.Rows;
+        var land = new uint[columns * rows];
+        for (int row = 0; row < rows; row++)
+            game.Map.ReadOverview(game, OverviewPosition(game.Map, replayOrigin, 0, row), land.AsSpan(row * columns, columns));
+        return new { width = replayWidth, height = replayHeight, columns, rows,
+            land = Convert.ToBase64String(System.Runtime.InteropServices.MemoryMarshal.AsBytes<uint>(land)),
             // The samples are square, the land is not: a tile is 32 by 20.
             aspect = game.Map.Columns * 32.0 / (game.Map.Rows * 20),
             players = game.Players.Select(p => new { slot = (int)p.Index, color = Rgb(p) }).ToArray(), frames };

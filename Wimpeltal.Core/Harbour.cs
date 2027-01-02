@@ -40,7 +40,7 @@ internal sealed partial class Ship
                 game.RecordShipped(this, good, aboard: true);
             }
         }
-        else if (Cargo[good] > 0 && game.HarbourRoom(store, (Good)good) > 0)
+        else if (Cargo[good] > 0 && game.HarbourRoom(store, (Good)good) > 0 && !StaysAboard(store, (Good)good))
         {
             --Cargo[good];
             store.PushResource((Good)good);
@@ -49,11 +49,21 @@ internal sealed partial class Ship
         Lift = NextLift(store, own, out LiftAboard);
     }
 
+    // Rule 75: what this quay refuses, or sends away itself, a ship on its route does not put down here
+    // as long as the other end takes it.
+    bool StaysAboard(Inventory store, Good good)
+    {
+        if (!game.RulesV75 || !Auto || Unrouted || House != Home && House != Partner) return false;
+        uint other = House == Home ? Partner : Home;
+        if (!game.OpenHarbour(other, Owner) || game.GetBuilding(other).Inventory is not { } there || there.Blocks(good)) return false;
+        return store.Blocks(good) || game.Sends(store, good) && !game.Sends(there, good);
+    }
+
     int NextLift(Inventory store, bool own, out bool aboard)
     {
         aboard = false;
         for (int good = 0; good < Goods; good++)
-            if (Cargo[good] > Plan[good] && game.HarbourRoom(store, (Good)good) > 0) return good;
+            if (Cargo[good] > Plan[good] && game.HarbourRoom(store, (Good)good) > 0 && !StaysAboard(store, (Good)good)) return good;
         if (!own || Free <= 0) return -1;
         aboard = true;
         // The good that is missing most, so that no pile waits for another one.
@@ -274,12 +284,13 @@ internal sealed partial class Ship
         bool own = store.Player == Owner, lends = Lends(store), outpost = game.IsOutpost(House);
         var demand = Wishes(other);
         var spare = lends ? game.SpareGoods(House, other, guest: own ? null : this) : null;
-        int room = Hold - Troops.Count - Archers;
+        PlanMen(other);
+        int room = Hold - (Ferries ? Math.Max(Troops.Count, KnightsWanted) + Math.Max(Archers, ArchersWanted) : Troops.Count + Archers);
         for (int good = 0; good < Goods; good++)
         {
             Plan[good] = Math.Min(demand[good], Aboard(good));
             // What finds no room ashore stays aboard and takes its place there.
-            if (Cargo[good] > Plan[good] && game.HarbourRoom(store, (Good)good) <= 0) Plan[good] = Cargo[good];
+            if (Cargo[good] > Plan[good] && (game.HarbourRoom(store, (Good)good) <= 0 || StaysAboard(store, (Good)good))) Plan[good] = Cargo[good];
             room -= Plan[good];
         }
         for (bool more = lends; more && room > 0;)
@@ -301,13 +312,16 @@ internal sealed partial class Ship
         // The hull first, as long as boards and steel can come.
         if (Mend > 0 || Damage > 0 && own && !outpost && Stay < (Damage > 1 ? 600 : 90)) return;
         if (Lift >= 0 || NextLift(store, lends, out _) >= 0 || Settlers != SettlersWanted && Stay < 240) return;
-        int useful = 0;
-        for (int good = 0; good < Goods; good++) useful += Math.Min(Cargo[good], demand[good]);
-        int fetch = game.Fetchable(other, House, this);
+        if (MenMissing && Stay < 120) return;
+        int useful = 0, men = Ferries ? Troops.Count + Archers : 0, guard = MenToFetch(other);
+        for (int good = 0; good < Goods; good++)
+            useful += Cargo[good] > 0 && StaysAboard(store, (Good)good) ? Cargo[good] : Math.Min(Cargo[good], demand[good]);
+        int fetch = game.Fetchable(other, House, this) + guard;
         bool queue = game.Ships.Exists(s => s != this && s.House == House && s.Phase is ShipPhase.Anchored or ShipPhase.Sailing);
         // An idle ship waits again from the first good on, so that it does not sail for every single one.
         if (useful + Settlers + fetch == 0) Stay = Math.Min(Stay, 30);
-        if (useful >= 6 || Settlers >= 3 || useful + fetch >= 6 || Stay >= 75 && useful + Settlers + fetch > 0 || queue && Stay >= 30)
+        // Nobody keeps soldiers waiting.
+        if (men > 0 || guard > 0 && Stay >= 30 || useful >= 6 || Settlers >= 3 || useful + fetch >= 6 || Stay >= 75 && useful + Settlers + fetch > 0 || queue && Stay >= 30)
             Approach(other);
     }
 
@@ -451,24 +465,35 @@ public partial class Game
         else if (food > 0)
         {
             // One food is as good as another, so the ship brings what there is most of.
-            int there = foods.Sum(good => IsleStock(house, good));
+            var isleStock = IsleStocks(house);
+            int there = foods.Sum(good => isleStock[(int)good]);
             // What a ship of this harbour already has aboard stays the choice, or the crane would swap one for the other.
             var kind = foods.OrderByDescending(good => Ships.Where(s => s.Owner == harbour.Player && s.Auto && (s.Home == house || s.Partner == house)).Sum(s => Math.Max(0, s.Aboard((int)good))))
-                .ThenByDescending(good => Inventories.Where(s => s.Player == harbour.Player).Sum(s => (int)s.GetCountOf(good)) - IsleStock(house, good)).First();
-            if (there < food) goods[(int)kind] += food - there + IsleStock(house, kind);
+                .ThenByDescending(good => Inventories.Where(s => s.Player == harbour.Player).Sum(s => (int)s.GetCountOf(good)) - isleStock[(int)good]).First();
+            if (there < food) goods[(int)kind] += food - there + isleStock[(int)kind];
         }
         return goods;
     }
 
-    // On the quay and in the warehouses of the same island.
-    int IsleStock(uint house, Good good)
+    // On the quay and in the warehouses of the same island. From rule 75 on only where a road leads to:
+    // what lies in a warehouse behind a gap helps nobody here, and the ships must bring it.
+    int[] IsleStocks(uint house)
     {
         var harbour = GetBuilding(house);
-        int isle = Map.IsleAt(harbour.Position), count = 0;
+        int isle = Map.IsleAt(harbour.Position);
+        var sums = new int[Ship.Goods];
+        void Add(Inventory store) { foreach (int good in Ship.Urgency) sums[good] += (int)store.GetCountOf((Good)good); }
+        if (RulesV75 && harbour.Inventory is { } own && GetFlag(harbour.FlagIndex) is { } bank)
+        {
+            Add(own);
+            foreach (var store in SupplyStores(bank, out _, out _))
+                if (store != own) Add(store);
+            return sums;
+        }
         foreach (var store in Inventories)
             if (store.Player == harbour.Player && GetBuilding(store.Building) is { IsBurning: false } b && b.Inventory == store &&
-                Map.IsleAt(b.Position) == isle) count += (int)store.GetCountOf(good);
-        return count;
+                Map.IsleAt(b.Position) == isle) Add(store);
+        return sums;
     }
 
     // What may leave a harbour for another one. The wish of the player there comes before
@@ -480,6 +505,10 @@ public partial class Game
         bool colony = IsColony(from);
         var keep = colony ? ColonyStock(from, true) : null;
         var least = colony ? ColonyStock(from, false) : null;
+        // Rule 75: at home as well the sites come first, and a ship gets what is left on an accepting quay.
+        bool sitesFirst = RulesV75 && guest == null && !GetPlayer(store.Player).IsAI;
+        if (!colony && sitesFirst) least = SiteNeeds(from);
+        var land = colony || sitesFirst ? IsleStocks(from) : null;
         var wanted = SeaPlaceOf(to)?.Wanted;
         var there = GetBuilding(to)?.Inventory;
         foreach (int good in Ship.Urgency)
@@ -487,10 +516,15 @@ public partial class Game
             int count = (int)store.GetCountOf((Good)good);
             // A guest leaves what the ally wants to keep, and what it has just brought.
             if (guest != null && (count = guest.Gift[good] > 0 ? 0 : Math.Max(0, count - here.Wanted[good])) == 0) continue;
-            if (!colony) { spare[good] = count; continue; }
-            if (Sends(store, (Good)good)) { spare[good] = inland ? Math.Min(HarbourPile, IsleStock(from, (Good)good)) : count; continue; }
+            if (Sends(store, (Good)good) && (colony || sitesFirst))
+            {
+                // What lies on the quay already is the ship's. From the warehouse only what the sites can do without.
+                spare[good] = !inland ? count : Math.Min(HarbourPile, RulesV75 ? Math.Max(count, land[good] - least[good]) : land[good]);
+                continue;
+            }
+            if (!colony) { spare[good] = sitesFirst ? Math.Clamp(land[good] - least[good], 0, count) : count; continue; }
             bool wish = wanted != null && there != null && wanted[good] > there.GetCountOf((Good)good);
-            int left = IsleStock(from, (Good)good) - here.Wanted[good] - (wish ? least : keep)[good];
+            int left = land[good] - here.Wanted[good] - (wish ? least : keep)[good];
             spare[good] = Math.Clamp(left, 0, inland ? HarbourPile : count);
         }
         return spare;
@@ -506,7 +540,7 @@ public partial class Game
         // Another ship at that quay, or on its way there, takes its share first.
         int taken = Ships.Count(s => s != asking && s.Auto && s.House == other && (s.Home == house || s.Partner == house) &&
             SeaPlaceOf(other).Ship == s.Index) * Ship.Hold;
-        int[] keep = asking.House == other ? ColonyStock(other, true) : null;
+        int[] keep = asking.House == other ? ColonyStock(other, true) : null, land = keep == null ? null : IsleStocks(other);
         foreach (int good in Ship.Urgency)
         {
             int less = Math.Min(taken, goods[good]);
@@ -514,7 +548,7 @@ public partial class Game
             taken -= less;
             // At the quay of the colony the cargo may still be meant for it.
             if (asking.House == house) goods[good] += Math.Max(0, asking.Aboard(good));
-            else if (keep != null) goods[good] += Math.Clamp(IsleStock(other, (Good)good) + asking.Aboard(good) - SeaPlaceOf(other).Wanted[good] - keep[good],
+            else if (keep != null) goods[good] += Math.Clamp(land[good] + asking.Aboard(good) - SeaPlaceOf(other).Wanted[good] - keep[good],
                 0, Math.Max(0, asking.Aboard(good)));
         }
         return goods;
@@ -540,14 +574,21 @@ public partial class Game
             space = Math.Max(space, Math.Min(Ship.Hold - 1, swap));
             bulky = Math.Max(bulky, space);
         }
+        // A rival asks for what its plan needs on the quay itself.
+        bool fetched = RulesV75 && !GetPlayer(harbour.Player).IsAI && Array.Exists(place.Wanted, n => n > 0) && !IsOutpost(house);
+        var land = needs != null || fetched ? IsleStocks(house) : null;
+        var incoming = fetched ? IncomingGoods(harbour.FlagIndex) : null;
         // First what is asked for, then the surplus of a colony in the room that is left.
         for (int pass = 0; pass < (surplus == null ? 1 : 2); pass++)
         foreach (int good in Ship.Urgency)
         {
-            int coming = (int)store.GetCountOf((Good)good), inland = needs == null ? 0 : IsleStock(house, (Good)good) - coming;
+            int coming = (int)store.GetCountOf((Good)good), inland = land == null ? 0 : land[good] - coming;
             foreach (var ship in Ships)
                 if (ship != asking && ship.Auto && ship.Cargo[good] > 0 && ship.House == house) coming += ship.Cargo[good];
-            int wish = Math.Min(HarbourPile, place.Wanted[good] + Math.Max(0, (needs?[good] ?? 0) - inland)) - coming;
+            if (incoming != null) coming += incoming[good];
+            // Rule 75: what the warehouse beside the quay can give for the wish comes from there, not also by sea.
+            int need = needs?[good] ?? 0, wanted = place.Wanted[good] - (fetched ? Math.Min(place.Wanted[good], Math.Max(0, inland - need)) : 0);
+            int wish = Math.Min(HarbourPile, wanted + Math.Max(0, need - inland)) - coming;
             if (pass == 1) wish = Math.Max(wish, Math.Min(HarbourPile - coming, surplus[good])) - demand[good];
             wish = Math.Min(wish, IsHarbourStaple((Good)good) ? space : Math.Min(space, bulky));
             if (wish <= 0 || store.Blocks((Good)good) || Sends(store, (Good)good)) continue;
@@ -652,6 +693,18 @@ public partial class Game
         return false;
     }
 
+    // A ship on its route takes this good away from here, and the other end lets it ashore.
+    bool Collected(SeaPlace place, uint owner, Good good)
+    {
+        foreach (var ship in Ships)
+        {
+            if (ship.Owner != owner || !ship.Auto || ship.Home != place.House && ship.Partner != place.House) continue;
+            uint other = ship.Home == place.House ? ship.Partner : ship.Home;
+            if (OpenHarbour(other, owner) && GetBuilding(other).Inventory is { } there && !there.Blocks(good) && !Sends(there, good)) return true;
+        }
+        return false;
+    }
+
     // Everything that yards and harbours ask of the roads, once per pass of the stores.
     void ServeHarbours()
     {
@@ -679,8 +732,16 @@ public partial class Game
             }
             // What shall be sent lies ready for the next ship.
             if (RulesV74 && store.Shared != 0)
+            {
+                // Rule 75: the warehouse gives only what the sites of the island can do without, and only for a ship that takes it.
+                // What lies on the quay stays there. The stock inland is not emptied for a route that does not exist.
+                var land = RulesV75 ? IsleStocks(place.House) : null;
+                var needs = land == null ? null : IsColony(place.House) ? ColonyStock(place.House, false) : SiteNeeds(place.House);
                 for (int good = 0; good < Ship.Goods; good++)
-                    if (Sends(store, (Good)good)) place.Freight[good] = HarbourPile;
+                    if (Sends(store, (Good)good))
+                        place.Freight[good] = land == null ? HarbourPile : Math.Min(HarbourPile, Math.Max((int)store.GetCountOf((Good)good),
+                            Collected(place, harbour.Player, (Good)good) ? land[good] - needs[good] : 0));
+            }
             bool outpost = IsOutpost(place.House);
             if (outpost) continue;
             // A stock that the owner wishes for on this quay is fetched as well.

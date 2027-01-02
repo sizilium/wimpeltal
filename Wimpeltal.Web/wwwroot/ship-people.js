@@ -6,7 +6,7 @@ import { grip } from "./work-arm.js";
 
 const { sin, cos, PI, abs } = Math;
 export const CELL = 22, FOOT = [11, 19];
-export const COLUMNS = 20, ROWS = 17;
+export const COLUMNS = 20, ROWS = 18;
 const bearings = [0, PI / 2, -PI / 2];   // to the right, to the viewer, away
 
 // Hands are map units from the feet, in the direction of the face for the side view.
@@ -30,6 +30,8 @@ function boot(part, view) {
     const on = t < .54 ? STRIDE * (.27 - t) : -STRIDE * .27 * cos(PI * swing), lift = t < .54 ? 0 : 1.1 * sin(PI * swing);
     return view ? [0, ((view === 1 ? .55 : -.55) * on * .7 - lift) / scale] : [on / scale * .8, -lift / scale];
 }
+// Passengers on deck: three views of each rank, then of the archers, in the last row.
+export const aboardCell = (view, kind) => ({ column: 3 * kind + view, row: ROWS - 1 });
 // Bareheaded is only who cheers, stoops for the hat or stands: three views of each side by side.
 const WITHOUT_HAT = [POSE.stand, POSE.hail, POSE.hail + 1, POSE.cheer, POSE.stoop];
 export const bareCell = (pose, view) => ({ column: 3 * Math.max(0, WITHOUT_HAT.indexOf(pose)) + view, row: BARE });
@@ -69,22 +71,46 @@ function hammer(c, x, y, angle) {
     c.restore();
 }
 
-// Knitted cap of a sailor, over the head of the figure.
-function cap(c, view, x, y, colour) {
-    c.save(); c.translate(x, y);
-    const g = c.createLinearGradient(-2, -2, 2, 1.5);
-    g.addColorStop(0, colour[0]); g.addColorStop(.55, colour[1]); g.addColorStop(1, colour[2]);
-    c.beginPath();
-    c.moveTo(-2.25, .75); c.quadraticCurveTo(-2.4, -1.9, 0, -2.25); c.quadraticCurveTo(2.4, -2, 2.25, .75); c.closePath();
-    c.fillStyle = g; c.fill(); c.strokeStyle = "#141c28"; c.lineWidth = .38; c.stroke();
-    // Ribs of the wool and a rolled edge. No bobble and nothing white: that was Father Christmas.
-    c.strokeStyle = colour[2]; c.lineWidth = .2;
-    for (const rib of [-1.1, 0, 1.1]) { c.beginPath(); c.moveTo(rib * .35, -2); c.quadraticCurveTo(rib * 1.15, -1, rib * 1.1, .6); c.stroke(); }
-    c.beginPath(); c.moveTo(-2.3, .6); c.quadraticCurveTo(0, 1.15, 2.3, .6);
-    c.strokeStyle = "#141c28"; c.lineWidth = 1.45; c.stroke(); c.strokeStyle = colour[3]; c.lineWidth = .9; c.stroke();
+// Head scarf of a sailor, tied like a pirate's: tight over the skull, a fold above the eyes,
+// a knot with two ends. view 0 to the right (knot behind), 1 to the viewer (beside the ear), 2 away.
+function scarf(c, view, x, y) {
+    const [light, mid, dark, edge] = ["#e8594a", "#c22f2b", "#7d1719", "#2c0d10"];
+    c.save(); c.translate(x, y); c.lineJoin = c.lineCap = "round";
+    const fill = (path, width = .36) => { c.fill(path); c.strokeStyle = edge; c.lineWidth = width; c.stroke(path); };
+    const ends = () => {
+        const [kx, ky] = view === 2 ? [0, .9] : view === 1 ? [-2.35, .55] : [-2.35, .7];
+        c.fillStyle = mid;
+        fill(new Path2D(view === 2 ? "M-.2.9Q-1.6 2-1.7 4.3L-.5 3.7Q-.1 2.3.3 1.1Z" : `M${kx} ${ky}Q-4 1.1-4.7 3L-3.3 3.1Q-2.6 2-2 1Z`));
+        c.fillStyle = dark;
+        fill(new Path2D(view === 2 ? "M.1.9Q1.3 1.9 1.1 3.7L.2 3.1Q0 2-.3 1.1Z" : `M${kx} ${ky}Q-3.1 2.2-3 4.1L-1.9 3.4Q-1.9 2-1.9 1Z`));
+        c.fillStyle = light; const knot = new Path2D(); knot.ellipse(kx, ky, .8, .62, .3, 0, 7); fill(knot);
+    };
+    if (view < 2) ends();
+    const g = c.createLinearGradient(-2, -2.2, 2, 1.4);
+    g.addColorStop(0, light); g.addColorStop(.5, mid); g.addColorStop(1, dark);
+    c.fillStyle = g;
+    fill(new Path2D(view === 2 ? "M-2.35.9Q-2.6-2.2 0-2.3Q2.6-2.2 2.35.9Q0 1.9-2.35.9Z" : "M-2.4.95Q-2.6-2.2 0-2.3Q2.6-2.2 2.4.6Q0 .15-2.4.95Z"));
+    // White dots, and the fold above the eyes.
+    c.fillStyle = "#fff1e0";
+    for (const [u, v] of [[-1.35, -.75], [-.1, -1.55], [1.2, -.85], [.05, -.35]]) { c.beginPath(); c.arc(u, v, .25, 0, 7); c.fill(); }
+    if (view < 2) { c.beginPath(); c.moveTo(-2.3, .6); c.quadraticCurveTo(0, -.2, 2.3, .25); c.strokeStyle = dark; c.lineWidth = .28; c.stroke(); }
+    else ends();
     c.restore();
 }
-const caps = [["#5b7fae", "#2f4f7c", "#1a2c49", "#456a9b"], ["#6d8290", "#40525f", "#242f38", "#5a707e"], ["#4f6fa0", "#27436d", "#15253f", "#3b5f92"]];
+
+// An archer on a voyage: a green hood, and the tall bow beside him.
+function bowman(c, view) {
+    const edge = "#16240f", y = -18.9 * scale, x = (view ? 0 : .35) * scale, hand = view === 2 ? -3.9 : view ? 3.9 : 3.3;
+    c.save(); c.lineJoin = c.lineCap = "round";
+    const g = c.createLinearGradient(-2.6, -2.6, 2.4, 2); g.addColorStop(0, "#8fbf52"); g.addColorStop(.5, "#4f8433"); g.addColorStop(1, "#274a1e");
+    c.fillStyle = g; c.strokeStyle = edge; c.lineWidth = .36;
+    const hood = new Path2D(view === 2 ? "M-2.7 2.4Q-3-2.5 0-3Q3-2.5 2.7 2.4Q0 3.5-2.7 2.4Z" : view ? "M-2.8 2.5Q-3.2-2.6 0-3Q3.2-2.6 2.8 2.5L1.9 1.9Q2.1-.9 0-1Q-2.1-.9-1.9 1.9Z" : "M-2.9 2.5Q-4-1.9-.4-3Q2.2-3 2.5-.6Q.2-1 .1 1.9Z");
+    c.save(); c.translate(x, y); c.fill(hood); c.stroke(hood); c.restore();
+    const bow = new Path2D(`M${hand - .5}-14.6Q${hand + 2.9}-7.4 ${hand - .5}-.3`);
+    for (const [colour, w] of [["#2c170d", 1.05], ["#c98a3e", .6]]) { c.strokeStyle = colour; c.lineWidth = w; c.stroke(bow); }
+    c.beginPath(); c.moveTo(hand - .5, -14.6); c.lineTo(hand - .5, -.3); c.strokeStyle = "#f2e6c8"; c.lineWidth = .2; c.stroke();
+    c.restore();
+}
 
 // Shipwrights at rest: seated with a mug, drinking, arms crossed, a hand above the eyes.
 function resting(c, team, name) {
@@ -131,16 +157,16 @@ export function paintPeople(team, density) {
         const h = hands(pose, view);
         operator(c, [0, 0], bearings[view], 0, team, gait, h, bend, row === BARE ? "bare" : true);
         if (pose === 10 || pose === 11) hammer(c, (h[0][0] + h[1][0]) / 2, (h[0][1] + h[1][1]) / 2, pose === 10 ? -2.1 : .25);
-        if (crew && pose !== 9) cap(c, view, (2.22 * bend * (view ? 0 : 1) + (view ? 0 : .35)) * scale, (-18.9 + 2.15 * bend) * scale + .1, caps[team % 3]);
+        if (crew && pose !== 9) scarf(c, view, (2.22 * bend * (view ? 0 : 1) + (view ? 0 : .35)) * scale, (-18.9 + 2.15 * bend) * scale + .1);
     });
 
-    // The porters of a harbour: they walk and carry like those on the roads, under the cap of the crew.
-    const sailorCap = (view, up = 0) => cap(c, view, (view ? 0 : .35) * scale, -18.9 * scale + .1 + up, caps[team % 3]);
+    // The porters of a harbour: they walk and carry like those on the roads, under the scarf of the crew.
+    const sailorScarf = (view, up = 0) => scarf(c, view, (view ? 0 : .35) * scale, -18.9 * scale + .1 + up);
     for (let view = 0; view < 3; ++view) for (const pose of AT_EASE) {
         const { column, row } = plainCell(pose, view);
         cell(column, row, () => {
             operator(c, [0, 0], bearings[view], 0, team, 0, hands(pose, view), 0, true);
-            sailorCap(view);
+            sailorScarf(view);
         });
     }
     for (let view = 0; view < 3; ++view) for (let step = 0; step < STEPS; ++step) {
@@ -150,7 +176,7 @@ export function paintPeople(team, density) {
             cell(column, row, () => {
                 const up = -.25 * abs(sin(2 * PI * part));
                 operator(c, [0, up], bearings[view], 0, team, 0, h, 0, true, false, boots);
-                sailorCap(view, up);
+                sailorScarf(view, up);
             });
         }
         for (let rank = 0; rank < 5; ++rank) {
@@ -158,6 +184,11 @@ export function paintPeople(team, density) {
             cell(column, row, () => operator(c, [0, -.25 * abs(sin(2 * PI * part))], bearings[view], rank, team, 0, null, 0, false, false, boots));
         }
     }
+    for (let view = 0; view < 3; ++view) for (let kind = 0; kind < 6; ++kind) cell(aboardCell(view, kind).column, ROWS - 1, () => {
+        if (kind < 5) return operator(c, [0, 0], bearings[view], kind, team, 0, null);
+        operator(c, [0, 0], bearings[view], 0, team, 0, hands(POSE.stand, view), 0, true);
+        bowman(c, view);
+    });
     for (const [name, { column, row }] of Object.entries(REST)) cell(column, row, () => resting(c, team, name));
 
     // Small things: drop, splash, cap in the air, shard, bottle, chip, dog (4), gull (3), flag bundle.
@@ -184,9 +215,9 @@ export function paintPeople(team, density) {
         c.rotate(.5); c.fillStyle = g; c.strokeStyle = "#3a2015"; c.lineWidth = .26; c.lineJoin = "round";
         c.beginPath(); c.moveTo(-2.1, .1); c.lineTo(-1.1, -.15); c.lineTo(-1.5, -.45); c.lineTo(.6, -.5); c.lineTo(2.2, -.2); c.lineTo(1.1, .05); c.lineTo(1.6, .35); c.lineTo(-.9, .4); c.closePath(); c.fill(); c.stroke(); });
     for (let i = 0; i < 5; ++i) cell(6 + i, 6, () => dog(c, i));
-    for (let i = 0; i < 3; ++i) cell(11 + i, 6, () => gull(c, i));
+    GULL_CELLS.forEach(([i, j], frame) => cell(i, j, () => gull(c, frame)));
     cell(14, 6, () => { const g = c.createLinearGradient(0, -12, 0, 2); g.addColorStop(0, "#f0cf94"); g.addColorStop(.5, "#a9763f"); g.addColorStop(1, "#4d2f19"); c.fillStyle = g; c.fillRect(-11, -12, 22, 16); });
-    for (let i = 0; i < 4; ++i) cell(15 + i, 6, () => i < 2 ? cat(c, i) : i === 2 ? cat(c, 2) : gull(c, 3));
+    for (let i = 0; i < 4; ++i) cell(15 + i, 6, () => i < 3 ? cat(c, i) : gull(c, -1));
     // The tally board of the harbour master.
     cell(19, 6, () => { c.fillStyle = "#8a5526"; c.strokeStyle = "#3a2015"; c.lineWidth = .4; c.fillRect(-1.7, -3.4, 3.4, 4); c.strokeRect(-1.7, -3.4, 3.4, 4); c.fillStyle = "#fff3d2"; c.fillRect(-1.25, -2.9, 2.5, 3.1); c.strokeStyle = "#7d6a54"; c.lineWidth = .28; for (let y = -2.3; y < 0; y += .75) { c.beginPath(); c.moveTo(-.9, y); c.lineTo(.9, y); c.stroke(); } });
     return canvas;
@@ -231,24 +262,92 @@ function dog(c, frame) {
     c.restore();
 }
 
+// Gulls. The sheet has little room: four places of a wing beat from the side, and gliding
+// towards the viewer and away. Everything between is turned on the screen.
+const GULL = .62, GULL_CELLS = [[13, 6], [12, 6], [11, 6], [15, 7], [18, ROWS - 1], [19, ROWS - 1]], BEAT = [0, 1, 2, 1, 0, 3];
+// How far the inner and the outer wing are raised.
+const WINGS = [[.3, -.1], [.42, .1], [1, .76], [-.25, -.65], [.3, -.1], [.3, -.1]];
+const soft = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+export const sittingGull = (at, flip) => ({ at, column: 18, row: 6, size: GULL, near: 3, flip });
+// A round over the water: up from its seat, around the middle, and back. null while it sits.
+// seat and middle in map units, way 1 or -1, whole in seconds.
+export function flyingGull(seat, middle, t, whole, way = 1, wide = 30) {
+    if (!(t > 0 && t < whole)) return null;
+    const place = t => {
+        const a = way * (3 * PI * t / whole + .3) + (way > 0 ? PI : 0), out = soft(t / 2.4) * soft((whole - t) / 2.6), up = soft(t / 2) * soft((whole - t) / 3.4);
+        const goal = [middle[0] + wide * cos(a), middle[1] + .8 * wide * sin(a), middle[2] + 2.5 * sin(1.7 * a)];
+        return goal.map((q, i) => seat[i] + (i === 2 ? 2.4 : 0) + (q - seat[i]) * (i === 2 ? up : out));
+    };
+    const course = t => { const q = place(Math.min(whole, t + .06)), o = place(Math.max(0, t - .06)); return q.map((v, i) => v - o[i]); };
+    const p = place(t), [x, y, z] = course(t);
+    // It works its way up, glides, beats its wings a few times, and brakes before it sits down.
+    // Once it brakes it no longer turns round.
+    const brake = soft((t - whole + .9) / .6), beat = t * (t < 2.4 || brake ? 3.3 : 2.7), works = t < 2.4 || brake > 0 || Math.floor(beat) % 5 < 2;
+    const rise = z - .625 * y, flip = (t > whole - 1 ? course(whole - 1)[0] : x) < 0, side = brake > 0 || t < .5 || abs(x) > .8 * abs(y);
+    const frame = side ? works ? BEAT[Math.floor(beat * 6) % 6] : 0 : y > 0 ? 4 : 5;
+    const lean = side ? Math.max(-.6, Math.min(.6, Math.atan2(rise, abs(x)))) * (1 - brake) + .45 * brake : Math.atan2(x, abs(rise)) * (y > 0 ? 1 : -1);
+    if (works && side) p[2] -= .35 * sin(2 * PI * beat);
+    const [column, row] = GULL_CELLS[frame];
+    return { at: [p[0], p[1], p[2] - 8 * GULL], column, row, size: GULL, near: 3, flip: side && flip, turn: side && flip ? -lean : lean };
+}
+
+// Painted larger than it is, so that it stays sharp. frame as in GULL_CELLS, -1 sits.
 function gull(c, frame) {
-    c.lineJoin = "round";
-    if (frame === 3) {
+    const edge = "#566571", grey = ["#dbe5ea", "#b7c7d1", "#95a8b5"], tip = "#2a2f37";
+    c.lineJoin = c.lineCap = "round"; c.lineWidth = .5; c.strokeStyle = edge;
+    const paint = (path, fill, line = true) => { c.fillStyle = fill; c.fill(path); if (line) c.stroke(path); };
+    const slope = (x0, y0, x1, y1, ...list) => { const g = c.createLinearGradient(x0, y0, x1, y1); list.forEach((q, i) => g.addColorStop(i / (list.length - 1), q)); return g; };
+    if (frame < 0) {
         // On its feet, wings folded.
-        c.strokeStyle = "#e08a22"; c.lineWidth = .4; for (const x of [-.4, .4]) { c.beginPath(); c.moveTo(x, -1.2); c.lineTo(x, 0); c.stroke(); }
-        c.fillStyle = "#fbfdfb"; c.strokeStyle = "#46555f"; c.lineWidth = .35;
-        c.beginPath(); c.moveTo(-3, -1.6); c.quadraticCurveTo(-1, -3.4, .6, -3.1); c.quadraticCurveTo(.5, -4.9, 1.5, -4.9); c.quadraticCurveTo(2.5, -4.8, 2.2, -3.6); c.quadraticCurveTo(2, -1.1, .2, -1.1); c.quadraticCurveTo(-1.4, -1, -3, -1.6); c.fill(); c.stroke();
-        c.fillStyle = "#a9bac2"; c.beginPath(); c.moveTo(-3.2, -1.7); c.quadraticCurveTo(-.8, -3.2, .7, -2.5); c.quadraticCurveTo(-.3, -1.3, -3.2, -1.7); c.fill(); c.stroke();
-        c.fillStyle = "#f0a22e"; c.fillRect(2.3, -4.3, 1.1, .5); c.fillStyle = "#1c1a1c"; c.beginPath(); c.arc(1.6, -4.3, .22, 0, 7); c.fill();
+        c.scale(.84, .84);
+        for (const x of [-.5, .7]) for (const [q, w] of [[edge, .95], ["#f0a24a", .5]]) { c.beginPath(); c.moveTo(x, -2.4); c.lineTo(x + .1, -.3); c.lineTo(x + .9, -.2); c.strokeStyle = q; c.lineWidth = w; c.stroke(); }
+        c.strokeStyle = edge; c.lineWidth = .5;
+        paint(new Path2D("M-4.6-3.7L-7.4-2.5L-4-2.5Z"), tip);
+        paint(new Path2D("M-5.2-3.1Q-3.4-5.4-.6-5.9Q1.3-6.3 1.6-7.5Q1.7-9.5 3.4-9.5Q5.2-9.4 5.1-7.6Q5-6.4 4.5-5.2Q3.9-2.3.6-2Q-2.2-1.8-5.2-3.1Z"), slope(-1, -9, 2, -2, "#ffffff", "#f6f9f8", "#b9c9d0"));
+        paint(new Path2D("M-5.4-3Q-3-5.6.3-5.7Q2.5-5.3 2-4.2Q.2-2.5-5.4-3Z"), slope(-2, -6, 0, -2.5, ...grey));
+        c.beginPath(); c.moveTo(-3.4, -3.2); c.quadraticCurveTo(-.4, -3.2, 1.3, -4.2); c.strokeStyle = "#f4f8f9"; c.lineWidth = .38; c.stroke();
+        c.strokeStyle = edge; c.lineWidth = .36;
+        paint(new Path2D("M4.9-8.2L7.2-7.5Q7.3-6.9 6.7-6.9L4.9-7.1Z"), "#f6b32f");
+        c.fillStyle = "#1c1a1c"; c.beginPath(); c.arc(3.9, -8.1, .36, 0, 7); c.fill();
         return;
     }
-    c.translate(0, -6);
-    const lift = [-3, .2, 2.4][frame];
-    for (const s of [-1, 1]) {
-        c.beginPath(); c.moveTo(0, -.6); c.quadraticCurveTo(s * 2.4, lift * .9 - 1, s * 5.6, lift); c.quadraticCurveTo(s * 2.6, lift * .6 + .8, 0, .8); c.closePath();
-        c.fillStyle = s < 0 ? "#ffffff" : "#cfdbe0"; c.fill(); c.strokeStyle = "#46555f"; c.lineWidth = .35; c.stroke();
-        c.fillStyle = "#3b444c"; c.beginPath(); c.arc(s * 5.2, lift, .5, 0, 7); c.fill();
-    }
-    c.beginPath(); c.ellipse(0, .2, 2, .9, 0, 0, 7); c.fillStyle = "#fbfdfb"; c.fill(); c.stroke();
-    c.fillStyle = "#f0a22e"; c.fillRect(1.8, 0, .9, .5);
+    c.translate(0, -8); c.scale(.9, .9); c.lineWidth = .36;
+    // Forward, to its right, up: seen from above at the slant of the map.
+    const face = frame === 4 ? PI / 2 : frame === 5 ? -PI / 2 : 0, see = ([f, s, u]) => [f * cos(face) - s * sin(face), .625 * (f * sin(face) + s * cos(face)) - u];
+    const [inner, outer] = WINGS[frame];
+    const line = (list, close = true) => { const p = new Path2D(); list.forEach((q, i) => p[i ? "lineTo" : "moveTo"](...see(q))); if (close) p.closePath(); return p; };
+    const wing = s => {
+        // From the shoulder over the wrist to the tip; f forward, l along the wing.
+        const at = (f, l) => { const a = Math.min(l, 4.4), b = Math.max(0, l - 4.4); return [f, s * (.5 + a * cos(inner) + b * cos(outer)), .5 + a * sin(inner) + b * sin(outer)]; };
+        const front = [[1.7, 0], [2.1, 1.5], [2.5, 3], [2.65, 4.2], [2.4, 5.2], [1.8, 6.3], [.8, 7.7], [-.4, 9], [-1.7, 10]], rear = [[-2.1, 9.7], [-2, 8.6], [-1.6, 7], [-1.15, 5.4], [-1, 4.4], [-1.2, 3], [-1.6, 1.5], [-1.7, 0]];
+        const part = list => line(list.map(q => at(...q))), a = see(at(0, 1)), b = see(at(1, 1)), e = see(at(0, 2));
+        const top = s * ((b[0] - a[0]) * (e[1] - a[1]) - (b[1] - a[1]) * (e[0] - a[0])) > 0;
+        const p = see(at(1, 0)), q = see(at(0, 10));
+        paint(part([...front, ...rear]), top ? slope(...p, ...q, ...grey) : slope(...p, ...q, "#ffffff", "#e3ebee", "#b4c2ca"));
+        c.save(); c.clip(part([...front, ...rear]));
+        if (top) { c.strokeStyle = "#ffffff"; c.lineWidth = 1.3; c.stroke(line(rear.map(q => at(...q)), false)); }
+        paint(part([[1.6, 6.9], [-.2, 11], [-3, 11], [-2.4, 7.9]]), tip, false);
+        paint(part([[-.6, 9.1], [-1.1, 9.6], [-1.9, 9.3], [-1.3, 8.8]]), "#f4f8f9", false);
+        c.restore(); c.strokeStyle = edge; c.lineWidth = .36; c.stroke(part([...front, ...rear]));
+    };
+    const body = (from = 0) => {
+        if (!from) paint(line([[-2.4, -.5, 0], [-5.2, -1.5, .1], [-5.5, 0, .1], [-5.2, 1.5, .1], [-2.4, .5, 0]]), "#ffffff");
+        const round = [[-3, .7, 0], [-1.8, 1.15, 0], [-.4, 1.5, 0], [1, 1.5, .1], [2.3, 1.25, .3], [3.5, 1.35, .5]];
+        for (const grown of [.3, -.06]) {
+            c.fillStyle = grown > 0 ? edge : slope(-1, -2, .8, 1.8, "#ffffff", "#f8fbfa", "#a9bcc6");
+            c.beginPath();
+            for (let i = from; i + 1 < round.length; ++i) for (let j = 0; j < 5; ++j) {
+                const [f, r, u] = round[i].map((v, k) => v + (round[i + 1][k] - v) * j / 4), [x, y] = see([f, 0, u]);
+                c.moveTo(x, y); c.arc(x, y, r + grown, 0, 7);
+            }
+            c.fill();
+        }
+        c.lineWidth = .32; if (frame !== 5) paint(line([[4.3, -.5, .7], [6.5, 0, .1], [4.3, .5, .2]]), "#f6b32f");
+        c.fillStyle = "#1c1a1c";
+        for (const s of frame === 5 ? [] : face ? [-1, 1] : [1]) { const [x, y] = see([3.7, s * (face ? 1 : .75), 1]); c.beginPath(); c.arc(x, y, .3, 0, 7); c.fill(); }
+    };
+    if (face) { body(); wing(-1); wing(1); } else { wing(-1); body(); wing(1); }
+    // The grey back joins the wings, the head lies over it.
+    const [x, y] = see([.1, 0, face ? .6 : 1]); c.fillStyle = grey[0]; c.beginPath(); c.ellipse(x, y, face ? 1.5 : 1.75, face ? 1.25 : .62, 0, 0, 7); c.fill();
+    if (face) body(4);
 }

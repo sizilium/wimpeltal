@@ -95,7 +95,7 @@
 .result-page[data-result=victory] { position:relative; border-color:#f2c36b; }
 .result-page[data-result=victory] h2 { color:#ffde91; text-shadow:0 2px 6px #633315; }
 .realm-replay { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.25rem .7rem; }
-.game-menu .realm-replay canvas { width:auto; height:auto; justify-self:center; grid-column:1/-1; display:block; max-width:100%; max-height:35dvh; border:1px solid #c9a458; border-radius:8px; box-sizing:border-box; }
+.game-menu .realm-replay canvas { width:auto; height:auto; justify-self:center; grid-column:1/-1; display:block; max-width:100%; max-height:min(35dvh,36rem); border:1px solid #c9a458; border-radius:8px; box-sizing:border-box; }
 .game-menu .realm-replay button { display:grid; place-items:center; min-width:44px; min-height:44px; padding:0; }
 .realm-replay button svg { width:1.35rem; height:1.35rem; fill:currentColor; }
 .realm-replay button:disabled { opacity:.5; }

@@ -189,6 +189,7 @@ function Get-PassedTests([string[]]$ReceiptRoot = @((Join-Path $PSScriptRoot 'pu
             $passed.Remove("csharp|$($receipt.csharp.inputs)")
             continue
         }
+        if ($receipt.csharp.passed) { $passed["csharp|$($receipt.csharp.inputs)"] = $receipt.csharp.testedWith }
         if (!$receipt.package.buildJsonMatches -or !$receipt.package.contentSha256 -or
             'aot' -notin $receipt.package.runtimes -or 'lite' -notin $receipt.package.runtimes -or
             'tablet' -notin $receipt.package.runtimes -or ($receipt.verdict -eq 'partial' -and !$receipt.fromPublish)) { continue }

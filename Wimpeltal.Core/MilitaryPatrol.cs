@@ -309,7 +309,7 @@ internal partial class Serf
 
                 if (map.HasSerf(next))
                 {
-                    if (!returning && Game.GetSerfAtPosition(next) is { } enemy && PatrolOpponent(enemy, home))
+                    if ((!returning || site && Game.RulesV75) && Game.GetSerfAtPosition(next) is { } enemy && PatrolOpponent(enemy, home))
                     {
                         if (node.First == Direction.None)
                         {

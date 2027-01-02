@@ -173,6 +173,9 @@ function positionHome() {
         x = Math.min(map.right - size, overview ? overview.left - gap - size : stage.right);
         y = panel.top - gap - size;
     }
+    // On a narrow phone the buttons for ships and trebuchets stand in the same strip.
+    const fleet = document.querySelector("#fleet:not([hidden])")?.getBoundingClientRect();
+    if (fleet && x < fleet.right + gap && x + size > fleet.left && y < fleet.bottom && y + size > fleet.top) x = fleet.right + gap;
     home.style.left = (x - stage.left) + "px";
     home.style.top = (y - stage.top) + "px";
 }

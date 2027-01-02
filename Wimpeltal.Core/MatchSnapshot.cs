@@ -65,6 +65,12 @@ internal static class MatchSnapshot
                     data.Write(player.Recruiting);
                     data.Write(player.RecruitingPause);
                     foreach (int ticks in player.Swaps) data.Write(ticks);
+                    if (match.Game.RulesV75)
+                    {
+                        var islands = player.IsleSwapData();
+                        data.Write(islands.Length);
+                        foreach (int part in islands) data.Write(part);
+                    }
                 }
             }
             if (match.Game.RulesV47)
@@ -192,6 +198,12 @@ internal static class MatchSnapshot
                     player.Recruiting = data.ReadUInt32();
                     player.RecruitingPause = data.ReadUInt32();
                     for (int zone = 0; zone < player.Swaps.Length; zone++) player.RestoreSwap(zone, data.ReadInt32());
+                    if (match.Game.RulesV75)
+                    {
+                        var islands = new int[Math.Clamp(data.ReadInt32(), 0, 4 * 64)];
+                        for (int i = 0; i < islands.Length; i++) islands[i] = data.ReadInt32();
+                        player.RestoreIsleSwaps(islands);
+                    }
                 }
             }
             if (match.Game.RulesV47)
@@ -321,7 +333,7 @@ internal static class MatchSnapshot
     static readonly HashSet<string> Local =
     [
         // Follow from the ruleset or the mark. Worlds from before 2.3.177 stay readable.
-        "Game.BurnSiteRules", "Game.MerchantFlagRules", "Game.SupplyRules", "Game.StoreRules", "Game.RulesV39", "Game.RulesV40", "Game.RulesV41", "Game.MiddleAttackRules", "Game.RulesV43", "Game.RulesV44", "Game.RulesV45", "Game.RulesV46", "Game.RulesV47", "Game.RulesV48", "Game.RulesV49", "Game.RulesV50", "Game.RulesV51", "Game.RulesV52", "Game.RulesV53", "Game.RulesV54", "Game.RulesV55", "Game.RulesV56", "Game.RulesV57", "Game.RulesV58", "Game.CoopDepotRules", "Game.RulesV60", "Game.RulesV61", "Game.RulesV62", "Game.DirectGrading", "Game.RulesV63", "Game.RulesV64", "Game.RulesV65", "Game.RulesV66", "Game.RulesV67", "Game.RulesV68", "Game.RulesV69", "Game.RulesV70", "Game.RulesV71", "Game.RulesV73", "Game.RulesV74", "Game.HomeSites", "Game.stonesAfloat", "Game.Ships", "Game.Drift", "Game.SeaPlaces", "Game.SeaPlans", "Map.shores", "Game.shipSerial", "Game.SeaClock", "Game.seaTicks", "Game.Blows", "Game.blowSerial", "Map.room", "Map.isles", "Map.isleOf", "Map.deep", "Map.waters", "Map.LargestWaters", "Map.salt", "Map.Quays", "Game.FastRoads", // Counted again when needed.
+        "Game.BurnSiteRules", "Game.MerchantFlagRules", "Game.SupplyRules", "Game.StoreRules", "Game.RulesV39", "Game.RulesV40", "Game.RulesV41", "Game.MiddleAttackRules", "Game.RulesV43", "Game.RulesV44", "Game.RulesV45", "Game.RulesV46", "Game.RulesV47", "Game.RulesV48", "Game.RulesV49", "Game.RulesV50", "Game.RulesV51", "Game.RulesV52", "Game.RulesV53", "Game.RulesV54", "Game.RulesV55", "Game.RulesV56", "Game.RulesV57", "Game.RulesV58", "Game.CoopDepotRules", "Game.RulesV60", "Game.RulesV61", "Game.RulesV62", "Game.DirectGrading", "Game.RulesV63", "Game.RulesV64", "Game.RulesV65", "Game.RulesV66", "Game.RulesV67", "Game.RulesV68", "Game.RulesV69", "Game.RulesV70", "Game.RulesV71", "Game.RulesV73", "Game.RulesV74", "Game.RulesV75", "Game.HomeSites", "Game.stonesAfloat", "Game.Ships", "Game.Drift", "Game.SeaPlaces", "Game.SeaPlans", "Map.shores", "Game.shipSerial", "Game.SeaClock", "Game.seaTicks", "Game.Blows", "Game.blowSerial", "Map.room", "Map.isles", "Map.isleOf", "Map.deep", "Map.waters", "Map.LargestWaters", "Map.salt", "Map.Quays", "Game.FastRoads", // Counted again when needed.
        
         "Building.legacyResidence", "Building.savedBowPlanks", // Only applies to text saves. A room always uses its own rule.
         "Bridge.PlankCost", // Derived from the room rules and span length.
@@ -337,7 +349,7 @@ internal static class MatchSnapshot
         "Building.WateringsLeft", "Map.WateredFields",
         "Player.returnedBows", "Player.ReliefsOnRoad", "Player.ReserveReload", "Serf.BowEquipment", "Serf.BowRelief", "Bowman.AwaitingRelief",
         "Player.Persona", "Player.bowReserveTarget", "Player.bowReserveCount", "Player.bowReserveSeconds", "Serf.BowReinforcement", "Serf.AssaultOrder", "Serf.Boat",
-        "Player.BeerTavern", "Player.BeerMilitary", "Player.Recruiting", "Player.RecruitingPause", "Player.swaps", "Player.MessageArrived", "Inventory.Blocked", "Inventory.Shared", "Serf.LostSince", "Bowman.StrideCredit", "Bowman.SalvoPair", "Bowman.Boat", "Bowman.Aboard",
+        "Player.BeerTavern", "Player.BeerMilitary", "Player.Recruiting", "Player.RecruitingPause", "Player.swaps", "Player.isleSwaps", "Player.MessageArrived", "Inventory.Blocked", "Inventory.Shared", "Serf.LostSince", "Bowman.StrideCredit", "Bowman.SalvoPair", "Bowman.Boat", "Bowman.Aboard",
         "StateDataAttacking.AttackWeight", "StateDataAttacking.DefenseWeight", "StateDataAttacking.Roll", "Building.TradePartner", "Building.ReliefOrders",
         "Game.SavedChronicle", "Serf.Escape", "Serf.ArrowFall",
         "Game.Online", "Game.PendingVictorySeconds", "Game.RoundRoadCorners", "Game.lastScrollX", "Game.lastScrollY", "Game.mapScrolled",

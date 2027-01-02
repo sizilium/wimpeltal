@@ -114,6 +114,7 @@ export function realmReport(names, values) {
 import { installSiege, siegeName, siegePicture } from "./siege-ui.js";
 export { siegePins, openSiegeLetter } from "./siege-ui.js";
 import { installShips, seaIcon } from "./ship-ui.js";
+import { installFleet } from "./fleet.js";
 export { shipPins } from "./ship-ui.js";
 import { buildingIcons, goodIcon, knightImage, types, sprite, menuGlyph, focusWithoutHint, installHints, prepareConstruction, prepareWorkforce } from "./construction.js";
 import { installGameInput } from "./browser-input.js";
@@ -3448,6 +3449,7 @@ function setupInput(showRank) {
     installHud(canvas, worldSheets, eventInvoker, resumeAudio);
     installSiege(stage,eventInvoker,placeMarker,n=>goodIcon(worldSheets,n),()=>knightImage(worldSheets,1),()=>menuGlyph("trash"));
     installShips(stage,eventInvoker,placeMarker,n=>n===28?sprite(worldSheets,24,1):goodIcon(worldSheets,n),()=>sprite(worldSheets,15,0),()=>knightImage(worldSheets,1),n=>browserText(...goods[n]));
+    installFleet(stage,eventInvoker);
     function focusTools() {
         const hud = document.querySelector("#game-hud:not([hidden]) button:not(:disabled):not([hidden])");
         if (hud) { hud.focus(); return; }

@@ -41,7 +41,7 @@ internal sealed partial class Ship
         return Math.Min(1, Elapsed / (float)WayAshore(place, game.GetBuilding(House)));
     }
 
-    static int Needed(Building site) => site.Outstanding(0) > 0 ? (int)Good.Plank : site.Outstanding(1) > 0 ? (int)Good.Stone : -1;
+    internal static int Needed(Building site) => site.Outstanding(0) > 0 ? (int)Good.Plank : site.Outstanding(1) > 0 ? (int)Good.Stone : -1;
 
     void Supply(int ticks)
     {
@@ -94,7 +94,7 @@ internal sealed partial class Ship
     }
 
     // Equipped or on the way to it.
-    internal bool Equipping => KnightsWanted > 0 && Plan[(int)Good.Plank] >= Game.FoundingPlanks && Plan[(int)Good.Stone] >= Game.FoundingStones;
+    internal bool Equipping => !(game.RulesV75 && Auto && !Unrouted) && KnightsWanted > 0 && Plan[(int)Good.Plank] >= Game.FoundingPlanks && Plan[(int)Good.Stone] >= Game.FoundingStones;
 
     // Knights that could still come aboard here.
     internal int KnightsAshore(Inventory store) => Math.Max(game.UnassignedKnights(Owner).Count(k => k.IdleInStockInventoryIndex == store.Index),
@@ -112,6 +112,7 @@ internal sealed partial class Ship
         }
         int missing = KnightsWanted - Troops.Count;
         if (missing <= 0 || Free <= 0) return;
+        if (game.RulesV75) { BoardKnight(store, missing); return; }
         var lord = game.GetPlayer(Owner);
         var ready = game.UnassignedKnights(Owner).OrderBy(k => lord.AttackPreference(k.SerfType)).ThenBy(k => k.Index).ToList();
         foreach (var knight in ready)
@@ -183,7 +184,9 @@ public partial class Game
 
     // A new harbour whose ship went down. Another one may bring what is missing.
     internal SeaPlace Stranded(uint position, uint owner) => position < Map.TileCount && GetBuildingAtPosition(position) is { Founded: true, IsBurning: false } site &&
-        site.Player == owner && SeaPlaceOf(site.Index) is { Ship: 0 } place ? place : null;
+        site.Player == owner && SeaPlaceOf(site.Index) is { Ship: 0 } place &&
+        // Rule 75: with everything and the builder ashore it is finished without any help.
+        (!RulesV75 || !place.Manned || Ship.Needed(site) >= 0) ? place : null;
 
     // Where a ship lies to found or to finish a harbour here.
     internal uint FoundingWater(uint position, Player player) =>

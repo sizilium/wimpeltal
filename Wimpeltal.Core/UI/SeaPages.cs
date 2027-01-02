@@ -45,6 +45,10 @@ internal partial class PopupBox
             // Accept, refuse or send, as in the castle. An older online match and a harbour still being built know no choice here.
             data.AddRange([i, count, place.Wanted[i], !game.RulesV74 || store == null ? -1 : store.Blocks((Good)i) ? 1 : store.Shares((Good)i) ? 2 : 0]);
         }
+        // Knights and archers: ready, how many shall be, and whether the harbour takes or sends them.
+        bool ferry = game.RulesV75 && store != null && house.IsDone;
+        for (int men = 0; men < 2; men++)
+            data.AddRange([Ship.Knights + men, store == null ? 0 : game.MenReady(house, men), place.Keep(men), !ferry ? -1 : place.SendsMen(men) ? 2 : 0]);
         return data.ToArray();
     }
 

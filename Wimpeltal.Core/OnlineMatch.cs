@@ -242,6 +242,7 @@ internal sealed class OnlineMatch
         game.RulesV71 = ruleset >= 71;
         game.RulesV73 = ruleset >= 73;
         game.RulesV74 = ruleset >= 74;
+        game.RulesV75 = ruleset >= 75;
         game.RoadReliefRulesV13 = ruleset >= 13;
         game.BowRules = ruleset >= 15;
         game.BowFireRulesV16 = ruleset >= 16;
@@ -269,7 +270,7 @@ internal sealed class OnlineMatch
     // one tick onwards: mines can rest, merchants reserve goods still to come. Only
     // from rule 31 on. Rules 41 and later (including bridge priority)
     // follow the original room even after a snapshot is restored.
-    const int CurrentRuleset = 74;
+    const int CurrentRuleset = 75;
     const int LatestLiveRules = 40;
     bool CanModernize => Game.BridgeApproaches && !Game.RulesV40;
     int nextModernize;
@@ -465,6 +466,8 @@ internal sealed class OnlineMatch
                 return Game.ChooseTradePartner(p, x, shopPos, partner);
             case [36, 3] when Game.RulesV56:
                 return p.SwapArchers();
+            case [36, <= 2, var island] when Game.RulesV75:
+                return p.SwapKnights(x, island);
             case [36, _] when Game.RulesV39:
                 return p.SwapKnights(x);
             case [35, _] when Game.RulesV39:
@@ -598,7 +601,7 @@ internal sealed class OnlineMatch
             Add((uint)p.AttackPriority); Add(p.CastleKnightsWanted);
             Add(p.FoodStonemine); Add(p.FoodCoalmine); Add(p.FoodIronmine); Add(p.FoodGoldmine);
             if (Game.SupplyRules) { Add(p.BeerTavern); Add(p.BeerMilitary); }
-            if (Game.RulesV39) { Add(p.Recruiting); Add(p.RecruitingPause); foreach (int left in p.Swaps) Add((uint)left); }
+            if (Game.RulesV39) { Add(p.Recruiting); Add(p.RecruitingPause); foreach (int left in p.Swaps) Add((uint)left); foreach (int part in p.IsleSwapData()) Add((uint)part); }
             if (Game.RulesV53)
             {
                 Add((uint)p.bowReserveTarget);

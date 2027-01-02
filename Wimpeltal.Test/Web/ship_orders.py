@@ -10,7 +10,7 @@ import sys
 from playwright.sync_api import sync_playwright
 import harness
 
-FIXED = ["move", "helm", "load", "auto"]
+FIXED = ["move", "load", "auto"]
 DOCKED, SINKING = "4", "6"
 
 
@@ -125,10 +125,10 @@ def equip_and_found(scene):
     assert scene.dock.is_visible() and scene.places() == before, "the dock is not back after the post"
     scene.press("found")
     assert scene.button("confirm").is_disabled()
-    places = [round(scene.button(o).bounding_box()["x"]) for o in ("next", "confirm", "back")]
+    places = [round(scene.button(o).bounding_box()["x"]) for o in ("next", "confirm")]
     for _ in range(2):
         scene.press("next")
-        assert [round(scene.button(o).bounding_box()["x"]) for o in ("next", "confirm", "back")] == places, "the buttons moved"
+        assert [round(scene.button(o).bounding_box()["x"]) for o in ("next", "confirm")] == places, "the buttons moved"
     assert not scene.sent() and scene.button("confirm").is_enabled()
     scene.shot("found")
     scene.press("confirm")
@@ -162,9 +162,14 @@ def land(scene):
     scene.speed("fast")
     scene.until(lambda: scene.button("recall").count(), "nobody went ashore")
     scene.shot("ashore")
-    scene.until(lambda: not scene.button("recall").count(), "the party did not come back", 150)
+    # Where the order to attack was, a ring tells how far the attack is.
+    assert scene.button("land").get_attribute("data-stage") in ("2", "3"), scene.status()
+    assert scene.dock.locator(".raid-ring .now").count() == 1
+    # On the way back the ring shows its last arc, then it goes.
+    scene.until(lambda: not scene.button("recall").count() and not scene.dock.locator(".raid-ring").count(), "the party did not come back", 150)
     scene.speed("play")
     assert info(), "the ship is gone"
+    assert scene.dock.locator(".raid-ring").count() == 0, "the ring stays after the attack"
     scene.shot("back")
 
 

@@ -500,6 +500,7 @@ internal sealed partial class BrowserView : IRenderView, IAudioInterface, ISprit
                     SendShips(RoadGame.Map);
                     BrowserInterop.DrawShips(false);
                 }
+                else if (seaFires.Count != 0) seaFires.Clear(); // They would hold the last world of islands in memory.
                 buildings.DrawSprites();
                 objects.DrawSprites();
                 if (!LowDetail) DrawSquirrel(scale, newMap);

@@ -1847,6 +1847,21 @@ namespace Wimpeltal.Render
                 body = restFacing * 8;
                 head = restFacing;
             }
+            if (serf.Boat != 0)
+            {
+                // From the bow down the plank to the beach and back.
+                var from = new System.Numerics.Vector2(x - renderPosition.X, y - renderPosition.Y + stepLift) + subpixel;
+                if (serf.OnPlank(ref from, out float high, out var plank))
+                {
+                    int px = (int)MathF.Round(from.X), py = (int)MathF.Round(from.Y);
+                    x = renderPosition.X + px;
+                    y = renderPosition.Y + py;
+                    subpixel = from - new System.Numerics.Vector2(px, py);
+                    stepLift = high;
+                    walkVector = facing = plank;
+                    bend = 0;
+                }
+            }
             uint turnOffset = 0;
             if (dataSource is IWorkerMotionSource turns)
             {
@@ -2364,11 +2379,8 @@ namespace Wimpeltal.Render
             int knightView = body is >= 144 and < 192 ? (body - 144) / 8 + (turnOffset != 0 ? 6 : 0) : 0;
             if (duelling is { } fighter) knightView = DuelChoreography.Direction(fighter.View);
             if (flight.Panic > 0) knightView = body % 48 / 8 + (turnOffset != 0 ? 6 : 0);
-            // Between boat and beach the water hides the legs.
-            float sink = serf.Boat == 0 ? 0 : serf.Wading(new System.Numerics.Vector2(x - renderPosition.X, y - renderPosition.Y) + subpixel);
-            if (sink > 0) shadowSprite.Visible = false;
-            (sprite as IWorkerPart)?.SetFootAnchor(x, y, serf.Index, travel, subpixel, serf, knightView, work?.Lean ?? 0, behindCounter, walkVector, bend, stepLift, flight.Lean, flight.Panic, flight.RunPhase, sink);
-            (headSprite as IWorkerPart)?.SetFootAnchor(x, y, serf.Index, travel, subpixel, view: knightView, behindCounter: behindCounter, tangent: walkVector, stepLift: stepLift, runLean: flight.Lean, panic: flight.Panic, runPhase: flight.RunPhase, sink: sink);
+            (sprite as IWorkerPart)?.SetFootAnchor(x, y, serf.Index, travel, subpixel, serf, knightView, work?.Lean ?? 0, behindCounter, walkVector, bend, stepLift, flight.Lean, flight.Panic, flight.RunPhase);
+            (headSprite as IWorkerPart)?.SetFootAnchor(x, y, serf.Index, travel, subpixel, view: knightView, behindCounter: behindCounter, tangent: walkVector, stepLift: stepLift, runLean: flight.Lean, panic: flight.Panic, runPhase: flight.RunPhase);
             if (timber)
             {
                 headSprite.Visible = false;

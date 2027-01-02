@@ -243,6 +243,12 @@ internal sealed partial class BrowserView
                         angle = MathF.Atan2(map.DistanceY(actor.Previous, tile) * 28, -back.X) * 6 / MathF.PI;
                     }
                 }
+                float planked = 0;
+                if (field && actor.OnPlank(out planked, out var plank) is { } board)
+                {
+                    offset = board;
+                    if (plank != default) angle = MathF.Atan2(plank.Y / .625f * .875f, plank.X) * 6 / MathF.PI;
+                }
                 Vector2 origin = default, target = default;
                 // Both bastions are one painting. A landmark castle has its
                 // second tower elsewhere, send the difference along.
@@ -305,7 +311,7 @@ internal sealed partial class BrowserView
                     recentTurns.TryGetValue(walk.Id, out var turn);
                     bool aiming = age <= Bowman.ShotEnd;
                     if (aiming) turn = default;
-                    var direction = !aiming && phase >= 0 && walk.Step.Tangent != Vector2.Zero
+                    var direction = !aiming && planked == 0 && phase >= 0 && walk.Step.Tangent != Vector2.Zero
                         ? walk.Step.Tangent : new Vector2(MathF.Cos(angle * MathF.PI / 6), MathF.Sin(angle * MathF.PI / 6));
                     angle = turn.Facing(unchecked((int)now), direction, turnFrame);
                     caravanTurns[walk.Id] = turn;
@@ -346,7 +352,7 @@ internal sealed partial class BrowserView
                             to = stage == 2 ? Pan(end) : from;
                         }
                     }
-                    float depth = field ? feet.Y + RenderSerf.PaintedFootDepth : anchor.Y + RoadCurve.FoundationY(post) + 12;
+                    float depth = field ? feet.Y + planked + RenderSerf.PaintedFootDepth : anchor.Y + RoadCurve.FoundationY(post) + 12;
                     bowPoses.Add(field ? -2 : slot >= 0 ? -1 : post.BowBurnSeconds > 0 ? 100 : post.BowProgress);
                     bowPoses.Add(sx); bowPoses.Add(sy); bowPoses.Add(.05f + depth * .00001f);
                     bowPoses.Add(angle); bowPoses.Add(phase); bowPoses.Add(rgb);
@@ -355,7 +361,7 @@ internal sealed partial class BrowserView
                     bowPoses.Add(target.X - offset.X); bowPoses.Add(target.Y - offset.Y);
                     bowPoses.Add(actor?.Ammo ?? 0);
                     bowPoses.Add(actor?.FireArrow == true ? 1 : 0);
-                    bowPoses.Add(slot < 0 && post.BowBurnSeconds > 0 ? post.BowBurnSeconds - fraction : field ? actor.Wading : 0);
+                    bowPoses.Add(slot < 0 && post.BowBurnSeconds > 0 ? post.BowBurnSeconds - fraction : 0);
                     bowPoses.Add(post.BuildingType switch
                     {
                         Building.Type.Hut => 0, Building.Type.Tower => 1, Building.Type.Fortress => 2, _ => 3

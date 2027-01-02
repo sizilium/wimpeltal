@@ -5,7 +5,8 @@
 import { Mesh, M, BONE, STRIDE, buildShip, KINDS } from "./ship-model.js";
 import * as code from "./ship-shaders.js";
 import { assembleYard, forgetYards } from "./shipyard.js";
-import { assembleHarbour, forgetHarbours } from "./harbour.js";
+import { assembleHarbour, forgetHarbours, boarding } from "./harbour.js";
+import { deckCrowd } from "./ship-crowd.js";
 import { chosen, readRecords } from "./sea-records.js";
 import { watchWounds, listing, damage, sinking, burst } from "./ship-damage.js";
 import { plank, splash, crate } from "./ship-landing.js";
@@ -475,7 +476,10 @@ export function createShips(host) {
         if (r.sunk) { sinking(r, k, about); wide = 46; }
         if (k.hit) { const age = time - k.hit.time; if (age > 2.5 || age < 0) k.hit = null; else { burst(k.hit, age, about, k.wounds?.at(-1)); wide = max(wide, 30); } }
         if (r.beach) { plank(r, k, about, host); wide = max(wide, 30); } else k.plank = 0;
-        if (r.crew && !(r.sunk > .12)) crew(r, k, shape, body, figures, calm);
+        if (r.crew && !(r.sunk > .12)) {
+            crew(r, k, shape, body, figures, calm);
+            deckCrowd(r, k, { shape, api, time, step, calm, figures, at: p => mat.apply(body, p), landing: boarding(r.id) });
+        }
         return { shape, body, parts, figures, soft, rings, team, afloat, k, name: r.name, wide };
     }
 
@@ -483,7 +487,7 @@ export function createShips(host) {
     api.look = (a, pose, row = 0) => {
         // Who walks shows the side as long as the way on the screen runs more across than up or down.
         const strides = pose >= POSE.walk && pose < POSE.walk + 4 || pose >= POSE.carry && pose < POSE.carry + 4;
-        const y = sin(a), side = abs(y) < (strides ? .85 : .62);
+        const y = sin(a), side = abs(y) < (strides ? .93 : .62);
         const view = side ? 0 : y > 0 ? 1 : 2, flip = side && cos(a) < 0;
         if (row === PLAIN) return { ...plainCell(pose, view), flip };
         return row === BARE ? { ...bareCell(pose, view), flip } : { column: pose, row: row + view, flip };
@@ -499,11 +503,13 @@ export function createShips(host) {
         if (climb > .98) {
             const pointing = (turn > 15 && turn < 21) || (turn > 26 && turn < 30) || !calm, a = r.heading + .9 * sin(floor(turn / 9) * 2.4 + 5 * k.seed);
             figures.push({ at: at(shape.lookout), ...api.look(a, pointing ? POSE.point : POSE.stand, 3), near: -1 });
-        } else if (climb > .01) figures.push({ at: at(way([foot[0], foot[1], foot[2]], top, climb)), ...api.look(r.heading - PI / 2, POSE.climb + (floor(climb * 26) & 1), 3), near: 3 });
+        } else if (climb > .01) figures.push({ at: at(climb < .88 ? way(foot, top, climb / .88) : way(top, shape.lookout, (climb - .88) / .1)), ...api.look(r.heading - PI / 2, POSE.climb + (floor(climb * 26) & 1), 3), near: 3 });
         else {
-            // On deck he walks up and down.
+            // On deck he walks up and down, and over to the shrouds and back in time.
             const s = sin(time * .23 + k.seed * 9), go = cos(time * .23 + k.seed * 9);
-            figures.push({ at: at([shape.deck.aft[1] + 8 + 7 * s, 9.3, shape.deck.z]), ...api.look(r.heading + (go < 0 ? PI : 0), abs(go) < .25 ? POSE.stand : POSE.walk + (floor(time * 5) & 3), 3) });
+            const over = !calm ? 0 : turn > 20 ? clamp((44 - turn) / 5) : clamp((turn - 1) / 5), deck = [shape.deck.aft[1] + 8 + 7 * s, 9.3, shape.deck.z];
+            const crossing = over > 0 && over < 1, back = turn > 20 ? -1 : 1;
+            figures.push({ at: at(way(deck, foot, over)), ...api.look(r.heading + (crossing ? Math.atan2(foot[1] - deck[1], (foot[0] - deck[0])) + (back < 0 ? PI : 0) : go < 0 ? PI : 0), !crossing && abs(go) < .25 ? POSE.stand : POSE.walk + (floor(time * 5) & 3), 3) });
         }
     }
 

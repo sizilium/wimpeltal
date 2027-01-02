@@ -17,13 +17,15 @@ internal partial class Player
 // The same bytes serve the save, the world of a shared match and its checksum.
 public partial class Game
 {
-    const byte SeaVersion = 8;
+    const byte SeaVersion = 9;
 
     internal byte[] SeaData()
     {
         using var stream = new MemoryStream();
         using var w = new BinaryWriter(stream);
-        w.Write(SeaVersion);
+        // Worlds without garrisons keep the older form, and with it their checksum.
+        bool men = SeaPlaces.Exists(p => p.Garrison[0] + p.Garrison[1] > 0);
+        w.Write((byte)(men ? SeaVersion : SeaVersion - 1));
         w.Write(shipSerial); w.Write(SeaClock); w.Write((byte)seaTicks);
         w.Write(SeaPlaces.Count);
         foreach (var place in SeaPlaces)
@@ -33,6 +35,7 @@ public partial class Game
             Goods(place.Wanted);
             Goods(place.Freight);
             Tiles(place.Ground);
+            if (men) { w.Write((byte)place.Garrison[0]); w.Write((byte)place.Garrison[1]); }
         }
         w.Write(Ships.Count);
         foreach (var s in Ships)
@@ -111,6 +114,8 @@ public partial class Game
             Goods(place.Wanted, HarbourPile);
             Goods(place.Freight, HarbourPile);
             if (version > 1) place.Ground = Tiles(20, true);
+            for (int kind = 0; version > 8 && kind < 2; kind++)
+                if ((place.Garrison[kind] = r.ReadByte()) > SeaPlace.SendOut) throw Broken();
             if (GetBuilding(place.House) is not { } house || house.BuildingType != place.Kind || !IsSeaHouse(place.Kind) ||
                 SeaPlaceOf(place.House) != null || !Map.IsDeep(place.Water)) throw Broken();
             if (version == 1) place.Ground = GroundOf(place, house);

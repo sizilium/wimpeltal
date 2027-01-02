@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Wimpeltal;
 
@@ -68,10 +69,21 @@ internal partial class Player
         }
     }
 
-    internal BowKit DrawReserve()
+    // To the front the best one goes. Aboard a ship the one that the military menu names.
+    internal BowKit DrawReserve(bool byChoice = false)
     {
         bowReserveCount--;
         if (returnedBows.Count == 0) return default;
+        if (byChoice)
+        {
+            bool recruits = bowReserveCount >= returnedBows.Count;
+            int pick = Enumerable.Range(0, returnedBows.Count).Where(i => returnedBows[i].Spent < 6)
+                .OrderBy(i => ArcherPreference(returnedBows[i].Rank(Game))).ThenBy(i => i).DefaultIfEmpty(-1).First();
+            if (pick < 0 || recruits && ArcherPreference(0) < ArcherPreference(returnedBows[pick].Rank(Game))) return default;
+            var chosen = returnedBows[pick];
+            returnedBows.RemoveAt(pick);
+            return chosen;
+        }
         int best = 0;
         for (int i = 1; i < returnedBows.Count; ++i)
         {

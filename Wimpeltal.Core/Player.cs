@@ -933,7 +933,7 @@ namespace Wimpeltal
                 if (count == 0 || post.AllArchers.Count == 0) continue;
                 int ordinal = 0;
                 foreach (var slot in Enumerable.Range(0, post.AllArchers.Count)
-                    .Where(j => post.AllArchers[j].ReadyToFollow)
+                    .Where(j => j < 4 && post.AllArchers[j].ReadyToFollow)
                     .OrderByDescending(j => post.AllArchers[j].Rank)
                     .ThenByDescending(j => post.AllArchers[j].Ammo))
                     slots.Add(new(post.Index * 4 + (uint)slot + 1, post.AllArchers[slot], count, ordinal++));
@@ -1078,17 +1078,21 @@ namespace Wimpeltal
 
         /// <summary>The trainees of this post are going home.</summary>
         internal bool SendsTraineesHome(Building post) =>
-            Game.RulesV39 ? swaps[Math.Max(0, post.GarrisonZone)] >= SwapArrivals : ReducedKnightLevel;
+            Game.RulesV39 ? SwapsAt(post.Position)[Math.Max(0, post.GarrisonZone)] >= SwapArrivals : ReducedKnightLevel;
 
         internal bool ExchangingGuards(Building post) =>
             Game.RulesV47 && Game.RulesV39 && post.IsMilitary(includeCastle: false) &&
-            swaps[Math.Max(0, post.GarrisonZone)] > 0;
+            SwapsAt(post.Position)[Math.Max(0, post.GarrisonZone)] > 0;
 
         public void CycleKnights()
 		{
             if (Game.RulesV39)
             {
-                for (uint zone = 0; zone < swaps.Length; zone++) SwapKnights(zone);
+                for (uint zone = 0; zone < swaps.Length; zone++)
+                {
+                    SwapKnights(zone);
+                    foreach (var store in SwapStores()) SwapKnights(zone, store.Position);
+                }
                 return;
             }
             if (!state.CyclingKnightsInProgress)
@@ -1243,7 +1247,7 @@ namespace Wimpeltal
         {
             if (Game.RulesV39)
             {
-                int left = swaps[Math.Max(0, post.GarrisonZone)];
+                int left = SwapsAt(post.Position)[Math.Max(0, post.GarrisonZone)];
                 // Veteran and elite are both suitable from the first tick.
                 // Only relax the minimum for vacancies near the end of the swap.
                 if (Game.RulesV47)
@@ -1517,6 +1521,7 @@ namespace Wimpeltal
 
                 for (int zone = 0; zone < swaps.Length; zone++)
                     if (swaps[zone] > 0) swaps[zone] = Math.Max(0, swaps[zone] - delta);
+                RunIsleSwaps(delta);
 
                 if (CyclingKnights)
                 {
@@ -2492,6 +2497,9 @@ namespace Wimpeltal
             }
             for (int zone = 0; zone < swaps.Length; zone++)
                 RestoreSwap(zone, reader.HasValue("swap_" + zone) ? reader.Value("swap_" + zone).ReadInt() : 0);
+            var islands = new int[reader.HasValue("isle_swaps") ? Math.Min(4 * 64, reader.Value("isle_swaps").ReadInt()) : 0];
+            for (int i = 0; i < islands.Length; i++) islands[i] = reader.Value("isle_swap")[i].ReadInt();
+            RestoreIsleSwaps(islands);
             Recruiting = reader.HasValue("recruiting") ? Math.Min(2, reader.Value("recruiting").ReadUInt()) : 2;
             RecruitingPause = reader.HasValue("recruiting_pause")
                 ? Math.Min(180u * Global.TICKS_PER_SEC, reader.Value("recruiting_pause").ReadUInt()) : 0;
@@ -2722,6 +2730,11 @@ namespace Wimpeltal
             writer.Value("beer_military").Write(BeerMilitary);
             for (int zone = 0; zone < swaps.Length; zone++)
                 if (swaps[zone] > 0) writer.Value("swap_" + zone).Write(swaps[zone]);
+            if (IsleSwapData() is { Length: > 0 } islands)
+            {
+                writer.Value("isle_swaps").Write(islands.Length);
+                foreach (int part in islands) writer.Value("isle_swap").Write(part);
+            }
             // A missing value always means full pace in existing saves.
             if (Recruiting != 2) writer.Value("recruiting").Write(Recruiting);
             if (RecruitingPause > 0) writer.Value("recruiting_pause").Write(RecruitingPause);

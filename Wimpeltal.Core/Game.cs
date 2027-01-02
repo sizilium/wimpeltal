@@ -2753,7 +2753,8 @@ namespace Wimpeltal
             {
                 var player = Players[building.Player];
                 serfType = veteransOnly ? -4 : player.GetCyclingSerfType(type, building);
-                if (player.ExchangingGuards(building) && StandingCastle(player) is { IsDone: true } castle)
+                if (player.ExchangingGuards(building) && StandingCastle(player) is { IsDone: true } castle &&
+                    (!RulesV75 || Map.IsleAt(castle.Position) == Map.IsleAt(building.Position)))
                 {
                     data.Castle = castle;
                     data.Guard = castle.ReliefGuard(player);
@@ -3890,7 +3891,8 @@ namespace Wimpeltal
                 if (advanceSimulation)
                 {
                     if (BowRules && site.Index != 0 && state.GameTimeTicksOfSecond < tickDifference &&
-                        site.IsDone && !site.IsBurning && (site.IsMilitary() || site.BuildingType == Building.Type.Bowyer))
+                        site.IsDone && !site.IsBurning && (site.IsMilitary() || site.BuildingType == Building.Type.Bowyer ||
+                            site.BuildingType == Building.Type.Harbour && site.AllArchers.Count != 0))
                         site.UpdateArchery(tickDifference);
                     else if (ArcherPaceRules && site.CheckArcherSteps && BowRules && site.IsDone && !site.IsBurning)
                         site.UpdateArcherArrivals(tickDifference);

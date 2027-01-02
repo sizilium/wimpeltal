@@ -10,7 +10,7 @@ internal enum ShipPhase : byte { Building, Launching, Anchored, Sailing, Docked,
 
 // A yard or a harbour: the house, the water in front of it and, for a harbour,
 // what its owner wants to have there.
-internal sealed class SeaPlace
+internal sealed partial class SeaPlace
 {
     public uint House, Water, Ship;
     public Building.Type Kind;
@@ -298,6 +298,7 @@ public partial class Game
 {
     internal bool RulesV73 { get; set; } = true;
     internal bool RulesV74 { get; set; } = true;
+    internal bool RulesV75 { get; set; } = true;
     internal readonly List<Ship> Ships = [];
     internal readonly List<SeaPlace> SeaPlaces = [];
     uint shipSerial;
@@ -401,8 +402,10 @@ public partial class Game
         }
         if (action == 7)
         {
-            if (SeaPlaceOf(id) is not { Kind: Building.Type.Harbour } harbour || GetBuilding(id)?.Player != player.Index ||
-                value >= Ship.Goods || !Inventory.CanBlock((Good)value) || extra > HarbourPile) return false;
+            if (SeaPlaceOf(id) is not { Kind: Building.Type.Harbour } harbour || GetBuilding(id)?.Player != player.Index) return false;
+            // Knights and archers that shall stand ready here.
+            if (value is Ship.Knights or Ship.Bows) return SetGarrison(harbour, (int)value - Ship.Knights, (int)Math.Min(extra, 99));
+            if (value >= Ship.Goods || !Inventory.CanBlock((Good)value) || extra > HarbourPile) return false;
             // Always an even number, for everybody.
             harbour.Wanted[value] = (int)(extra + 1) & ~1;
             // Whoever wants it here neither refuses it nor sends it away.
@@ -524,6 +527,7 @@ public partial class Game
             ship.Update(tickDifference, second);
             if (ship.Phase == ShipPhase.Sinking && ship.Elapsed >= Ship.SinkTicks) Ships.RemoveAt(i--);
         }
+        if (second) UpdateGarrisons();
         if (second && Drift.Count != 0) UpdateDrift();
         // All ships move together, in steps that do not depend on the speed of the match.
         for (seaTicks += tickDifference; seaTicks >= Ship.StepTicks; seaTicks -= Ship.StepTicks)

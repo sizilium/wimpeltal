@@ -10,7 +10,7 @@ namespace Wimpeltal.Test.Core;
 
 // Rule 73: rivals take to the sea when their island is not enough, and only then.
 [TestClass]
-public class SeaStrategyTests
+public partial class SeaStrategyTests
 {
     static Game World(string seed, uint size = 3, bool isles = true, bool island = true, uint skill = 40, int realms = 2, int? rules = null)
     {
@@ -20,6 +20,7 @@ public class SeaStrategyTests
         var game = new GameInfo(random, size, roster) { Island = island, Archipelago = isles }.Instantiate(null, null, random);
         game.RulesV73 = (rules ?? SeafaringTests.Rules) >= 73;
         game.RulesV74 = (rules ?? SeafaringTests.Rules) >= 74;
+        game.RulesV75 = (rules ?? SeafaringTests.Rules) >= 75;
         return game;
     }
 

@@ -155,10 +155,11 @@ internal sealed partial class BrowserView
 
     // Project rows onto the same staggered lattice used for drawing roads.
     // Both sampling and clicks go through this transform, including at map seams.
-    uint OverviewPosition(Map map, int column, int row)
+    uint OverviewPosition(Map map, int column, int row) => OverviewPosition(map, overviewCenter, column, row);
+    static uint OverviewPosition(Map map, uint origin, int column, int row)
     {
         int dy = row - (int)map.Rows / 2;
-        return map.PositionAdd(overviewCenter, column - (int)map.Columns / 2 + (dy >> 1), dy);
+        return map.PositionAdd(origin, column - (int)map.Columns / 2 + (dy >> 1), dy);
     }
 
     // Centre and size in tiles at zoom 1 fit every screen shape.

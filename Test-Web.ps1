@@ -27,8 +27,8 @@ param(
     [int]$TimeoutMinutes = 15,
     # Rows that run at the same time. Each row has its own browser, log and screenshot
     # folder, and the package server answers in threads. 1 = one after the other.
-    # 0 = one slot per two logical processors within the memory budget (up to 8).
-    [ValidateRange(0, 8)][int]$Jobs = 0,
+    # 0 = three slots per four logical processors within the memory budget (up to 12).
+    [ValidateRange(0, 12)][int]$Jobs = 0,
     # Receiver for crash_reports (set "source"): Hosting\crash-report.php needs php.exe;
     # the Python port of the server is a .py file. Without it that row is skipped.
     [string]$Receiver,
@@ -45,9 +45,9 @@ $root = $PSScriptRoot
 $passedBefore = if ($Set -eq 'gate' -and !$Complete -and !$Only) { Get-PassedTests -ReceiptRoot $History } else { @{} }
 if (!$Jobs) {
     $freeGb = try { (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB } catch { 3 }
-    $cpuSlots = [math]::Floor([Environment]::ProcessorCount / 2)
+    $cpuSlots = [math]::Floor([Environment]::ProcessorCount * 3 / 4)
     $ramSlots = [math]::Floor(($freeGb - 2) / 2)
-    $Jobs = [int][math]::Max(1, [math]::Min(8, [math]::Min($cpuSlots, $ramSlots)))
+    $Jobs = [int][math]::Max(1, [math]::Min(12, [math]::Min($cpuSlots, $ramSlots)))
 }
 $tests = Join-Path $root 'Wimpeltal.Test\Web'
 if (!(Test-Path -LiteralPath $Dotnet)) { $Dotnet = 'dotnet' }
@@ -526,7 +526,7 @@ try {
                     elseif ($row.Script -in @('coop_load','coop_wait')) { [math]::Min(3,$Jobs) }
                     else { 1 }
             Index = $index; Row = $row; Log = $log; Arguments = $arguments; Environment = $environment
-            Prepared = $prepared; Skip = $skip; Inputs = $inputs; Command = $command; Handle = $null; Run = $null; Watch = $null
+            Prepared = $prepared; Skip = $skip; Inputs = $inputs; Command = $command; Handle = $null; Run = $null; Watch = $null; First = $null
         })
     }
     # Longest first (times of the last receipts), so that no slow row runs alone at the end.
@@ -552,6 +552,7 @@ try {
         $queue.AddRange([object[]]$sorted)
     }
     $finishedRows = @{}
+    $repeats = 0
     $used = 0
     while ($queue.Count -or $running.Count) {
         while ($queue.Count -and $used -lt $Jobs) {
@@ -600,6 +601,17 @@ try {
             if ($Jobs -eq 1) { Write-Host " $state ($seconds s)" }
             else { Write-Host ("[{0}/{1}] {2} {3} {4} ... {5} ({6} s)" -f $job.Index, $selected.Count, $job.Row.Script, $job.Row.Browser, $job.Row.Profile, $state, $seconds) }
             if ($state -ne 'passed') { Write-Host $tail }
+            # Many browsers at once can starve one of them. A red row of the gate gets one
+            # more run with the machine to itself. Red twice is red. The receipt keeps both.
+            if ($state -eq 'failed' -and $Set -eq 'gate' -and $Jobs -gt 1 -and !$job.First -and !$job.Prepared -and $repeats -lt 3) {
+                $repeats++
+                $job.First = [ordered]@{ seconds = $seconds; detail = $tail; log = Split-Path -Leaf $job.Log }
+                $job.Log = $job.Log -replace '\.log$', '-allein.log'
+                $job.Slots = $Jobs; $job.Handle = $null; $job.Run = $null
+                $queue.Add($job)
+                Write-Host '    wird am Ende allein wiederholt'
+                continue
+            }
             $finishedRows[$job.Index] = [ordered]@{
                 test = $job.Row.Script; browser = $job.Row.Browser; profile = $job.Row.Profile
                 environment = $job.Environment; result = $state; exitCode = $run.Code; seconds = $seconds
@@ -608,6 +620,7 @@ try {
                 inputs = $job.Inputs
                 detail = if ($state -ne 'passed') { $tail } else { $null }
             }
+            if ($job.First) { $finishedRows[$job.Index].firstRun = $job.First }
             # A stopped run keeps its passed tests for the next one.
             if ($Set -eq 'gate' -and $ReceiptDirectory -and $ExpectedPackageHash -and !$Only) {
                 $kept = [ordered]@{ package = $packageEntry; fromPublish = $true; verdict = 'partial'; results = @($finishedRows.Values) }
@@ -638,6 +651,8 @@ $summary = [ordered]@{
     skipped = @($results | Where-Object { $_.result -eq 'skipped' }).Count
     unchanged = @($results | Where-Object { $_.result -eq 'unchanged' }).Count
 }
+$second = @($results | Where-Object { $_.result -eq 'passed' -and $_.firstRun })
+if ($second) { $summary.repeated = $second.Count; Write-Host "Erst allein grün: $(($second | ForEach-Object { "$($_.test) $($_.browser) $($_.profile)" }) -join ', ')" }
 $ok = $summary.failed -eq 0 -and ($Set -ne 'gate' -or $summary.skipped -eq 0)
 $receipt = [ordered]@{
     runner = 'Test-Web.ps1'

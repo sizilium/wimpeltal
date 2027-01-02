@@ -23,14 +23,15 @@ function el(tag, style, text) {
 
 let dock, pins, place, send, good, person, knight, name;
 let selected = 0, mode = 0, choice = "", underWay = false, last = "", timer, hoverFrame = 0, hoverPoint, held = {}, noteTimer;
-const MOVE = 1, ROUTE = 2, LOAD = 3, FOUND = 4, HELM = 5, LAND = 6;
+// Under way by a tap on the map or by hand at the wheel: both belong to MOVE.
+const MOVE = 1, ROUTE = 2, LOAD = 3, FOUND = 4, LAND = 6;
 const { PI, atan2, hypot, cos, sin, round } = Math, TILT = .625;
 // The order at the helm: sails 0 to 3 and a heading in 128 points.
 let aim = 0, sails = 0, sent = "", sentAt = 0, wheel = null, holding = false;
 
 function close(reset = true) {
     if (!dock || !selected) return;
-    if (mode === HELM) leaveHelm();
+    if (mode === MOVE) leaveHelm();
     if (reset) { send("ShipTap", 0, 0, -1, 0); send("SelectShip", 0); }
     cancelAnimationFrame(hoverFrame);
     hoverFrame = selected = mode = chosen.ship = 0;
@@ -57,7 +58,7 @@ function refresh() {
     if (data) draw(data); else close();
 }
 function choose(next) {
-    if (mode === HELM && next !== HELM) leaveHelm();
+    if (mode === MOVE) leaveHelm();
     send("ShipTap", 0, 0, -1, selected);
     mode = next;
     choice = "";
@@ -90,16 +91,20 @@ function order(action, value = 0, extra = 0) {
     choose(0);
     refresh();
 }
-// Off to the beach. Until the men are there, the next tap or press is the next target.
-function landAt(to) {
+// Off to the beach. A tap on the map decides; the button for the next target can be pressed again and again.
+function landAt(to, done = false) {
     if (!send("SeaAction", 13, selected, +to.slice(1), 0)) return refuse(sea("noBeach"));
-    send("ShipTap", 0, 0, -2, selected);
+    if (done) choose(0); else send("ShipTap", 0, 0, -2, selected);
     refresh();
 }
-// Off at once. While the order to sail is open, the next tap is the next goal.
-function sail(to) {
+// Off at once. The same for the next harbour.
+function sail(to, done = false) {
     if (!send("SeaAction", to[0] === "h" ? 9 : 1, selected, +to.replace("h", ""), 0)) return refuse(sea("noWay"));
-    if (mode && mode !== MOVE) choose(0); else send("ShipTap", 0, 0, -2, selected);
+    // The mate takes over the wheel.
+    clearTimeout(later);
+    sails = 0;
+    sent = "";
+    if (done || mode && mode !== MOVE) choose(0); else send("ShipTap", 0, 0, -2, selected);
     refresh();
 }
 function refuse(text = "") {
@@ -125,14 +130,15 @@ export function showShip(id) {
 export function shipTap(p, invoke) {
     if (!dock) return false;
     if (!p) { const used = !!selected; close(); return used; }
-    // At the helm a tap beside the wheel is not an order, and it does not put the ship away either.
-    if (selected && mode === HELM) return true;
+    // A tap that just missed the wheel is not a goal.
+    if (selected && mode === MOVE && (holding || Date.now() - letGo < 700)) return true;
     if (selected && mode && mode !== LOAD) {
         const answer = invoke("ShipTap", ...p, mode, selected);
-        if (!answer) { choice = ""; draw(last); refuse(sea(mode === MOVE ? "noWay" : mode === LAND ? "noBeach" : mode === FOUND ? "site" : "choose")); }
+        // Beside a goal: back to the buttons of the ship. They need no button for that.
+        if (!answer) { const why = mode === MOVE ? "noWay" : mode === LAND ? "noBeach" : ""; choose(0); refuse(why && sea(why)); }
         else if (mode === ROUTE) steer(answer);
-        else if (mode === MOVE) sail(answer);
-        else if (mode === LAND) landAt(answer);
+        else if (mode === MOVE) sail(answer, true);
+        else if (mode === LAND) landAt(answer, true);
         else { choice = answer; draw(last); }
         return true;
     }
@@ -161,15 +167,12 @@ export function previewVoyage(point) {
 function draw(data) {
     last = data;
     const [head, ...rows] = data.split(";");
-    const [id, phase, canStop, auto, docked, home, partner, settlers, wanted, harbours, knights, guards, ashore, canFound, equip, landing, atHelm, set, heading, damage, mending, mendAt, beaching, party, recall, raid, bows, bowsWanted, bowsNear, taken, waits, gives] = head.split(",").map(Number);
+    const [id, phase, canStop, auto, docked, home, partner, settlers, wanted, harbours, knights, guards, ashore, canFound, equip, landing, atHelm, set, heading, damage, mending, mendAt, beaching, party, recall, raid, bows, bowsWanted, bowsNear, taken, waits, gives, stage, done] = head.split(",").map(Number);
     const goods = rows.map(row => row.split(",").map(Number));
-    if (mode === HELM) {
-        if (dock.dataset.key === "helm" + id + document.documentElement.lang) return turnDial(heading);
-    }
     if (mode === LOAD && !gives && (!docked || auto) || mode === FOUND && !canFound || mode === LAND && !raid) mode = 0;
     // At the quay the other orders are wanted again.
     if (mode === MOVE && phase === PHASE.sailing) underWay = true;
-    else if (mode === MOVE && docked && underWay) { mode = 0; underWay = false; }
+    else if (mode === MOVE && docked && underWay) { leaveHelm(); mode = 0; underWay = false; }
     // With the keel on the sand the targets have served their turn.
     if (mode === LAND && beaching !== 2) underWay = true;
     else if (mode === LAND && underWay) { mode = 0; underWay = false; send("ShipTap", 0, 0, -1, selected); }
@@ -177,15 +180,15 @@ function draw(data) {
     const empty = !goods.length && !(knights + guards + ashore + bows + bowsWanted + bowsNear);
     // The sliders stay as they are while somebody moves them.
     const lacks = equip === 2 && docked && !canFound ? missing(goods, [[SETTLERS, wanted - settlers], [KNIGHTS, guards - knights]]) : [];
-    const key = mode === HELM ? "helm" + id + document.documentElement.lang : JSON.stringify([gives, taken, waits, lacks, empty, bows, beaching, party, recall, raid, damage, mending, mendAt, id, phase, canStop, auto, docked, home, partner, mode, choice, document.documentElement.lang, settlers, knights, canFound, equip, landing, mode === LOAD ? goods.map(g => g[0]) : goods.map(g => [g[0], g[1]])]);
+    const key = mode === MOVE ? ["move", id, harbours > 1 || harbours && !docked, document.documentElement.lang].join() : JSON.stringify([stage, gives, taken, waits, lacks, empty, bows, beaching, party, recall, raid, damage, mending, mendAt, id, phase, canStop, auto, docked, home, partner, mode, choice, document.documentElement.lang, settlers, knights, canFound, equip, landing, mode === LOAD ? goods.map(g => g[0]) : goods.map(g => [g[0], g[1]])]);
     if (mode === LOAD && key === dock.dataset.key) return level(goods, wanted, [[KNIGHTS, knights, guards, ashore], [BOWS, bows, bowsWanted, bowsNear]]);
-    if (key === dock.dataset.key) return;
+    if (key === dock.dataset.key) return mode === MOVE ? turnDial(heading) : advance(id, stage, done);
     dock.dataset.key = key;
     const focus = dock.contains(document.activeElement) ? document.activeElement.dataset.order : null;
     dock.setAttribute("aria-label", sea("ship") + " " + shipName(id));
     dock.classList.toggle("loading", mode === LOAD);
-    dock.classList.toggle("steering", mode === HELM);
-    dock.classList.toggle("asking", [MOVE, ROUTE, FOUND, LAND].includes(mode));
+    dock.classList.toggle("steering", mode === MOVE);
+    dock.classList.toggle("asking", [ROUTE, FOUND, LAND].includes(mode));
     dock.replaceChildren();
     const button = (order, icon, act, style = "", disabled = false) => {
         const b = el("button", style);
@@ -199,18 +202,28 @@ function draw(data) {
         dock.append(b);
         return b;
     };
-    if (mode === HELM) {
+    const nextHarbour = () => button("nextHarbour", seaIcon("harbour"), () => {
+        const to = send("ShipTap", -2, -2, mode, selected);
+        if (!to) refuse(sea("noWay")); else if (mode === ROUTE) steer(to, true); else sail(to);
+    });
+    if (mode === MOVE) {
         const side = el("div", "helm-side");
         side.append(el("strong", "ship-name", shipName(id)));
+        // The lines themselves lead back, like Escape.
+        for (const part of side.children) part.onclick = event => { event.stopPropagation(); choose(0); };
         dock.append(side, dial());
-        // Said until the wheel has been used once.
-        if (!steered()) dock.prepend(el("span", "siege-note helm-hint", sea("helmHint")));
-        side.append(button("stop", "■", () => command(0, aim)), button("back", "×", () => choose(0)));
-        if (!atHelm) { aim = heading; sails = 0; } else { aim = heading; sails = set; }
+        if (harbours > 1 || harbours && !docked) side.append(nextHarbour());
+        side.append(button("stop", "■", () => { if (atHelm) command(0, aim); send("SeaAction", 2, selected, 0, 0); }));
+        aim = heading;
+        sails = atHelm ? set : 0;
         turnDial(heading);
-    } else if (mode === MOVE || mode === ROUTE || mode === FOUND || mode === LAND) {
-        dock.append(mode === MOVE ? moveIcon() : mode === LAND ? landIcon() : seaIcon(mode === FOUND ? "found" : "auto"));
-        dock.append(el("span", "ship-ask", sea(mode === LAND ? "raid" : mode === FOUND ? "site" : mode === ROUTE ? "choose" : "goal")));
+    } else if (mode === ROUTE || mode === FOUND || mode === LAND) {
+        dock.append(mode === LAND ? landIcon() : seaIcon(mode === FOUND ? "found" : "auto"));
+        const ask = el("span", "ship-ask", shipName(id));
+        // The picture says what is asked. The words are for the screen reader only.
+        ask.setAttribute("aria-label", sea(mode === LAND ? "raid" : mode === FOUND ? "site" : "choose"));
+        ask.setAttribute("role", "note");
+        dock.append(ask);
         // One far shore after the other, for small screens.
         if (mode === FOUND) button("next", seaIcon("coast"), () => {
             choice = send("ShipTap", -2, -2, FOUND, selected);
@@ -220,18 +233,15 @@ function draw(data) {
             const to = send("ShipTap", -2, -2, LAND, selected);
             if (to) landAt(to); else refuse(sea("noBeach"));
         });
-        else if (harbours > 1 || harbours && !docked) button("nextHarbour", seaIcon("harbour"), () => {
-            const to = send("ShipTap", -2, -2, mode, selected);
-            if (!to) refuse(sea("noWay")); else if (mode === ROUTE) steer(to, true); else sail(to);
-        });
+        else if (harbours > 1 || harbours && !docked) nextHarbour();
         // Only founding asks again: it uses up settlers and goods. The button waits in its place for a coast.
         if (mode === FOUND) button("confirm", "✓", () => order(10, +choice.slice(1)), "", !choice);
-        button("back", "×", () => choose(0));
+        // The line itself leads back as well, like a tap beside a goal and Escape.
+        for (const part of [...dock.children].slice(0, 2)) part.onclick = event => { event.stopPropagation(); choose(0); };
     } else if (mode === LOAD) {
         const list = el("div", "ship-loading"), top = el("div", "ship-room");
         top.append(el("strong", "ship-name", shipName(id)), el("span", "ship-left"));
-        if (gives) top.append(el("span", "ship-ask", sea("gift")));
-        else {
+        if (!gives) {
             list.append(slider(SETTLERS, person(), sea("settlers"), 8));
             list.append(slider(KNIGHTS, knight(), sea("knights"), HOLD));
         }
@@ -254,12 +264,15 @@ function draw(data) {
             if (away) item.classList.add("ashore");
             hold.append(item);
         }
+        // Settlers live between decks: each has a place of his own beside the twelve.
+        const berths = Math.max(settlers, docked ? wanted : 0);
+        for (let i = 0; i < berths; i++) hold.append(i < settlers ? person() : el("i", "ship-free"));
+        if (berths) hold.style.gridTemplateColumns = `repeat(${Math.min(8, Math.ceil((HOLD + berths) / 2))},22px)`;
         hold.setAttribute("role", "img");
-        hold.setAttribute("aria-label", loaded.length + "/" + HOLD);
+        hold.setAttribute("aria-label", loaded.length + "/" + HOLD + (settlers ? ", " + sea("settlers") + " " + settlers : ""));
         hold.dataset.tip = loaded.length + "/" + HOLD;
         const box = el("div", "ship-box");
         box.append(rim, hold);
-        if (settlers) { const aboard = el("span", "ship-people"); aboard.append(person(), String(settlers)); rim.append(aboard); }
         // One line: what the ship is about, and what it still waits for.
         const routed = auto && !landing && !party;
         if (damage && !(taken && !mending)) {
@@ -270,8 +283,8 @@ function draw(data) {
             const line = el("span", "ship-hurt ship-lacks", sea("missing"));
             for (const [type, n] of lacks) line.append(item(type), String(n));
             box.append(line);
-        } else if (routed) {
-            const line = el("span", "ship-hurt ship-lacks ship-calm", sea(waits > 0 ? "waitFor" : gives === 2 && (waits || docked) ? "giftAsk" : waits ? "allThere" : "autoOn"));
+        } else if (routed && waits > 0) {
+            const line = el("span", "ship-hurt ship-lacks ship-calm", sea("waitFor"));
             for (let w = waits; w > 0; w = Math.floor(w / 64)) line.append(good(w % 64 - 1));
             box.append(line);
         }
@@ -279,10 +292,9 @@ function draw(data) {
         // While the goods for a new harbour go ashore there is nothing to order.
         if (landing) dock.append(el("span", "ship-ask", sea("founding")));
         if (party) dock.append(el("span", "ship-ask", sea(recall ? "recalled" : "ashore")));
-        // Five orders that never change their places. What does not fit now is faint. Gold means: switched on.
+        // Four orders that never change their places. What does not fit now is faint. Gold means: switched on.
         if (!landing) {
             button("move", moveIcon(), () => choose(MOVE));
-            button("helm", seaIcon("helm"), () => choose(HELM));
             button("load", seaIcon("load"), () => choose(LOAD), "", !gives && (!docked || !!auto));
             button("auto", seaIcon("auto"), () => auto ? order(4) : choose(ROUTE), auto ? "yes" : "", !auto && harbours < 2).setAttribute("aria-pressed", String(!!auto));
             if (canFound) button("found", seaIcon("found"), () => choose(FOUND));
@@ -290,27 +302,48 @@ function draw(data) {
         }
         // And what only matters at times.
         if (damage && mendAt && !mending && !taken) button("mend", repairPicture(), () => order(9, mendAt));
-        if (raid && !landing) button("land", landIcon(), () => choose(LAND));
+        // An attack under way shows here how far it is. A press still gives it another goal.
+        if (stage && !landing) {
+            const b = button("land", landIcon(), () => choose(LAND), "raiding");
+            b.disabled = !raid;
+            b.dataset.stage = stage;
+            b.dataset.tip = sea(stage === 4 ? "recalled" : stage === 3 ? "ashore" : "land");
+            b.setAttribute("aria-label", b.dataset.tip + " " + sea("amount").replace("%1", stage).replace("%2", 4));
+            b.insertAdjacentHTML("beforeend", RING);
+        } else if (raid && !landing) button("land", landIcon(), () => choose(LAND));
         if (party && !recall) button("recall", landIcon(true), () => order(14));
         if (canStop) button("stop", "■", () => order(2));
     }
     if (focus) dock.querySelector(`[data-order="${focus}"]`)?.focus({ preventScroll: true });
+    advance(id, stage, done);
+}
+// Four arcs round the picture of the attack: the voyage, over the plank, the fight, the way back.
+const RING = '<svg class="raid-ring" viewBox="-50 -50 100 100" aria-hidden="true">' + [0, 1, 2, 3].map(i => {
+    const at = a => `${(45 * sin(a)).toFixed(1)} ${(-45 * cos(a)).toFixed(1)}`, a = i * PI / 2 + .12, b = (i + 1) * PI / 2 - .12;
+    return `<path d="M${at(a)}A45 45 0 0 1 ${at(b)}"/><path class="full" pathLength="100" d="M${at(a)}A45 45 0 0 1 ${at(b)}"/>`;
+}).join("") + "</svg>";
+// The length of the voyage is what was left of it when it was first seen.
+let voyage = { id: 0, far: 0 };
+function advance(id, stage, done) {
+    if (stage !== 1) voyage = { id: 0, far: 0 };
+    else if (voyage.id !== id || done > voyage.far) voyage = { id, far: done };
+    dock.querySelectorAll(".raid-ring .full").forEach((arc, i) => {
+        const now = i + 1 === stage, part = i + 1 < stage ? 100 : !now ? 0 : stage === 1 ? 100 * (1 - done / Math.max(1, voyage.far)) : stage === 3 ? 100 : done;
+        arc.style.strokeDasharray = `${Math.max(now ? 8 : 0, part)} 200`;
+        arc.classList.toggle("now", now);
+    });
 }
 // A picture for a good or for people.
 const item = type => type === SETTLERS ? person() : type === KNIGHTS ? knight() : good(type === BOWS ? BOW : type);
 // What is planned and not aboard yet: [good, number].
 const missing = (goods, people) => [...goods.map(g => [g[0], g[2] - g[1]]), ...people].filter(([, n]) => n > 0);
 // ---- The helm ----
-const STEERED = "wimpeltal.helmSeen";
-function steered(now) {
-    try { return now ? localStorage.setItem(STEERED, "1") : localStorage.getItem(STEERED) === "1"; } catch { return true; }
-}
 // A round dial on the chart: its direction is the heading on the screen, its distance the sails.
 function dial() {
     wheel = el("div", "helm-dial");
     wheel.tabIndex = 0;
     wheel.setAttribute("role", "application");
-    wheel.setAttribute("aria-label", sea("helmHint"));
+    wheel.setAttribute("aria-label", sea("helm"));
     wheel.dataset.tip = sea("helmHint");
     wheel.innerHTML = '<svg viewBox="-60 -60 120 120" aria-hidden="true"><circle class="rim" r="57"/><circle class="full" r="50"/><circle class="half" r="37.5"/><circle class="slow" r="23.5"/><circle class="hub" r="9"/>' +
         '<g class="rose">' + Array.from({ length: 16 }, (_, i) => `<path d="M0-${i % 4 ? 53 : 55}v${i % 4 ? 4 : 8}" transform="rotate(${22.5 * i})"/>`).join("") + "</g>" +
@@ -321,12 +354,12 @@ function dial() {
         const to = far < 9 ? aim : round(atan2(y / TILT, x) * 64 / PI) & 127;
         command(far < 9 ? 0 : far < 23.5 ? 1 : far < 37.5 ? 2 : 3, to);
     };
-    wheel.onpointerdown = event => { event.preventDefault(); event.stopPropagation(); wheel.setPointerCapture(event.pointerId); holding = true; wheel.focus({ preventScroll: true }); steerTo(event); steered(true); };
+    wheel.onpointerdown = event => { event.preventDefault(); event.stopPropagation(); wheel.setPointerCapture(event.pointerId); holding = true; wheel.focus({ preventScroll: true }); steerTo(event); };
     wheel.onpointermove = event => { if (holding) { event.stopPropagation(); steerTo(event); } };
-    wheel.onpointerup = wheel.onpointercancel = event => { if (!holding) return; event.stopPropagation(); holding = false; command(0, aim); dock.querySelector(".helm-hint")?.remove(); };
+    wheel.onpointerup = wheel.onpointercancel = event => { if (!holding) return; event.stopPropagation(); holding = false; letGo = Date.now(); command(0, aim); };
     return wheel;
 }
-let later = 0;
+let later = 0, letGo = 0;
 function command(set, to) {
     sails = set;
     aim = to;
@@ -439,7 +472,7 @@ export function installShips(stage, invoke, placeMarker, goodPicture, personPict
     pins = new Map();
     place = placeMarker; send = invoke; good = goodPicture; person = personPicture; knight = knightPicture; name = goodName;
     window.addEventListener("keydown", event => {
-        if (selected && mode === HELM && !event.ctrlKey && !event.altKey && !event.metaKey && !event.target.closest?.("input,textarea,button") && helmKey(event)) {
+        if (selected && mode === MOVE && (sails || document.activeElement === wheel) && !event.ctrlKey && !event.altKey && !event.metaKey && !event.target.closest?.("input,textarea,button") && helmKey(event)) {
             event.stopImmediatePropagation();
             event.preventDefault();
             return;

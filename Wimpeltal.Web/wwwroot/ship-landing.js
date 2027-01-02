@@ -29,9 +29,9 @@ function buildPennant() {
 
 export function plank(r, k, { api, shape, body, mat, parts, figures, rings, time, calm, heading, team }, host) {
     const [sx, sy, sz] = r.beach.at, c = cos(heading), d = sin(heading), u = c * sx + d * sy, v = c * sy - d * sx, side = v < 0 ? -1 : 1;
-    // Over the rail beside the stem, its foot in the last shallow water.
+    // Over the rail beside the stem, its foot on the dry beach. Ship.PlankFeet knows the same two ends.
     const s = .9, rail = shape.place(s, 17), from = mat.apply(body, [rail[0], side * rail[1], 17.4]);
-    const foot = [mix(from[0], sx, .8), mix(from[1], sy, .8), max(.4, sz * .6)];
+    const foot = [mix(from[0], sx, 1.02), mix(from[1], sy, 1.02), sz + .5];
     const now = api.time;
     k.fell ??= now;
     if (!k.plank) { k.plank = 1; k.fell = now; k.thud = false; }

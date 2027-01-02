@@ -260,7 +260,7 @@ internal static class SaveFormat
                             supply[10].ReadUInt() >= geometry.TileCount || supply[1].ReadUInt() != 0)))
                         throw new InvalidDataException("Invalid bowyer delivery.");
                 }
-                for (int i = 0; i < Building.MaxBowSeats && file.Contains(section, "archer." + i); i++)
+                for (int i = 0; i < Building.MaxBowmen && file.Contains(section, "archer." + i); i++)
                 {
                     var row = new SaveReaderTextValue(file.Value(section, "archer." + i, ""));
                     if (row.Count != 11 || row[8].ReadUInt() > 6 || row[9].ReadUInt() > 30 ||

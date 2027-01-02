@@ -25,7 +25,7 @@ param(
     [switch]$AllTests,
     # Rows of the web gate that run at the same time (Test-Web.ps1 -Jobs).
     # 0 = chosen from the free memory.
-    [ValidateRange(0, 8)][int]$TestJobs = 0,
+    [ValidateRange(0, 12)][int]$TestJobs = 0,
     # Do not write the package zip and its .sha256 (they are written for -Aot only).
     [switch]$NoZip,
     # --- Test hooks for Wimpeltal.Test/Web/publish_guards.py, not for releases ---
@@ -716,6 +716,11 @@ if ($runGate) {
         $failure = @{ verdict = 'failed'; csharp = @{ inputs = $csharpInputs; failed = $true } }
         [IO.File]::WriteAllText((Join-Path $stageParent "test-receipt-$version-csharp-failed.json"), ($failure | ConvertTo-Json))
         throw $gateFailed
+    }
+    # A stopped or red web gate does not cost the C# suite a second time.
+    if (!$csharpBefore -and $usePreparation) {
+        $green = @{ verdict = 'partial'; csharp = @{ inputs = $csharpInputs; testedWith = $version; passed = $true } }
+        [IO.File]::WriteAllText((Join-Path $stageParent "test-receipt-$version-csharp.json"), ($green | ConvertTo-Json))
     }
     if ($usePreparation -and $inputs.source -ne (Get-WebInputs).source) { throw 'Quellen vor der Browserprüfung geändert.' }
     $receipt = Join-Path $artifacts 'web-gate'

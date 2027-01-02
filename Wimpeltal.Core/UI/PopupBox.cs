@@ -4422,6 +4422,15 @@ namespace Wimpeltal.UI
         {
             if (menu == "archers") return ArcherData();
             if (menu == "stores") return StoreData();
+            // The islands that exchange their knights on their own: place of the store, its kind, the zones under way, in view.
+            if (menu == "swap-isles")
+            {
+                if (!Enabled || ExternalMenu != "knights" || interf.Player.SwapStores() is not { Count: > 1 } stores) return [];
+                var land = interf.Game.Map;
+                int seen = land.RenderMap == null ? -1 : land.IsleAt(land.RenderMap.GetCenteredPosition());
+                return [.. stores.SelectMany(s => new[] { (int)s.Position, (int)s.BuildingType,
+                    interf.Player.SwapsAt(s.Position).Select((left, zone) => left > 0 ? 1 << zone : 0).Sum(), land.IsleAt(s.Position) == seen ? 1 : 0 })];
+            }
             if (!Enabled || menu != ExternalMenu && !(menu == "garrison" && ExternalMenu == "knights"))
                 return [];
 
@@ -4541,6 +4550,14 @@ namespace Wimpeltal.UI
         {
             if (menu == "archers") return ArcherOrder(index, value);
             if (menu == "stores") return BlockGood(index, value);
+            if (menu == "swap-isles")
+            {
+                // index: the zone, 3 shows the island. value: the place of its store.
+                if (!Enabled || ExternalMenu != "knights" || value < 0 || value >= interf.Game.Map.TileCount) return false;
+                if (index == 3) { interf.GotoMapPosition((uint)value); return true; }
+                return index is >= 0 and < 3 && interf.Game.Unlocked(Game.Lessons.SwapKnights) && interf.Game.TakesOrders(interf.Player) &&
+                    (interf.Game.Online?.Queue(36, (uint)index, (uint)value) ?? interf.Player.SwapKnights((uint)index, (uint)value));
+            }
             if (menu == "archer-priority")
                 return value is 0 or 1 && ArcherPost() is { } post && MayPrioritize(post) &&
                     post.Index == index && interf.AccessRights == Viewer.Access.Player && interf.Game.TakesOrders(interf.Player) &&

@@ -13,7 +13,7 @@ import json
 import re
 import secrets
 
-RULESET = 74
+RULESET = 75
 LIVE_RULESET = 40  # Rules 41 and later are fixed when the room is created.
 DEFAULT = (2, 0, 3, False)
 SEATS = ("host", "guest", "third", "fourth")
@@ -392,7 +392,7 @@ def world(db, game, req):
 # Ships, by number in Game.SeaOrder: the largest value and the largest extra.
 MAX_TILE = 2**24
 MAX_ID = 2**32 - 1
-SEA_ORDERS = ((0, 0), (MAX_TILE, 0), (0, 0), (MAX_ID, MAX_ID), (0, 0), (34, 12), (0, 0), (31, 16),
+SEA_ORDERS = ((0, 0), (MAX_TILE, 0), (0, 0), (MAX_ID, MAX_ID), (0, 0), (34, 12), (0, 0), (34, 17),
               (1, 0), (MAX_ID, 0), (MAX_TILE, 0), (0, 0), (3, 127), (MAX_TILE, 0), (0, 0))
 
 
@@ -405,6 +405,8 @@ def sea_order(cmd):
         return False
     if action == 3:  # A route joins two harbours.
         return 0 < value != extra > 0
+    if action == 7:  # Goods, or from rule 75 on knights (33) and archers (34), where 17 sends them away.
+        return value < 32 and extra <= 16 or value > 32
     if action == 5 and value == 32:  # Settlers
         return extra <= 8
     return action != 9 or value > 0
@@ -435,6 +437,8 @@ def valid_command(raw, coop=False, ruleset=11):
         return ruleset >= 53 and len(cmd) == 2 and cmd[1] <= 2147483647
     if cmd[0] == 37:  # A merchant remembers its recipient.
         return coop and ruleset >= 39 and len(cmd) == 4 and cmd[1] > 0 and cmd[3] < 8
+    if cmd[0] == 36 and len(cmd) == 3:  # Knights by zone on one island.
+        return ruleset >= 75 and cmd[1] <= 2 and cmd[2] <= 1048575
     if cmd[0] == 36:  # Knights by zone, or all archers together.
         return ruleset >= 39 and len(cmd) == 2 and cmd[1] <= (3 if ruleset >= 56 else 2)
     if cmd[0] == 35:  # How eagerly knights are trained, or train them now.

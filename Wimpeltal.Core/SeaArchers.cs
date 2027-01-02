@@ -23,6 +23,12 @@ internal sealed partial class Bowman
 
     internal void GoToSea(Ship ship) => Boat = ship.Index;
 
+    internal void StayAboard(Bowman before)
+    {
+        (Boat, Aboard) = (before.Boat, true);
+        Position = Previous = before.Position;
+    }
+
     // Over the plank onto the land, in reach of his knight if there is one.
     internal void LandAt(uint from, uint to, uint knight)
     {
@@ -45,8 +51,16 @@ internal sealed partial class Bowman
         StrideCredit = 0;
     }
 
-    internal float Wading => Boat == 0 || Progress >= 1 && !Map.IsInWater(Position) ? 0 :
-        Serf.Depth(Map.IsInWater(Position) ? Progress : Map.IsInWater(Previous) ? 1 - Progress : 0);
+    // Between ship and beach: his feet on the plank, seen from his field.
+    internal System.Numerics.Vector2? OnPlank(out float lift, out System.Numerics.Vector2 facing)
+    {
+        (lift, facing) = (0, default);
+        bool wet = Map.IsInWater(Position);
+        if (Boat == 0 || Lender is not { Beaching: 2 } ship || !(wet ? Previous == ship.Shore : Position == ship.Shore && Map.IsInWater(Previous) && Progress < 1)) return null;
+        var feet = ship.PlankFeet(Position, wet ? Progress : 1 - Progress, out lift, out facing);
+        if (!wet) facing = -facing;
+        return feet;
+    }
 
     internal bool LivesOn(uint tile) => Map.IsleAt(home.Position) == Map.IsleAt(tile);
 
@@ -101,6 +115,7 @@ internal sealed partial class Ship
     // One at a time. Those who shoot best come first, from the nearest posts.
     void MoveArchers(Building harbour)
     {
+        if (game.RulesV75) { BoardArcher(harbour); return; }
         uint gate = game.Map.MoveDownRight(harbour.Position);
         if (Archers > ArchersWanted)
         {

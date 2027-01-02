@@ -91,20 +91,26 @@ def check(browser, url, name, save, out, touch):
     # Open water lies up and to the right of this quay.
     goals = []
     for dx, dy in ((70, -90), (110, -140)) if touch else ((160, -150), (330, -200)):
+        # A tap decides and leads back to the buttons of the ship.
+        if goals:
+            press("move")
         tap(x + dx, y + dy)
         page.wait_for_timeout(500)
         orders = sent()
         assert len(orders) == 1 and orders[0][0] == 1 and orders[0][4], orders
         goals.append(orders[0][2])
     assert goals[0] != goals[1], "the second tap is a new goal"
-    # Far inland no water carries the ship: a word, and the order stays open.
-    tap(*(x - 130, y + 190) if touch else (x - 420, y))
+    press("move")
+    assert dock.locator("[data-order=back]").count() == 0
+    # Far inland no water carries the ship: a word, and the buttons of the ship are back.
+    tap(*(x - 150, y + 105) if touch else (x - 420, y))
     dock.locator(".siege-note").wait_for(timeout=3000)
-    assert not sent() and dock.locator("[data-order=back]").count() == 1
+    assert not sent() and dock.locator("[data-order=move]").count() == 1
     page.wait_for_timeout(600)
     assert state()[1] == "3" and dock.is_visible(), state()
     page.screenshot(path=out / f"{name}-{'touch' if touch else 'mouse'}-under-way.png")
     # The button of the harbours goes on from one to the next.
+    press("move")
     harbours = []
     for _ in range(2):
         press("nextHarbour")
@@ -113,7 +119,7 @@ def check(browser, url, name, save, out, touch):
         assert len(orders) == 1 and orders[0][0] == 9 and orders[0][4], orders
         harbours.append(orders[0][2])
     assert len(set(harbours)) == 2, harbours
-    press("back")
+    dock.locator(".ship-name").click()
     assert dock.locator("[data-order=move]").count() == 1
     # The automatic voyage begins at once, too.
     press("auto")

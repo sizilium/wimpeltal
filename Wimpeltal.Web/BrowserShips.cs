@@ -118,7 +118,7 @@ internal sealed partial class BrowserView
             var (offset, heading, speed) = ship.Pose();
             var at = SeaPoint(map, ship.Position) + offset * new Vector2(1, .625f);
             Begin(1);
-            list.AddRange([ship.Index, ship.Owner, at.X, at.Y, heading, speed, (int)ship.Phase, ship.Loaded, ship.Settlers,
+            list.AddRange([ship.Index, ship.Owner, at.X, at.Y, heading, speed, (int)ship.Phase, ship.Cargo.Sum(), ship.Settlers,
                 // How many knights are aboard, and the rank of the last one.
                 ship.Troops.Count, ship.Troops.Count != 0 && game.GetSerf(ship.Troops[^1]) is { IsKnight: true } knight ? knight.SerfType - Serf.Type.Knight0 : 0,
                 // On a new coast: how far the knight or the builder (-1) has come over the plank.
@@ -126,6 +126,9 @@ internal sealed partial class BrowserView
                 Wound(0), Wound(1), Wound(2), ship.Phase != ShipPhase.Docked ? 0 : ship.Mend / (float)Ship.MendTime,
                 ship.Phase == ShipPhase.Sinking ? Math.Min(1, ship.Elapsed / (float)Ship.SinkTicks) : 0,
                 ship.Phase != ShipPhase.Sailing || ship.Stopping || ship.SlideTo != Ship.None ? 0 : ship.Helm ? Math.Min(1, ship.Sails * .25f + .25f) * Math.Sign(ship.Sails) : 1]);
+            // Who stands on deck, friend or foe: the knights by rank and then the archers.
+            for (int rank = 0; rank < 5; ++rank) list.Add(ship.Troops.Count(k => game.GetSerf(k) is { IsKnight: true } man && man.SerfType - Serf.Type.Knight0 == rank));
+            list.Add(ship.Archers > 0 ? ship.Crew.Count(a => a.Aboard) : 0);
             // Where the plank comes down: the field in the surf, and the beach behind it.
             if (ship.Beaching == 2 && ship.Shore < map.TileCount)
             {

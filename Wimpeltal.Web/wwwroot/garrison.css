@@ -91,7 +91,11 @@
 .game-menu.knights :is(.build-tabs,.menu-tabs) { margin-block:0 .7rem; }
 .game-menu.knights :is(.build-tabs,.menu-tabs) button { flex-basis:0; min-width:0; min-height:44px; overflow-wrap:anywhere; }
 .knight-swap { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35em; }
-.knight-swap[hidden] { display:none; }
+.knight-swap[hidden], .swap-isles[hidden] { display:none; }
+.swap-isles { display:flex; flex-wrap:wrap; gap:.4em; margin:0 0 .45em; }
+.knights .swap-isles button { display:flex; align-items:center; gap:.3em; min-width:62px; min-height:44px; padding:.15em .5em; border:1px solid #d4bc7966; border-radius:.55em; color:#f9eaca; background:#2c493f; font:inherit; }
+.knights .swap-isles button[aria-pressed=true] { background:#f5c875; color:#312009; border-color:#ffdb94; }
+.swap-isles canvas { width:36px; height:36px; object-fit:contain; }
 .knights .watch-swap {
     display:grid; justify-items:center; gap:.1em; padding:.35em .2em; min-height:44px; font:inherit; line-height:1.15;
     color:#f9eaca; background:#2c493f; border:1px solid #d4bc7966; border-radius:.55em;

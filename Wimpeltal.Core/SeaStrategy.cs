@@ -779,8 +779,31 @@ internal static partial class SeaStrategy
         .Count(k => v.Game.Inventories.FirstOrDefault(s => s.Index == k.IdleInStockInventoryIndex) is { } store &&
             v.Game.GetBuilding(store.Building) is { } b && v.Isle(b) == isle);
 
+    // Rule 75: every harbour over there names the men it needs, and the ships on their routes bring them:
+    // enough for the empty posts and a few in the harbour itself, more where a rival lives on the same island.
+    static void ManShores(View v)
+    {
+        int free = v.Game.GetFreeKnightCount(v.Player);
+        foreach (var shore in v.Shores.Where(b => b.IsDone))
+        {
+            int isle = v.Isle(shore);
+            var posts = v.Houses.Where(b => b.IsMilitary(false) && v.Isle(b) == isle).ToList();
+            bool front = FoeOn(v, isle) != null;
+            int wanted = posts.Count(b => !b.HasKnight()) + (posts.Count < PostsWanted(v) ? 1 : 0) + 1 + v.Skill / 20 + (front ? EmptyBeds(v, isle) : 0);
+            Want(shore, 0, free < 3 ? 0 : Math.Min(SeaPlace.MostMen(0), wanted));
+            Want(shore, 1, Math.Min(SeaPlace.MostMen(1), posts.Count(b => b.SeatFree) * 2 + (front && posts.Exists(b => b.BowCapacity > 0) ? 2 : 0)));
+        }
+
+        void Want(Building shore, int kind, int count)
+        {
+            if (kind == 0) count = (count + 1) & ~1;
+            if (v.Game.SeaPlaceOf(shore.Index).Garrison[kind] != count) v.Order(7, shore.Index, (uint)(Ship.Knights + kind), (uint)count);
+        }
+    }
+
     static bool SendKnights(View v, Building home)
     {
+        if (v.Game.RulesV75) { ManShores(v); return false; }
         if (v.Game.GetFreeKnightCount(v.Player) < 3) return false;
         foreach (var shore in v.Shores.Where(b => b.IsDone))
         {

@@ -14,11 +14,12 @@ export function readRecords(f) {
     for (let i = 0; i < f.length; i += f[i + 1]) {
         const r = f.subarray(i + 2, i + f[i + 1]);
         if (f[i] === 1) {
-            const [id, team, x, y, heading, speed, phase, loaded, settlers, knights, rank, founder, who, a, b, c, mend, sunk, set, beach, sx, sy, sz] = r;
+            const [id, team, x, y, heading, speed, phase, loaded, settlers, knights, rank, founder, who, a, b, c, mend, sunk, set, k0, k1, k2, k3, k4, bows, beach, sx, sy, sz] = r;
             const ship = { id, team, x, y, heading, speed: speed * 26 / 31, kind: "carrack", figurehead: id % 3, name: shipName(id), crew: true, settlers, knights, rank, founder, who,
                 // Twelve places, eight pieces in the picture of the hold.
                 cargo: loaded && Math.max(1, Math.round(loaded * 8 / 12)), set,
                 // Aground, 2 while men go over the plank: the beach from the middle of the ship.
+                troops: [k0, k1, k2, k3, k4, bows],
                 beach: beach ? { busy: beach > 1, at: [sx, sy, sz] } : undefined,
                 // 0 bow, 1 port, 2 starboard, 3 stern, the oldest first.
                 wounds: [a, b, c].filter(w => w > 0).map(w => w - 1), mend, sunk: phase === PHASE.sinking ? Math.max(sunk, .0001) : 0 };

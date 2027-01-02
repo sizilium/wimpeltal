@@ -20,7 +20,7 @@ public class SeafaringTests
     internal const string Seed = "4518273645182736";
 
     // The sea is tested with the newest rules. SEA_RULES=73 runs the same tests with older ones.
-    internal static readonly int Rules = int.TryParse(Environment.GetEnvironmentVariable("SEA_RULES"), out int rules) ? rules : 74;
+    internal static readonly int Rules = int.TryParse(Environment.GetEnvironmentVariable("SEA_RULES"), out int rules) ? rules : 75;
 
     internal static OnlineMatch Match(int seat = 0, int? rules = null, bool coop = false, string seed = Seed, int[] faces = null)
     {
@@ -266,12 +266,12 @@ public class SeafaringTests
             match.Advance(700);
             var bytes = game.SeaData();
             CollectionAssert.AreEqual(bytes, Reload(game).SeaData(), $"save {part}");
-            var guest = OnlineMatch.Create(1, Seed, null, null, 2, 0, 3, [40, 40], [], 73, archipelago: true);
+            var guest = OnlineMatch.Create(1, Seed, null, null, 2, 0, 3, [40, 40], [], Rules, archipelago: true);
             Assert.IsTrue(MatchSnapshot.Restore(guest, MatchSnapshot.Write(match)), $"world {part}");
             CollectionAssert.AreEqual(bytes, guest.Game.SeaData());
             Assert.AreEqual(match.Checksum(), guest.Checksum());
             if (part % 4 != 1) continue;
-            var host = OnlineMatch.Create(0, Seed, null, null, 2, 0, 3, [40, 40], [], 73, archipelago: true);
+            var host = OnlineMatch.Create(0, Seed, null, null, 2, 0, 3, [40, 40], [], Rules, archipelago: true);
             Assert.IsTrue(MatchSnapshot.Restore(host, MatchSnapshot.Write(match)));
             host.Advance(3000);
             guest.Advance(3000);

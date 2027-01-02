@@ -5,7 +5,7 @@
 // v from the ship to the land. The storehouse always faces the viewer.
 import { Mesh, M } from "./ship-model.js";
 import { mat } from "./ship.js";
-import { POSE, CREW, PLAIN, REST, carrierCell, knightCell } from "./ship-people.js";
+import { POSE, CREW, PLAIN, REST, carrierCell, knightCell, flyingGull, sittingGull } from "./ship-people.js";
 import { createCards, plane } from "./sea-cards.js";
 import { ART } from "./sea-art.js";
 
@@ -73,10 +73,10 @@ function board(art, a, b, wide) {
 
 // ---- What moves ----
 const places = new Map();
-const SPEED = 6.5;      // of somebody walking, in units per second
+const SPEED = 10;       // of somebody walking, in units per second: a little slower than on the roads
 
 function open(id, stock) {
-    const s = { stacks: PLACES.map(() => []), walkers: [], crane: 0, luff: 0, hook: DECK + 15, wheel: 0, lift: -1, seen: 0, gulls: [0, 0], left: -99, tick: -9 };
+    const s = { stacks: PLACES.map(() => []), walkers: [], crane: 0, luff: 0, hook: DECK + 15, wheel: 0, lift: -1, seen: 0, gulls: [0, 0], looks: [false, true], left: -99, tick: -9 };
     stock.forEach((n, good) => { for (let i = 0; i < n; ++i) put(s, good); });
     places.set(id, s);
     return s;
@@ -145,7 +145,12 @@ function hoist(s, good) {
     }
     return take(s, good, i);
 }
-const count = (s, good) => s.stacks.reduce((n, stack) => n + stack.filter(g => g === good).length, 0);
+const counted = new Uint8Array(64);
+function tally(s) {
+    counted.fill(0);
+    for (const stack of s.stacks) for (const good of stack) ++counted[good];
+    return counted;
+}
 
 // r: id, x, y (the berth at sea level), heading of the ship there, house [x, y, z] on
 // the ground from there, team, raise, staffed, stock by good, ship: number of the
@@ -307,7 +312,7 @@ export function assembleHarbour(r, { api, time, step, calm }) {
         ...[1, .75, .5, .25, 0].map(q => flat(on(reach * q, 0, .3)))];
     const lane = ([u, v]) => { const row = v > 42 ? 43 : 37; return [...inland, [GATE[0], row, DECK], [u, row, DECK]]; };
     // One after the other through the door and over the plank, never on each other's heels.
-    const queue = gate => { const at = max(time, s[gate] ?? 0); s[gate] = at + 1.9; return at - time; };
+    const queue = gate => { const at = max(time, s[gate] ?? 0); s[gate] = at + 1.4; return at - time; };
     // At the crane they keep a store of what it needs, and room when it unloads.
     const moving = s.walkers.filter(w => w.goal >= 0).length;
     if (done && lift >= 0 && calm && step && moving < 2 && time > (s.moved ?? 0)) {
@@ -319,9 +324,10 @@ export function assembleHarbour(r, { api, time, step, calm }) {
             s.moved = time + 3;
         }
     }
+    const lying = tally(s);
     for (let good = 0; good < 32; ++good) {
         const want = stock[good] - (lift === good && r.aboard ? 1 : 0), sent = s.walkers.filter(w => w.good === good && !w.back);
-        const due = want - count(s, good) - sent.reduce((n, w) => n + (w.put ? 1 : w.goal >= 0 ? 0 : -1), 0), many = s.walkers.length > 5 || !calm || !step;
+        const due = want - lying[good] - sent.reduce((n, w) => n + (w.put ? 1 : w.goal >= 0 ? 0 : -1), 0), many = s.walkers.length > 5 || !calm || !step;
         for (let more = due; more > 0; --more) {
             if (many) put(s, good);
             else s.walkers.push({ good, put: true, go: 0, wait: queue("house") });
@@ -334,18 +340,23 @@ export function assembleHarbour(r, { api, time, step, calm }) {
     }
     // Settlers go over the plank, one after the other.
     const plank = [-9, FRONT - 1, DECK], deck = [-9, 12, DECK - 1];
-    if (done && r.ship && s.settlers !== r.settlers && calm) {
+    if (done && r.ship && s.settlers !== r.settlers && calm && s.walkers.length < 9) {
         const into = r.settlers > s.settlers, path = [...lane([-9, 46]), plank, deck];
         s.walkers.push({ settler: true, into, back: true, path: into ? path : path.reverse(), go: 0, wait: queue(into ? "house" : "plank") });
-        s.settlers = r.settlers;
+        s.settlers += into ? 1 : -1;
     }
     // The knights as well, each in the armour of his rank.
     if (done && r.ship && s.knights !== r.knights) {
         const into = r.knights > s.knights, path = [...lane([-9, 46]), plank, deck];
-        if (calm && s.walkers.length < 9) s.walkers.push({ rank: into ? r.rank : s.rank, into, back: true, path: into ? path : path.reverse(), go: 0, wait: queue(into ? "house" : "plank") });
-        s.knights = r.knights;
+        // One after the other. Who finds no room on the jetty yet comes as soon as there is some.
+        if (!calm) s.knights = r.knights;
+        else if (s.walkers.length < 9) {
+            s.walkers.push({ rank: into ? r.rank : s.rank, into, back: true, path: into ? path : path.reverse(), go: 0, wait: queue(into ? "house" : "plank") });
+            s.knights += into ? 1 : -1;
+        }
     }
     s.rank = r.rank;
+    s.ship = done && calm ? r.ship : 0; s.side = r.turned ? -side : side; s.aboard = [r.knights, r.settlers];
     // The ship has left: who is still on the jetty goes home.
     if (!r.ship) for (const w of s.walkers) if (w.into) {
         const all = length(w.path), dry = all - length([w.path.at(-3), plank, deck]);
@@ -504,10 +515,11 @@ export function assembleHarbour(r, { api, time, step, calm }) {
         [-41, 41].forEach((u, i) => {
             const near = time - s.docked < 1.5 || time - s.left < 1 || i && gone || busy.some(w => w.path?.length && abs((w.path.at(-1)[0]) - u) < 4 && w.go > 20);
             if (near && !s.gulls[i]) s.gulls[i] = time;
-            const t = s.gulls[i] ? time - s.gulls[i] : 0, back = clamp((t - 7) / 3);
-            if (t > 10) s.gulls[i] = 0;
-            const far = (t < 7 ? ease(t / 3.5) : 1 - ease(back)) * calm, a = .8 * t + i * 2;
-            figures.push({ at: W([u + 42 * far * sin(a), FRONT + 3 - 50 * far * cos(a * .6), DECK + 4.4 + 44 * far]), column: far > .01 ? 12 + (floor(time * (t < 3 ? 9 : 5)) & 1) : 18, row: 6, near: 3, flip: sin(time * .31 + i) > 0 });
+            const t = s.gulls[i] ? time - s.gulls[i] - .7 * i : 0, seat = W([u, FRONT + 3, DECK + 4.4]);
+            if (t > 11) s.gulls[i] = 0;
+            const flight = calm && flyingGull(seat, W([.3 * u, FRONT - 9, DECK + 42 + 5 * i]), t, 11, i ? 1 : -1);
+            if (flight) s.looks[i] = flight.flip;
+            figures.push(flight || sittingGull(seat, s.looks[i]));
         });
     }
 
@@ -523,5 +535,12 @@ export function assembleHarbour(r, { api, time, step, calm }) {
     // The shore rises from half way to the house.
     const far = hypot(house[0], house[1]) || 1, slopeUp = house[2] / max(6, far / 2 - 24);
     return { parts, figures, soft, team, land: [house[0] / far * slopeUp, house[1] / far * slopeUp, far / 2 * slopeUp, max(0, house[2])], cards: art.sheets, afloat: 1, mirror: quay ? [quay] : [], mirrored: 1, name: "", box: [left, top, right - left, bottom - top] };
+}
+// Who counts as aboard already but is still on his way over the jetty, and the side on which the ship lies.
+export function boarding(ship) {
+    for (const s of places.values()) if (s.ship === ship) {
+        const on = s.walkers.filter(w => w.into && !w.done);
+        return { side: s.side, knights: on.filter(w => w.rank >= 0).length + max(0, s.aboard[0] - s.knights), settlers: on.filter(w => w.settler).length + max(0, s.aboard[1] - s.settlers) };
+    }
 }
 export function forgetHarbours(time) { for (const [id, s] of places) if (time - s.seen > 30) places.delete(id); }
